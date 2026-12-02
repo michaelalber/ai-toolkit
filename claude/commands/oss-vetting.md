@@ -1,14 +1,20 @@
 ---
-description: Vets an open-source / third-party package for federal contractor use (national labs / DOE / CUI) — security posture, supply chain risk, license compliance, CUI suitability — and produces a Confluence-ready Approve / Approve-with-conditions / Reject report. Use to vet a library, check if a dependency is approved for CUI systems, or run a C-SCRM / 800-171 review. Usage: /oss-vetting <package@version>
-allowed-tools: Read, Glob, Grep, Bash(dotnet list package:*), Bash(find:*)
+description: Vets one open-source / third-party package (NuGet, npm, PyPI, other) and writes an Approve / Approve-with-conditions / Reject report to docs/oss-vetting/<package>@<version>.md. Use to vet a library or check a dependency before adding it. Usage: /oss-vetting <package@version>
+allowed-tools: Read, Write(docs/oss-vetting/*), WebFetch
 ---
 
-<project_dependencies>
-!`find . -maxdepth 3 \( -name "*.csproj" -o -name "packages.config" -o -name "requirements*.txt" -o -name "pyproject.toml" -o -name "package.json" -o -name "Cargo.toml" \) 2>/dev/null | grep -v node_modules | head -20`
-</project_dependencies>
+Use the oss-vetting skill to vet: $ARGUMENTS
 
-Use the oss-vetting skill to assess: $ARGUMENTS
+If $ARGUMENTS does not give the package name, exact version and ecosystem, ask for them, plus the
+environment where the package will run (free text) and who is vetting. Optional inputs: a `marking`
+line for the report, a lockfile path (read it with the file-read tool, never a shell), and the
+project license.
 
-If no package is given in $ARGUMENTS, ask which package (name, version, ecosystem) to vet — and the deployment context (CUI-adjacent / restricted network / air-gapped / standard) and intended use. The manifests above are context for where the dependency would land; do not assume the deployment classification from them.
+Collect evidence with the web-fetch tool only: at most 8 fetches, no shell downloads, no installs,
+no search. Send only the package name and version in any fetch. Follow the skill: status per
+evidence section, the D1–D7 disqualifier checklist, conditions that name the finding they address,
+and the fixed line "This report does not assess suitability for processing CUI." If the package
+ships model weights, stop after the evidence with "Requires policy-owner approval".
 
-Score all five dimensions (security posture, supply chain integrity, maintainership health, license compatibility, CUI suitability) against EO 14028, SSDF, 800-171, and 800-161, resolve the license SPDX ID to a risk tier, note SBOM availability and context-appropriate tooling, run the red-flag checklist, and produce the Confluence-ready report from `references/report-template.md` ending in Approve / Approve with conditions / Reject. Honor air-gap / restricted network rules when that is the context.
+Write the report to `docs/oss-vetting/<package>@<version>.md` (the only place you may write) from
+`references/report-template.md`.

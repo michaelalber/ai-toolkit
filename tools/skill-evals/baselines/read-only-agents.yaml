@@ -18,7 +18,8 @@ agents:
   research-pattern-finder: finds conventions; returns pattern notes
   # Analysis agents: assess and report, never change the code they assess.
   spec-extractor-agent: drafts a spec from a codebase into its reply
-  oss-vetting-agent: produces a vetting assessment
+  # oss-vetting-agent removed 2026-12-01: it now writes its report to docs/oss-vetting/ only (Claude
+  # Write, OpenCode edit=ask, no Bash); least privilege is enforced by its tools line, not this list.
   python-security-agent: security review report
   python-federal-security-agent: federal security review report
   rust-security-agent: security review report
