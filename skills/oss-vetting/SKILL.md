@@ -2,103 +2,106 @@
 name: oss-vetting
 audience: team
 description: >
-  OSS library vetting and SBOM analysis for federal contractor environments (national labs / DOE / CUI).
-  Use this skill when evaluating any open-source or third-party package for use in a federal
-  contractor project — including NuGet packages, npm, PyPI, or any OSS library. Triggers include:
-  vet this library, can we use X on a national-lab project, is X approved for CUI systems, evaluate this NuGet
-  package, generate an SBOM, supply chain risk, check this dependency, OSS assessment,
-  800-171 compliance for this package, C-SCRM review. Also trigger for any question about
-  whether a library is safe, compliant, or appropriate for use on a government contract or
-  CUI-adjacent system.
+  Vets one open-source or third-party package (NuGet, npm, PyPI, other) and writes an evidence-based
+  Approve / Approve with conditions / Reject report to docs/oss-vetting/<package>@<version>.md.
+  Checks artifact hash and provenance, OpenSSF Scorecard, SBOM against CISA 2026 minimum elements,
+  advisories for the exact version, maintenance, license and transitive dependencies; maps findings to
+  NIST SSDF 800-218 v1.1 and SP 800-161r1. Use when asked to "vet this package", "OSS vetting",
+  "is this dependency safe to add", "check this library", "SBOM check", "C-SCRM review". Do NOT use to
+  audit a project's whole dependency set (use supply-chain-audit) or to assess suitability for CUI.
 ---
 
 # OSS Vetting Skill
 
-> "On a federal contract, a dependency is not a convenience — it is an attack surface you
-> inherited and a compliance liability you signed for. Vet it like both."
+> "A dependency is code you did not write and will be blamed for. Vet it before you adopt it."
 
 ## Core Philosophy
 
-Producing an OSS Vetting Assessment Report for federal contractor use is a compliance act, not a
-checkbox. Every assessment is evaluated against four frameworks — understanding *why* each matters
-prevents shallow checkbox compliance:
+The report is evidence for a human reviewer, not a score. Each evidence section gets one status
+(OK / Concern / Disqualifying / N/A) and a one-line reason; the verdict follows from the
+disqualifier list plus reviewer judgment. The method is the C4 framework in CISA's *Open Source
+Software: Security Principles and Practices* (2026): judge how the software was produced, not who
+produced it. Criteria and versions the report header must state:
 
-| Framework | Role |
+| Criterion | Version |
 |---|---|
-| **EO 14028** | Creates the legal obligation — software on federal systems must be verifiably secure |
-| **NIST SP 800-218 (SSDF)** | Defines the process — how maintainers should build and respond to vulnerabilities |
-| **NIST SP 800-171 Rev 2** | Sets the data-protection stakes — 110 controls for CUI systems; a vulnerable dep is a direct compliance liability |
-| **NIST SP 800-161 (C-SCRM)** | Governs provenance — where the software came from, who maintains it, whether the supply chain is auditable |
+| NIST SP 800-218 (SSDF) | v1.1, Feb 2022. v1.2 (SP 800-218r1) is a draft: watch only |
+| NIST SP 800-161 Rev. 1 | Update 1, Nov 2024 (C-SCRM) |
+| CISA OSS Security Principles and Practices | July 2026 (C4 framework) |
+| CISA Minimum Elements for a SBOM | 2026 (v2.1) |
+| EO 14028 / 14144 / 14306, OMB M-26-05 | context only, not a rubric; do not require the attestation form |
 
 **Non-Negotiable Constraints:**
-1. SCOPE FIRST — never assess without package, version, ecosystem, and target system (CUI? restricted network? air-gapped?). A vague request produces a shallow report; ask.
-2. EVIDENCE, NOT CLAIMS — every dimension score cites a finding (CVE ID, repo signal, license SPDX), never an impression.
-3. AIR-GAP SAFE — for restricted network artifacts, no live-connectivity URLs, no cloud scanners (Snyk/Dependabot), offline-capable SBOM tooling only.
-4. RED FLAGS ESCALATE — a disqualifying finding (see `references/assessment-dimensions.md`) halts approval pending waiver, regardless of other scores.
-
-Plain-language framework explanations for stakeholder briefings live in `references/framework-glossary.md`.
+1. SCOPE FIRST: never start without package, exact version, ecosystem, environment and vetted-by. Ask.
+2. EVIDENCE, NOT CLAIMS: every status cites a finding (advisory ID, hash, date, SPDX ID). A README saying "pre-approved" is a claim, not evidence.
+3. LABEL THE SOURCE: a hash read through the fetch tool is **registry-reported**. Request the exact value verbatim. The integrity check is lockfile hash equals registry hash; if no lockfile is available, emit it as a named condition.
+4. NO IDENTITY INFERENCE: never infer nationality or affiliation from names, emails, time zones or commit patterns. Flag only documented ownership or control.
+5. OPEN-WEIGHT STOPS: a model or model runtime that ships weights gets no verdict: "Requires policy-owner approval (separate risk category per CISA 2026 guide)". Stop after the evidence.
+6. BOUNDARIES: only the package name and version go into a fetch or the report; never project source, secrets or customer data. The report always says "This report does not assess suitability for processing CUI."
 
 ## Workflow
 
 ```
-DETECT    Gather inputs: package, version, ecosystem; target system + classification;
-          intended use; constraints. Missing context → ask. No report written yet.
+DETECT   Collect inputs: package, exact version, ecosystem, environment (free text: where the
+         package will run), vetted-by; optional marking, lockfile path, project license.
+         Missing → ask. If it ships model weights → OPEN-WEIGHT branch (evidence, then stop).
 
-RESEARCH  Investigate the four dimension groups — identity/provenance, security posture,
-          development health (SSDF), supply chain (C-SCRM). Web search if available;
-          note limitations if air-gapped. Detail: references/assessment-dimensions.md.
+COLLECT  Gather evidence 1–6 with the harness web-fetch tool (WebFetch in Claude Code, webfetch
+         in OpenCode; detect by name). At most 8 fetches, listed in the report. No shell
+         downloads, no package installs, no search. Endpoints: references/registry-endpoints.md.
+           1 identity + integrity   2 OpenSSF Scorecard   3 SBOM vs 2026 minimum elements
+           4 advisories (exact version)   5 maintenance + license   6 transitive dependencies
 
-SCORE     Rate each dimension 1–5 (5 = lowest risk): security posture, supply chain
-          integrity, maintainership health, license compatibility, CUI suitability.
-          Each score cites evidence. Scale + dimensions: references/assessment-dimensions.md.
+ASSESS   Give each section a status + one-line reason. Run the disqualifier list D1–D7
+         (references/assessment-dimensions.md). Map findings to SSDF / SP 800-161 only where the
+         mapping is clean. Name conditions; each must cite the finding it addresses.
+         Foreign-adversary ownership: escalate with evidence, never auto-reject.
 
-LICENSE   Resolve SPDX identifier → risk tier (acceptable / review / disqualifying) and
-          note attribution + patent clauses. Full matrix: references/license-matrix.md.
-
-SBOM      Note SBOM availability and pick offline-capable tooling for the deployment context.
-          Tooling table + air-gap rules: references/assessment-dimensions.md.
-
-REPORT    Write the Confluence-ready report from references/report-template.md with a
-          clear recommendation: Approve / Approve with conditions / Reject.
+REPORT   Write docs/oss-vetting/<package>@<version>.md from references/report-template.md.
+         Verdict and conditions at the top; sources with retrieval dates at the bottom.
 ```
 
-**Exit criteria:** every dimension scored with cited evidence; license tier resolved; SBOM posture
-noted; a single explicit recommendation rendered; red flags surfaced and escalated if present.
+**Exit criteria:** six sections have a status; D1–D7 printed with results; one verdict (or the
+open-weight stop); every condition names a finding; sources list with dates; fixed CUI line present.
+
+**Write only under `docs/oss-vetting/`.** The report goes in the same PR as the dependency.
+
+Depth loads on demand: `references/assessment-dimensions.md` (evidence, statuses, disqualifiers,
+mappings), `references/registry-endpoints.md` (URLs, JSON paths, fetch budget),
+`references/license-matrix.md` (SPDX tiers), `references/framework-glossary.md` (plain-language
+briefings), `references/examples/approve.md`, `references/examples/approve-with-conditions.md`, `references/examples/reject.md` (three dated worked examples).
 
 ## State Block
 
 ```
 <oss-vetting-state>
-phase: DETECT | RESEARCH | SCORE | LICENSE | SBOM | REPORT | COMPLETE
+phase: DETECT | COLLECT | ASSESS | REPORT | COMPLETE
 package: [name@version]
-ecosystem: nuget | pypi | npm | other
-target_system: [name] (cui: true|false, yellow_network: true|false, air_gapped: true|false)
-license_spdx: [id] | unknown
-license_tier: acceptable | review | disqualifying | unresolved
-dimension_scores: security=_ supply=_ maintainer=_ license=_ cui=_ (1–5, blank = not-yet-scored)
-red_flags: [count] | none
-recommendation: approve | approve-with-conditions | reject | pending
-last_action: [description]
+ecosystem: nuget | npm | pypi | other
+environment: [free text]
+marking: [text] | none
+evidence_status: identity=_ scorecard=_ sbom=_ vulns=_ maint_license=_ transitive=_ (OK|Concern|Disqualifying|N/A)
+disqualifiers: [D-ids hit] | none
+escalations: [count] | none
+fetches_used: [n]/8
+verdict: approve | approve-with-conditions | reject | policy-owner-approval | pending
 next_action: [description]
 </oss-vetting-state>
 ```
 
 ## Output Template
 
-- **Full report** — `references/report-template.md` (Confluence-ready: header + classification marking,
-  executive summary, dimension scores, findings, license analysis, supply-chain/SBOM notes, mitigations, references).
-- **License analysis** — risk tiers, attribution, and patent notes from `references/license-matrix.md`.
-- **Stakeholder framework briefings** — plain-language explanations from `references/framework-glossary.md`.
-
-Render as Confluence-ready Markdown: `##` section headers, tables for scores and license data, inline
-code for package names / CVE IDs / SPDX identifiers, a blockquote for the executive-summary callout,
-and the classification marking as a bold header line at the top.
+- **Report** — `references/report-template.md`: optional `marking` first line, header (package,
+  version, date, vetted by, environment, criteria versions), verdict + disqualifier checklist +
+  conditions, the fixed CUI line, evidence sections, sources with retrieval dates.
+- **License tier** — `references/license-matrix.md`.
+- **Worked examples** — `references/examples/approve.md`, `approve-with-conditions.md`, `reject.md` (labelled "EXAMPLE — not an approval").
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
-| `supply-chain-audit` | Run to scan the consuming project's full dependency tree once a package is approved. |
-| `dependency-mapper` | Map where the vetted package sits in the project's dependency graph and its blast radius. |
-| `security-review-federal` | Pairs the package assessment with a federal security review of the consuming system. |
-| `nuget-package-scaffold` / `pypi-package-scaffold` | Apply vetting standards when authoring first-party packages, not just consuming third-party ones. |
+| `supply-chain-audit` | Run to scan a project's existing dependency tree; this skill vets one new package. |
+| `dependency-mapper` | Map where the vetted package sits in the dependency graph and its blast radius. |
+| `security-review-federal` | Pairs with a federal review of the consuming system when one applies. |
+| `nuget-package-scaffold` / `pypi-package-scaffold` | Apply the same evidence standard to first-party packages you publish. |

@@ -1,136 +1,93 @@
-# OSS Vetting Assessment Report Template
+# OSS Vetting Report Template
 
-Use this template verbatim. Replace all `[bracketed]` fields.
+Written to `docs/oss-vetting/<package>@<version>.md`. Confluence-pasteable markdown. Replace every
+`[bracketed]` field. If the `marking` input is set, render it as the very first line; if not, omit
+the line entirely (no default marking).
 
 ---
 
-**UNCLASSIFIED // FOR OFFICIAL USE — CONTRACTOR SENSITIVE**
+[marking, only if provided]
 
-# OSS Vetting Assessment Report
+# OSS Vetting Report: `[package]@[version]`
 
 | Field | Value |
 |---|---|
-| **Package** | `[package-name]` v`[version]` |
-| **Ecosystem** | [NuGet / PyPI / npm / other] |
-| **Assessment date** | [YYYY-MM-DD] |
-| **Assessor** | [Name], [Organization] |
-| **Target system** | [System name / restricted network / etc.] |
-| **Governing frameworks** | EO 14028 · NIST SP 800-218 (SSDF) · NIST SP 800-171 Rev 2 · NIST SP 800-161 |
+| **Package** | `[name]` `[exact version]` |
+| **Registry** | [NuGet / npm / PyPI / other] |
+| **Source repository** | [URL] |
+| **Date** | [YYYY-MM-DD] |
+| **Vetted by** | [name] |
+| **Environment** | [where the package will run] |
+| **Criteria** | NIST SP 800-218 v1.1 · NIST SP 800-161 Rev. 1 Update 1 · CISA *OSS Security Principles and Practices* (2026-07, C4) · CISA 2026 SBOM Minimum Elements (v2.1) · context: EO 14028 / 14144 / 14306, OMB M-26-05 · watch: SP 800-218r1 (SSDF v1.2 draft) |
 
----
+## Verdict
 
-## Executive Summary
+**[APPROVE / APPROVE WITH CONDITIONS / REJECT / REQUIRES POLICY-OWNER APPROVAL (open-weight AI model; separate risk category per CISA 2026 guide)]**
 
-> **Recommendation: [APPROVE / APPROVE WITH CONDITIONS / REJECT]**
->
-> [One paragraph. State the recommendation, the primary reason, and any material conditions or caveats. Write for a non-technical manager.]
+[Two or three sentences: the verdict and the finding that drove it.]
 
----
+### Disqualifying findings checked
 
-## Dimension Scores
-
-| Dimension | Score (1–5) | Summary |
+| ID | Finding | Result |
 |---|---|---|
-| Security posture | [1–5] | [One line] |
-| Supply chain integrity | [1–5] | [One line] |
-| Maintainership health | [1–5] | [One line] |
-| License compatibility | [1–5] | [One line] |
-| CUI suitability | [1–5] | [One line] |
-| **Overall** | [avg or lowest] | |
+| D1 | Known-exploited vulnerability, no fixed version | [clear / HIT: evidence] |
+| D2 | Artifact hash mismatch | [clear / HIT] |
+| D3 | Malicious-package advisory | [clear / HIT] |
+| D4 | Archived/abandoned with unfixed critical or high advisories | [clear / HIT] |
+| D5 | License incompatible with the project, or none stated | [clear / HIT] |
+| D6 | Binding prohibition (FASCSA order, FAR/DFARS prohibited source, restricted list; cite) | [clear / HIT: order or list] |
+| D7 | Version yanked, withdrawn, or deprecated for security | [clear / HIT] |
 
-*Score key: 5 = no concerns · 4 = minor · 3 = moderate, mitigations available · 2 = significant, exception required · 1 = disqualifying*
+### Escalations
+[None. / Documented ownership or control by an entity in a foreign-adversary country: [evidence and source]. Route to the reviewers named in your organization's policy.]
 
----
+### Conditions (Approve with conditions only)
+1. `C1 (addresses [finding id]): [named, checkable condition]`
 
-## Findings
+This report does not assess suitability for processing CUI.
 
-### Security Posture
+## Evidence
 
-**Known vulnerabilities:**
-- [CVE-YYYY-XXXXX — CVSS X.X — [Fixed in vX.X / Unpatched] — [Brief description]]
-- None identified as of assessment date.
+Status: OK / Concern / Disqualifying / N/A, one-line reason. Mappings only where clean.
 
-**Patch cadence:** [Description — e.g., "Last CVE patched within 14 days of disclosure."]
+### 1. Identity and integrity: [status] — [reason]
+- Registry-reported artifact hash: `[algorithm:value]` (read via the fetch tool; lockfile check: [matches / not available, see condition])
+- Provenance / attestations: [npm provenance, PyPI provenance, NuGet signature, SLSA level, or none]
+- Mapping: [SSDF PS.2.1 / PW.4.4 · SP 800-161r1 SR-4 / SR-11, if applicable]
 
-**Vulnerability disclosure policy:** [SECURITY.md present / GitHub security advisories enabled / No formal policy]
+### 2. OpenSSF Scorecard: [status] — [reason]
+*Supporting evidence about the source repository, not a verdict on the published artifact.*
+Overall [score] (Scorecard [version], [date]).
 
-**Release signing:** [Signed with [key/cert] / Hash-verified on NuGet / Not signed]
+| Check | Score | Reason |
+|---|---|---|
+| [name] | [0–10 / N/A] | [reason] |
 
-### Supply Chain Integrity
+### 3. SBOM: [status] — [reason]
+[Ships/publishes SBOM: format and version, or "no SBOM".] Minimum-elements check (2026 v2.1):
 
-**Source:** [`[repo URL]`] — [GitHub / GitLab / self-hosted]
-
-**Publisher:** [Individual / Company / Foundation] — [Name]
-
-**Geopolitical risk:** [None identified / Note if primary maintainer or funding is from CISA-designated jurisdiction]
-
-**Reproducible builds:** [Yes / No / Unknown]
-
-**Published SBOM:** [Yes — CycloneDX [link] / SPDX [link] / No]
-
-**Transitive dependency count:** [N direct, ~N transitive]
-
-### Maintainership Health
-
-**Last commit:** [Date]
-
-**Contributor count:** [N] — [Bus factor assessment: e.g., "Single maintainer — elevated bus factor risk"]
-
-**Issue responsiveness:** [Description]
-
-**CI/CD:** [Visible / Not visible]
-
-**SSDF alignment notes:** [Any notable gaps vs. SSDF PS.3, PW.4, RV.1, etc.]
-
-### License Analysis
-
-**SPDX identifier:** `[MIT / Apache-2.0 / GPL-3.0-only / etc.]`
-
-**Risk tier:** [Acceptable / Requires review / Likely disqualifying]
-
-**Compatibility notes:** [Any conditions — e.g., attribution required, static linking restrictions]
-
-**Patent clause:** [Explicit grant (Apache 2.0) / No explicit grant (MIT) / N/A]
-
-### CUI Suitability
-
-[Does this library touch, transmit, log, or store data at runtime? Does it make network calls? Does it write to disk? Assess whether use in a CUI-adjacent system introduces data handling risk.]
-
----
-
-## SBOM Notes
-
-| Item | Status |
+| Element | Present |
 |---|---|
-| Library publishes own SBOM | [Yes / No] |
-| Project SBOM generated | [Yes — attached / Pending / Not applicable] |
-| SBOM format | [CycloneDX / SPDX / N/A] |
-| Tooling used | [`dotnet sbom-tool` / `syft` / other] |
-| Offline-capable | [Yes / No — note if restricted network constraint applies] |
+| [element] | [yes / no / unknown (stated)] |
 
----
+### 4. Vulnerabilities: [status] — [reason]
+| Advisory | Severity | Affects this version | Fixed in |
+|---|---|---|---|
+| [GHSA / CVE] | [sev] | [yes/no] | [version or none] |
 
-## Mitigations (if Approve with Conditions)
+Mapping: [SSDF PW.4.4 / RV.1.1 / RV.2.2, if applicable]
 
-List specific controls that must be in place before this library is used:
+### 5. Maintenance and license: [status] — [reason]
+Last release [date]; cadence [..]; maintainers [n]; archived/deprecated/yanked: [..].
+License `[SPDX]`, tier [Tier 1/2/3], notes: [..]. Mapping: [SSDF PW.4.4 · SR-6, if applicable]
 
-1. [e.g., Pin to version X.X.X and lock in lockfile — do not allow floating version]
-2. [e.g., Review CVE-YYYY-XXXXX — confirm application code does not exercise the affected code path]
-3. [e.g., Generate and attach SBOM to build artifact before deployment]
-4. [e.g., Schedule re-assessment in 90 days or on next major release]
+### 6. Transitive dependencies: [status] — [reason]
+Direct: [n]. Transitive: [n from lockfile / N/A]. Flagged: [..].
 
----
+## Sources
 
-## References
+| Source | URL | Retrieved |
+|---|---|---|
+| [what] | `[URL]` | [YYYY-MM-DD] |
 
-| Source | Link / Identifier |
-|---|---|
-| Package source | `[URL]` |
-| NVD CVE entries | `[CVE-YYYY-XXXXX]`, `[CVE-YYYY-XXXXX]` |
-| Advisory DB | `[GHSA-XXXX-XXXX-XXXX]` |
-| License text | `[SPDX license URL]` |
-| SBOM artifact | `[Path or N/A]` |
-
----
-
-*This document contains vendor evaluation details and internal risk scoring. Distribution limited to [Organization] staff on the relevant contract and authorized agency counterparts.*
+Fetches used: [n]/8.

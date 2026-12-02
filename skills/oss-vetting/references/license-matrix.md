@@ -1,12 +1,14 @@
-# License Compatibility Matrix — Federal Contractor Use
+# License Compatibility Matrix
 
-For use in OSS vetting assessments involving national labs or other federal contractor environments. Covers proprietary/closed-source deliverables. Consult legal for novel situations.
+For use in OSS vetting assessments. Covers proprietary/closed-source deliverables. Consult legal for novel situations.
+
+**How tiers map to report statuses:** Tier 1 → OK. Tier 2 → Concern with a documented condition. Tier 3 → Concern, and Disqualifying (D5) only when the project license was supplied and is incompatible. No license stated → Disqualifying (D5).
 
 ---
 
 ## Tier 1 — Generally Acceptable
 
-No additional review required for standard contractor use.
+No additional review required for standard use.
 
 | License | SPDX ID | Notes |
 |---|---|---|
@@ -42,9 +44,9 @@ Acceptable in many cases but conditions must be documented.
 
 ---
 
-## Tier 3 — Likely Disqualifying for Proprietary Deliverables
+## Tier 3 — Likely Incompatible with Proprietary Deliverables
 
-Requires explicit legal waiver or re-architecture to avoid.
+Requires explicit legal waiver or re-architecture to avoid. Report as Concern; it becomes D5 (Disqualifying) only when the project license is known and incompatible.
 
 | License | SPDX ID | Reason |
 |---|---|---|
@@ -62,11 +64,11 @@ Requires explicit legal waiver or re-architecture to avoid.
 ## Special Cases
 
 ### No License Stated
-All rights reserved by default under copyright law. **Do not use.** Contact the maintainer to request a license or find an alternative.
+All rights reserved by default under copyright law. **Disqualifying (D5).** Contact the maintainer to request a license or find an alternative.
 
 ### Dual-Licensed
 Some packages offer two licenses (e.g., GPL for open-source use, commercial license for proprietary use). In these cases:
-- Identify which license applies to the contractor's use case
+- Identify which license applies to your use case
 - If the commercial license applies, confirm procurement and document it
 - Example: Qt (GPL + commercial), MySQL Connector (GPL + commercial)
 
@@ -76,8 +78,8 @@ Treat as Tier 2 minimum. Read carefully. Flag any of: commercial use restriction
 ### Creative Commons (Non-Code)
 CC licenses are designed for creative works, not software. If encountered on a code library:
 - CC BY, CC BY-SA: may be acceptable — review carefully
-- CC BY-NC, CC BY-ND: non-commercial or no-derivatives restrictions — likely disqualifying
-- Do not use CC-NC variants on any contractor deliverable
+- CC BY-NC, CC BY-ND: non-commercial or no-derivatives restrictions — likely incompatible (D5 if the project is commercial or distributes derivatives)
+- Do not use CC-NC variants on a commercial deliverable
 
 ---
 
@@ -104,4 +106,4 @@ Even Tier 1 licenses may require attribution. Track and fulfill these:
 | LGPL 3.0 / GPL 3.0 | Yes (implicit via patent retaliation clause) |
 | EPL 2.0 | Yes |
 
-When using libraries in security-sensitive or IP-sensitive federal deliverables, prefer Apache 2.0 or EPL 2.0 over MIT/BSD for explicit patent protection.
+When using libraries in security-sensitive or IP-sensitive deliverables, prefer Apache 2.0 or EPL 2.0 over MIT/BSD for explicit patent protection.

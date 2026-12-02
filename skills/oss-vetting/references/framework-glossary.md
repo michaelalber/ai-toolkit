@@ -1,97 +1,62 @@
-# Governing Framework Glossary
+# Criteria Glossary
 
-Plain-language explanations for manager and stakeholder briefings. These can be copied directly into Confluence pages or email summaries.
-
----
-
-## EO 14028 — Executive Order on Improving the Nation's Cybersecurity
-
-**Issued:** May 2021  
-**Scope:** National policy mandate
-
-EO 14028 is the federal government's top-level cybersecurity directive, issued in the aftermath of high-profile software supply chain attacks (SolarWinds, Log4Shell). It holds every federal agency and their contractors responsible for the security posture of the software they use and ship.
-
-**Why it matters for contractors:** This is the authority that makes OSS vetting non-optional. It directed NIST and CISA to define minimum SBOM elements and pushed "secure by design" requirements down to contractors. Without EO 14028, vetting would be a best practice. With it, it's a contractual obligation.
+Plain-language explanations for stakeholder briefings. Verified 2026-12-01 against the primary
+documents (versions in each heading).
 
 ---
 
-## NIST SP 800-218 — Secure Software Development Framework (SSDF)
+## NIST SP 800-218 v1.1: Secure Software Development Framework (SSDF)
 
-**Scope:** Development process and practice
+**Final, February 2022.** Defines how development teams build and release software securely. The
+practices this skill maps to when a mapping is clean:
 
-The SSDF defines how development teams should behave across four areas:
+- `PS.2.1`: make integrity verification information available to acquirers
+- `PS.3.2`: collect, safeguard, maintain and share provenance data for components (e.g. an SBOM)
+- `PW.4.1`: acquire and maintain well-secured third-party components
+- `PW.4.4`: verify third-party components comply with requirements throughout their life cycle
+- `RV.1.1`: gather information on potential vulnerabilities in components
+- `RV.2.2`: plan and implement risk responses for vulnerabilities
 
-1. **Prepare the organization** — policies, roles, tooling
-2. **Protect the software** — source control, build pipeline integrity
-3. **Produce well-secured software** — design, testing, vulnerability response
-4. **Respond to vulnerabilities** — disclosure policy, patching cadence
+**Watch:** SP 800-218 Rev. 1 (SSDF v1.2) is an Initial Public Draft released 2025-12-17; its comment
+period closed 2026-01-30. Not used for scoring until it is final.
 
-When evaluating an OSS library, we check whether its maintainers follow practices consistent with the SSDF — things like whether they maintain a changelog, sign releases, respond to CVEs, and have a public vulnerability disclosure process.
+## NIST SP 800-161 Rev. 1 Update 1: Cybersecurity Supply Chain Risk Management (C-SCRM)
 
-**Key practices referenced in vetting:**
-- `PS.3` — Track and document the provenance of all software components
-- `PW.4` — Reuse existing, well-secured software where possible
-- `RV.1` — Identify and confirm vulnerabilities
-- `RV.2` — Assess, prioritize, and remediate vulnerabilities
+**Final, 2024-11-01.** Asks where software came from, who supplies it, and whether the supply chain
+is auditable. Controls this skill maps to: `SR-4` Provenance, `SR-6` Supplier Assessments and
+Reviews, `SR-11` Component Authenticity.
 
----
+## CISA: Open Source Software: Security Principles and Practices (July 2026)
 
-## NIST SP 800-171 Rev 2 — Protecting CUI in Nonfederal Systems
+Guidance for federal agencies on assessing and patching OSS. Its **C4 framework** groups criteria
+into Codebase, Community, Conduct and Configuration, then applies five steps: identify measurable
+criteria, set a risk tolerance (with red-flag criteria that fail a component on their own), collect
+observations, evaluate, and compare observed risk to the tolerance. The guide says to assess *how
+software was produced rather than who produced it*, and treats "open source" AI models separately
+because their licenses do not require the transparency OSS risk assessment depends on.
 
-**Scope:** Data protection controls for contractor systems
+## CISA: 2026 Minimum Elements for a SBOM (v2.1, 2026-07-29)
 
-CUI (Controlled Unclassified Information) covers much of what national labs and other federal contractors handle — personnel records, training data, organizational structures, location data, and similar. This standard defines **110 security controls** across 14 control families that any contractor whose systems touch CUI must implement.
+Replaces the NTIA 2021 minimum elements. Data fields and practices are listed in
+`assessment-dimensions.md` §3. New in 2026: SBOM Author Signature, Data Format Name and Version,
+Generation Context, Tool Name and Version, SBOM Version, Component Hash Value and Algorithm,
+Component License. Coverage replaces Depth and includes transitive dependencies.
 
-**Why it matters for OSS vetting:** A library with known vulnerabilities, poor update cadence, or opaque ownership is a direct 110-control compliance liability. The question the vetting report answers is: *does this library introduce risk to the systems that store or process CUI?*
+## Context only
 
-**Relevant control families:**
-- SI (System and Information Integrity) — covers malicious code protection, security alerts, software flaws
-- SA (System and Services Acquisition) — covers supply chain protection, external system services
-- CM (Configuration Management) — covers software usage restrictions and user-installed software
-
----
-
-## NIST SP 800-161 — Cybersecurity Supply Chain Risk Management (C-SCRM)
-
-**Scope:** Third-party and open-source component provenance
-
-C-SCRM asks: Where did this software come from? Who maintains it? Is there a single point of failure in its dependency chain? Could a compromised maintainer or nation-state actor push malicious code into it?
-
-This framework makes OSS provenance — origin, ownership, contributor geography, license terms, maintainership health — a compliance question, not just a preference.
-
-**Why it matters for OSS vetting:** It is why the assessment looks at:
-- Whether a library has active, responsive maintainership
-- Whether its primary maintainers or funding sources introduce geopolitical risk
-- Whether its dependency chain is auditable
-- Whether the license is compatible with federal contractor use
-- Whether build artifacts can be verified against source (reproducible builds)
-
----
-
-## Classification Marking: UNCLASSIFIED // FOR OFFICIAL USE — CONTRACTOR SENSITIVE
-
-This is not boilerplate. It signals that the document contains vendor evaluation details, internal risk scoring, and procurement-relevant analysis that should not circulate outside the contractor–agency working relationship — even though the content is not classified in the national security sense.
-
-Distribution should be limited to contractor staff working on the relevant contract and authorized agency counterparts.
-
----
+- **EO 14028** (2021) created the federal software-supply-chain push. **EO 14144** (2025) and
+  **EO 14306** (2025-06-06) followed; EO 14306 amends EO 14144 and EO 13694.
+- **OMB M-26-05** (2026-01-23) rescinds M-22-18 and M-23-16. Agencies are no longer required to
+  collect the CISA secure software attestation form, so this skill does not require it.
 
 ## What is an SBOM?
 
-A Software Bill of Materials (SBOM) is a formal, machine-readable inventory of every software component inside an application — first-party code, open-source libraries, transitive dependencies, and the relationships between them.
+A machine-readable inventory of the components inside software and how they depend on each other.
+Formats: SPDX (ISO/IEC 5962:2021) and CycloneDX. With an SBOM, a new advisory against a transitive
+dependency can be answered quickly ("are we affected?") instead of rediscovered by hand.
 
-**The analogy that works:** A nutrition label for software. Just as a food manufacturer must list every ingredient and its origin, EO 14028 effectively requires software suppliers to disclose every component and its provenance.
+## What is OpenSSF Scorecard?
 
-**Why it matters:** Without an SBOM, the OSS vetting report is a point-in-time snapshot. With one, it becomes a living, queryable record. When a new CVE drops against a transitive dependency six months later, an SBOM tells you in seconds whether you're affected and in which systems.
-
-**Standard formats:**
-- **CycloneDX** (OWASP) — preferred for security-focused use cases
-- **SPDX** (Linux Foundation, ISO/IEC 5962:2021) — broader adoption, strong license data
-
-**Minimum SBOM elements (per NTIA/CISA):**
-- Component name and version
-- Supplier name
-- Unique identifier (package URL / PURL)
-- Dependency relationships
-- Author and timestamp
-- SBOM format and version
+Automated checks of a source repository's practices (code review, pinned dependencies, signed
+releases, security policy and so on). It describes the repository, not the published package, so
+this skill treats it as supporting evidence and separately verifies the artifact hash.

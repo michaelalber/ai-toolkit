@@ -1,119 +1,123 @@
-# Assessment Dimensions, Scoring, and Operational Notes
+# Evidence, Statuses, Disqualifiers and Mappings
 
-Operational depth for the `oss-vetting` skill. Loaded just-in-time during the RESEARCH,
-SCORE, and SBOM phases. SKILL.md carries the lean workflow; this file carries the detail.
-
----
-
-## Step inputs — gather before starting
-
-- Package name, version, ecosystem (NuGet / PyPI / npm / other)
-- Target system: CUI-adjacent? restricted network? Air-gapped?
-- Intended use — what does this library do in the application?
-- Constraints — license-type requirements, air-gap tooling limits
-
-If context is missing, ask. A vague request produces a shallow report.
+Operational depth for the `oss-vetting` skill. Loaded during COLLECT and ASSESS. Fetch URLs and JSON
+paths are in `registry-endpoints.md`.
 
 ---
 
-## Research dimensions
+## Status values
 
-Research across these dimensions. Use web search if available; note limitations if air-gapped.
+Each evidence section gets one word and a one-line reason:
 
-### Identity and provenance (C-SCRM)
-- Official source URL (NuGet.org, PyPI, GitHub)
-- License — SPDX identifier (see `license-matrix.md`)
-- Primary maintainer(s): individual, company, or foundation?
-- Funding / ownership: any foreign-government or high-risk-jurisdiction involvement?
-- First published and last updated
-- Download / adoption stats (proxy for community health)
-
-### Security posture
-- Known CVEs — check NVD (nvd.nist.gov) and the ecosystem's advisory DB
-- Time-to-patch history: how quickly are vulnerabilities addressed?
-- Vulnerability disclosure policy: is there a `SECURITY.md` or equivalent?
-- Release signing: are releases signed or hash-verified?
-- Dependency count and depth (transitive attack surface)
-
-### Development health (SSDF alignment)
-- Active maintainership: recent commits, responsive issues?
-- Changelog / release notes maintained?
-- CI/CD visible in repo (green builds = active hygiene)?
-- Contributor diversity or bus-factor risk (single-maintainer = high risk)?
-
-### Supply chain factors (C-SCRM)
-- Build reproducibility: can the binary be verified against source?
-- Dependency pinning practices
-- Known typosquatting or name-confusion risk
-- Published SBOM (CycloneDX or SPDX)? If yes, attach or reference.
-
----
-
-## Scoring scale
-
-Score each dimension 1–5 (5 = lowest risk):
-
-| Score | Meaning |
+| Status | Meaning |
 |---|---|
-| 5 | No concerns identified |
-| 4 | Minor concerns, low impact |
-| 3 | Moderate concerns, mitigations available |
-| 2 | Significant concerns, requires documented exception |
-| 1 | Disqualifying — do not use without explicit waiver |
+| OK | Evidence found, no concern |
+| Concern | Evidence found, a reviewer should weigh it; may become a condition |
+| Disqualifying | Matches a disqualifier below; forces Reject |
+| N/A | Not applicable or not retrievable; say why ("no Scorecard result", "fetch budget used") |
 
-Score these dimensions:
-- **Security posture** — CVE history, patch cadence
-- **Supply chain integrity** — provenance, signing, reproducibility
-- **Maintainership health** — activity, bus factor, disclosure policy
-- **License compatibility** — see `license-matrix.md`
-- **CUI suitability** — does the library handle, transmit, or log data in ways that touch CUI?
+No numeric scores. A missing source is N/A, not a failure.
 
 ---
 
-## SBOM considerations
+## Evidence sections
 
-An SBOM makes the assessment continuous rather than point-in-time. Note in the report:
+### 1. Identity and integrity
+- Package, exact version, registry, source repository URL.
+- Registry-reported artifact hash (npm `dist.integrity`; PyPI `urls[].digests.sha256` per file; NuGet
+  `packageHash` + `packageHashAlgorithm`). Always label it **registry-reported**.
+- Tie to source: npm attestations (SLSA provenance, publish attestation), PyPI provenance if present,
+  NuGet repository signature if present; SLSA level only if the publisher states one.
+- Lockfile check: lockfile hash equals registry hash. No lockfile available → condition
+  "verify lockfile hash equals the registry hash before merge".
 
-- Does the library publish its own SBOM?
-- Has an SBOM been generated for the consuming project?
-- What tooling is available given the deployment context?
+### 2. OpenSSF Scorecard
+Overall score plus each check. Label it *supporting evidence about the source repository, not a
+verdict on the published artifact*. A check score of `-1` is N/A with its stated reason. No Scorecard
+result is N/A, not a Reject. Scorecard confirms SBOM presence, not SBOM content.
 
-**Recommended tooling by context:**
+### 3. SBOM
+Does the package ship or publish one (SPDX or CycloneDX)? If yes, check it against the CISA 2026
+Minimum Elements (v2.1).
 
-| Context | Tool | Notes |
+Data fields: SBOM Author · SBOM Author Signature · SBOM Data Format Name · SBOM Data Format Version ·
+SBOM Generation Context · SBOM Timestamp · SBOM Tool Name · SBOM Tool Version · SBOM Version ·
+Component Name · Component Version · Component Producer · Component Identifiers · Component Hash
+Algorithm · Component Hash Value · Component License · Component Dependency Relationship.
+
+Practices: Coverage (including transitive dependencies) · Frequency · Distribution and Delivery ·
+Explicitly Identifying Unknown Information · Machine-Processable Data · Accommodation of Updates.
+
+No SBOM → "no SBOM". Generate one only if a local tool is already installed; never install tools.
+
+### 4. Vulnerabilities
+Known advisories for the exact version with fixed-in versions. Note any advisory that marks
+exploitation in the wild.
+
+### 5. Maintenance and license
+Release cadence, maintainer count, last release, archived / deprecated / yanked status, license as
+an SPDX ID and its tier (`license-matrix.md`).
+
+### 6. Transitive dependencies
+Direct dependencies from the registry. A full transitive count only from a lockfile; otherwise N/A.
+
+---
+
+## Disqualifying findings (any one forces Reject)
+
+| ID | Finding |
+|---|---|
+| D1 | Known-exploited vulnerability in the exact version with no fixed version |
+| D2 | Artifact hash mismatch (registry vs lockfile, or vs signed provenance) |
+| D3 | Malicious-package advisory against the package or version |
+| D4 | Archived or abandoned, with unfixed critical or high advisories |
+| D5 | License incompatible with the project (needs the project license), or no license stated |
+| D6 | Package, publisher or distributor covered by a binding prohibition: a FASCSA exclusion or removal order, a FAR/DFARS prohibited source (FAR 52.204-23, 52.204-25), or an entity on a U.S. government restricted list. Cite the specific order or list |
+| D7 | The exact version is yanked, withdrawn, or deprecated for a security reason |
+
+Print the D1–D7 checklist in every report, each marked hit or clear.
+
+GPL / AGPL / SSPL are a Concern, not D5, unless the project license was supplied and is incompatible.
+
+## Escalate (never auto-Reject)
+
+Documented ownership or control of the package or publisher by an entity in a foreign-adversary
+country. Record the source of the evidence and route it to the reviewers your organization's policy
+names. Never infer nationality or affiliation from names, emails, time zones or commit patterns.
+
+## Open-weight AI models
+
+If the package is an open-weight/open-source AI model or a runtime that ships weights, issue no
+verdict. Mark it "Requires policy-owner approval (separate risk category per CISA 2026 guide)" and
+stop after the evidence. CISA's *Evaluating Open Source Artificial Intelligence Models* section says
+training-data opacity prevents the transparency OSS risk assessment relies on.
+
+---
+
+## Conditions
+
+Named and checkable, each citing the finding it addresses:
+`C1 (addresses F-INT-2): pin to 3.4.2 and verify lockfile hash equals registry hash`.
+Typical conditions: pin the version; verify the lockfile hash; re-vet on upgrade; use a patched
+version; review a license obligation.
+
+---
+
+## Mappings (only where clean; practice/control level)
+
+| Finding area | SSDF v1.1 | SP 800-161r1 |
 |---|---|---|
-| .NET / NuGet (online) | `dotnet sbom-tool` (Microsoft) | Generates CycloneDX or SPDX; runs offline after install |
-| .NET / NuGet (restricted network) | `dotnet list package --vulnerable` | Built-in, no external calls; lower fidelity |
-| Python (online) | `syft` + `grype` (Anchore) | Full SBOM + CVE scan; supports offline DB snapshots |
-| Any (CI/CD) | `syft` in pipeline | Artifact attached to each build |
+| Integrity, provenance | PS.2.1, PS.3.2, PW.4.1, PW.4.4 | SR-4 Provenance, SR-11 Component Authenticity |
+| SBOM | PS.3.2 | SR-4 |
+| Vulnerabilities | PW.4.4, RV.1.1, RV.2.2 | — |
+| Maintenance, end of life | PW.4.4 | SR-6 Supplier Assessments and Reviews |
+| License, Scorecard, transitives | no forced mapping | no forced mapping |
 
-For restricted network / air-gapped environments: pre-download vulnerability DB snapshots and use
-offline mode. `grype` and `syft` both support `--db-only` and offline snapshot patterns.
+Scorecard results are C4 evidence (Codebase, Community, Conduct, Configuration), not a control.
 
----
+## C4 framing
 
-## Air-Gap and Restricted Network notes
-
-When operating on or producing artifacts for an air-gapped or restricted network:
-
-- Do not include external URLs in the report body that imply live connectivity
-  (e.g., badge URLs, shield.io links)
-- NVD lookups should reference the CVE ID only; assessor verifies via approved internal tooling
-- SBOM generation must use pre-approved, offline-capable tooling
-- No cloud-based dependency scanning services (Snyk, Dependabot) — these require outbound connectivity
-- Flag any library that requires internet access at runtime as a potential CUI exfiltration risk
-
----
-
-## Quick reference: red flags
-
-Flag these immediately — each may be disqualifying or require escalation:
-
-- Active unpatched CVE with CVSS ≥ 7.0
-- No response to disclosed vulnerabilities in >90 days
-- Primary maintainer is a foreign national from a CISA-designated high-risk jurisdiction
-- License is GPL, AGPL, or "no license stated"
-- Single-maintainer project with no commits in >12 months
-- Dependency on a package with a known typosquatting history
-- Binary artifacts in the repo that don't match source (build integrity failure)
-- Library makes outbound network calls not documented in its API
+CISA's C4 groups criteria as Codebase (commits, CVEs, dependencies), Community (maintainers,
+foundation), Conduct (disclosure policy, review practice, license) and Configuration (secure
+defaults). The disqualifier list is the C4 "red flag" set; the reviewer's verdict is C4 step 5,
+comparing observed risk to the risk tolerance for the intended use.
