@@ -94,5 +94,5 @@ Full templates: `references/vulnerability-sources.md` | `references/license-matr
 
 - **dependency-mapper** -- use to understand structural implications of dependencies before auditing. Coupling metrics reveal which dependencies are most deeply embedded and hardest to replace.
 - **technical-debt-assessor** -- outdated packages, license risks, and abandoned dependencies are quantifiable debt items with cost-to-fix and cost-to-carry.
-- **oss-vetting** -- per-package approve/reject assessment for federal/CUI use before a dependency is adopted; this skill audits the dependencies a project already has.
+- **oss-vetting** -- per-package evidence report and Approve / Approve with conditions / Reject verdict before a dependency is adopted; this skill audits the dependencies a project already has.
 - **architecture-review** -- dependency choices are architectural decisions that constrain the system's evolution.

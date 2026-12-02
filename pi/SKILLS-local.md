@@ -112,7 +112,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | react-security-review | | Exploitability judgment |
 | vue-security-review | | Exploitability judgment |
 | security-review-federal | | NIST overlay on a base review; heavy reference load |
-| oss-vetting | 📚 | OSS/SBOM assessment across four frameworks + license matrix; structure holds, framework-mapping judgment is shallower locally |
+| oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | automated-code-review | 📚 | Single-pass review engine; finding quality varies |
 | legacy-migration-analyzer | 📚 | Assessment + plan synthesis |
 | python-modernization-analyzer | 📚 | Assessment + plan synthesis |

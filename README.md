@@ -151,7 +151,7 @@ scaffolders, migrations, and a modernization analyzer.
 | Skill                       | Purpose                                                          |
 | --------------------------- | ---------------------------------------------------------------- |
 | `security-review-federal`   | NIST 800-53 / FIPS / CUI overlay on any `<lang>-security-review` |
-| `oss-vetting`               | OSS/SBOM assessment for federal and CUI projects                 |
+| `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
 | `supply-chain-audit`        | Dependency CVEs and license compliance                           |
 | `architecture-review`       | Socratic critique of a design                                    |
 | `pattern-tradeoff-analyzer` | Compare 2–3 patterns with tradeoffs                              |
@@ -197,7 +197,7 @@ scaffolders, migrations, and a modernization analyzer.
 | `/evaluate-tests [path]`                                                               | Audit test quality and TDD compliance |
 | `/code-review`                                                                         | Review the current `git diff`         |
 | `/security-review [path]`                                                              | OWASP review of a path                |
-| `/oss-vetting [pkg@ver]`                                                               | Vet a package for federal/CUI use     |
+| `/oss-vetting [pkg@ver]`                                                               | Vet a package; writes docs/oss-vetting/ |
 | `/arch-review [component]`                                                             | Socratic architecture challenge       |
 | `/new-feature [Name]`                                                                  | Scaffold a .NET vertical slice        |
 | `/migrate [Name]`                                                                      | EF Core migration with safety checks  |
