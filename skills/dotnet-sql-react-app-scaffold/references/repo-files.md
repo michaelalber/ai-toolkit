@@ -157,9 +157,9 @@ default registry:
 Both files hold only `%VAR%` / `${VAR}` references. Locally, set `GITLAB_PACKAGE_USER` to your
 username and `GITLAB_PACKAGE_TOKEN` / `GITLAB_NPM_TOKEN` to a personal access token with
 `read_api` scope (in your shell profile, never in a file in the repo). In CI the job token is
-used instead (`gitlab-ci.md`). If several org projects publish npm packages, a group-level
-endpoint replaces the project-level one — `# VERIFY:` the group-level npm endpoint is available
-on your GitLab version.
+used instead (`gitlab-ci.md`). If several org projects in one group publish npm packages, the
+group-level endpoint (`/api/v4/groups/<group-id>/-/packages/npm/`) replaces the project-level
+one in both lines; GitLab documents both for installs.
 
 ## `.gitignore` (additions beyond the SDK defaults)
 
@@ -291,12 +291,13 @@ constraints, transactions, or SQL translation — those are covered by the E2E r
 ## E2E suite (`tests/e2e-python/`)
 
 `requirements.txt` — exact pins; `playwright` must equal the Playwright image tag in the CI
-template:
+template. pytest must stay ≥ 9.0.3 (CVE-2025-71176), which needs pytest-playwright ≥ 0.10.0;
+its `base-url` extra provides the `base_url` fixture `conftest.py` overrides. Python ≥ 3.10.
 
 ```text
-pytest==8.3.4
-pytest-playwright==0.7.0
-playwright==1.50.0
+pytest==9.2.0
+pytest-playwright[base-url]==0.10.0
+playwright==1.65.3
 ```
 
 ```bash

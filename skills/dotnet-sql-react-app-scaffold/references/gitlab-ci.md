@@ -36,7 +36,7 @@ variables:
   # Private GitLab feeds (nuget.config / .npmrc read these); the job token, never a stored secret.
   GITLAB_PACKAGE_USER: gitlab-ci-token
   GITLAB_PACKAGE_TOKEN: $CI_JOB_TOKEN
-  GITLAB_NPM_TOKEN: $CI_JOB_TOKEN
+  GITLAB_NPM_TOKEN: $CI_JOB_TOKEN   # 404 on the design system? use a deploy token — see "Enabling CI"
 
 dotnet_build:
   stage: build
@@ -78,7 +78,7 @@ dotnet_tests:
 
 e2e_python:
   stage: e2e
-  image: mcr.microsoft.com/playwright/python:v1.50.0-noble   # = playwright pin
+  image: mcr.microsoft.com/playwright/python:v1.65.3-noble   # = playwright pin
   needs: [dotnet_build, web_checks]
   services:
     - name: mcr.microsoft.com/mssql/server:2022-latest
@@ -107,9 +107,11 @@ e2e_python:
     expire_in: 7 days
 ```
 
-`# VERIFY:` the Playwright Python image ships `libicu` (the self-contained API and bundle need it;
-SqlClient does not support invariant-globalization mode) — if not, add
-`apt-get install -y libicu74` to the job.
+The self-contained API and migration bundle need ICU (SqlClient does not support
+invariant-globalization mode). The Playwright image gets `libicu74` through WebKit's native
+dependencies (`playwright install --with-deps` in its Dockerfile) — inferred from Playwright's
+source, not inspected in the image. If the first run fails with an ICU error, add
+`apt-get update && apt-get install -y libicu74` to the job.
 
 ## Enabling CI (a separate, approved step — not part of the scaffold)
 
@@ -119,7 +121,10 @@ Do these in order; the setup report lists the unchecked ones as open items.
       and the `image:`/`services:` names rewritten). Air-gapped: NuGet, npm and PyPI mirrors too.
 - [ ] Job token access: in each project the pipeline restores private packages from (the design
       system, any `<Org>.*` NuGet packages), **Settings → CI/CD → Job token permissions** allows
-      this project — otherwise `CI_JOB_TOKEN` gets 403/404 on restore.
+      this project — otherwise `CI_JOB_TOKEN` gets 403/404 on restore. GitLab also documents a
+      404 when the job token installs npm packages whose dependencies live in another project;
+      if `npm ci` still 404s, create a deploy token with `read_package_registry` on the
+      design-system group and store it as `GITLAB_NPM_TOKEN` (table below).
 - [ ] CI/CD variable `SA_PASSWORD` created (table below).
 - [ ] With the user's approval, in a merge request: `git mv .gitlab-ci.template.yml .gitlab-ci.yml`.
       The MR pipeline must pass before merge.
@@ -131,7 +136,9 @@ Do these in order; the setup report lists the unchecked ones as open items.
 |----------|------|---------|---------|
 | `SA_PASSWORD` | Yes | **No** | SA password for the throwaway E2E SQL Server container. Protected variables are not passed to feature-branch or MR pipelines, so protecting it breaks every MR. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
 
-Registry access uses `CI_JOB_TOKEN`; no stored token is needed. Deployment credentials, when
+| `GITLAB_NPM_TOKEN` (only if the job token 404s) | Yes | No | Deploy token, `read_package_registry`, for the design-system npm packages. A project variable overrides the YAML default (`$CI_JOB_TOKEN`). |
+
+Registry access otherwise uses `CI_JOB_TOKEN`; no stored token is needed. Deployment credentials, when
 they arrive, are masked **and** protected and scoped to their environment. Never put a real
 connection string or password in the YAML, a committed config file, or a log line.
 

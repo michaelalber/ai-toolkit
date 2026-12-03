@@ -51,7 +51,7 @@ Depth for `dotnet-sql-react-app-scaffold`. Loaded on demand; SKILL.md carries on
 |----------|----------|
 | `dotnet build` fails with SDK-not-found | Install the SDK band pinned in `global.json` |
 | `dotnet restore` 401/404 on the GitLab feed | `GITLAB_PACKAGE_USER`/`GITLAB_PACKAGE_TOKEN` unset or token lacks `read_api`; in CI, the source project's job-token allowlist |
-| `npm ci` 401/404 on `@<design-system-scope>/*` | `GITLAB_NPM_TOKEN` unset; `.npmrc` host/project id wrong; job-token allowlist in CI |
+| `npm ci` 401/404 on `@<design-system-scope>/*` | `GITLAB_NPM_TOKEN` unset; `.npmrc` host/project id wrong; in CI, the job-token allowlist — or, for cross-project dependencies, a deploy token as `GITLAB_NPM_TOKEN` |
 | Integration test: "services for database providers … have been registered" | The factory did not remove every registration generic over the context — see `repo-files.md` |
 | E2E: API never reaches `/health` | Local SQL Server down or migrations not applied; connection string missing from User Secrets; `--no-launch-profile` + `ASPNETCORE_ENVIRONMENT=Development` |
 | E2E: page loads but API calls fail | Web built without `VITE_API_BASE_URL=http://127.0.0.1:5000`, or CORS origin `http://127.0.0.1:4173` not allowed |
