@@ -1,15 +1,19 @@
-# `.gitlab-ci.yml` + CI Variables + Runner Notes
+# CI Template (`.gitlab-ci.template.yml`) + Enabling CI
 
-## Pipeline
+The scaffold writes the pipeline as **`.gitlab-ci.template.yml`**. GitLab only runs
+`.gitlab-ci.yml`, so nothing executes until a human enables it (see "Enabling CI"). Until then
+the repo, README and setup report say "CI: template, not enabled" — never "pipeline green" or
+"CI enforces".
 
-Stages: `build` → `test` → `e2e`. Every job runs in a fresh container, so each .NET job restores
-for itself; only the published API is handed forward (as an artifact) to the E2E job.
+## Template
 
-Pin two versions to the repo, not to a floating tag:
+Stages: `build` → `test` → `e2e`. Each job runs in a fresh container; the published API,
+the EF Core migration bundle and the built web app are handed forward as artifacts.
+
+Pin versions to the repo, not to floating tags:
 - `DOTNET_SDK_IMAGE` tag = the exact SDK version in `global.json` (`10.0.100` → `sdk:10.0.100`).
-  A floating `sdk:10.0` moves to the next feature band (10.0.2xx), which `rollForward:
-  latestPatch` will not accept. Bump both together.
-- The Playwright image tag = the exact `@playwright/test` version in `tests/e2e/package.json`.
+  A floating `sdk:10.0` moves to the next feature band, which `rollForward: latestPatch` rejects.
+- The Playwright image tag = the `playwright` pin in `tests/e2e-python/requirements.txt`.
 
 ```yaml
 stages:
@@ -29,36 +33,28 @@ variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
   DOTNET_SDK_IMAGE: mcr.microsoft.com/dotnet/sdk:10.0.100   # = global.json sdk.version
-
-# SQL Server for jobs that need a database. SA_PASSWORD is a masked, NOT protected,
-# variable so feature-branch and MR pipelines receive it.
-.sqlserver:
-  services:
-    - name: mcr.microsoft.com/mssql/server:2022-latest
-      alias: sqlserver
-  variables:
-    ACCEPT_EULA: "Y"
-    MSSQL_SA_PASSWORD: $SA_PASSWORD   # reference to the masked CI variable, never a literal
-  before_script:
-    # Exported in the script (not a YAML/project variable) so it always points at this job's service.
-    - export ConnectionStrings__DefaultConnection="Server=sqlserver,1433;Database=AppCi;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
-    - for i in $(seq 1 30); do (echo > /dev/tcp/sqlserver/1433) 2>/dev/null && break; sleep 2; done
+  # Private GitLab feeds (nuget.config / .npmrc read these); the job token, never a stored secret.
+  GITLAB_PACKAGE_USER: gitlab-ci-token
+  GITLAB_PACKAGE_TOKEN: $CI_JOB_TOKEN
+  GITLAB_NPM_TOKEN: $CI_JOB_TOKEN
 
 dotnet_build:
   stage: build
   image: $DOTNET_SDK_IMAGE
   script:
+    - dotnet tool restore
     - dotnet restore
     - dotnet build --no-restore -c Release
     - dotnet format --verify-no-changes --no-restore
-    # Self-contained so the Playwright image can run it without a .NET install.
+    # Self-contained so the Playwright image can run them without a .NET install.
     - dotnet publish src/Api/Api.csproj -c Release -r linux-x64 --self-contained -o publish/api
+    - dotnet ef migrations bundle --project src/Api/Api.csproj --configuration Release --target-runtime linux-x64 --self-contained --output publish/efbundle
   artifacts:
     paths:
-      - publish/api/
+      - publish/
     expire_in: 1 day
 
-react_checks:
+web_checks:
   stage: build
   image: node:22-bookworm
   script:
@@ -67,88 +63,91 @@ react_checks:
     - npx tsc --noEmit
     - npm run lint
     - npm test -- --run
+    - VITE_API_BASE_URL=http://127.0.0.1:5000 npm run build
+  artifacts:
+    paths:
+      - src/web/dist/
+    expire_in: 1 day
 
-dotnet_unit_tests:
+dotnet_tests:
   stage: test
   image: $DOTNET_SDK_IMAGE
   needs: []
   script:
-    - dotnet test tests/Api.UnitTests/Api.UnitTests.csproj -c Release
+    - dotnet test -c Release   # unit + integration, EF Core InMemory — no database service
 
-# Adjust to the runner's Docker policy — see "Integration-test policy" below
-dotnet_integration_tests:
-  extends: .sqlserver
-  stage: test
-  image: $DOTNET_SDK_IMAGE
-  needs: []
-  script:
-    - dotnet test tests/Api.IntegrationTests/Api.IntegrationTests.csproj -c Release
-
-playwright_e2e:
-  extends: .sqlserver
+e2e_python:
   stage: e2e
-  image: mcr.microsoft.com/playwright:v1.50.0-noble   # = @playwright/test version
-  needs: [dotnet_build]
+  image: mcr.microsoft.com/playwright/python:v1.50.0-noble   # = playwright pin
+  needs: [dotnet_build, web_checks]
+  services:
+    - name: mcr.microsoft.com/mssql/server:2022-latest
+      alias: sqlserver
   variables:
-    CI: "true"
-    API_CMD: ../../publish/api/Api
+    ACCEPT_EULA: "Y"
+    MSSQL_SA_PASSWORD: $SA_PASSWORD   # reference to the masked CI variable, never a literal
+    ASPNETCORE_ENVIRONMENT: Production
+    API_CMD: ../../publish/api/Api    # relative to tests/e2e-python
     Cors__AllowedOrigins__0: http://127.0.0.1:4173
+    PIP_BREAK_SYSTEM_PACKAGES: "1"    # throwaway container; image Python may be externally managed
   script:
-    - (cd src/web && npm ci && VITE_API_BASE_URL=http://127.0.0.1:5000 npm run build)
-    - cd tests/e2e
-    - npm ci
-    - npx playwright test   # playwright.config.ts starts the API + web preview (references/repo-files.md)
+    - export ConnectionStrings__DefaultConnection="Server=sqlserver,1433;Database=AppE2e;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+    - for i in $(seq 1 30); do (echo > /dev/tcp/sqlserver/1433) 2>/dev/null && break; sleep 2; done
+    - ./publish/efbundle --connection "$ConnectionStrings__DefaultConnection"   # migrations exercised on real SQL Server
+    - cd tests/e2e-python
+    - python3 -m pip install -r requirements.txt
+    - python3 -m pytest --junitxml=report.xml
   artifacts:
     when: always
     paths:
-      - tests/e2e/playwright-report/
-      - tests/e2e/test-results/
+      - tests/e2e-python/test-results/
+      - tests/e2e-python/report.xml
+    reports:
+      junit: tests/e2e-python/report.xml
     expire_in: 7 days
 ```
 
-`.sqlserver` sets job-level `variables:`; a job that `extends` it and adds its own `variables:`
-gets both maps merged. `# VERIFY:` the Playwright image ships `libicu` (the self-contained API
-needs it; SqlClient does not support invariant-globalization mode) — if not, add
+`# VERIFY:` the Playwright Python image ships `libicu` (the self-contained API and bundle need it;
+SqlClient does not support invariant-globalization mode) — if not, add
 `apt-get install -y libicu74` to the job.
 
-## CI/CD variables to create (GitLab: Settings → CI/CD → Variables)
+## Enabling CI (a separate, approved step — not part of the scaffold)
 
-Turn **Mask variable** on for every secret. Turn **Protect variable** on **only** for variables
-used solely by jobs on protected branches (e.g. deploy credentials): protected variables are
-not passed to pipelines on unprotected feature branches or their merge requests, so a protected
-`SA_PASSWORD` leaves the SQL Server service without a password and every MR pipeline goes red.
+Do these in order; the setup report lists the unchecked ones as open items.
 
-| Variable | Protect? | Purpose |
-|----------|----------|---------|
-| `SA_PASSWORD` | No | SQL Server SA password for the throwaway CI service container. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
-| Deployed-environment connection strings | Yes, scoped to the environment | App connection string for deployed environments — never used by test jobs |
-| Registry tokens (e.g. internal mirror pull secrets) | As needed | Runner/pipeline image pulls, if not handled by runner config |
+- [ ] A runner is online for the project and can pull every image below (or they are mirrored
+      and the `image:`/`services:` names rewritten). Air-gapped: NuGet, npm and PyPI mirrors too.
+- [ ] Job token access: in each project the pipeline restores private packages from (the design
+      system, any `<Org>.*` NuGet packages), **Settings → CI/CD → Job token permissions** allows
+      this project — otherwise `CI_JOB_TOKEN` gets 403/404 on restore.
+- [ ] CI/CD variable `SA_PASSWORD` created (table below).
+- [ ] With the user's approval, in a merge request: `git mv .gitlab-ci.template.yml .gitlab-ci.yml`.
+      The MR pipeline must pass before merge.
+- [ ] Then turn on **Pipelines must succeed** (`gitlab-setup.md`).
 
-Do not define `ConnectionStrings__DefaultConnection` as a project variable: project variables
-override job-level YAML, and the test jobs export their own pointing at the `sqlserver` service.
-Never put a real connection string or password in the YAML, a committed config file, or a log line.
+## CI/CD variables (Settings → CI/CD → Variables)
 
-## Runner network / image access
+| Variable | Mask | Protect | Purpose |
+|----------|------|---------|---------|
+| `SA_PASSWORD` | Yes | **No** | SA password for the throwaway E2E SQL Server container. Protected variables are not passed to feature-branch or MR pipelines, so protecting it breaks every MR. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
 
-On a self-hosted (possibly air-gapped) GitLab instance, the runner must reach — or have mirrored —
-these images. Verify before first pipeline; if the instance is behind a firewall, push them to the
-internal container registry and rewrite the `image:`/`services:` names:
+Registry access uses `CI_JOB_TOKEN`; no stored token is needed. Deployment credentials, when
+they arrive, are masked **and** protected and scoped to their environment. Never put a real
+connection string or password in the YAML, a committed config file, or a log line.
+
+## Runner images
 
 - `mcr.microsoft.com/dotnet/sdk:<global.json version>`
 - `node:22-bookworm`
-- `mcr.microsoft.com/playwright:v1.50.0-noble` (match your Playwright version)
-- `mcr.microsoft.com/mssql/server:2022-latest` (integration + E2E tests)
+- `mcr.microsoft.com/playwright/python:v<playwright pin>-noble`
+- `mcr.microsoft.com/mssql/server:2022-latest` (E2E only)
 
-The self-contained publish also needs the `linux-x64` runtime packs from NuGet (or the internal
-NuGet mirror).
+The self-contained publish and the migration bundle also need the `linux-x64` runtime packs from
+NuGet (or the internal mirror).
 
-## Integration-test policy (pick one, document it)
+## E2E database
 
-| Policy | How | When |
-|--------|-----|------|
-| GitLab `services:` SQL container (shown above) | Works on runners with a shared Docker executor | Default for simple setups |
-| Testcontainers with `docker:dind` | Requires privileged dind — a deliberate security decision | When tests need per-test DBs |
-| Testcontainers against a dedicated/isolated Docker daemon | Runner configured with a separate daemon | Air-gapped / hardened runners |
-| Pre-provisioned SQL Server service on the network | Connection string via CI variable | Enterprise networks with a managed SQL instance |
-
-The scaffold ships the `services:` variant; switch and document if the runner policy requires it.
+The template uses a GitLab `services:` SQL Server container, which needs a Docker executor. If
+the runner policy forbids service containers, point `ConnectionStrings__DefaultConnection` at a
+pre-provisioned SQL Server instead (masked variable, dedicated E2E database) and record that
+choice in the setup report. Unit and integration tests need no database — they run on InMemory.

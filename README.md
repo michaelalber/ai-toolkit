@@ -97,7 +97,7 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 | `qraspi-implement`    | 6/7: grow the skeleton slice by slice           |
 | `qraspi-graduate`     | 7/7: hand off to QRSPI                          |
 | `fitness-functions`   | Architecture rules as CI gates                  |
-| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: repo layout, CI pipeline, protected branches |
+| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
 
 ### Language families
 
