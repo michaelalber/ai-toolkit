@@ -42,7 +42,7 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (33)
+## 🟢 Green — ship as-is (34)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
@@ -81,6 +81,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 | qrspi-questions | | Surface unknowns; bounded interactive Q&A |
 | qraspi-questions | | Surface unknowns (greenfield) |
 | qraspi-skeleton | | Walking-skeleton scaffold from accepted ADRs |
+| dotnet-sql-react-app-scaffold | | New .NET+SQL+React repo on self-hosted GitLab; fixed file/CI template sequence |
 
 ---
 
@@ -194,5 +195,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 33 · 🟡 40 · 🔴 5 = 78. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 34 · 🟡 40 · 🔴 5 = 79. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

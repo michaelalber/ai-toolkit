@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-78-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-79-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-51-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**78 skills, 51 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**79 skills, 51 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -97,6 +97,7 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 | `qraspi-implement`    | 6/7: grow the skeleton slice by slice           |
 | `qraspi-graduate`     | 7/7: hand off to QRSPI                          |
 | `fitness-functions`   | Architecture rules as CI gates                  |
+| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: repo layout, CI pipeline, protected branches |
 
 ### Language families
 
@@ -215,7 +216,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              78 skills (flat; one directory per skill)
+skills/              79 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)
