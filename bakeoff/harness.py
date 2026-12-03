@@ -1,7 +1,8 @@
 # <AI-Generated START>
 """Bake-off: each model x task in a tool loop against Ollama, one model loaded at a time.
 
-Usage: python harness.py [--host URL] [--models pi|m1,m2] [--tasks t1,t2] [--tag NAME] [--n 3] [--keep-failed]
+Usage: python harness.py [--host URL] [--models pi|m1,m2] [--tasks t1,t2] [--tag NAME] [--n 3] [--keep-failed] [--openai]
+--openai: --host is an OpenAI-compatible server (e.g. mlx_lm.server) instead of Ollama; --models names the served model.
 --models defaults to 'pi': the local Ollama models listed in ~/.pi/agent/models.json.
 Sampling defaults to each model's own Modelfile settings, as Pi runs it; --fixed-sampling sends
 temperature 0 and a fixed num_ctx instead (comparable with bake-offs before 2026-11-22).
@@ -76,6 +77,53 @@ def require_pytest(tasks):
     if uses_pytest and importlib.util.find_spec("pytest") is None:
         raise SystemExit(f"pytest is not importable by {sys.executable}; run with "
                          "`uv run --no-project --with pytest python harness.py ...`")
+
+
+# Flint model card: temperature 1.0, top-p 0.95, top-k 20, at least 32768 output tokens including reasoning.
+# An OpenAI-style server has no Modelfile to carry them, so the harness sends them.
+OPENAI_SAMPLING = {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "max_tokens": 32768}
+
+
+def to_openai_messages(msgs):
+    """Ollama-shaped history -> OpenAI chat messages: tool calls get ids and JSON-string arguments, and each
+    tool result is tied to the call it answers (the harness appends results in call order)."""
+    out, pending, n = [], [], 0
+    for m in msgs:
+        if m["role"] == "assistant" and m.get("tool_calls"):
+            calls = []
+            for c in m["tool_calls"]:
+                pending.append(f"call_{n}")
+                calls.append({"id": pending[-1], "type": "function", "function": {
+                    "name": c["function"]["name"], "arguments": json.dumps(c["function"].get("arguments") or {})}})
+                n += 1
+            out.append({**m, "tool_calls": calls})
+        elif m["role"] == "tool":
+            out.append({"role": "tool", "tool_call_id": pending.pop(0), "content": m["content"]})
+        else:
+            out.append(m)
+    return out
+
+
+def from_openai(reply, elapsed_s):
+    """OpenAI chat reply -> the Ollama-shaped dict run_one reads. shortcut: the server reports no timings, so
+    eval_duration is the whole request time (prefill included) and tok/s is a lower bound."""
+    m = reply["choices"][0]["message"]
+    calls = []
+    for c in m.get("tool_calls") or []:
+        try:
+            args = json.loads(c["function"].get("arguments") or "{}")
+        except ValueError:
+            args = {}  # model-written JSON is untrusted; the sandbox then reports a tool error
+        calls.append({"function": {"name": c["function"]["name"], "arguments": args if isinstance(args, dict) else {}}})
+    msg = {"role": "assistant", "content": m.get("content") or ""}
+    if calls:
+        msg["tool_calls"] = calls
+    for key in ("reasoning_content", "reasoning"):  # servers differ; the model card says to keep it in the history
+        if m.get(key):
+            msg[key] = m[key]
+    usage = reply.get("usage") or {}
+    return {"message": msg, "eval_count": usage.get("completion_tokens", 0), "eval_duration": int(elapsed_s * 1e9),
+            "prompt_eval_count": usage.get("prompt_tokens", 0), "prompt_eval_duration": 0}
 
 
 def build_options(modelfile_defaults):
@@ -159,10 +207,11 @@ def unload(host, model):
     post(host, "/api/generate", {"model": model, "keep_alive": 0}, timeout=120)
 
 
-def run_one(host, model, task, tag, modelfile_defaults=False, headers=None, run=0, keep_root=None):
+def run_one(host, model, task, tag, modelfile_defaults=False, headers=None, run=0, keep_root=None, openai=False):
     """headers set = remote/cloud host: auth is sent and local memory probing (/api/ps) is skipped.
     run: repeat index (0-based) for --n repeats. keep_root: on a fail, keep the workspace and the
-    full conversation under keep_root/<model>-<task>-<run>/ to tell model errors from eval errors."""
+    full conversation under keep_root/<model>-<task>-<run>/ to tell model errors from eval errors.
+    openai: host is an OpenAI-compatible server; no Ollama memory probing, sampling from OPENAI_SAMPLING."""
     src = HERE / "tasks" / task
     work = Path(tempfile.mkdtemp(prefix=f"bake-{task}-"))
     shutil.copytree(src, work, dirs_exist_ok=True)
@@ -170,19 +219,25 @@ def run_one(host, model, task, tag, modelfile_defaults=False, headers=None, run=
     sb = Sandbox(work, cfg["test_cmd"], cfg["test_timeout"])
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": (work / "spec.md").read_text()}]
     row = {"round": tag, "model": model, "task": task, "run": run,
-           "sampling": "modelfile" if modelfile_defaults else "fixed", "turns": 0, "tool_calls": 0, "tool_errors": 0,
+           "sampling": "openai" if openai else "modelfile" if modelfile_defaults else "fixed", "turns": 0, "tool_calls": 0, "tool_errors": 0,
            "eval_tokens": 0, "eval_ns": 0, "prompt_tokens": 0, "prompt_ns": 0, "mem_gb": 0.0, "error": None}
     t0 = time.time()
     try:
         while row["turns"] < MAX_TURNS and time.time() - t0 < TASK_WALL_CAP_S:
-            r = post(host, "/api/chat", {"model": model, "messages": msgs, "tools": TOOLS, "stream": False,
-                                        "options": build_options(modelfile_defaults)}, headers=headers)
+            if openai:
+                t = time.time()
+                r = from_openai(post(host, "/v1/chat/completions", {
+                    "model": model, "messages": to_openai_messages(msgs), "tools": TOOLS, "stream": False,
+                    **OPENAI_SAMPLING}, headers=headers), time.time() - t)
+            else:
+                r = post(host, "/api/chat", {"model": model, "messages": msgs, "tools": TOOLS, "stream": False,
+                                            "options": build_options(modelfile_defaults)}, headers=headers)
             row["turns"] += 1
             row["eval_tokens"] += r.get("eval_count", 0)
             row["eval_ns"] += r.get("eval_duration", 0)
             row["prompt_tokens"] += r.get("prompt_eval_count", 0)
             row["prompt_ns"] += r.get("prompt_eval_duration", 0)
-            if not headers:
+            if not headers and not openai:
                 row["mem_gb"] = max(row["mem_gb"], round(loaded_gb(host), 1))  # peak across turns
             msg = r["message"]
             msgs.append(msg)
@@ -328,6 +383,9 @@ def parse_args(argv=None):
                     help=f"send temperature 0 and num_ctx {NUM_CTX} (comparable with older results)")
     ap.add_argument("--cloud", action="store_true",
                     help="Ollama Cloud: host https://ollama.com, Bearer auth from $OLLAMA_API_KEY, no local preflight")
+    ap.add_argument("--openai", action="store_true",
+                    help="--host is an OpenAI-compatible server (e.g. mlx_lm.server), not Ollama: no preflight or "
+                         "unload; --models names the served model; sampling is the Flint model card's")
     ap.add_argument("--keep-failed", action="store_true",
                     help="keep each failed run's workspace + transcript in runs/<tag>/ for inspection")
     return ap.parse_args(argv)
@@ -342,7 +400,7 @@ def main():
     headers = auth_headers("OLLAMA_API_KEY") if a.cloud else None
     host = "https://ollama.com" if a.cloud else a.host
     tags = []
-    if not a.cloud:
+    if not a.cloud and not a.openai:
         tags = get(host, "/api/tags")["models"]
         if missing := [m for m in models if m not in {x["name"] for x in tags}]:
             raise SystemExit(f"Models not installed on host: {missing}")
@@ -350,23 +408,26 @@ def main():
             raise SystemExit(f"Refusing to start: models already loaded on host: {busy}")
     rows = []
     for model in models:  # repeats stay inside one model load: one model in memory at a time
-        info = model_info(host, model, tags, headers)
+        info = ({"model_digest": None, "quantization": None,
+                 "model_params": {k: v for k, v in OPENAI_SAMPLING.items() if k != "max_tokens"}}
+                if a.openai else model_info(host, model, tags, headers))
         for i in range(a.n):
             for task in a.tasks.split(","):
                 keep_root = HERE / "runs" / a.tag if a.keep_failed else None
-                row = {**run_one(host, model, task, a.tag, a.modelfile_defaults, headers, run=i, keep_root=keep_root),
+                row = {**run_one(host, model, task, a.tag, a.modelfile_defaults, headers, run=i, keep_root=keep_root,
+                                 openai=a.openai),
                        **info}
                 rows.append(row)
                 with open(HERE / "results.jsonl", "a") as f:
                     f.write(json.dumps(row) + "\n")
                 print(row, flush=True)
-        if not a.cloud:
+        if not a.cloud and not a.openai:
             unload(host, model)  # one model at a time
             if loaded(host):
                 raise SystemExit(f"Model still loaded after unload: {loaded(host)}")
     (HERE / f"results-{a.tag}.md").write_text(
         f"## Pass counts ({a.n} runs per model x task, "
-        f"{'Modelfile' if a.modelfile_defaults else 'fixed: temperature 0'} sampling)\n\n"
+        f"{'OpenAI-server, Flint card' if a.openai else 'Modelfile' if a.modelfile_defaults else 'fixed: temperature 0'} sampling)\n\n"
         f"{aggregate(rows)}\n\nIntervals are 95% Wilson confidence intervals; overlapping "
         f"intervals mean the difference may be noise.\n\n## Models tested\n\n{models_table(rows)}\n\n"
         f"## Every run\n\n{summarize(rows)}\n")

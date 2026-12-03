@@ -312,4 +312,78 @@ def test_post_sends_extra_headers(monkeypatch):
 def test_bakeoff_placeholder_expands_to_harness_dir(tmp_path):
     (tmp_path / "task.json").write_text(json.dumps({"test_cmd": ["{bakeoff}/tools/phpunit", "-c", "x.xml"]}))
     assert load_task_config(tmp_path)["test_cmd"] == [str(HERE / "tools/phpunit"), "-c", "x.xml"]
+
+
+def test_openai_messages_pair_each_tool_result_with_its_call_id():
+    msgs = [
+        {"role": "user", "content": "go"},
+        {"role": "assistant", "content": "", "tool_calls": [
+            {"function": {"name": "read_file", "arguments": {"path": "a.py"}}},
+            {"function": {"name": "list_files", "arguments": {}}}]},
+        {"role": "tool", "tool_name": "read_file", "content": "x"},
+        {"role": "tool", "tool_name": "list_files", "content": "y"},
+        {"role": "assistant", "content": "", "tool_calls": [{"function": {"name": "run_tests", "arguments": {}}}]},
+        {"role": "tool", "tool_name": "run_tests", "content": "ok"},
+    ]
+    out = harness.to_openai_messages(msgs)
+    first, second = out[1]["tool_calls"], out[4]["tool_calls"]
+    assert [c["id"] for c in first + second] == ["call_0", "call_1", "call_2"]  # unique across turns
+    assert first[0]["type"] == "function"
+    assert json.loads(first[0]["function"]["arguments"]) == {"path": "a.py"}  # a JSON string, not a dict
+    assert [m["tool_call_id"] for m in (out[2], out[3], out[5])] == ["call_0", "call_1", "call_2"]
+    assert all("tool_name" not in m for m in out)
+    assert msgs[1]["tool_calls"][0]["function"]["arguments"] == {"path": "a.py"}  # input is not mutated
+
+
+def test_openai_reply_is_normalised_to_the_ollama_shape():
+    reply = {"choices": [{"message": {"role": "assistant", "content": "hi", "reasoning_content": "think",
+                                      "tool_calls": [{"id": "c1", "type": "function",
+                                                      "function": {"name": "read_file",
+                                                                   "arguments": "{\"path\": \"a.py\"}"}}]}}],
+             "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+    r = harness.from_openai(reply, elapsed_s=2.0)
+    assert r["message"]["tool_calls"] == [{"function": {"name": "read_file", "arguments": {"path": "a.py"}}}]
+    assert r["message"]["content"] == "hi"
+    assert r["message"]["reasoning_content"] == "think"  # the model card says to keep it in the history
+    assert (r["eval_count"], r["prompt_eval_count"], r["eval_duration"]) == (5, 10, 2_000_000_000)
+
+
+def test_openai_reply_keeps_reasoning_under_whichever_key_the_server_uses():
+    reply = {"choices": [{"message": {"role": "assistant", "content": None, "reasoning": "thinking"}}]}
+    msg = harness.from_openai(reply, elapsed_s=1.0)["message"]  # mlx_lm.server says "reasoning"
+    assert (msg["content"], msg["reasoning"]) == ("", "thinking")
+    assert "reasoning_content" not in msg
+
+
+def test_openai_reply_with_unparseable_arguments_becomes_an_empty_call():
+    reply = {"choices": [{"message": {"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "read_file", "arguments": "{oops"}}]}}]}
+    msg = harness.from_openai(reply, elapsed_s=1.0)["message"]
+    assert msg["tool_calls"][0]["function"]["arguments"] == {}  # the sandbox then reports a tool error
+    assert msg["content"] == ""
+
+
+def test_openai_run_posts_to_v1_with_the_model_cards_sampling(monkeypatch):
+    seen = {}
+
+    def fake_post(host, path, body, timeout=600, headers=None):
+        seen.update(path=path, body=body)
+        return {"choices": [{"message": {"role": "assistant", "content": "done"}}],
+                "usage": {"prompt_tokens": 3, "completion_tokens": 2}}
+
+    monkeypatch.setattr(harness, "post", fake_post)
+    monkeypatch.setattr(harness, "load_hidden", lambda task: {})
+    monkeypatch.setattr(harness, "loaded_gb", lambda host: pytest.fail("no Ollama memory probe on an OpenAI host"))
+    row = harness.run_one("http://h", "org/m", "hard_spec", "t", openai=True)
+    assert seen["path"] == "/v1/chat/completions"
+    assert seen["body"]["model"] == "org/m"
+    assert {k: seen["body"][k] for k in ("temperature", "top_p", "top_k", "max_tokens")} == harness.OPENAI_SAMPLING
+    assert "options" not in seen["body"]
+    assert seen["body"]["messages"][0]["role"] == "system" and seen["body"]["tools"][0]["type"] == "function"
+    assert (row["eval_tokens"], row["prompt_tokens"], row["mem_gb"], row["sampling"]) == (2, 3, 0.0, "openai")
+
+
+def test_openai_flag_is_off_by_default():
+    assert harness.parse_args([]).openai is False
+    assert harness.parse_args(["--openai"]).openai is True
 # <AI-Generated END>
