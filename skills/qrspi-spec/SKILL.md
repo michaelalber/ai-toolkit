@@ -50,7 +50,10 @@ STOP & LOOP  (the "brain surgery" gate)
 
 STRUCTURE OUTLINE  (source stage 4 -- only after design_approved: true)
     Add: new/changed type signatures, public function signatures, and high-level phases sliced
-    VERTICALLY (mock-API -> front-end -> database), each with a verification checkpoint. No bodies.
+    VERTICALLY (mock-API -> front-end -> database), each with a verification checkpoint.
+    SECURE-BY-DESIGN: Use `secure-by-design` skill to identify risks; add a "Security Constraints"
+    table to spec.md: Risk ID, Threat, Mitigation, Verification.
+    No bodies.
     Set status: ready-for-review
 
 REPORT
@@ -86,5 +89,6 @@ See `references/spec-template.md` for the full `spec.md` structure and frontmatt
 |-------|-------------|
 | `qrspi-research` | Prior phase. Its objective `research.md` is the factual ground for the Brain-Dump. |
 | `qrspi-plan` | Next phase. Consumes the approved `spec.md`; refuses to plan without it. |
+| `secure-by-design` | Expert provider for risk identification and mitigation mapping in the Structure Outline. |
 | `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the vertical slices the Structure Outline defines. |
 | `spec-coach` | Use instead for an open-ended interactive design chat; `qrspi-spec` is a gated brain-dump -> outline. |

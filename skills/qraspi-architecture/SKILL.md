@@ -66,6 +66,8 @@ ALIGN & LOOP  (the "brain surgery" gate -- mirrors qrspi-spec)
 FITNESS SPEC  (required output)
     For every accepted ADR naming a measurable quality attribute, specify >= 1 fitness function in
     architecture.md (references/fitness-spec.md): attribute, threshold, candidate tool, ADR id.
+    SECURE-BY-DESIGN: Use `secure-by-design` skill to identify security risks; add a "Security Mapping"
+    table to the ADRs/architecture.md: Risk ID, Threat, Mitigation, Verification.
     Authoring/wiring is the fitness-functions primitive's job in Skeleton; this writes the contract.
     fitness_functions_specified > 0.
 
@@ -115,6 +117,7 @@ that hands off to the `fitness-functions` primitive.
 |-------|-------------|
 | `qraspi-research` | Prior phase. Its `research.md` "Options on the table" are the alternatives input for the ADRs. |
 | `qraspi-skeleton` | Next phase. Consumes `architecture.md` + the accepted ADRs; lands the specified fitness functions as CI gates. |
+| `secure-by-design` | Expert provider for risk identification and mitigation mapping in the Fitness Spec. |
 | `fitness-functions` | Authors the fitness functions this phase specifies (it owns the per-stack tooling); Skeleton wires them as CI gates. |
 | `architecture-journal` | Reusable ADR + retrospective skill; this phase uses a MADR variant (`references/adr-template.md`) for the greenfield decision lock. |
 | `qrspi-spec` | Brownfield sibling's design gate. Architecture is the greenfield analog -- ADRs-with-alternatives instead of a design brain-dump. |

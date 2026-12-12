@@ -48,7 +48,9 @@ SURFACE
     answerable question -- never a vague prompt, never skip a category:
       functional scope · quality attributes (-ilities) · integration / external systems ·
       compliance / regulatory · deployment / runtime target · data & domain model
+      · SECURITY & TRUST BOUNDARIES (Identity, auth, PII/CUI, threat surface)
     Mark any question that BLOCKS architecture as [BLOCKING]
+    Use the `secure-by-design` skill to help identify the correct security questions to ask.
 
 WRITE
     Create thoughts/shared/qraspi/YYYY-MM-DD-{slug}/questions.md

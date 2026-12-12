@@ -26,7 +26,7 @@ the whole feature.
 2. BASELINE GREEN FIRST -- run the test suite before any change; a red baseline is a STOP, not yours to fix
 3. ONE SLICE AT A TIME -- execute plan phases in order; never reorder, parallelize, or skip
 4. TEST FIRST OR STOP -- production code written before a failing test is a STOP condition
-5. RGR PER SLICE -- RED (test fails) -> GREEN (minimal code, build+test pass) -> REFACTOR (stays green)
+5. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green)
 6. RECORD THE PROOF -- write RED and GREEN command output to `implementation/slice-NN-{name}.md`
 7. INVENTION = STOP -- anything not in the plan stops the slice; re-run /qrspi-plan, do not improvise
 8. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of a slice), checkpoint to the slice log
@@ -46,9 +46,13 @@ SLICE LOOP  (one slice = one plan phase, ideally one fresh session)
     1. RED   — write the failing test from the phase; RUN it; it MUST FAIL.
                If it passes, the test is wrong -> fix the test, not the code.
     2. GREEN — write the minimal production code; RUN build + tests; they MUST PASS.
-    3. REFACTOR — clean up; RUN again; it MUST stay GREEN.
-    4. RECORD — write implementation/slice-NN-{name}.md: RED output, GREEN output, files changed.
-    5. CHECKPOINT — suggest one commit for the slice; if context > 40% or the slice is done,
+    3. SECURE — run the SECURE-BY-DESIGN GATE: verify current implementation against
+                mitigations defined in spec.md (or ADRs). If a new trust boundary is
+                introduced, STOP and route to /qrspi-spec.
+    4. REFACTOR — clean up; RUN again; it MUST stay GREEN.
+    5. RECORD — write implementation/slice-NN-{name}.md: RED output, GREEN output,
+                security verification, files changed.
+    6. CHECKPOINT — suggest one commit for the slice; if context > 40% or the slice is done,
                     tell the user to start a fresh session for the next slice.
 
 REPORT

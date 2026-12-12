@@ -29,8 +29,7 @@ resumption point. You stop the instant the plan does not cover something.
    (tests + fitness gates); a red baseline is a STOP, not yours to fix
 3. ONE SLICE, PHASES IN ORDER -- execute the phases inside `plan-{slice}.md` in order; never reorder,
    parallelize, or skip; other backlog slices are out of scope for this run
-4. RGR PER PHASE, GATES STAY GREEN -- RED (test fails) -> GREEN (minimal code, build+test+fitness
-   gates pass) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
+4. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test+fitness gates pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
 5. RECORD THE PROOF -- write RED and GREEN command output to `implementation-log-{slice}.md`
 6. INVENTION = STOP -- anything not in the plan stops the slice (re-run /qraspi-plan); a design change
    routes to /qraspi-architecture. Never improvise.
@@ -51,9 +50,13 @@ PRE-FLIGHT
 PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop delegated to tdd-loop)
     1. RED   — write the phase's failing test; RUN it; it MUST FAIL. If it passes, fix the test.
     2. GREEN — write the minimal production code; RUN build + tests + fitness gates; ALL MUST PASS.
-    3. REFACTOR — clean up; RUN again; it MUST stay GREEN (tests AND gates).
-    4. RECORD — append to implementation-log-{slice}.md: RED output, GREEN output, gate result, files changed.
-    5. CHECKPOINT — suggest a commit; if context > 40% or the slice is done, hand off a fresh session.
+    3. SECURE — run the SECURE-BY-DESIGN GATE: verify current implementation against
+                mitigations defined in the project ADRs. If a new trust boundary is
+                introduced, STOP and route to /qraspi-architecture.
+    4. REFACTOR — clean up; RUN again; it MUST stay GREEN (tests AND gates).
+    5. RECORD — append to implementation-log-{slice}.md: RED output, GREEN output,
+                security verification, gate result, files changed.
+    6. CHECKPOINT — suggest a commit; if context > 40% or the slice is done, hand off a fresh session.
 
 REPORT
     Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan) or

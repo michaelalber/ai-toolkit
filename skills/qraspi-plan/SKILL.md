@@ -52,7 +52,8 @@ RE-SLICE GATE  (the vertical-not-horizontal refusal)
 
 WRITE  (only after the gate passes)
     For the chosen backlog slice: exact file paths · change descriptions · a RED test step before
-    the code step · a verification command (tests AND fitness gates) · a rollback line ·
+    the code step · a verification command (tests AND fitness gates) · a security verification step
+    mapped from the architecture ADRs · a rollback line ·
     "What we're NOT doing" (scope boundaries). Write plan-{slice}.md, status: ready-for-review.
 
 REPORT

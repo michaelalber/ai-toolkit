@@ -50,7 +50,8 @@ RE-SLICE GATE  (the vertical-not-horizontal refusal)
 
 WRITE  (only after the gate passes)
     For each slice/phase: exact file paths · REMOVE/ADD change descriptions · a RED test step
-    before the code step · an automated verification command · a rollback line.
+    before the code step · an automated verification command · a security verification step
+    mapped from the spec's mitigations · a rollback line.
     Add "What we're NOT doing" (scope boundaries) and a rollback plan.
     Write plan.md, status: ready-for-review.
 
