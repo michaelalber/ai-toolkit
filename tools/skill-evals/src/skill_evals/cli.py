@@ -153,9 +153,9 @@ def route(
     show_confusion: bool = typer.Option(False, "--confusion", help="Print the confusion matrix."),
     modelfile_defaults: bool = typer.Option(False, help=MODELFILE_HELP),
     protocol: str = typer.Option(
-        "json",
-        help="json: the model is told to pick one skill and reply in JSON. tool: the model "
-        "is offered a `skill` tool and must call it; not calling it counts as a miss.",
+        "tool",
+        help="tool: the model is offered a `skill` tool; not calling it counts as a miss. "
+        "json: the older protocol — told to pick one skill and reply in JSON.",
     ),
 ):
     """Does the model pick the right skill? Measures trigger precision and collisions."""

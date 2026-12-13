@@ -191,6 +191,17 @@ def test_shard_mode_still_offers_the_expected_skill_in_the_tool(skills_dir, tmp_
     assert "- skill-7:" in client.sent[0][1][0]["function"]["description"]
 
 
+def test_tool_is_the_default_protocol(skills_dir, tmp_path):
+    import json
+
+    _corpus(skills_dir, ["alpha"])
+    ds = tmp_path / "routing.jsonl"
+    ds.write_text(json.dumps(_row(1, "x", "alpha")) + "\n")
+    result = routing_run.execute(skills_dir=skills_dir, dataset=ds, models=["fake"],
+                                 client=ToolClient())
+    assert result.run.manifest["routing_protocol"] == "tool"
+
+
 def test_an_unknown_protocol_is_a_setup_error(skills_dir, tmp_path):
     _corpus(skills_dir, ["alpha"])
     with pytest.raises(routing_run.RoutingSetupError, match="protocol"):

@@ -58,6 +58,7 @@ def _dataset(tmp_path: Path, rows) -> Path:
 
 
 def _run(skills_dir, dataset, client, **kw):
+    kw.setdefault("protocol", routing_run.JSON)  # these tests cover the JSON protocol
     return routing_run.execute(
         skills_dir=skills_dir, dataset=dataset, models=["fake"],
         client=client, config_path=None, **kw,

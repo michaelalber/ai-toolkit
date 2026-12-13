@@ -62,7 +62,7 @@ def execute(
     client=None,
     collision_threshold: float = 0.2,
     modelfile_defaults: bool = False,
-    protocol: str = JSON,
+    protocol: str = TOOL,
 ) -> RoutingResult:
     if protocol not in PROTOCOLS:
         raise RoutingSetupError(f"unknown protocol {protocol!r}; use one of {list(PROTOCOLS)}")

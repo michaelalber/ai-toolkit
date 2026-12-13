@@ -146,6 +146,12 @@ of the model with a realistic user prompt, and scores the choice.
 skill-evals route --models <model> --floor 0.85 --confusion
 ```
 
+By default (`--protocol tool`) the model is offered one `skill` tool whose description holds
+the roster, under a short assistant-style system prompt, and is scored on the tool call it
+makes. Answering without calling the tool is a miss — the failure a local model actually
+shows. `--protocol json` keeps the older "pick one, reply in JSON" router prompt, which also
+records a runner-up; its results are not comparable with tool-protocol runs.
+
 The roster is rebuilt each run and its sha256 recorded in the manifest, so a description
 change visibly invalidates a baseline instead of silently shifting the numbers. Skills with
 `disable-model-invocation: true` are **withheld**, because that is what the harness does —
