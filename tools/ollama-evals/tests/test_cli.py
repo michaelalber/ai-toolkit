@@ -226,6 +226,14 @@ def test_compare_fails_and_exits_nonzero_on_regression(tmp_path: Path):
     assert html.exists() and "<html" in html.read_text().lower()
 
 
+def test_compare_alpha_does_not_fail_on_a_single_unconfirmed_drop(tmp_path: Path):
+    base = _make_run(tmp_path, "b", "old", 1.0)
+    cand = _make_run(tmp_path, "c", "new", 0.3)
+    result = runner.invoke(cli.app, ["compare", str(base), str(cand), "--alpha", "0.05"])
+    assert result.exit_code == 0
+    assert "not statistically significant" in result.output
+
+
 def test_report_renders_and_writes_html(tmp_path: Path):
     run_path = _make_run(tmp_path, "r", "m", 1.0)
     html = tmp_path / "matrix.html"

@@ -59,6 +59,46 @@ def test_markdown_warns_about_mismatch():
     assert "1 common" in md and "1 only in baseline" in md
 
 
+def _cases(n_lost, n_same, cat="coding"):
+    """Baseline all-pass; candidate fails n_lost of them."""
+    ids = [f"{cat}{i}" for i in range(n_lost + n_same)]
+    base = _run("b", [("old", i, cat, 1.0) for i in ids])
+    cand = _run("c", [("new", i, cat, 0.0 if k < n_lost else 1.0) for k, i in enumerate(ids)])
+    return base, cand
+
+
+def test_single_flip_in_small_category_is_not_a_confirmed_regression():
+    base, cand = _cases(n_lost=1, n_same=5)  # 6 cases, one flipped: -0.17 > threshold
+    legacy = compare_runs(base, cand, model_baseline="old", model_candidate="new")
+    assert legacy.regressed  # default behaviour unchanged
+    gated = compare_runs(base, cand, model_baseline="old", model_candidate="new", alpha=0.05)
+    assert not gated.regressed
+    assert set(gated.unconfirmed) == {"coding", "overall"}
+
+
+def test_many_consistent_losses_are_a_confirmed_regression():
+    base, cand = _cases(n_lost=8, n_same=2)  # 8 losses, 0 wins: p = 0.0039
+    reg = compare_runs(base, cand, model_baseline="old", model_candidate="new", alpha=0.05)
+    assert reg.regressed and reg.worst_category == "coding"
+    assert reg.unconfirmed == []
+
+
+def test_drop_within_threshold_never_gates_even_if_significant():
+    base, cand = _cases(n_lost=0, n_same=1)
+    reg = compare_runs(base, cand, model_baseline="old", model_candidate="new", alpha=1.0)
+    assert not reg.regressed
+
+
+def test_markdown_explains_unconfirmed_drop():
+    from ollama_evals.report import comparison_to_markdown
+
+    base, cand = _cases(n_lost=1, n_same=5)
+    md = comparison_to_markdown(
+        compare_runs(base, cand, model_baseline="old", model_candidate="new", alpha=0.05)
+    )
+    assert "not statistically significant" in md and "PASS" in md
+
+
 def test_regression_flagged_when_category_drops_beyond_threshold():
     base = _run("b", [("old", "c1", "coding", 1.0), ("old", "c2", "chat", 0.5)])
     cand = _run("c", [("new", "c1", "coding", 0.6), ("new", "c2", "chat", 0.9)])

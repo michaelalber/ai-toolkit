@@ -117,6 +117,10 @@ def compare(
     baseline: str = typer.Argument(..., help="Baseline run .json"),
     candidate: str = typer.Argument(..., help="Candidate run .json"),
     threshold: float = typer.Option(0.05, help="Max tolerated score drop before failing."),
+    alpha: float = typer.Option(
+        None, help="Only fail on a drop a sign test finds significant at this level (e.g. 0.05). "
+        "Off by default: small suites then fail on a single flipped case."
+    ),
     model_baseline: str = typer.Option(None),
     model_candidate: str = typer.Option(None),
     html: str = typer.Option(None, help="Write a self-contained HTML report here."),
@@ -128,6 +132,7 @@ def compare(
             model_baseline=model_baseline,
             model_candidate=model_candidate,
             threshold=threshold,
+            alpha=alpha,
         )
     except ValueError as exc:  # unusable comparison: not a pass, not a regression
         typer.echo(f"error: {exc}", err=True)

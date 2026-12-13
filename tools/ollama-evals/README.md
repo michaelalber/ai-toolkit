@@ -119,6 +119,12 @@ uv run ollama-evals compare runs/baseline/<id>.run.json runs/candidate/<id>.run.
 `compare` prints a per-category delta table + pairwise win/loss/tie and **exits non-zero on
 regression** — drop it into CI to block a model swap that makes things worse.
 
+**Small suites are noisy.** The core suites have 4–7 cases each, so one flipped case moves a
+category by 0.14–0.25 and trips a 0.05 threshold. Add `--alpha 0.05` to fail only on a drop
+that a sign test over the paired cases finds significant; the report then lists drops it did
+not gate on. Off by default for backward compatibility. With `--alpha`, a suite needs at least
+5 non-tied cases going the wrong way (p = 0.031) before it can gate at all.
+
 ### Re-render a saved run
 
 ```bash

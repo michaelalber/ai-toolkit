@@ -106,6 +106,9 @@ def comparison_to_markdown(reg) -> str:
     if reg.only_baseline or reg.only_candidate:
         lines += ["", f"> ⚠️ compared on {reg.compared} common cases; {reg.only_baseline} only in "
                   f"baseline, {reg.only_candidate} only in candidate (ignored)."]
+    if reg.unconfirmed:
+        lines += ["", f"> ℹ️ drop beyond threshold but not statistically significant "
+                  f"(sign test), so not gating: {', '.join(reg.unconfirmed)}."]
     return "\n".join(lines)
 
 

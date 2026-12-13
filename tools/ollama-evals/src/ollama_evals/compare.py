@@ -8,8 +8,9 @@ Pairwise is computed from per-case scores — deterministic and judge-free.
 
 from __future__ import annotations
 
+import math
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -25,6 +26,9 @@ class RegressionReport:
     compared: int = 0  # cases scored in both runs; the only ones the means are computed over
     only_baseline: int = 0
     only_candidate: int = 0
+    # Scopes ("overall" or a category) whose drop exceeded the threshold but was not
+    # significant at `alpha`, so did not gate. Always empty when alpha is None.
+    unconfirmed: list = field(default_factory=list)
 
 
 def _models_in(run) -> list[str]:
@@ -56,6 +60,15 @@ def _scores_by_case(run, model: str) -> dict[str, float]:
     return {r.case_id: r.score for r in run.results if r.model == model and not r.errored}
 
 
+def _sign_test_p(losses: int, wins: int) -> float:
+    """One-sided exact sign test: P(>= `losses` of the non-tied cases go against the
+    candidate by chance, if it were no worse). Magnitude is ignored; ties carry no signal."""
+    n = losses + wins
+    if n == 0:
+        return 1.0
+    return sum(math.comb(n, k) for k in range(losses, n + 1)) / 2**n
+
+
 def compare_runs(
     baseline,
     candidate,
@@ -63,7 +76,11 @@ def compare_runs(
     model_baseline: str | None = None,
     model_candidate: str | None = None,
     threshold: float = 0.05,
+    alpha: float | None = None,
 ) -> RegressionReport:
+    """alpha: when set, a drop beyond `threshold` only gates if a sign test over the paired
+    cases is significant at alpha. A suite of 4-7 cases cannot tell one flipped case from
+    noise, so without alpha (the default, for backward compatibility) it trips the gate."""
     mb = _select_model(baseline, model_baseline)
     mc = _select_model(candidate, model_candidate)
 
@@ -89,30 +106,41 @@ def compare_runs(
     ob, oc = _overall(baseline, mb, common), _overall(candidate, mc, common)
     overall = {"baseline": ob, "candidate": oc, "delta": oc - ob}
 
-    wins = losses = ties = 0
+    case_cat = {r.case_id: r.category for r in candidate.results if r.model == mc}
+    tally: dict[str, list[int]] = {}  # scope -> [wins, losses, ties]
     for cid in common:
-        if cs[cid] > bs[cid]:
-            wins += 1
-        elif cs[cid] < bs[cid]:
-            losses += 1
-        else:
-            ties += 1
+        i = 0 if cs[cid] > bs[cid] else 1 if cs[cid] < bs[cid] else 2
+        for scope in ("overall", case_cat[cid]):
+            tally.setdefault(scope, [0, 0, 0])[i] += 1
+    wins, losses, ties = tally["overall"]
     pairwise = {"wins": wins, "losses": losses, "ties": ties}
 
+    unconfirmed: list[str] = []
+
+    def gates(scope: str, delta: float) -> bool:
+        if delta >= -threshold:
+            return False
+        if alpha is None:
+            return True
+        w, l_, _ = tally[scope]
+        if _sign_test_p(l_, w) <= alpha:
+            return True
+        unconfirmed.append(scope)
+        return False
+
     cat_deltas = [(c, v["delta"]) for c, v in categories.items() if v["delta"] is not None]
-    regressed = overall["delta"] < -threshold
+    regressed = gates("overall", overall["delta"])
+    gated = [(c, d) for c, d in cat_deltas if gates(c, d)]
     worst_category = None
-    if cat_deltas:
-        worst_cat, worst_delta = min(cat_deltas, key=lambda x: x[1])
-        if worst_delta < -threshold:
-            regressed = True
-            worst_category = worst_cat
-        elif regressed:  # overall regressed even if no single category tripped the gate
-            worst_category = worst_cat
+    if gated:
+        regressed = True
+        worst_category = min(gated, key=lambda x: x[1])[0]
+    elif regressed and cat_deltas:  # overall regressed even if no single category tripped
+        worst_category = min(cat_deltas, key=lambda x: x[1])[0]
 
     return RegressionReport(
         mb, mc, categories, overall, pairwise, threshold, regressed, worst_category,
         compared=len(common), only_baseline=len(bs) - len(common),
-        only_candidate=len(cs) - len(common),
+        only_candidate=len(cs) - len(common), unconfirmed=unconfirmed,
     )
 # <AI-Generated END>
