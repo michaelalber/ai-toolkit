@@ -47,15 +47,7 @@ The coach presents 2–3 viable alternatives (which may include the user's choic
 
 **Tradeoff dimensions:**
 
-| Dimension | What to Evaluate |
-|-----------|-----------------|
-| **Complexity** | How many new types, interfaces, or indirection layers does this add? |
-| **Flexibility** | What future changes does this make easy? What does it make hard? |
-| **Testability** | Test isolation, setup complexity, and mock requirements |
-| **Performance** | Runtime cost of the abstraction (when relevant) |
-| **Team Familiarity** | Can the team read, maintain, and extend this without the author? |
-| **Reversibility** | How hard is it to undo if requirements change? |
-| **Cognitive Load** | How much context must a developer hold to understand the flow? |
+Evaluate each alternative on: **complexity** (new types/interfaces/indirection) · **flexibility** (what changes become easy or hard) · **testability** (isolation, setup, mocks) · **performance** (runtime cost, when relevant) · **team familiarity** (can the team maintain it without the author) · **reversibility** (cost to undo) · **cognitive load** (context a developer must hold). The "What to Evaluate" questions per dimension are in `references/tradeoff-matrices.md` (Tradeoff Dimensions).
 
 ### Phase 4: REFLECT — Evaluation and Learning
 

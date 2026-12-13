@@ -25,16 +25,7 @@ Shared across the `dotnet` / `python` / `php` / `rust` security reviews — same
 4. **Architecture, not here** — Structural/maintainability issues belong to `python-architecture-checklist` — note and route
 5. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
 
-| # | Value | What it means |
-|---|-------|---------------|
-| 1 | **Validate at boundaries** | Every external input validated and typed at the edge (Pydantic/serializers); never trust client data. |
-| 2 | **Parameterized queries only** | No f-string / `%`-formatted SQL; bound parameters or the ORM everywhere. |
-| 3 | **Secrets out of code** | No hardcoded secrets; env / secret-manager; never logged. |
-| 4 | **Authn/authz at every boundary** | Authentication and authorization enforced server-side at each trust boundary; deny by default. |
-| 5 | **Least privilege & safe defaults** | Minimal permissions; secure defaults; fail closed. |
-| 6 | **Protect data in transit & at rest** | No sensitive data (passwords, tokens, PII) in logs; TLS; encryption at rest. |
-| 7 | **Dependencies pinned & audited** | Versions pinned; `pip-audit` in CI; supply chain reviewed. |
-| 8 | **Evidence-based, graded findings** | Every finding cites `file:line` + OWASP category + severity; report is graded and manager-readable. |
+**Eight core values:** validate at boundaries · parameterized queries only · secrets out of code · authn/authz at every boundary · least privilege & safe defaults · protect data in transit & at rest · dependencies pinned & audited · evidence-based, graded findings. The Python-specific "what it means" table is in `references/operating-guide.md` (Core Values).
 
 ## Workflow
 

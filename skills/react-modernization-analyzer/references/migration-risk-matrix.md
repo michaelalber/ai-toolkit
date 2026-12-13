@@ -4,6 +4,19 @@ Scoring guidance for the ASSESS phase. Score every identified path on **Effort**
 **Blocker potential**, then order them. Risk is raised most by low test coverage and dependency
 incompatibility.
 
+## Phase 2 ASSESS — Path Assessment Table
+
+| Path | Tool / Signal | Assessment Method |
+|------|---------------|-------------------|
+| Class → function + hooks | `grep extends Component` count | Count class components; weight by lifecycle complexity |
+| CRA → Vite | `react-scripts` present | Check custom webpack/ejected config; map env vars (`REACT_APP_` → `VITE_`) |
+| React 16/17 → 18 → 19 | `react` version | Map breaking changes; check every dep's peer range; find Enzyme |
+| JS → TS | `.js/.jsx` count | Gradual adoption viability; `allowJs` staging |
+| Enzyme → RTL | `enzyme` import count | Test-by-test; hard blocker for React 18 |
+| Legacy Redux → RTK / Zustand | store/reducer count | Per-slice migration; separate server-state extraction |
+| Ad-hoc fetch → query cache | `useEffect`+fetch / `componentDidMount` count | Identify fragile fetching under concurrent React |
+| Adopt React Compiler | `babel-plugin-react-compiler` absent from `package.json` | Requires React 17+ (via `react-compiler-runtime` on <19); count hand-written `memo`/`useMemo`/`useCallback` as the payoff surface |
+
 ## Effort scale
 
 | Effort | Meaning | Rough signal |

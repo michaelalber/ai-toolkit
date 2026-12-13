@@ -2,6 +2,19 @@
 
 Depth relocated from SKILL.md; load it when the Workflow points here.
 
+## Core Values
+
+| # | Value | What it means |
+|---|-------|---------------|
+| 1 | **Validate at boundaries** | Every external input validated and typed at the edge (Pydantic/serializers); never trust client data. |
+| 2 | **Parameterized queries only** | No f-string / `%`-formatted SQL; bound parameters or the ORM everywhere. |
+| 3 | **Secrets out of code** | No hardcoded secrets; env / secret-manager; never logged. |
+| 4 | **Authn/authz at every boundary** | Authentication and authorization enforced server-side at each trust boundary; deny by default. |
+| 5 | **Least privilege & safe defaults** | Minimal permissions; secure defaults; fail closed. |
+| 6 | **Protect data in transit & at rest** | No sensitive data (passwords, tokens, PII) in logs; TLS; encryption at rest. |
+| 7 | **Dependencies pinned & audited** | Versions pinned; `pip-audit` in CI; supply chain reviewed. |
+| 8 | **Evidence-based, graded findings** | Every finding cites `file:line` + OWASP category + severity; report is graded and manager-readable. |
+
 ## Python Threat Checklist (language-specific)
 
 | OWASP (2025) | Python check | Severity signal |

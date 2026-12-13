@@ -4,6 +4,20 @@ Structured comparison matrices for common pattern selection decisions. Use these
 
 ---
 
+## Tradeoff Dimensions (COMPARE phase)
+
+| Dimension | What to Evaluate |
+|-----------|-----------------|
+| **Complexity** | How many new types, interfaces, or indirection layers does this add? |
+| **Flexibility** | What future changes does this make easy? What does it make hard? |
+| **Testability** | Test isolation, setup complexity, and mock requirements |
+| **Performance** | Runtime cost of the abstraction (when relevant) |
+| **Team Familiarity** | Can the team read, maintain, and extend this without the author? |
+| **Reversibility** | How hard is it to undo if requirements change? |
+| **Cognitive Load** | How much context must a developer hold to understand the flow? |
+
+---
+
 ## Tradeoff Dimensions Defined
 
 Every pattern comparison should evaluate these dimensions. Not all dimensions are equally important for every decision -- weighting is context-dependent.

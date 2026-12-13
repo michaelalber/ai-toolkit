@@ -25,16 +25,7 @@ Shared across the `dotnet` / `python` / `php` / `rust` security reviews — same
 4. **Architecture, not here** — Ownership/trait/structure issues belong to `rust-architecture-checklist` — note and route
 5. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
 
-| # | Value | What it means |
-|---|-------|---------------|
-| 1 | **Validate at boundaries** | Every external input validated and typed at the edge (serde + validation); never trust client data. |
-| 2 | **Parameterized queries only** | No `format!`-built SQL; `sqlx`/`diesel` bound parameters everywhere. |
-| 3 | **Secrets out of code** | No hardcoded secrets; env / secret-manager; never logged (beware `Debug` on secret structs). |
-| 4 | **Authn/authz at every boundary** | Auth middleware / extractors server-side at each trust boundary; deny by default. |
-| 5 | **Least privilege & safe defaults** | Minimal permissions; secure defaults; fail closed. |
-| 6 | **Protect data in transit & at rest** | No sensitive data (passwords, tokens, PII) in logs; TLS (`rustls`); encryption at rest. |
-| 7 | **Dependencies pinned & audited** | `cargo audit` + `cargo deny` in CI; supply chain reviewed. |
-| 8 | **Evidence-based, graded findings** | Every finding cites `file:line` + OWASP category + severity; report is graded and manager-readable. |
+**Eight core values:** validate at boundaries · parameterized queries only · secrets out of code · authn/authz at every boundary · least privilege & safe defaults · protect data in transit & at rest · dependencies pinned & audited · evidence-based, graded findings. The Rust-specific "what it means" table is in `references/operating-guide.md` (Core Values).
 
 ## Workflow
 

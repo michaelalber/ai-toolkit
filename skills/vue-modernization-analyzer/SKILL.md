@@ -82,15 +82,7 @@ grep -rn "onMounted" src/ | grep -c "fetch\|axios"
 
 **Objective:** Score each migration path by effort, risk, and blocker potential.
 
-| Path | Tool / Signal | Assessment Method |
-|------|---------------|-------------------|
-| Options → Composition API | `methods:`/`data()` block count | Count Options API components; weight by watcher/computed complexity |
-| Vue CLI → Vite | `@vue/cli-service` present | Check `vue.config.js` customizations; map env vars (`VUE_APP_` → `VITE_`) |
-| Vue 2 → Vue 3 | `vue` major version | Map breaking changes (filters, `$listeners`, global API); check every dep's Vue 3 support; find Vue Test Utils v1 |
-| JS → TS | `.vue` files without `lang="ts"` count | Gradual adoption viability; per-file conversion |
-| Vue Test Utils v1/Karma → Vitest + Vue Testing Library | `@vue/test-utils` v1 import count | Test-by-test; Vue 2 test tooling is a hard blocker for Vue 3 |
-| Vuex → Pinia | store module count | Per-module migration; separate server-state extraction |
-| Ad-hoc fetch → query layer | `created()`/`mounted()`+fetch count | Identify fragile fetching with no caching/dedupe |
+Assess seven paths, each from a codebase signal: Options → Composition API · Vue CLI → Vite · Vue 2 → Vue 3 · JS → TS · Vue Test Utils v1/Karma → Vitest + Vue Testing Library · Vuex → Pinia · ad-hoc fetch → query layer. The Path / Signal / Assessment Method table is in `references/migration-risk-matrix.md` (Phase 2 ASSESS).
 
 Use `references/migration-risk-matrix.md` for scoring guidance and `references/vue-version-migration.md`
 for per-version breaking-change detail.

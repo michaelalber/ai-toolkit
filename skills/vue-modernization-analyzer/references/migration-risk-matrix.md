@@ -4,6 +4,18 @@ Scoring guidance for the ASSESS phase. Score every identified path on **Effort**
 **Blocker potential**, then order them. Risk is raised most by low test coverage and dependency
 incompatibility.
 
+## Phase 2 ASSESS — Path Assessment Table
+
+| Path | Tool / Signal | Assessment Method |
+|------|---------------|-------------------|
+| Options → Composition API | `methods:`/`data()` block count | Count Options API components; weight by watcher/computed complexity |
+| Vue CLI → Vite | `@vue/cli-service` present | Check `vue.config.js` customizations; map env vars (`VUE_APP_` → `VITE_`) |
+| Vue 2 → Vue 3 | `vue` major version | Map breaking changes (filters, `$listeners`, global API); check every dep's Vue 3 support; find Vue Test Utils v1 |
+| JS → TS | `.vue` files without `lang="ts"` count | Gradual adoption viability; per-file conversion |
+| Vue Test Utils v1/Karma → Vitest + Vue Testing Library | `@vue/test-utils` v1 import count | Test-by-test; Vue 2 test tooling is a hard blocker for Vue 3 |
+| Vuex → Pinia | store module count | Per-module migration; separate server-state extraction |
+| Ad-hoc fetch → query layer | `created()`/`mounted()`+fetch count | Identify fragile fetching with no caching/dedupe |
+
 ## Effort scale
 
 | Effort | Meaning | Rough signal |

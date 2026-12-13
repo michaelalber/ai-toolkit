@@ -31,16 +31,7 @@ Shared across the `dotnet` / `python` / `php` / `rust` / `react` / `vue` securit
 5. **Architecture, not here** — Structural/maintainability issues belong to `vue-architecture-checklist` — note and route
 6. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
 
-| # | Value | What it means |
-|---|-------|---------------|
-| 1 | **Validate at boundaries** | Every external input (route params, `postMessage`, API responses) validated/typed before use; never trust client-controlled data — even your own API's response shapes. |
-| 2 | **No raw HTML from untrusted data** | Output is escaped by default (Vue's mustache interpolation and `:text` do this); `v-html` is sanitized or never fed user data. |
-| 3 | **Secrets out of the bundle** | No API keys/tokens in client code; only intentionally-public `VITE_`/`VUE_APP_` values shipped; everything else stays server-side. |
-| 4 | **Authn/authz is server-enforced** | The client never *decides* authorization — it only reflects it. Vue Router navigation guards are UX, not security; the API enforces. |
-| 5 | **Least privilege & safe defaults** | Minimal scopes; safe link/target defaults; fail closed on missing data. |
-| 6 | **Protect data in transit & at rest** | TLS only; tokens in memory or httpOnly cookies, not `localStorage`; no PII/tokens in logs or analytics. |
-| 7 | **Dependencies pinned & audited** | Lockfile committed; `npm audit` / Snyk in CI; transitive CVEs reviewed (the npm tree is deep). |
-| 8 | **Evidence-based, graded findings** | Every finding cites `file:line` + OWASP category + severity; report is graded and manager-readable. |
+**Eight core values:** validate at boundaries · no raw HTML from untrusted data · secrets out of the bundle · authn/authz is server-enforced · least privilege & safe defaults · protect data in transit & at rest · dependencies pinned & audited · evidence-based, graded findings. The Vue-specific "what it means" table is in `references/operating-guide.md` (Core Values).
 
 ## Workflow
 

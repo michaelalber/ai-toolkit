@@ -25,16 +25,7 @@ Shared across the `dotnet` / `python` / `php` / `rust` security reviews — same
 4. **Architecture, not here** — Structural/maintainability issues belong to `dotnet-architecture-checklist` — note and route
 5. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
 
-| # | Value | What it means |
-|---|-------|---------------|
-| 1 | **Validate at boundaries** | Every external input validated and typed at the edge (model validation/FluentValidation); never trust client data. |
-| 2 | **Parameterized queries only** | No string-concatenated SQL; EF Core / parameterized ADO.NET everywhere. |
-| 3 | **Secrets out of code** | No hardcoded secrets; user-secrets / Key Vault / env; never logged. |
-| 4 | **Authn/authz at every boundary** | `[Authorize]` / policy checks server-side at each trust boundary; deny by default. |
-| 5 | **Least privilege & safe defaults** | Minimal permissions; secure defaults; fail closed. |
-| 6 | **Protect data in transit & at rest** | No sensitive data (passwords, tokens, PII) in logs; HTTPS/HSTS; encryption at rest. |
-| 7 | **Dependencies pinned & audited** | Versions pinned; `dotnet list package --vulnerable` in CI; supply chain reviewed. |
-| 8 | **Evidence-based, graded findings** | Every finding cites `file:line` + OWASP category + severity; report is graded and manager-readable. |
+**Eight core values:** validate at boundaries · parameterized queries only · secrets out of code · authn/authz at every boundary · least privilege & safe defaults · protect data in transit & at rest · dependencies pinned & audited · evidence-based, graded findings. The .NET-specific "what it means" table is in `references/operating-guide.md` (Core Values).
 
 ## Workflow
 

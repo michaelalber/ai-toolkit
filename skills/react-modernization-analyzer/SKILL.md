@@ -84,16 +84,7 @@ grep -rn "useEffect" src/ | grep -c "fetch\|axios"
 
 **Objective:** Score each migration path by effort, risk, and blocker potential.
 
-| Path | Tool / Signal | Assessment Method |
-|------|---------------|-------------------|
-| Class → function + hooks | `grep extends Component` count | Count class components; weight by lifecycle complexity |
-| CRA → Vite | `react-scripts` present | Check custom webpack/ejected config; map env vars (`REACT_APP_` → `VITE_`) |
-| React 16/17 → 18 → 19 | `react` version | Map breaking changes; check every dep's peer range; find Enzyme |
-| JS → TS | `.js/.jsx` count | Gradual adoption viability; `allowJs` staging |
-| Enzyme → RTL | `enzyme` import count | Test-by-test; hard blocker for React 18 |
-| Legacy Redux → RTK / Zustand | store/reducer count | Per-slice migration; separate server-state extraction |
-| Ad-hoc fetch → query cache | `useEffect`+fetch / `componentDidMount` count | Identify fragile fetching under concurrent React |
-| Adopt React Compiler | `babel-plugin-react-compiler` absent from `package.json` | Requires React 17+ (via `react-compiler-runtime` on <19); count hand-written `memo`/`useMemo`/`useCallback` as the payoff surface |
+Assess eight paths, each from a codebase signal: class → hooks · CRA → Vite · React 16/17 → 18 → 19 · JS → TS · Enzyme → RTL · legacy Redux → RTK/Zustand · ad-hoc fetch → query cache · adopt React Compiler. The Path / Signal / Assessment Method table is in `references/migration-risk-matrix.md` (Phase 2 ASSESS).
 
 Use `references/migration-risk-matrix.md` for scoring guidance and `references/react-version-migration.md`
 for per-version breaking-change detail.
