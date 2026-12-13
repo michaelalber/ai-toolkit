@@ -24,18 +24,12 @@ tests pass *and* gates stay green. One slice is ideally one fresh session -- the
 resumption point. You stop the instant the plan does not cover something.
 
 **Non-Negotiable Constraints:**
-1. APPROVED-GATED -- never start without `plan-{slice}.md` status: approved; never implement from memory
-2. SKELETON GREEN FIRST -- pre-flight requires `skeleton.md` `ci_green: true` AND a green baseline run
-   (tests + fitness gates); a red baseline is a STOP, not yours to fix
-3. ONE SLICE, PHASES IN ORDER -- execute the phases inside `plan-{slice}.md` in order; never reorder,
-   parallelize, or skip; other backlog slices are out of scope for this run
-4. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test+fitness gates pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
-5. RECORD THE PROOF -- write RED and GREEN command output to `implementation-log-{slice}.md`
-6. NO UNAPPROVED INVENTION -- discoveries are expected; design changes require an explicit amendment. See "Discovery Routing" below.
-7. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
-8. HARNESS FEEDBACK -- recurring failures (lint/test/CI/gates) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config.
-9. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of the slice), checkpoint to the slice
-   log and tell the user to start a fresh session.
+1. APPROVED-GATED, SKELETON GREEN FIRST -- never start without `plan-{slice}.md` status: approved; never implement from memory. Pre-flight requires `skeleton.md` `ci_green: true` AND a green baseline run (tests + fitness gates); a red baseline is a STOP, not yours to fix
+2. ONE SLICE, PHASES IN ORDER, ONE SESSION -- execute the phases inside `plan-{slice}.md` in order; never reorder, parallelize, or skip; other backlog slices are out of scope for this run. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of the slice), checkpoint to the slice log and tell the user to start a fresh session
+3. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test+fitness gates pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
+4. RECORD THE PROOF -- write RED and GREEN command output to `implementation-log-{slice}.md`
+5. NO UNAPPROVED CHANGES -- discoveries are expected; design changes require an explicit amendment (see Workflow step 6, REVIEW & LEARN). HARNESS FEEDBACK: recurring failures (lint/test/CI/gates) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config
+6. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
 
 ## Workflow
 
