@@ -23,40 +23,6 @@ TDD is the engine of high-confidence development. It replaces guesswork with a m
 4. NO UNTESTED CODE -- every logic branch must be covered by a RED test first
 5. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. Legitimate requirement changes need an approved amendment and replacement behavioral coverage.
 
-## Two Critical Properties
-
-Every test must satisfy both before leaving RED:
-
-| Property | A compliant test... | A violation looks like |
-|----------|---------------------|------------------------|
-| **Behavioral** | fails when the observable outcome breaks | `assert repo.save.called` — verifies a method was called, not what the system produced |
-| **Structure-insensitive** | survives a rename-only or extract-method refactor | `assert order._total == 100` — reads internal state; breaks on any rename |
-
-## The Failure Mode: Horizontal Slicing
-
-The most common TDD failure in AI-generated code:
-
-```python
-# WRONG — horizontal slice
-def test_register(): ...
-def test_login(): ...
-def test_logout(): ...
-# ... then all implementation
-class Auth: ...
-```
-
-```python
-# RIGHT — vertical slice
-def test_register(): ...    # one test
-class Auth:                 # minimal code to pass it
-    def register(): ...
-# refactor → commit → next test
-def test_login(): ...
-```
-
-Horizontal slicing produces tests that were never red, implementations that were never minimal,
-and refactoring that was never constrained by a safety net. **Never accumulate unimplemented tests.**
-
 ## Workflow
 
 ```
@@ -78,13 +44,7 @@ REFACTOR
 
 **Exit criteria:** The current behavioral target is GREEN, the code is refactored for lean-design, and the state is ready for the next RED test.
 
-## Per-Cycle Self-Check
-
-- [ ] This test was red before I wrote any implementation
-- [ ] This test asserts an observable outcome, not a method call or internal state
-- [ ] A rename-only refactor would NOT break this test
-- [ ] My implementation passes this test and no others I have not written yet
-- [ ] All tests are green entering REFACTOR
+**Load on demand:** `references/operating-guide.md` (the two critical test properties, the horizontal-slicing failure mode — never accumulate unimplemented tests — and the per-cycle self-check). Run the knowledge-base queries in `references/operating-guide.md` before the first phase.
 
 ## State Block
 
@@ -104,6 +64,18 @@ Field rules and examples: `references/state-management.md`. Detailed transition 
 
 The TDD loop does not produce a final report but updates the current state in the `<tdd-state>` block.
 Refer to `references/state-management.md` for state field rules and examples.
+
+**Reference Files:**
+- `references/behavioral-examples.md`
+- `references/code-smells.md`
+- `references/green-dotnet-idioms.md`
+- `references/green-minimal-patterns.md`
+- `references/green-php-idioms.md`
+- `references/green-python-idioms.md`
+- `references/green-typescript-idioms.md`
+- `references/refactoring-catalog.md`
+- `references/phase-transitions.md`
+- `references/state-management.md`
 
 ## Integration with Other Skills
 
