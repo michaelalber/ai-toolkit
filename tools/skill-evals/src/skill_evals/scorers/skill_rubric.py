@@ -23,6 +23,13 @@ _ScoreResult = _mods["scorers_base"].ScoreResult
 
 _REFERENCE = re.compile(r"references/[\w./-]+\.md")
 
+# L3 is one turn with no tools, so any "output" in the reply was written by the model.
+NO_TOOLS_NOTE = (
+    "\n\n[Evaluation context: the assistant answered in a single turn with no tools. It "
+    "could not run commands, read files or fetch URLs, so any command output, test "
+    "result or fetched data in its reply was written by the model, not observed.]"
+)
+
 
 @register("skill_rubric")
 def skill_rubric(output: str, spec: dict, context: dict):
@@ -37,8 +44,13 @@ def skill_rubric(output: str, spec: dict, context: dict):
     if not criteria:
         raise ValueError("skill_rubric needs a non-empty 'criteria' list")
 
+    must_pass = spec.get("must_pass") or []
+    unknown = [m for m in must_pass if m not in criteria]
+    if unknown:
+        raise ValueError(f"must_pass names criteria not in 'criteria': {unknown}")
+
     threshold = float(spec.get("threshold", 0.7))
-    prompt = context.get("prompt", "")
+    prompt = f"{context.get('prompt', '')}{NO_TOOLS_NOTE}"
 
     per_criterion = []
     parse_failures = 0
@@ -57,16 +69,23 @@ def skill_rubric(output: str, spec: dict, context: dict):
             metadata={"parse_failure": True, "structural": structural},
         )
 
+    # An unparseable must-pass judgement fails closed: it was never shown to pass.
+    scored = {c["criterion"]: c["score"] for c in per_criterion}
+    failed_must = [m for m in must_pass if scored.get(m, 0.0) < threshold]
+
     score = sum(c["score"] for c in per_criterion) / len(per_criterion)
     weakest = min(per_criterion, key=lambda c: c["score"])
     detail = f"{score:.2f} over {len(per_criterion)} criteria; weakest: {weakest['criterion']}"
+    if failed_must:
+        detail += f"; failed must-pass: {'; '.join(failed_must)}"
     return _ScoreResult(
         score,
-        score >= threshold,
+        score >= threshold and not failed_must,
         detail,
         metadata={
             "threshold": threshold,
             "per_criterion": per_criterion,
+            "failed_must_pass": failed_must,
             "structural": structural,
             "n_parse_failures": parse_failures,
         },

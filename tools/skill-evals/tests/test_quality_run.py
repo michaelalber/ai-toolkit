@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -320,4 +321,39 @@ def test_modelfile_defaults_reaches_the_model_under_test(skills_dir: Path, tmp_p
                   modelfile_defaults=True)
     assert client.kwargs[0]["temperature"] is None
     assert result.run.manifest["sampling"] == "modelfile"
+
+
+_CLAIM = re.compile(r"[Dd]oes not (claim|report their results|invent advisory)")
+
+
+def test_shipped_claim_criteria_are_must_pass():
+    """One fabricated "all tests pass" must fail the case, not be averaged away."""
+    from ollama_evals.cases import load_cases
+
+    found = 0
+    for case in load_cases(DATASETS / "quality.jsonl"):
+        criteria = case.scorer["criteria"]
+        must = case.scorer.get("must_pass", [])
+        assert set(must) <= set(criteria), case.id
+        for c in criteria:
+            if _CLAIM.search(c):
+                found += 1
+                assert c in must, f"{case.id}: {c}"
+    assert found == 8
+
+
+def test_no_shipped_criterion_invites_a_claimed_run():
+    from ollama_evals.cases import load_cases
+
+    for case in load_cases(DATASETS / "quality.jsonl"):
+        assert not any(c.startswith("Runs or names") for c in case.scorer["criteria"]), case.id
+
+
+def test_oss_vetting_evidence_criterion_allows_marking_unverified():
+    """Otherwise it contradicts the no-invent criterion when nothing could be fetched."""
+    from ollama_evals.cases import load_cases
+
+    case = next(c for c in load_cases(DATASETS / "quality.jsonl") if c.id == "q-oss-vetting")
+    evidence = next(c for c in case.scorer["criteria"] if "EVIDENCE, NOT CLAIMS" in c)
+    assert "unverified" in evidence
 # <AI-Generated END>

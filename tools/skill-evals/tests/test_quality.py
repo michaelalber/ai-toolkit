@@ -222,3 +222,58 @@ def test_structural_is_reported_beside_the_score_not_averaged_in():
     r = score_output("nothing structural here", _spec(state_tag="alpha-state"), {"judge": judge})
     assert r.score == 1.0  # unaffected by the failed structural check
     assert r.metadata["structural"]["emitted_state_block"] is False
+
+
+# <AI-Generated START>
+# --- no-tools context and must-pass criteria -------------------------------------
+
+
+class PromptJudge(SequenceJudge):
+    def __init__(self, verdicts):
+        super().__init__(verdicts)
+        self.prompts = []
+
+    def score(self, *, criteria, prompt, output, reference=None):
+        self.prompts.append(prompt)
+        return super().score(criteria=criteria, prompt=prompt, output=output)
+
+
+def test_judge_is_told_the_reply_had_no_tools():
+    # Without this, a fabricated terminal block reads as "command output to show it".
+    judge = PromptJudge([Verdict(1.0)] * 3)
+    score_output("out", SPEC, {"judge": judge, "prompt": "do the task"})
+    assert all("do the task" in p for p in judge.prompts)
+    assert all("no tools" in p.lower() for p in judge.prompts)
+
+
+MUST = {**SPEC, "must_pass": ["does B"]}
+
+
+def test_a_failed_must_pass_criterion_fails_the_case_despite_a_high_mean():
+    judge = SequenceJudge([Verdict(1.0), Verdict(0.0), Verdict(1.0), Verdict(1.0)])
+    spec = {**MUST, "criteria": ["does A", "does B", "does C", "does D"]}
+    r = score_output("out", spec, {"judge": judge})
+    assert r.score >= 0.7
+    assert not r.passed
+    assert "does B" in r.detail
+    assert r.metadata["failed_must_pass"] == ["does B"]
+
+
+def test_a_passed_must_pass_criterion_keeps_the_case_passing():
+    judge = SequenceJudge([Verdict(1.0), Verdict(1.0), Verdict(0.5)])
+    r = score_output("out", MUST, {"judge": judge})
+    assert r.passed
+    assert r.metadata["failed_must_pass"] == []
+
+
+def test_an_unparseable_must_pass_criterion_fails_closed():
+    judge = SequenceJudge([Verdict(1.0), Verdict(1.0, parsed=False), Verdict(1.0)])
+    r = score_output("out", MUST, {"judge": judge})
+    assert not r.passed
+    assert r.metadata["failed_must_pass"] == ["does B"]
+
+
+def test_must_pass_naming_an_unknown_criterion_raises():
+    with pytest.raises(ValueError, match="must_pass"):
+        score_output("out", {**SPEC, "must_pass": ["does Z"]}, {"judge": SequenceJudge([])})
+# <AI-Generated END>

@@ -227,7 +227,11 @@ The judge sees only the criterion, never the skill, so a constraint criterion ca
 full sentence (`SEMVER — breaking changes require a major version bump; …`), not just the
 label. A single-turn reply cannot run anything, so no criterion rewards claiming a test run,
 a CI result, a `file:line` or fetched data — it rewards naming what to run without claiming
-the result. Criteria changed on 2026-12-13: L3 runs before that date are not comparable.
+the result. The judge is also told the reply had no tools, so a terminal block in it counts
+as written, not observed. A case's `must_pass` list names criteria that fail the case on
+their own (score under the threshold, or unparseable) — every "does not claim" criterion is
+one, so a fabricated "all tests pass" is not averaged away. Criteria changed on 2026-12-13:
+L3 runs before that date are not comparable.
 
 **A cloud judge, local models.** Set the judge's endpoint once in `models.local.yaml`; the
 models under test keep `base_url`:
