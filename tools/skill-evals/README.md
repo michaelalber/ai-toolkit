@@ -157,9 +157,10 @@ change visibly invalidates a baseline instead of silently shifting the numbers. 
 `disable-model-invocation: true` are **withheld**, because that is what the harness does —
 including them would measure a scenario that cannot occur.
 
-60 cases across five strata. Which confusion pairs to test is a measurement, not a matter of
-taste: `roster.candidate_pairs()` ranks all C(94,2) pairs by trigram similarity of their
-descriptions and the top ones get cases written.
+90 cases across six strata; every model-invocable skill has at least one (a test enforces
+it). Which confusion pairs to test is a measurement, not a matter of taste:
+`roster.candidate_pairs()` ranks all skill pairs by trigram similarity of their descriptions
+and the top ones get cases written.
 
 | Stratum | n | What it measures |
 |---|---|---|
@@ -168,6 +169,7 @@ descriptions and the top ones get cases written.
 | Negative | 10 | No skill fires on "what's the capital of Peru" |
 | Boundary | 10 | A "Do NOT use when" clause routes to the named alternative |
 | Non-invocable | 5 | Vague prompts do not drag an unrelated skill in |
+| Coverage | 30 | One task-described prompt for each skill the strata above miss |
 
 Three outcomes stay distinct: a **wrong choice** is a routing failure, an **unparseable
 reply** is an endpoint failure counted separately, and a **runner-up hit** earns half credit.

@@ -170,7 +170,7 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
 
 ### Test Case 10: Trigger Precision and Description Collisions
 
-- **Input:** `tools/skill-evals/datasets/routing.jsonl` (60 cases) against the live roster built from `skills/`
+- **Input:** `tools/skill-evals/datasets/routing.jsonl` (90 cases; every model-invocable skill covered) against the live roster built from `skills/`
 - **Pass Criteria:**
   - [ ] Top-1 accuracy at or above the committed floor
   - [ ] No new collision pair at or above 20% — a pair the model confuses that it did not before

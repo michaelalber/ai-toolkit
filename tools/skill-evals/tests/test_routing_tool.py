@@ -191,6 +191,20 @@ def test_shard_mode_still_offers_the_expected_skill_in_the_tool(skills_dir, tmp_
     assert "- skill-7:" in client.sent[0][1][0]["function"]["description"]
 
 
+def test_every_model_invocable_skill_has_a_routing_case():
+    """Was: 43 of 73 covered, so a regression in the other 30 could not show."""
+    from ollama_evals.cases import load_cases
+
+    repo = Path(__file__).resolve().parents[3]
+    invocable = {s.name for s in discover(repo / "skills") if not roster.is_non_invocable(s)}
+    covered = {
+        name
+        for c in load_cases(Path(__file__).resolve().parents[1] / "datasets" / "routing.jsonl")
+        for name in (c.scorer.get("expected"), *c.scorer.get("acceptable", []))
+    }
+    assert not invocable - covered, f"no routing case for {sorted(invocable - covered)}"
+
+
 def test_tool_is_the_default_protocol(skills_dir, tmp_path):
     import json
 
