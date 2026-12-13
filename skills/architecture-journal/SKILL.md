@@ -1,7 +1,7 @@
 ---
 name: architecture-journal
 audience: professional
-description: Lightweight ADR templates with retrospective prompts at 30/90/180 days — converts experience into transferable expertise. Use when making architecture decisions, recording technical choices, or reviewing past decisions to extract lessons.
+description: Lightweight ADR templates with retrospective prompts at 30/90/180 days — converts experience into transferable expertise. Use when making architecture decisions, recording technical choices, or reviewing past decisions to extract lessons. Do NOT use to critique a design — use architecture-review.
 disable-model-invocation: true
 ---
 

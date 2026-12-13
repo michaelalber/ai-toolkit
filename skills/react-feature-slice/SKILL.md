@@ -8,6 +8,7 @@ description: >
   framework; uses props/context for dependency injection and a query cache for server state. Use
   when creating feature-based React projects, adding React features, organizing components by
   feature rather than by technical type, or scaffolding a feature's data layer.
+  Do NOT use for a single component — use react-component-scaffolder.
 ---
 
 # React Feature Slice Architecture

@@ -1,7 +1,7 @@
 ---
 name: dependency-mapper
 audience: professional
-description: Coupling visualization with Robert C. Martin stability metrics — makes architectural decisions visible as dependency patterns. Use when analyzing module dependencies, detecting circular references, visualizing coupling, or assessing architectural health through Robert C. Martin stability metrics.
+description: Coupling visualization with Robert C. Martin stability metrics — makes architectural decisions visible as dependency patterns. Use when analyzing module dependencies, detecting circular references, visualizing coupling, or assessing architectural health through Robert C. Martin stability metrics. Do NOT use to audit packages for CVEs or licenses — use supply-chain-audit.
 ---
 
 # Dependency Mapper

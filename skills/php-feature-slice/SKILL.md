@@ -8,6 +8,7 @@ description: >
   dependency injection and structural CQRS conventions. Use when creating feature-based PHP
   projects, adding Laravel features, scaffolding service layers, or organizing PHP code by
   feature rather than by technical layer.
+  Do NOT use for a single bare endpoint — use php-api-scaffolder.
 ---
 
 # PHP Feature Slice Architecture

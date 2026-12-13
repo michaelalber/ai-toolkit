@@ -7,6 +7,7 @@ description: >
   optional Storybook story. Vue analog of fastapi-scaffolder — the SFC/route is the front-end
   "unit". Use when creating a new Vue component, adding a route/page, generating a typed
   presentational or container SFC, or standing up a component with its test and story.
+  Do NOT use for a whole feature with a data layer — use vue-feature-slice.
 ---
 
 # Vue Component Scaffolder

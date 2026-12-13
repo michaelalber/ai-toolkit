@@ -7,6 +7,7 @@ description: >
   story. React analog of fastapi-scaffolder — the component/route is the front-end "unit". Use
   when creating a new React component, adding a route/page, generating a typed presentational or
   container component, or standing up a component with its test and story.
+  Do NOT use for a whole feature with a data layer — use react-feature-slice.
 ---
 
 # React Component Scaffolder

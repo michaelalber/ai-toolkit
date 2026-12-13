@@ -1,7 +1,7 @@
 ---
 name: technical-debt-assessor
 audience: professional
-description: Technical debt and refactoring prioritization practice — deliberate vs accidental debt, cost-to-fix vs cost-to-carry analysis, interest rate estimation, smell severity ("bothers me aesthetically" vs "will cause a production incident"), and business case building. Use when developing judgment about which technical debt to pay down or which refactoring to do first, building a business case for improvements, or deciding whether to accept or address identified debt.
+description: Technical debt and refactoring prioritization practice — deliberate vs accidental debt, cost-to-fix vs cost-to-carry analysis, interest rate estimation, smell severity ("bothers me aesthetically" vs "will cause a production incident"), and business case building. Use when developing judgment about which technical debt to pay down or which refactoring to do first, building a business case for improvements, or deciding whether to accept or address identified debt. Do NOT use to critique an architecture — use architecture-review.
 disable-model-invocation: true
 ---
 

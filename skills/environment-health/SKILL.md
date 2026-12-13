@@ -1,7 +1,7 @@
 ---
 name: environment-health
 audience: team
-description: Docker health checks, service monitoring, container lifecycle management, connection validation, and environment diagnostics. Use when troubleshooting dev environment issues or performing health audits.
+description: Docker health checks, service monitoring, container lifecycle management, connection validation, and environment diagnostics. Use when troubleshooting dev environment issues or performing health audits. Do NOT use to debug application code or failing tests.
 ---
 
 # Environment Health

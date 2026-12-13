@@ -7,6 +7,7 @@ description: >
   Depends() for dependency injection and structural CQRS conventions. Use when creating
   feature-based Python projects, adding FastAPI features, scaffolding service layers, or
   organizing Python code by feature.
+  Do NOT use for a single bare endpoint — use fastapi-scaffolder.
 ---
 
 # Python Feature Slice Architecture

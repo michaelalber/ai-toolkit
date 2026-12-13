@@ -7,6 +7,7 @@ description: >
   cache. Use when creating, reviewing, or applying database migrations in Rust/SQLx projects,
   managing sqlx migrate run/revert, regenerating the sqlx offline cache after schema changes, or
   planning zero-downtime migrations.
+  Do NOT use for non-Rust projects — use alembic-migration-manager, ef-migration-manager, or php-migration-manager.
 ---
 
 # SQLx Migration Manager

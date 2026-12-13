@@ -6,6 +6,7 @@ description: >
   Actions publish workflow, test harness, and documentation. Python analog of
   nuget-package-scaffold. Use when creating Python packages, setting up PyPI publishing,
   configuring package metadata, or building Python libraries.
+  Do NOT use for an application that will not be published to PyPI — use python-feature-slice.
 ---
 
 # PyPI Package Scaffold

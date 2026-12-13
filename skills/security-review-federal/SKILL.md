@@ -8,6 +8,7 @@ description: >
   requirements, and DOE Order 205.1B; emits POA&M-ready findings with FIPS 199 impact levels.
   Use for federal/DOE/DOD/national-lab systems. Not standalone — run the matching
   <lang>-security-review FIRST; this overlay maps and extends it.
+  Not for non-federal systems — use the base security-review skill for the language alone.
 ---
 
 # Security Review — Federal Overlay

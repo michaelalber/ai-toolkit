@@ -8,6 +8,7 @@ description: >
   framework; uses props/provide-inject for dependency injection and a query layer for server
   state. Use when creating feature-based Vue projects, adding Vue features, organizing
   components by feature rather than by technical type, or scaffolding a feature's data layer.
+  Do NOT use for a single component — use vue-component-scaffolder.
 ---
 
 # Vue Feature Slice Architecture

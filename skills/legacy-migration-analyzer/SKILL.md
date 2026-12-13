@@ -4,7 +4,7 @@ audience: team
 description: >
   Analyze .NET Framework to .NET 10 migration paths. Use when assessing legacy codebases for
   modernization, identifying breaking changes, and planning incremental migration strategies.
-  Also
+  Do NOT use for Python, Rust, React, or Vue modernization — use python-modernization-analyzer, rust-migration-analyzer, react-modernization-analyzer, or vue-modernization-analyzer — or to execute the migration.
 ---
 
 # Legacy Migration Analyzer

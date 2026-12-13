@@ -8,6 +8,7 @@ description: >
   against destructive operations in production. Use when creating or reviewing Laravel
   migrations, planning a schema change, applying/rolling back, or designing a zero-downtime
   migration.
+  Do NOT use for Alembic, EF Core, or SQLx migrations — use alembic-migration-manager, ef-migration-manager, or sqlx-migration-manager.
 ---
 
 # PHP Migration Manager (Laravel)

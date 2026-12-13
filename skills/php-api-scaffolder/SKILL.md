@@ -7,6 +7,7 @@ description: >
   health checks. PHP analog of fastapi-scaffolder, minimal-api-scaffolder, and axum-scaffolder.
   Use when creating REST APIs in Laravel, adding API endpoints, setting up API routing and
   middleware, or configuring API infrastructure.
+  Do NOT use to organize a whole feature — use php-feature-slice.
 ---
 
 # PHP API Scaffolder (Laravel)

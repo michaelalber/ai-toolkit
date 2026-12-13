@@ -5,6 +5,7 @@ description: >
   Manages the full Alembic migration lifecycle with safety checks and rollback planning. Python
   analog of ef-migration-manager. Use when creating, reviewing, or applying database migrations
   in Python projects using SQLAlchemy and Alembic.
+  Do NOT use for Laravel, EF Core, or SQLx migrations — use php-migration-manager, ef-migration-manager, or sqlx-migration-manager.
 ---
 
 # Alembic Migration Manager

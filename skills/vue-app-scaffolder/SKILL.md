@@ -8,6 +8,7 @@ description: >
   an app/project scaffolder. Use when starting a new Vue app, bootstrapping a Vite + Vue +
   TypeScript project, setting up the testing/lint toolchain, or establishing the base folder
   structure and app shell.
+  Do NOT use inside an existing app — use vue-feature-slice or vue-component-scaffolder.
 ---
 
 # Vue App Scaffolder

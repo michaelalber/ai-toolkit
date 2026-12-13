@@ -1,7 +1,7 @@
 ---
 name: architecture-review
 audience: professional
-description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system.
+description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system. Do NOT use to record a decision — use architecture-journal — or to grade a codebase against a checklist (use the matching architecture-checklist skill).
 disable-model-invocation: true
 ---
 

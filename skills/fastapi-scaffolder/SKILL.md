@@ -6,6 +6,7 @@ description: >
   JWT authentication, rate limiting, and health checks. Python analog of minimal-api-scaffolder.
   Use when creating REST APIs, adding endpoints, setting up FastAPI projects, or configuring API
   infrastructure.
+  Do NOT use to organize a whole feature — use python-feature-slice — or for Laravel/Axum APIs — use php-api-scaffolder or axum-scaffolder.
 ---
 
 # FastAPI Scaffolder

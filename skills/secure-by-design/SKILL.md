@@ -6,6 +6,7 @@ description: >
   Use when reviewing changes that touch input handling, auth, data access, or deployment, 
   or when designing new system boundaries. It provides the authoritative Change Review 
   Checklist for every PR.
+  Do NOT use for a full audit of a codebase — use the matching security-review skill for the language.
 ---
 
 # Secure by Design

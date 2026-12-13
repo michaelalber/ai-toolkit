@@ -7,6 +7,7 @@ description: >
   severity interpretation, and license-compatibility matrices. Also performs NuGet package
   security reviews with manager-friendly executive summaries. Use to audit package dependencies,
   scan for vulnerabilities, check license compliance, or assess supply-chain security.
+  Do NOT use to vet a single package — use oss-vetting.
 ---
 
 # Supply Chain Audit

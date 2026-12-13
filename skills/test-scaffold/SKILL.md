@@ -1,7 +1,7 @@
 ---
 name: test-scaffold
 audience: team
-description: Test generation conventions, naming patterns, mock strategies, and project structure for .NET test suites. Use when generating tests for C#/.NET projects with xUnit, FluentAssertions, and NSubstitute.
+description: Test generation conventions, naming patterns, mock strategies, and project structure for .NET test suites. Use when generating tests for C#/.NET projects with xUnit, FluentAssertions, and NSubstitute. Do NOT use to write tests test-first — use tdd-loop — or for non-.NET projects.
 ---
 
 # Test Scaffold

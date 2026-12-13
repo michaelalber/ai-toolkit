@@ -5,6 +5,7 @@ description: >
   QRSPI Research phase -- objective, ticket-hidden codebase mapping via parallel read-only
   subagents. Use for "/qrspi-research <feature>", "qrspi research X", "ticket-hidden research",
   "map what exists for X before designing". Reads the answered questions.md and writes research.md.
+  Do NOT use before qrspi-questions has produced an answered questions.md, or for a new greenfield system — use qraspi-research.
 ---
 
 # QRSPI Research

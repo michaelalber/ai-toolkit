@@ -8,6 +8,7 @@ description: >
   app/project scaffolder. Use when starting a new React app, bootstrapping a Vite + React +
   TypeScript project, setting up the testing/lint toolchain, or establishing the base folder
   structure and app shell.
+  Do NOT use inside an existing app — use react-feature-slice or react-component-scaffolder.
 ---
 
 # React App Scaffolder

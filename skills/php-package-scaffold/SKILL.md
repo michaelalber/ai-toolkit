@@ -8,6 +8,7 @@ description: >
   nuget-package-scaffold, pypi-package-scaffold, and cargo-package-scaffold. Use when creating a
   reusable PHP library, configuring composer.json metadata, setting up Composer/Packagist
   publishing, or building a PHP package CI pipeline.
+  Do NOT use for an application or a Laravel feature — use php-feature-slice.
 ---
 
 # PHP Package Scaffold (Composer / Packagist)
