@@ -34,6 +34,20 @@ INSTRUCTION = (
 )
 
 
+# Tool protocol: a short, harness-like prompt; the roster lives in the tool description,
+# as it does for Claude Code's Skill tool. Nothing says "you must pick one".
+TOOL_SYSTEM = (
+    "You are a coding assistant working in the user's repository. When a request matches "
+    "one of the skills offered by the `skill` tool, call it with that skill's name before "
+    "doing anything else. If no skill fits, answer the user directly."
+)
+
+TOOL_DESCRIPTION = (
+    "Load a skill: expert instructions for a kind of task. Call it with the name of the "
+    "skill that matches the user's request. Available skills:\n\n{roster}"
+)
+
+
 @dataclass(frozen=True)
 class Roster:
     text: str
@@ -48,6 +62,25 @@ class Roster:
 
     def system_prompt(self) -> str:
         return INSTRUCTION.format(roster=self.text)
+
+    def tool(self) -> dict:
+        """The `skill` tool, in the OpenAI-compatible shape Ollama's /v1 accepts.
+
+        No ``enum`` on ``name``: a real harness doesn't constrain it, and an invented
+        skill name is a finding worth seeing.
+        """
+        return {
+            "type": "function",
+            "function": {
+                "name": "skill",
+                "description": TOOL_DESCRIPTION.format(roster=self.text),
+                "parameters": {
+                    "type": "object",
+                    "properties": {"name": {"type": "string", "description": "Skill name."}},
+                    "required": ["name"],
+                },
+            },
+        }
 
 
 def build(skills, mode: str = FULL, *, shards: int = 3, shard_index: int = 0,

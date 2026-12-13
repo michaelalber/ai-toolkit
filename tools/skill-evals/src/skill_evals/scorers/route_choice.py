@@ -55,6 +55,40 @@ def skill_choice(output: str, spec: dict, context: dict):
     )
 
 
+@register("skill_call")
+def skill_call(output: str, spec: dict, context: dict):
+    """Tool-call routing: the model is offered a `skill` tool and either calls it or not.
+
+    No call is a real answer ("none"), not a parse failure — answering without loading a
+    skill is the failure this protocol exists to catch. Runner-up does not exist here.
+    """
+    expected = spec.get("expected")
+    acceptable = set(spec.get("acceptable") or ([expected] if expected else []))
+    calls = context.get("tool_calls") or []
+
+    chosen = NONE
+    if calls:
+        call = next((c for c in calls if c.get("name") == "skill"), None)
+        args = (call or {}).get("arguments")
+        if not isinstance(args, dict) or not args.get("name"):
+            return _ScoreResult(
+                0.0, False, f"unusable tool call: {calls[0]!r:.120}",
+                metadata={"parse_failure": True, "chosen": None, "expected": expected},
+            )
+        chosen = _name(args["name"])
+    metadata = {"chosen": chosen, "runner_up": NONE, "expected": expected}
+
+    if expected is None:
+        hit = chosen == NONE
+        detail = "correctly declined" if hit else f"fired {chosen!r} when no skill should"
+        return _ScoreResult(1.0 if hit else 0.0, hit, detail, metadata=metadata)
+    if chosen in acceptable:
+        return _ScoreResult(1.0, True, f"chose {chosen!r}", metadata=metadata)
+    detail = ("no skill called" if chosen == NONE
+              else f"chose {chosen!r}, expected one of {sorted(acceptable)}")
+    return _ScoreResult(0.0, False, detail, metadata=metadata)
+
+
 def _name(value) -> str:
     return str(value or NONE).strip().strip("`").lower() or NONE
 # <AI-Generated END>

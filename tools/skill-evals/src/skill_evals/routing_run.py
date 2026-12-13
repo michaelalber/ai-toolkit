@@ -27,6 +27,10 @@ from ._ollama import (
 )
 from .corpus import discover
 
+JSON = "json"
+TOOL = "tool"
+PROTOCOLS = (JSON, TOOL)
+
 
 class RoutingSetupError(RuntimeError):
     """Anything that makes a run impossible before a single request is sent."""
@@ -58,7 +62,10 @@ def execute(
     client=None,
     collision_threshold: float = 0.2,
     modelfile_defaults: bool = False,
+    protocol: str = JSON,
 ) -> RoutingResult:
+    if protocol not in PROTOCOLS:
+        raise RoutingSetupError(f"unknown protocol {protocol!r}; use one of {list(PROTOCOLS)}")
     try:
         mods = require()
     except OllamaEvalsMissing as exc:
@@ -80,7 +87,14 @@ def execute(
 
     full_roster = roster_mod.build(skills, roster_mod.FULL)
     for case in cases:
-        case.system = _roster_for(skills, case, roster_mode, shards).system_prompt()
+        case_roster = _roster_for(skills, case, roster_mode, shards)
+        if protocol == TOOL:
+            case.system = roster_mod.TOOL_SYSTEM
+            case.tools = [case_roster.tool()]
+            # Same dataset, same expected/acceptable; only how the answer is read changes.
+            case.scorer = {**case.scorer, "type": "skill_call"}
+        else:
+            case.system = case_roster.system_prompt()
 
     client = RecordingClient(client or mods["client"].OllamaClient(cfg.base_url))
     try:
@@ -104,6 +118,7 @@ def execute(
         ) from client.first_error
     run.manifest["roster_sha256"] = full_roster.sha256
     run.manifest["roster_mode"] = roster_mode
+    run.manifest["routing_protocol"] = protocol
     run.manifest["roster_size"] = len(full_roster.names)
     run.manifest["roster_withheld"] = list(full_roster.withheld)
 

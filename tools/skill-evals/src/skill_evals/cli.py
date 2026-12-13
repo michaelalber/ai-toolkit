@@ -152,6 +152,11 @@ def route(
     repo_root: str = typer.Option(None),
     show_confusion: bool = typer.Option(False, "--confusion", help="Print the confusion matrix."),
     modelfile_defaults: bool = typer.Option(False, help=MODELFILE_HELP),
+    protocol: str = typer.Option(
+        "json",
+        help="json: the model is told to pick one skill and reply in JSON. tool: the model "
+        "is offered a `skill` tool and must call it; not calling it counts as a miss.",
+    ),
 ):
     """Does the model pick the right skill? Measures trigger precision and collisions."""
     from . import routing_run
@@ -170,6 +175,7 @@ def route(
             config_path=Path(config) if config else None,
             repo_root=root,
             modelfile_defaults=modelfile_defaults,
+            protocol=protocol,
         )
     except (routing_run.RoutingSetupError, EndpointError) as exc:
         typer.echo(str(exc), err=True)
