@@ -83,6 +83,21 @@ class RecordingClient:
         return getattr(self._inner, name)
 
 
+def judge_for(mods, cfg, client, judge_model: str | None):
+    """The judge for a run. ``--judge-model`` replaces the model name only: the judge keeps
+    its configured endpoint (``judge.base_url``, e.g. Ollama Cloud) and stays the rubric
+    judge, as the flag has always meant."""
+    if not judge_model:
+        return mods["judging"].build_judge(cfg, client)
+    jc = getattr(cfg, "judge", None)
+    if jc is not None and getattr(jc, "base_url", None):
+        from dataclasses import replace
+
+        cfg = replace(cfg, judge=replace(jc, provider="local", model=judge_model))
+        return mods["judging"].build_judge(cfg, client)
+    return mods["judging"].RubricJudge(client, judge_model)  # no judge endpoint: share it
+
+
 def require():
     """Import the ollama-evals surface skill-evals uses, or explain how to get it."""
     try:

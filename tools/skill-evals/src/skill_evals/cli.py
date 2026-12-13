@@ -38,6 +38,10 @@ MODELFILE_HELP = (
     "Send no temperature/seed/num_ctx: each model runs with its own Modelfile settings, "
     "as Pi runs it. Use --samples 3 or more; compare only runs with the same sampling."
 )
+JUDGE_MODEL_HELP = (
+    "Judge model; defaults to config's judge.model. Runs on judge.base_url when set "
+    "(e.g. Ollama Cloud)."
+)
 
 # Above this, the endpoint is broken and the scores say nothing about the skills.
 MAX_PARSE_FAILURE_RATE = 0.10
@@ -203,7 +207,7 @@ def scorecard(
     only: list[str] = typer.Option(None, "--only", help="Score just these skills (repeatable)."),
     changed_since: str = typer.Option(None, help="Score only skills touched since this git ref."),
     models: str = typer.Option(None, help="Comma-separated; the first is used as the subject."),
-    judge_model: str = typer.Option(None, help="Judge model; defaults to config's judge.model."),
+    judge_model: str = typer.Option(None, help=JUDGE_MODEL_HELP),
     samples: int = typer.Option(1, help="Repeat each dimension N times and take the median."),
     out: str = typer.Option("runs", help="Directory for the run artifact."),
     config: str = typer.Option(None, help="Path to a models.yaml."),
@@ -303,7 +307,7 @@ def quality(
     dataset: str = typer.Option("datasets/quality.jsonl", help="Quality cases (JSONL)."),
     skill: list[str] = typer.Option(None, "--skill", help="Run only cases for these skills."),
     models: str = typer.Option(None, help="Comma-separated models; defaults to config."),
-    judge_model: str = typer.Option(None, help="Judge model; defaults to config's judge.model."),
+    judge_model: str = typer.Option(None, help=JUDGE_MODEL_HELP),
     samples: int = typer.Option(1),
     out: str = typer.Option("runs"),
     config: str = typer.Option(None),

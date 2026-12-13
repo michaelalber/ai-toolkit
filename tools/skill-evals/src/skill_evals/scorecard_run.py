@@ -20,6 +20,7 @@ from ._ollama import (
     OllamaEvalsMissing,
     describe_endpoint_error,
     endpoint_errors,
+    judge_for,
     require,
 )
 from .corpus import discover
@@ -83,11 +84,7 @@ def execute(
 
     if judge is None:
         client = client or mods["client"].OllamaClient(cfg.base_url)
-        judge = (
-            mods["judging"].RubricJudge(client, judge_model)
-            if judge_model
-            else mods["judging"].build_judge(cfg, client)
-        )
+        judge = judge_for(mods, cfg, client, judge_model)
 
     ctx = build_context(skills, repo_root=repo_root, state_tag_families=state_tag_families)
     try:

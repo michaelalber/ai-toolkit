@@ -221,6 +221,20 @@ label. A single-turn reply cannot run anything, so no criterion rewards claiming
 a CI result, a `file:line` or fetched data — it rewards naming what to run without claiming
 the result. Criteria changed on 2026-12-13: L3 runs before that date are not comparable.
 
+**A cloud judge, local models.** Set the judge's endpoint once in `models.local.yaml`; the
+models under test keep `base_url`:
+
+```yaml
+base_url: http://<ollama-host>:11434/v1
+judge:
+  model: <default-judge>
+  base_url: https://ollama.com/v1    # OLLAMA_API_KEY from the environment
+```
+
+`--judge-model` (on `quality` and `scorecard`) then swaps only the judge's model name and
+keeps that endpoint, so trying a second judge is one flag. Without `judge.base_url` the judge
+shares the models-under-test server, as before. Pick a judge from a family not under test.
+
 **Fixed vs. Modelfile sampling.** `route` and `quality` default to temperature 0 and a fixed
 seed — right for a regression gate. `--modelfile-defaults` sends none, so each model runs
 with its own Modelfile settings as Pi runs it; pair it with `--samples 3` and compare only

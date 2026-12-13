@@ -20,6 +20,7 @@ from ._ollama import (
     describe_endpoint_error,
     endpoint_errors,
     is_endpoint_error,
+    judge_for,
     require,
 )
 from .corpus import discover
@@ -110,11 +111,7 @@ def execute(
 
     client = RecordingClient(client or mods["client"].OllamaClient(cfg.base_url))
     if judge is None:
-        judge = (
-            mods["judging"].RubricJudge(client, judge_model)
-            if judge_model
-            else mods["judging"].build_judge(cfg, client)
-        )
+        judge = judge_for(mods, cfg, client, judge_model)
 
     try:
         run = mods["runner"].run_suite(
