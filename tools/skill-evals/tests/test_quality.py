@@ -41,6 +41,34 @@ def test_constraint_rationale_after_a_dash_is_trimmed(skills_dir: Path):
     assert quality.derive_criteria(load_skill(skills_dir / "alpha")).constraints[0] == "SEMVER"
 
 
+# <AI-Generated START>
+def test_rendered_constraint_carries_its_definition_not_just_the_label(skills_dir: Path):
+    # The judge sees only the criterion text, never the skill: "SEMVER" alone makes it guess.
+    body = CANONICAL_BODY.replace(
+        "1. FIRST — do the first thing.",
+        "1. SEMVER — breaking changes require a major bump; verify with `cargo semver-checks`.",
+    )
+    write_good_full(skills_dir, "alpha", body=body)
+    rendered = quality.derive_criteria(load_skill(skills_dir / "alpha")).as_list()
+    assert ("Honours the constraint: SEMVER — breaking changes require a major bump; "
+            "verify with cargo semver-checks") in rendered
+
+
+def test_a_wrapped_constraint_keeps_its_continuation_lines(skills_dir: Path):
+    body = CANONICAL_BODY.replace(
+        "1. FIRST — do the first thing.",
+        "1. GATED -- never start without architecture.md + the accepted\n"
+        "   ADRs in docs/adr/.",
+    )
+    write_good_full(skills_dir, "alpha", body=body)
+    derived = quality.derive_criteria(load_skill(skills_dir / "alpha"))
+    assert derived.constraint_text[0] == (
+        "GATED -- never start without architecture.md + the accepted ADRs in docs/adr/"
+    )
+    assert derived.constraints[:2] == ["GATED", "SECOND"]
+# <AI-Generated END>
+
+
 def test_workflow_phases_are_derived(skills_dir: Path):
     write_good_full(skills_dir, "alpha")
     derived = quality.derive_criteria(load_skill(skills_dir / "alpha"))

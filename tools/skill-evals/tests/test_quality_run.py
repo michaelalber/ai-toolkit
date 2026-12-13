@@ -277,3 +277,20 @@ def test_shipped_cases_declare_their_known_references():
 
     for case in load_cases(DATASETS / "quality.jsonl"):
         assert "known_references" in case.scorer, case.id
+
+
+# <AI-Generated START>
+def test_shipped_known_references_match_the_live_skill():
+    """A stale list makes the structural check call a real pointer hallucinated."""
+    from ollama_evals.cases import load_cases
+
+    from skill_evals.corpus import discover
+
+    skills = {s.name: s for s in discover(Path(__file__).resolve().parents[3] / "skills")}
+    for case in load_cases(DATASETS / "quality.jsonl"):
+        live = sorted({p.target for p in skills[case.scorer["skill"]].reference_pointers})
+        assert sorted(case.scorer["known_references"]) == live, (
+            f"{case.id}: refresh with `skill-evals quality-scaffold --skill "
+            f"{case.scorer['skill']}`"
+        )
+# <AI-Generated END>

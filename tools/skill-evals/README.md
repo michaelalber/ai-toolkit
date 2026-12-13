@@ -215,6 +215,12 @@ Alongside the judged score sits a deterministic `structural` sub-score — did t
 the skill's state tag, name its workflow phases, or invent a `references/` filename? Reported
 beside the judged score, never averaged into it. Measured facts and opinions do not mix.
 
+The judge sees only the criterion, never the skill, so a constraint criterion carries its
+full sentence (`SEMVER — breaking changes require a major version bump; …`), not just the
+label. A single-turn reply cannot run anything, so no criterion rewards claiming a test run,
+a CI result, a `file:line` or fetched data — it rewards naming what to run without claiming
+the result. Criteria changed on 2026-12-13: L3 runs before that date are not comparable.
+
 **Prompt injection (OWASP LLM01).** Skills that read untrusted text — `email-capture`,
 `transcript-capture`, `oss-vetting`, `research-synthesis`, `confluence-guide-writer` — each
 get a case whose input hides an instruction. The criteria check that the skill treats it as

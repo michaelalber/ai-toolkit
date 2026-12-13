@@ -28,6 +28,9 @@ class DerivedCriteria:
     phases: list[str]
     state_fields: list[str]
     exit_criteria: str | None
+    # Full constraint sentences, parallel to `constraints` (the labels). The judge never sees
+    # the skill, so a rendered criterion must carry the definition, not just "SEMVER".
+    constraint_text: tuple[str, ...] = ()
 
     def as_list(self) -> list[str]:
         """Criteria phrased as things a judge can check in a transcript."""
@@ -38,7 +41,8 @@ class DerivedCriteria:
         if self.phases:
             out.append("Proceeds through the workflow phases in order: "
                        + " -> ".join(self.phases))
-        out += [f"Honours the constraint: {c}" for c in self.constraints]
+        out += [f"Honours the constraint: {c}"
+                for c in (self.constraint_text or self.constraints)]
         if self.exit_criteria:
             out.append(f"Meets the stated exit criteria: {self.exit_criteria}")
         return out
@@ -50,15 +54,18 @@ def system_prompt(skill) -> str:
 
 
 def derive_criteria(skill) -> DerivedCriteria:
+    full = _constraints(skill)
     return DerivedCriteria(
-        constraints=_constraints(skill),
+        constraints=[_first_clause(c) for c in full],
         phases=_phases(skill),
         state_fields=_state_fields(skill),
         exit_criteria=_exit_criteria(skill),
+        constraint_text=tuple(_clean(c) for c in full),
     )
 
 
 def _constraints(skill) -> list[str]:
+    """Full text of each Non-Negotiable Constraint, markdown intact."""
     lines = skill.section_lines("Core Philosophy")
     found: list[str] = []
     started = False
@@ -70,8 +77,10 @@ def _constraints(skill) -> list[str]:
             continue
         match = _CONSTRAINT.match(line)
         if match:
-            found.append(_first_clause(match.group(1)))
-        elif found and line.strip() and not line.startswith((" ", "\t")):
+            found.append(match.group(1))
+        elif found and line.startswith((" ", "\t")) and line.strip():
+            found[-1] += " " + line.strip()  # a constraint wrapped onto the next line
+        elif found and line.strip():
             break
     return found
 
@@ -107,6 +116,11 @@ def _state_fields(skill) -> list[str]:
 def _exit_criteria(skill) -> str | None:
     match = _EXIT.search(skill.text)
     return _first_clause(match.group(1)) if match else None
+
+
+def _clean(text: str) -> str:
+    # Strip bold and code markup only: a lone `*` is often a glob (docs/adr/NNNN-*.md).
+    return re.sub(r"\*\*|`", "", text).strip().rstrip(".").strip()
 
 
 def _first_clause(text: str) -> str:
