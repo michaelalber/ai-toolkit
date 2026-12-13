@@ -22,6 +22,9 @@ class RegressionReport:
     threshold: float
     regressed: bool
     worst_category: str | None
+    compared: int = 0  # cases scored in both runs; the only ones the means are computed over
+    only_baseline: int = 0
+    only_candidate: int = 0
 
 
 def _models_in(run) -> list[str]:
@@ -37,17 +40,16 @@ def _select_model(run, model: str | None) -> str:
     raise ValueError(f"run holds multiple models {models}; pass the model name explicitly")
 
 
-def _category_means(run, model: str) -> dict[str, float]:
+def _category_means(run, model: str, ids: set[str]) -> dict[str, float]:
     by_cat: dict[str, list[float]] = {}
     for r in run.results:
-        if r.model == model and not r.errored:
+        if r.model == model and r.case_id in ids:
             by_cat.setdefault(r.category, []).append(r.score)
     return {c: statistics.mean(v) for c, v in by_cat.items()}
 
 
-def _overall(run, model: str) -> float:
-    scores = [r.score for r in run.results if r.model == model and not r.errored]
-    return statistics.mean(scores) if scores else 0.0
+def _overall(run, model: str, ids: set[str]) -> float:
+    return statistics.mean(r.score for r in run.results if r.model == model and r.case_id in ids)
 
 
 def _scores_by_case(run, model: str) -> dict[str, float]:
@@ -65,8 +67,18 @@ def compare_runs(
     mb = _select_model(baseline, model_baseline)
     mc = _select_model(candidate, model_candidate)
 
-    base_cat = _category_means(baseline, mb)
-    cand_cat = _category_means(candidate, mc)
+    bs, cs = _scores_by_case(baseline, mb), _scores_by_case(candidate, mc)
+    # Means over different case sets are not comparable, so compare only what both scored
+    # (errored cases are already absent from _scores_by_case).
+    common = set(bs) & set(cs)
+    if not common:
+        raise ValueError(
+            f"no cases in common between baseline ({len(bs)} scored) and candidate "
+            f"({len(cs)} scored); were they run on the same suite?"
+        )
+
+    base_cat = _category_means(baseline, mb, common)
+    cand_cat = _category_means(candidate, mc, common)
     categories: dict[str, dict] = {}
     for cat in sorted(set(base_cat) | set(cand_cat)):
         b = base_cat.get(cat)
@@ -74,12 +86,11 @@ def compare_runs(
         delta = c - b if (b is not None and c is not None) else None
         categories[cat] = {"baseline": b, "candidate": c, "delta": delta}
 
-    ob, oc = _overall(baseline, mb), _overall(candidate, mc)
+    ob, oc = _overall(baseline, mb, common), _overall(candidate, mc, common)
     overall = {"baseline": ob, "candidate": oc, "delta": oc - ob}
 
-    bs, cs = _scores_by_case(baseline, mb), _scores_by_case(candidate, mc)
     wins = losses = ties = 0
-    for cid in set(bs) & set(cs):
+    for cid in common:
         if cs[cid] > bs[cid]:
             wins += 1
         elif cs[cid] < bs[cid]:
@@ -100,6 +111,8 @@ def compare_runs(
             worst_category = worst_cat
 
     return RegressionReport(
-        mb, mc, categories, overall, pairwise, threshold, regressed, worst_category
+        mb, mc, categories, overall, pairwise, threshold, regressed, worst_category,
+        compared=len(common), only_baseline=len(bs) - len(common),
+        only_candidate=len(cs) - len(common),
     )
 # <AI-Generated END>

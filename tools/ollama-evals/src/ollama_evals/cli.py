@@ -121,13 +121,17 @@ def compare(
     model_candidate: str = typer.Option(None),
     html: str = typer.Option(None, help="Write a self-contained HTML report here."),
 ):
-    reg = compare_runs(
-        load_run(baseline),
-        load_run(candidate),
-        model_baseline=model_baseline,
-        model_candidate=model_candidate,
-        threshold=threshold,
-    )
+    try:
+        reg = compare_runs(
+            load_run(baseline),
+            load_run(candidate),
+            model_baseline=model_baseline,
+            model_candidate=model_candidate,
+            threshold=threshold,
+        )
+    except ValueError as exc:  # unusable comparison: not a pass, not a regression
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
     typer.echo(comparison_to_markdown(reg))
     if html:
         Path(html).write_text(comparison_to_html(reg))

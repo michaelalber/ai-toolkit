@@ -22,6 +22,43 @@ def test_compare_computes_category_and_overall_deltas():
     assert not reg.regressed  # candidate improved overall
 
 
+def test_means_use_only_cases_both_runs_scored():
+    # baseline ran coding+chat; candidate ran only coding. chat must not skew the means.
+    base = _run("b", [("old", "c1", "coding", 1.0), ("old", "c2", "chat", 0.0)])
+    cand = _run("c", [("new", "c1", "coding", 1.0)])
+    reg = compare_runs(base, cand, model_baseline="old", model_candidate="new")
+    assert reg.overall["baseline"] == pytest.approx(1.0)
+    assert reg.overall["delta"] == pytest.approx(0.0)
+    assert "chat" not in reg.categories
+    assert (reg.compared, reg.only_baseline, reg.only_candidate) == (1, 1, 0)
+    assert not reg.regressed
+
+
+def test_errored_case_on_one_side_drops_out_of_both():
+    base = _run("b", [("old", "c1", "chat", 1.0), ("old", "c2", "chat", 0.0)])
+    cand = _run("c", [("new", "c1", "chat", 1.0), ("new", "c2", "chat", 0.0)])
+    cand.results[1].metadata = {"error": True}
+    reg = compare_runs(base, cand, model_baseline="old", model_candidate="new")
+    assert reg.overall["baseline"] == pytest.approx(1.0)  # c2 excluded on both sides
+
+
+def test_no_common_cases_raises():
+    base = _run("b", [("old", "c1", "coding", 1.0)])
+    cand = _run("c", [("new", "c2", "chat", 1.0)])
+    with pytest.raises(ValueError, match="no cases in common"):
+        compare_runs(base, cand, model_baseline="old", model_candidate="new")
+
+
+def test_markdown_warns_about_mismatch():
+    from ollama_evals.report import comparison_to_markdown
+
+    base = _run("b", [("old", "c1", "coding", 1.0), ("old", "c2", "chat", 0.0)])
+    cand = _run("c", [("new", "c1", "coding", 1.0)])
+    md = comparison_to_markdown(compare_runs(base, cand, model_baseline="old",
+                                             model_candidate="new"))
+    assert "1 common" in md and "1 only in baseline" in md
+
+
 def test_regression_flagged_when_category_drops_beyond_threshold():
     base = _run("b", [("old", "c1", "coding", 1.0), ("old", "c2", "chat", 0.5)])
     cand = _run("c", [("new", "c1", "coding", 0.6), ("new", "c2", "chat", 0.9)])

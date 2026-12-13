@@ -103,6 +103,9 @@ def comparison_to_markdown(reg) -> str:
     )
     p = reg.pairwise
     lines += ["", f"Pairwise (candidate view): {p['wins']}W / {p['losses']}L / {p['ties']}T"]
+    if reg.only_baseline or reg.only_candidate:
+        lines += ["", f"> ⚠️ compared on {reg.compared} common cases; {reg.only_baseline} only in "
+                  f"baseline, {reg.only_candidate} only in candidate (ignored)."]
     return "\n".join(lines)
 
 
