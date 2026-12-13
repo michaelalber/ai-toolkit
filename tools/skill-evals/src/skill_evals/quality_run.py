@@ -78,6 +78,7 @@ def execute(
     repo_root: Path | None = None,
     client=None,
     judge=None,
+    modelfile_defaults: bool = False,
 ) -> QualityResult:
     try:
         mods = require()
@@ -120,6 +121,8 @@ def execute(
             client, cases, model_list,
             config=cfg, judge=judge, samples=samples, suite="quality",
             output_preview_chars=4000,  # 600 truncates the reply a human must adjudicate
+            # Model under test only: RubricJudge always sends its own temperature 0.
+            modelfile_defaults=modelfile_defaults,
         )
     except endpoint_errors() as exc:
         raise EndpointError(describe_endpoint_error(exc, cfg.base_url, model_list[0])) from exc

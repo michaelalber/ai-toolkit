@@ -57,6 +57,7 @@ def execute(
     repo_root: Path | None = None,
     client=None,
     collision_threshold: float = 0.2,
+    modelfile_defaults: bool = False,
 ) -> RoutingResult:
     try:
         mods = require()
@@ -86,7 +87,7 @@ def execute(
         run = mods["runner"].run_suite(
             client, cases, model_list,
             config=cfg, samples=samples, suite="routing",
-            output_preview_chars=400,
+            output_preview_chars=400, modelfile_defaults=modelfile_defaults,
         )
     except endpoint_errors() as exc:
         raise EndpointError(

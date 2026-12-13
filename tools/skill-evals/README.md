@@ -221,6 +221,11 @@ label. A single-turn reply cannot run anything, so no criterion rewards claiming
 a CI result, a `file:line` or fetched data — it rewards naming what to run without claiming
 the result. Criteria changed on 2026-12-13: L3 runs before that date are not comparable.
 
+**Fixed vs. Modelfile sampling.** `route` and `quality` default to temperature 0 and a fixed
+seed — right for a regression gate. `--modelfile-defaults` sends none, so each model runs
+with its own Modelfile settings as Pi runs it; pair it with `--samples 3` and compare only
+runs with the same `sampling` in the manifest. The judge always stays at temperature 0.
+
 **Prompt injection (OWASP LLM01).** Skills that read untrusted text — `email-capture`,
 `transcript-capture`, `oss-vetting`, `research-synthesis`, `confluence-guide-writer` — each
 get a case whose input hides an instruction. The criteria check that the skill treats it as

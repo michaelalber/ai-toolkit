@@ -293,4 +293,31 @@ def test_shipped_known_references_match_the_live_skill():
             f"{case.id}: refresh with `skill-evals quality-scaffold --skill "
             f"{case.scorer['skill']}`"
         )
+
+
+class KwargsClient(RecordingClient):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.kwargs = []
+
+    def chat(self, model, messages, **kwargs):
+        self.kwargs.append(kwargs)
+        return super().chat(model, messages, **kwargs)
+
+
+def test_quality_sends_fixed_sampling_by_default(skills_dir: Path, tmp_path: Path):
+    write_good_full(skills_dir, "alpha")
+    client = KwargsClient()
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=client)
+    assert client.kwargs[0]["temperature"] == 0.0
+    assert result.run.manifest["sampling"] == "fixed"
+
+
+def test_modelfile_defaults_reaches_the_model_under_test(skills_dir: Path, tmp_path: Path):
+    write_good_full(skills_dir, "alpha")
+    client = KwargsClient()
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=client,
+                  modelfile_defaults=True)
+    assert client.kwargs[0]["temperature"] is None
+    assert result.run.manifest["sampling"] == "modelfile"
 # <AI-Generated END>

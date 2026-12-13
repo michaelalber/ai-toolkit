@@ -34,6 +34,11 @@ EXIT_GATE = 1
 EXIT_USAGE = 2
 EXIT_JUDGE = 3
 
+MODELFILE_HELP = (
+    "Send no temperature/seed/num_ctx: each model runs with its own Modelfile settings, "
+    "as Pi runs it. Use --samples 3 or more; compare only runs with the same sampling."
+)
+
 # Above this, the endpoint is broken and the scores say nothing about the skills.
 MAX_PARSE_FAILURE_RATE = 0.10
 
@@ -142,6 +147,7 @@ def route(
     skills_dir: str = typer.Option(None),
     repo_root: str = typer.Option(None),
     show_confusion: bool = typer.Option(False, "--confusion", help="Print the confusion matrix."),
+    modelfile_defaults: bool = typer.Option(False, help=MODELFILE_HELP),
 ):
     """Does the model pick the right skill? Measures trigger precision and collisions."""
     from . import routing_run
@@ -159,6 +165,7 @@ def route(
             out_dir=Path(out),
             config_path=Path(config) if config else None,
             repo_root=root,
+            modelfile_defaults=modelfile_defaults,
         )
     except (routing_run.RoutingSetupError, EndpointError) as exc:
         typer.echo(str(exc), err=True)
@@ -302,6 +309,9 @@ def quality(
     config: str = typer.Option(None),
     skills_dir: str = typer.Option(None),
     repo_root: str = typer.Option(None),
+    modelfile_defaults: bool = typer.Option(
+        False, help=MODELFILE_HELP + " The judge stays at temperature 0."
+    ),
 ):
     """Inject a SKILL.md as the system prompt and judge the output against its own criteria."""
     from . import quality_run
@@ -320,6 +330,7 @@ def quality(
             out_dir=Path(out),
             config_path=Path(config) if config else None,
             repo_root=root,
+            modelfile_defaults=modelfile_defaults,
         )
     except (RoutingSetupError, EndpointError) as exc:
         typer.echo(str(exc), err=True)

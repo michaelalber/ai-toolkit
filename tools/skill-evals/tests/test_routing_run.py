@@ -313,3 +313,42 @@ def test_every_expected_skill_in_the_dataset_exists():
         for name in filter(None, [case.scorer.get("expected"), *case.scorer.get("acceptable", []),
                                   *case.scorer.get("confusable", [])]):
             assert name in repo_skills, f"{case.id} references unknown skill {name!r}"
+
+
+# <AI-Generated START>
+# --- sampling: fixed by default, the model's own Modelfile on request ----------------
+
+
+class KwargsClient(ScriptedClient):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.kwargs = []
+
+    def chat(self, model, messages, **kwargs):
+        self.kwargs.append(kwargs)
+        return super().chat(model, messages, **kwargs)
+
+
+def _one_case(tmp_path: Path) -> Path:
+    return _dataset(tmp_path, [{"id": "c1", "category": "routing", "prompt": "do alpha",
+                                "scorer": {"type": "skill_choice", "expected": "alpha"}}])
+
+
+def test_routing_sends_fixed_sampling_by_default(skills_dir: Path, tmp_path: Path):
+    _corpus(skills_dir, ["alpha"])
+    client = KwargsClient()
+    result = _run(skills_dir, _one_case(tmp_path), client)
+    assert client.kwargs[0]["temperature"] == 0.0
+    assert result.run.manifest["sampling"] == "fixed"
+
+
+def test_modelfile_defaults_sends_no_sampling_so_the_model_runs_as_pi_runs_it(
+    skills_dir: Path, tmp_path: Path
+):
+    _corpus(skills_dir, ["alpha"])
+    client = KwargsClient()
+    result = _run(skills_dir, _one_case(tmp_path), client, modelfile_defaults=True)
+    sent = client.kwargs[0]
+    assert sent["temperature"] is None and sent["seed"] is None and sent["num_ctx"] is None
+    assert result.run.manifest["sampling"] == "modelfile"
+# <AI-Generated END>
