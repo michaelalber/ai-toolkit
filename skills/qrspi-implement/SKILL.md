@@ -28,7 +28,7 @@ the whole feature.
 4. TEST FIRST OR STOP -- production code written before a failing test is a STOP condition
 5. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green)
 6. RECORD THE PROOF -- write RED and GREEN command output to `implementation/slice-NN-{name}.md`
-7. INVENTION = STOP -- anything not in the plan stops the slice; re-run /qrspi-plan, do not improvise
+7. NO UNAPPROVED INVENTION -- discoveries are expected; design changes require an explicit amendment. See "Discovery Routing" below.
 8. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of a slice), checkpoint to the slice log
    and tell the user to start a fresh session for the next slice.
 
@@ -52,8 +52,19 @@ SLICE LOOP  (one slice = one plan phase, ideally one fresh session)
     4. REFACTOR — clean up; RUN again; it MUST stay GREEN.
     5. RECORD — write implementation/slice-NN-{name}.md: RED output, GREEN output,
                 security verification, files changed.
-    6. CHECKPOINT — suggest one commit for the slice; if context > 40% or the slice is done,
+    6. REVIEW & LEARN — Record any discoveries.
+                - No discovery -> Next approved batch.
+                - Detail discovery -> Amend plan steps -> Resume.
+                - Design discovery -> Amend spec -> Human Approval -> Regenerate slices -> Resume.
+    7. CHECKPOINT — suggest one commit for the slice; if context > 40% or the slice is done,
                     tell the user to start a fresh session for the next slice.
+
+CLOSEOUT
+    Once all slices complete:
+    1. Record accepted outcomes and residual risks.
+    2. Promote durable decisions to ADRs.
+    3. Mark workflow artifacts as historical.
+    4. Write a compact durable summary.
 
 REPORT
     Slices complete / total · last verification result · next slice (or "feature complete").

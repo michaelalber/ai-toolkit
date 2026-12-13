@@ -30,7 +30,8 @@ slices.
 4. TESTS FIRST -- any phase adding behavior opens with a failing-test step (RED) before the code step
 5. EVERY PHASE VERIFIABLE -- each phase carries an automated command (build / test / lint) and a rollback
 6. NO SOURCE CODE -- change descriptions and illustrative snippets only, never full implementations
-7. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `plan.md` with progress and tell the
+7. BATCHED DETAIL -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements.
+8. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `plan.md` with progress and tell the
    user to start a fresh session.
 
 ## Workflow

@@ -40,21 +40,13 @@ PRE-FLIGHT
     [ ] Read research.md (status: complete). If absent -> STOP; route the user to /qrspi-research
     [ ] Read the answered questions.md for design intent
 
-BRAIN-DUMP  (source stage 3 -- Design Discussion)
-    Write ~200 lines: current state (from research) · desired end state · design decisions & tradeoffs
-    Write spec.md with the Brain-Dump only, status: draft, design_approved: false
-
-STOP & LOOP  (the "brain surgery" gate)
-    Present the Brain-Dump. WAIT. The human redirects architecture -> revise the Brain-Dump ->
-    re-present. Repeat until the human approves. Do NOT write the Structure Outline before approval.
-
-STRUCTURE OUTLINE  (source stage 4 -- only after design_approved: true)
-    Add: new/changed type signatures, public function signatures, and high-level phases sliced
-    VERTICALLY (mock-API -> front-end -> database), each with a verification checkpoint.
-    SECURE-BY-DESIGN: Use `secure-by-design` skill to identify risks; add a "Security Constraints"
-    table to spec.md: Risk ID, Threat, Mitigation, Verification.
-    No bodies.
-    Set status: ready-for-review
+DESIGN REVIEW  (iterative gate)
+    1. DRAFT — write a compact spec.md (target ≤200 lines) combining the Brain-Dump and Structure Outline.
+               Include: types/signatures, interaction tree, file-tree diff, boundaries, and acceptance behavior.
+    2. REVIEW — present the design. WAIT for human feedback.
+    3. AMEND — revise based on feedback and re-present until approved.
+    4. LOCK — set status: ready-for-review, design_approved: true.
+    SECURE-BY-DESIGN: Use `secure-by-design` skill to identify risks; add "Security Constraints" table.
 
 REPORT
     Artifact path · slice list · "Review, then start a NEW session and run /qrspi-plan"

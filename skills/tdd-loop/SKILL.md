@@ -49,10 +49,13 @@ and refactoring that was never constrained by a safety net. **Never accumulate u
 
 ## The Cycle — One test → one implementation → repeat
 
+## The Cycle — One test → one implementation → repeat
+
 ### RED
 1. Write ONE failing test for the next smallest observable behavior
 2. Run the suite — the new test must fail for a semantic reason (not import/syntax)
 3. All other tests must still pass
+4. TEST INTEGRITY: Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
 
 ### GREEN
 1. Write the minimum code to pass the failing test — nothing it does not require (no unrequested error handling, config, edge cases, or "while I'm here" features)
