@@ -56,12 +56,9 @@ SLICE LOOP  (one slice = one plan phase, ideally one fresh session)
     7. CHECKPOINT — suggest one commit for the slice; if context > 40% or the slice is done,
                     tell the user to start a fresh session for the next slice.
 
-CLOSEOUT
-    Once all slices complete:
-    1. Record accepted outcomes and residual risks.
-    2. Promote durable decisions to ADRs.
-    3. Mark workflow artifacts as historical.
-    4. Write a compact durable summary.
+CLOSEOUT  (once all slices complete)
+    Record accepted outcomes and residual risks; promote durable decisions to ADRs;
+    mark workflow artifacts as historical; write a compact durable summary.
 
 REPORT
     Slices complete / total · last verification result · next slice (or "feature complete").
@@ -92,7 +89,7 @@ context_budget: under-40 | approaching-60 | checkpoint-now
 
 See `references/slice-log-template.md` for the per-slice `implementation/slice-NN-{name}.md`
 structure -- the RED proof, GREEN proof, files-changed list, and the resume note.
-Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
+Load on demand: `references/slice-log-template.md` for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

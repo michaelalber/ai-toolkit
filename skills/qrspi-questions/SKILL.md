@@ -32,12 +32,10 @@ Before surfacing questions, determine the most proportional route based on **unc
 
 **Non-Negotiable Constraints:**
 1. ASK, never answer -- this phase produces questions, not solutions, designs, or research
-2. Cover ALL relevant areas (for Full route) -- data model, API contract, UI, integration, auth,
-   testing, edge cases
+2. Cover ALL relevant areas (for Full route) -- data model, API contract, UI, integration, auth, testing, edge cases
 3. STOP after writing `questions.md` -- the human answers inline before Research begins
 4. One feature folder per feature -- every QRSPI artifact co-locates there
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `questions.md` with progress and
-   tell the user to start a fresh session.
+5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `questions.md` with progress and tell the user to start a fresh session.
 
 ## Workflow
 
@@ -48,11 +46,10 @@ PRE-FLIGHT
     [ ] If an ANSWERED questions.md already exists here, this phase is DONE -> route to /qrspi-research
 
 ROUTE
-    Assess uncertainty and blast radius. Recommend one of three routes:
-      - DIRECT: No QRSPI artifacts. Route to `tdd-loop` and STOP.
-      - LIGHT: Combined design/plan. Route to /qrspi-research then /qrspi-plan.
-      - FULL: Standard QRSPI. Route to /qrspi-research.
-    The human can override the recommendation.
+    Assess uncertainty and blast radius; recommend one route (the human can override):
+      DIRECT: no QRSPI artifacts, route to `tdd-loop` and STOP.
+      LIGHT: combined design/plan, route to /qrspi-research then /qrspi-plan.
+      FULL: standard QRSPI, route to /qrspi-research.
 
 SURFACE (for Light and Full routes)
     Enumerate unknowns across every area the feature could touch:
@@ -72,9 +69,7 @@ STOP
     and run /qrspi-research. Do NOT proceed to Research yourself.
 ```
 
-**Exit criteria:** `questions.md` written with status `awaiting-answers`; questions cover all
-relevant areas with blocking items flagged; user told to answer inline and start a fresh Research
-session.
+**Exit criteria:** `questions.md` written with status `awaiting-answers`; questions cover all relevant areas with blocking items flagged; user told to answer inline and start a fresh Research session.
 
 ## State Block
 
@@ -94,8 +89,7 @@ status: awaiting-answers | complete
 
 ## Output Template
 
-See `references/questions-template.md` for the full `questions.md` structure and frontmatter.
-Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
+See `references/questions-template.md` for the full `questions.md` structure and frontmatter. Load on demand for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

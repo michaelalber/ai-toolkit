@@ -38,39 +38,30 @@ PRE-FLIGHT
     [ ] Locate the project folder thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
     [ ] Read skeleton.md: status: complete AND ci_green: true. If not green -> STOP; route to /qraspi-skeleton
     [ ] Read plan-{slice}.md for the target slice. If absent -> STOP; route the user to /qraspi-plan
-    [ ] Confirm plan-{slice}.md status: approved (else STOP, ask the human) and run the baseline suite
-        (tests + fitness gates). If red -> STOP; report; do not fix it
+    [ ] Confirm plan-{slice}.md status: approved (else STOP, ask the human) and run the baseline suite (tests + fitness gates). If red -> STOP; report; do not fix it
     [ ] Read the ENTIRE plan-{slice}.md; identify the next unfinished phase from implementation-log-{slice}.md
 
 PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop delegated to tdd-loop)
     1. RED   — write the phase's failing test; RUN it; it MUST FAIL. If it passes, fix the test.
     2. GREEN — write the minimal production code; RUN build + tests + fitness gates; ALL MUST PASS.
-    3. SECURE — run the SECURE-BY-DESIGN GATE: verify current implementation against
-                mitigations defined in the project ADRs. If a new trust boundary is
-                introduced, STOP and route to /qraspi-architecture.
+    3. SECURE — SECURE-BY-DESIGN GATE: verify the implementation against mitigations defined in the project ADRs; if a new trust boundary is introduced, STOP and route to /qraspi-architecture.
     4. REFACTOR — clean up; RUN again; it MUST stay GREEN (tests AND gates).
-    5. RECORD — append to implementation-log-{slice}.md: RED output, GREEN output,
-                security verification, gate result, files changed.
+    5. RECORD — append to implementation-log-{slice}.md: RED output, GREEN output, security verification, gate result, files changed.
     6. REVIEW & LEARN — Record any discoveries.
                 - No discovery -> Next approved phase.
                 - Detail discovery -> Amend plan-{slice} steps -> Resume.
                 - Design discovery -> Proposed superseding ADR -> Human Alignment -> Update architecture/gates -> Resume.
     7. CHECKPOINT — suggest a commit; if context > 40% or the slice is done, hand off a fresh session.
 
-CLOSEOUT
-    Once all backlog slices are built:
-    1. Record accepted outcomes and residual risks.
-    2. Promote durable decisions to ADRs.
-    3. Mark workflow artifacts as historical.
-    4. Write a compact durable summary.
+CLOSEOUT  (once all backlog slices are built)
+    Record accepted outcomes and residual risks; promote durable decisions to ADRs;
+    mark workflow artifacts as historical; write a compact durable summary.
 
 REPORT
-    Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan) or
-    "all backlog slices built -> /qraspi-graduate".
+    Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan) or "all backlog slices built -> /qraspi-graduate".
 ```
 
-**Exit criteria:** every phase in `plan-{slice}.md` executed with RED + GREEN proof logged;
-build/tests AND fitness gates GREEN; the user knows the next slice or that the system can graduate.
+**Exit criteria:** every phase in `plan-{slice}.md` executed with RED + GREEN proof logged; build/tests AND fitness gates GREEN; the user knows the next slice or that the system can graduate.
 
 ## State Block
 
@@ -95,8 +86,7 @@ context_budget: under-40 | approaching-60 | checkpoint-now
 ## Output Template
 
 See `references/implementation-log-template.md` for the per-slice `implementation-log-{slice}.md`
-structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note.
-Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
+structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note. Load on demand for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

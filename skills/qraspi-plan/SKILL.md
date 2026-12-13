@@ -33,9 +33,7 @@ models, then all services, then all UI) is rejected before it is written.
    snippets only, never full implementations. "The service layer" is not a path.
 5. ARCHITECTURE-RESPECTING -- honor the accepted ADRs and fitness gates; a plan whose verification
    would fail a gate is invalid. Do NOT re-open the ADRs -- that is /qraspi-architecture
-6. BATCHED DETAIL AND CONTEXT BUDGET -- detail only the next one slice (default) or up to three
-   (requested); leave later slices as outcome statements. Keep context utilization under 40%; at 60%,
-   write `plan-{slice}.md` with progress and tell the user to start a fresh session.
+6. BATCHED DETAIL AND CONTEXT BUDGET -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements. Keep context utilization under 40%; at 60%, write `plan-{slice}.md` with progress and tell the user to start a fresh session.
 
 ## Workflow
 
@@ -88,8 +86,7 @@ status: draft | ready-for-review | approved
 ## Output Template
 
 See `references/plan-slice-template.md` for the full `plan-{slice}.md` structure, per-phase shape
-(paths, RED/GREEN steps, verification, rollback), and the horizontal-vs-vertical worked example.
-Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
+(paths, RED/GREEN steps, verification, rollback), and the horizontal-vs-vertical worked example. Load on demand for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

@@ -25,17 +25,14 @@ it is written. Each phase must deliver an end-to-end testable increment, inherit
 slices.
 
 **Non-Negotiable Constraints:**
-1. DESIGN-GATED -- never plan without an approved design (approved `spec.md` for Full, or a
-   compact design section in `plan.md` for Light); never plan from memory
+1. DESIGN-GATED -- never plan without an approved design (approved `spec.md` for Full, or a compact design section in `plan.md` for Light); never plan from memory
 2. VERTICAL OR REFUSE -- if phases organize by horizontal layer, STOP and re-slice before writing
 3. MECHANICAL, NO SOURCE -- every change names an exact file path ("the service layer" is not a path);
    change descriptions and illustrative snippets only, never full implementations
 4. TESTS FIRST, EVERY PHASE VERIFIABLE -- any phase adding behavior opens with a failing-test step (RED)
    before the code step; each phase carries an automated command (build / test / lint) and a rollback
-5. BATCHED DETAIL -- detail only the next one slice (default) or up to three (requested); leave later
-   slices as outcome statements
-6. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `plan.md` with progress and tell the
-   user to start a fresh session.
+5. BATCHED DETAIL -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements
+6. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `plan.md` with progress and tell the user to start a fresh session.
 
 ## Workflow
 
@@ -54,9 +51,7 @@ RE-SLICE GATE  (the vertical-not-horizontal refusal)
     Do NOT proceed to WRITE until every phase is a vertical slice.
 
 WRITE  (only after the gate passes)
-    If LIGHT:
-        Draft a compact design section (≤200 lines) including: new/changed types, signatures,
-        call-stack/interaction tree, file-tree diff, boundaries, and acceptance behavior.
+    If LIGHT: draft the compact design section (≤200 lines; contents in references/plan-template.md).
     For each slice/phase: exact file paths · REMOVE/ADD change descriptions · a RED test step
     before the code step · an automated verification command · a security verification step
     mapped from the spec's mitigations · a rollback line.
@@ -93,8 +88,7 @@ status: draft | ready-for-review | approved
 
 See `references/plan-template.md` for the full `plan.md` structure, frontmatter, per-phase shape
 (exact paths, RED/GREEN test steps, verification commands, rollback), and the horizontal-vs-vertical
-worked example.
-Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
+worked example. Load on demand for AI discipline and error recovery.
 
 ## Integration with Other Skills
 
