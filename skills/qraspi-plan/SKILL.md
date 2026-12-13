@@ -89,6 +89,7 @@ status: draft | ready-for-review | approved
 
 See `references/plan-slice-template.md` for the full `plan-{slice}.md` structure, per-phase shape
 (paths, RED/GREEN steps, verification, rollback), and the horizontal-vs-vertical worked example.
+Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

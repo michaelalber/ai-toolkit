@@ -2,10 +2,11 @@
 name: qrspi-plan
 audience: team
 description: >
-  QRSPI Plan phase -- converts an approved spec.md into a mechanically executable, vertically
-  sliced plan.md with exact file paths and per-phase verification. Use for "/qrspi-plan <feature>",
-  "qrspi plan X", "turn the spec into an implementation plan". Not for planning without a spec; this
-  phase consumes spec.md and REFUSES horizontal-layer plans.
+  QRSPI Plan phase -- converts an approved spec.md (Full mode) or a design-and-plan (Light mode)
+  into a mechanically executable, vertically sliced plan.md with exact file paths and
+  per-phase verification. Use for "/qrspi-plan <feature>", "qrspi plan X", "turn the spec
+  into an implementation plan". Not for planning without a design; this phase consumes
+  spec.md (Full) or performs the combined design/plan (Light) and REFUSES horizontal-layer plans.
 ---
 
 # QRSPI Plan
@@ -24,7 +25,8 @@ it is written. Each phase must deliver an end-to-end testable increment, inherit
 slices.
 
 **Non-Negotiable Constraints:**
-1. SPEC-GATED -- never plan without an approved `spec.md` on disk; never plan from memory
+1. DESIGN-GATED -- never plan without an approved design (approved `spec.md` for Full, or a
+   compact design section in `plan.md` for Light); never plan from memory
 2. VERTICAL OR REFUSE -- if phases organize by horizontal layer, STOP and re-slice before writing
 3. MECHANICAL EXECUTION -- every change names an exact file path; "the service layer" is not a path
 4. TESTS FIRST -- any phase adding behavior opens with a failing-test step (RED) before the code step
@@ -39,10 +41,11 @@ slices.
 ```
 PRE-FLIGHT
     [ ] Locate the feature folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-    [ ] Read spec.md. If absent -> STOP; route the user to /qrspi-spec
-    [ ] Confirm spec.md status: approved AND design_approved: true.
+    [ ] Check routing: is this a LIGHT or FULL route?
+    [ ] If FULL: Read spec.md. If absent -> STOP; route the user to /qrspi-spec
+        Confirm spec.md status: approved AND design_approved: true.
         If only ready-for-review -> STOP; ask the human to approve the spec design first
-    [ ] Carry the spec's Structure Outline slices forward as the phase skeleton
+    [ ] If LIGHT: Prepare to incorporate compact design into plan.md. Read research.md for citations.
 
 RE-SLICE GATE  (the vertical-not-horizontal refusal)
     Inspect the intended phases. If any phase completes a whole layer (all models, then all
@@ -50,6 +53,9 @@ RE-SLICE GATE  (the vertical-not-horizontal refusal)
     Do NOT proceed to WRITE until every phase is a vertical slice.
 
 WRITE  (only after the gate passes)
+    If LIGHT:
+        Draft a compact design section (≤200 lines) including: new/changed types, signatures,
+        call-stack/interaction tree, file-tree diff, boundaries, and acceptance behavior.
     For each slice/phase: exact file paths · REMOVE/ADD change descriptions · a RED test step
     before the code step · an automated verification command · a security verification step
     mapped from the spec's mitigations · a rollback line.
@@ -69,9 +75,10 @@ step, an automated verification command, and a rollback; a "What we're NOT doing
 ```
 <qrspi-plan-state>
 phase: PRE-FLIGHT | RE-SLICE-GATE | WRITE | REPORT | COMPLETE
+route: light | full
 feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-spec_present: true | false          # MUST be true to proceed
-spec_approved: true | false         # MUST be true to proceed
+spec_present: true | false          # MUST be true for FULL route
+spec_approved: true | false         # MUST be true for FULL route
 phases_planned: [count]
 vertical_check: pass | re-slice-needed   # MUST be pass before WRITE
 tests_first_phases: [count]
@@ -86,6 +93,7 @@ status: draft | ready-for-review | approved
 See `references/plan-template.md` for the full `plan.md` structure, frontmatter, per-phase shape
 (exact paths, RED/GREEN test steps, verification commands, rollback), and the horizontal-vs-vertical
 worked example.
+Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

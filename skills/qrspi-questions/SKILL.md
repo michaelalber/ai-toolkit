@@ -21,9 +21,19 @@ answer. A skipped question becomes a wrong assumption; a wrong assumption cascad
 code. This phase makes the unknowns explicit and cheap to correct -- one edit in `questions.md`,
 not a rewrite later.
 
+**Sizing & Routing:**
+Before surfacing questions, determine the most proportional route based on **uncertainty and blast radius**:
+- **Direct:** Known, isolated, reversible change following an existing pattern; no contract, schema,
+  trust-boundary, or architectural decision $\rightarrow$ Route to `tdd-loop` (no QRSPI artifacts).
+- **Light:** Clear medium-sized feature, normally 1–3 slices, using existing architecture and
+  requiring only targeted code reading $\rightarrow$ Route to `qrspi-plan` for a combined design/plan artifact.
+- **Full:** Ambiguous requirements, several viable designs, cross-cutting behavior, public contracts,
+  migrations, security/compliance impact, or substantial unknowns $\rightarrow$ Standard QRSPI sequence.
+
 **Non-Negotiable Constraints:**
 1. ASK, never answer -- this phase produces questions, not solutions, designs, or research
-2. Cover ALL relevant areas -- data model, API contract, UI, integration, auth, testing, edge cases
+2. Cover ALL relevant areas (for Full route) -- data model, API contract, UI, integration, auth,
+   testing, edge cases
 3. STOP after writing `questions.md` -- the human answers inline before Research begins
 4. One feature folder per feature -- every QRSPI artifact co-locates there
 5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `questions.md` with progress and
@@ -37,7 +47,14 @@ PRE-FLIGHT
     [ ] Feature folder = thoughts/shared/qrspi/YYYY-MM-DD-{slug}/   (create if absent)
     [ ] If an ANSWERED questions.md already exists here, this phase is DONE -> route to /qrspi-research
 
-SURFACE
+ROUTE
+    Assess uncertainty and blast radius. Recommend one of three routes:
+      - DIRECT: No QRSPI artifacts. Route to `tdd-loop` and STOP.
+      - LIGHT: Combined design/plan. Route to /qrspi-research then /qrspi-plan.
+      - FULL: Standard QRSPI. Route to /qrspi-research.
+    The human can override the recommendation.
+
+SURFACE (for Light and Full routes)
     Enumerate unknowns across every area the feature could touch:
       data model · API contract · UI/UX · integration points · auth · testing · edge cases · migration
       · SECURITY & TRUST BOUNDARIES (Identify potential threats, PII/CUI handling, trust levels)
@@ -63,9 +80,10 @@ session.
 
 ```
 <qrspi-questions-state>
-phase: PRE-FLIGHT | SURFACE | WRITE | STOP | COMPLETE
+phase: PRE-FLIGHT | ROUTE | SURFACE | WRITE | STOP | COMPLETE
 feature_slug: [kebab-slug]
 feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
+route: direct | light | full
 areas_covered: [data | api | ui | integration | auth | testing | edge-cases | migration]
 question_count: [count]
 blocking_count: [count]
@@ -77,6 +95,7 @@ status: awaiting-answers | complete
 ## Output Template
 
 See `references/questions-template.md` for the full `questions.md` structure and frontmatter.
+Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

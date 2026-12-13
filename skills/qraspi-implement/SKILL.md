@@ -32,7 +32,9 @@ resumption point. You stop the instant the plan does not cover something.
 4. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test+fitness gates pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
 5. RECORD THE PROOF -- write RED and GREEN command output to `implementation-log-{slice}.md`
 6. NO UNAPPROVED INVENTION -- discoveries are expected; design changes require an explicit amendment. See "Discovery Routing" below.
-7. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of the slice), checkpoint to the slice
+7. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
+8. HARNESS FEEDBACK -- recurring failures (lint/test/CI/gates) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config.
+9. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of the slice), checkpoint to the slice
    log and tell the user to start a fresh session.
 
 ## Workflow
@@ -100,6 +102,7 @@ context_budget: under-40 | approaching-60 | checkpoint-now
 
 See `references/implementation-log-template.md` for the per-slice `implementation-log-{slice}.md`
 structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note.
+Load on demand: `references/operating-guide.md` for AI discipline and error recovery.
 
 ## Integration with Other Skills
 

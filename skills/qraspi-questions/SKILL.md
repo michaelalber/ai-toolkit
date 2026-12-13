@@ -20,16 +20,15 @@ The Questions phase is the first alignment gate of QRASPI's greenfield (V0/V1) p
 domain research, architecture, or skeleton, the agent surfaces every unknown about the new system
 as a targeted question and STOPS for the human to answer. Greenfield has no codebase to constrain
 the answers, so the danger is a *narrow* question set that silently commits the design to one
-shape. This phase defends against that with a **fixed six-category checklist**: it enumerates a
-question for every greenfield concern whether or not the user named it. A skipped category becomes
-an unexamined assumption that cascades into the ADRs; surfacing it here costs one edit in
-`questions.md`, not an architecture rewrite later.
+shape. This phase defends against that by identifying all blocking unknowns across key
+greenfield concerns. Rather than a mandatory checklist, this phase focuses on what is actually
+unknown or blocking to ensure a proportional start.
 
 **Non-Negotiable Constraints:**
 1. ASK, never answer -- this phase produces questions, not solutions, research, or architecture
-2. Cover ALL SIX greenfield categories -- functional scope · quality attributes (the -ilities) ·
-   integration / external systems · compliance / regulatory · deployment / runtime target ·
-   data & domain model -- enumerate a question for every category, named by the user or not
+2. Proportional Coverage -- assess all six greenfield categories (functional scope · quality
+   attributes · integration · compliance · deployment · domain), but only emit questions that are
+   actually unanswered or block the architecture phase
 3. STOP after writing `questions.md` -- the human answers inline before Research begins
 4. One project folder per project -- every QRASPI artifact co-locates there
 5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `questions.md` with progress and
@@ -44,11 +43,13 @@ PRE-FLIGHT
     [ ] If an ANSWERED questions.md already exists here, this phase is DONE -> route to /qraspi-research
 
 SURFACE
-    Walk the SIX greenfield categories in order; for EACH, write at least one specific,
-    answerable question -- never a vague prompt, never skip a category:
+    Walk the six greenfield categories in order; for EACH, identify if there are unknowns
+    or blocking information missing:
       functional scope · quality attributes (-ilities) · integration / external systems ·
       compliance / regulatory · deployment / runtime target · data & domain model
       · SECURITY & TRUST BOUNDARIES (Identity, auth, PII/CUI, threat surface)
+    Only write a question if the information is actually missing or blocks the architecture phase.
+    Do not manufacture a question for information already supplied.
     Mark any question that BLOCKS architecture as [BLOCKING]
     Use the `secure-by-design` skill to help identify the correct security questions to ask.
 
@@ -63,7 +64,7 @@ STOP
 ```
 
 **Exit criteria:** `questions.md` written with status `awaiting-answers`; all six greenfield
-categories carry at least one question with blocking items flagged; user told to answer inline and
+categories assessed for missing/blocking information with blocking items flagged; user told to answer inline and
 start a fresh Research session.
 
 ## State Block
