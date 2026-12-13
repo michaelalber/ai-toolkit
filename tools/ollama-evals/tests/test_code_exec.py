@@ -75,6 +75,22 @@ def test_exiting_before_tests_run_fails(exit_call):
     assert "tests did not complete" in r.detail.lower()
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX rlimits")
+def test_memory_bomb_is_stopped():
+    bomb = "block = bytearray(8 * 1024**3)\ndef is_prime(n):\n    return n > 1\n"
+    r = code_exec(bomb, _spec("assert is_prime(7)"), {})
+    assert not r.passed
+    assert "memoryerror" in r.detail.lower()
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX rlimits")
+def test_memory_limit_is_configurable_and_normal_code_fits_default():
+    spec = {**_spec("assert f() == 1"), "memory_mb": 4096}
+    ok = "x = bytearray(1024**3)\ndef f():\n    return 1\n"
+    assert code_exec(ok, spec, {}).passed  # 1 GiB fits under a 4 GiB cap
+    assert not code_exec(ok, {**spec, "memory_mb": 256}, {}).passed
+
+
 def test_syntax_error_in_candidate_fails():
     r = code_exec("def is_prime(n) return n", _spec(), {})
     assert not r.passed

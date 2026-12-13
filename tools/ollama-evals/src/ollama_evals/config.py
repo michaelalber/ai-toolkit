@@ -42,6 +42,10 @@ class Config:
     temperature: float = 0.0
     seed: int = 7
     num_ctx: int = 8192
+    # Read timeout per request (a slow local reasoning model needs minutes) and a cap on
+    # generated tokens (without one a looping model runs until the timeout).
+    timeout: float = 600.0
+    max_tokens: int | None = 32768
     models: list[str] = field(default_factory=list)
     judge: JudgeConfig = field(default_factory=JudgeConfig)
 
@@ -97,6 +101,8 @@ def load_config(path: Path | None = None, env: Mapping[str, str] | None = None) 
         temperature=float(defaults.get("temperature", 0.0)),
         seed=int(defaults.get("seed", 7)),
         num_ctx=int(defaults.get("num_ctx", 8192)),
+        timeout=float(defaults.get("timeout", 600.0)),
+        max_tokens=defaults.get("max_tokens", 32768),
         models=list(raw.get("models") or []),
         judge=judge,
     )

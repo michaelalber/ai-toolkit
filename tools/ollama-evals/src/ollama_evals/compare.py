@@ -40,18 +40,18 @@ def _select_model(run, model: str | None) -> str:
 def _category_means(run, model: str) -> dict[str, float]:
     by_cat: dict[str, list[float]] = {}
     for r in run.results:
-        if r.model == model:
+        if r.model == model and not r.errored:
             by_cat.setdefault(r.category, []).append(r.score)
     return {c: statistics.mean(v) for c, v in by_cat.items()}
 
 
 def _overall(run, model: str) -> float:
-    scores = [r.score for r in run.results if r.model == model]
+    scores = [r.score for r in run.results if r.model == model and not r.errored]
     return statistics.mean(scores) if scores else 0.0
 
 
 def _scores_by_case(run, model: str) -> dict[str, float]:
-    return {r.case_id: r.score for r in run.results if r.model == model}
+    return {r.case_id: r.score for r in run.results if r.model == model and not r.errored}
 
 
 def compare_runs(

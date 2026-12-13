@@ -13,6 +13,8 @@ defaults:
   temperature: 0.0
   seed: 7
   num_ctx: 8192
+  timeout: 600      # seconds per request; a reasoning model can think for minutes
+  max_tokens: 32768 # generation cap; a reply that hits it is scored as-is (likely wrong)
 
 # Models under test — the set you compare against each other / across versions.
 models:

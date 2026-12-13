@@ -41,7 +41,7 @@ def resolve_config(config_path: str | None):
 
 
 def resolve_client(config):  # seam: patched in tests so no live Ollama is needed
-    return OllamaClient(config.base_url)
+    return OllamaClient(config.base_url, timeout=config.timeout)
 
 
 def _load_cases(datasets_dir: str, suite: str):

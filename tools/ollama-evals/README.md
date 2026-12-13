@@ -98,7 +98,9 @@ uv run ollama-evals run --modelfile-defaults --samples 3 --models flint:40b-a2b-
 Sampled output varies, so use `--samples 3` or more. The run manifest records `sampling:
 fixed|modelfile`; compare runs only within the same mode. Note that Ollama's `/v1` endpoint
 ignores a per-request `num_ctx` — context length comes from the Modelfile or the server's
-`OLLAMA_CONTEXT_LENGTH`. The judge always uses temperature 0.
+`OLLAMA_CONTEXT_LENGTH`. The manifest's `num_ctx` is what was *requested*; the context the
+server actually loaded is `effective_num_ctx` (per model, from `/api/ps`; `null` if the server
+does not report it). The judge always uses temperature 0.
 
 ### Regression-test a new model against the old one
 
@@ -203,7 +205,7 @@ two runs differing only by system prompt stay distinguishable without bloating t
 ## Security
 
 The code-execution scorer runs model-generated Python. Defense-in-depth: an isolated temp
-directory, a wall-clock timeout, POSIX CPU/file-size limits, a minimal environment, an
+directory, a wall-clock timeout, POSIX CPU/file-size/memory limits (2 GiB address space; override per case with `memory_mb`), a minimal environment, an
 isolated interpreter (`python -I`), and a preamble that disables network sockets from the
 generated code.
 

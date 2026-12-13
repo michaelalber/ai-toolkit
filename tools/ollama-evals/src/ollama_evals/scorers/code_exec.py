@@ -4,7 +4,7 @@
 The strongest, least-gameable coding signal. Defense-in-depth sandboxing:
   * isolated temporary working directory (removed after the run)
   * wall-clock timeout (killed on expiry)
-  * POSIX resource limits (CPU seconds, file size) via a preexec hook
+  * POSIX resource limits (CPU seconds, file size, address space) via a preexec hook
   * a minimal environment and an isolated interpreter (python -I)
   * a preamble that disables socket creation, so generated code cannot use the network
 
@@ -32,6 +32,7 @@ except ImportError:  # pragma: no cover - platform dependent
 
 DEFAULT_TIMEOUT = 10
 DEFAULT_FSIZE_BYTES = 10 * 1024 * 1024  # 10 MB of writes
+DEFAULT_MEMORY_MB = 2048  # address-space cap (RLIMIT_AS); override per case with `memory_mb`
 
 # Disables network access from within the sandboxed script by neutralising socket
 # creation. Re-importing `socket` returns this same (mutated) module object.
@@ -51,12 +52,14 @@ def extract_code(output: str) -> str:
     return match.group(1) if match else output
 
 
-def _child_limits():  # pragma: no cover - runs only in the child process
+def _child_limits(cpu_seconds: int, memory_bytes: int):  # pragma: no cover - child process only
+    # Values are passed in, not read from the environment: this runs after fork in the child,
+    # where os.environ is the parent's, not the sandbox env.
     if resource is None:
         return
-    cpu = int(os.environ.get("_EVAL_CPU_SECONDS", "11"))
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
     resource.setrlimit(resource.RLIMIT_FSIZE, (DEFAULT_FSIZE_BYTES, DEFAULT_FSIZE_BYTES))
+    resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
 
 
 @register("code_exec")
@@ -66,6 +69,7 @@ def code_exec(output: str, spec: dict, context: dict) -> ScoreResult:
         return ScoreResult(0.0, False, "no code found in output")
 
     timeout = int(spec.get("timeout", DEFAULT_TIMEOUT))
+    memory_bytes = int(spec.get("memory_mb", DEFAULT_MEMORY_MB)) * 1024 * 1024
     # Exit 0 alone is not a pass: candidate code could sys.exit(0) before the tests run.
     sentinel = f"__EVAL_TESTS_DONE_{secrets.token_hex(8)}__"
     script = f"{_NETWORK_GUARD}\n{code}\n\n{spec.get('test_code', '')}\nprint({sentinel!r})\n"
@@ -77,7 +81,6 @@ def code_exec(output: str, spec: dict, context: dict) -> ScoreResult:
             "PATH": os.environ.get("PATH", ""),
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONIOENCODING": "utf-8",
-            "_EVAL_CPU_SECONDS": str(timeout + 1),
         }
         try:
             proc = subprocess.run(
@@ -87,7 +90,10 @@ def code_exec(output: str, spec: dict, context: dict) -> ScoreResult:
                 capture_output=True,
                 text=True,
                 timeout=timeout,
-                preexec_fn=_child_limits if resource is not None else None,
+                preexec_fn=(
+                    (lambda: _child_limits(timeout + 1, memory_bytes))
+                    if resource is not None else None
+                ),
             )
         except subprocess.TimeoutExpired:
             return ScoreResult(0.0, False, f"timeout after {timeout}s")

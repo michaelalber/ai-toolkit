@@ -29,11 +29,20 @@ def run_to_markdown(run) -> str:
     for model in sorted(cat_means):
         cells = [_fmt(cat_means[model].get(c)) for c in categories]
         lines.append(f"| `{model}` | " + " | ".join(cells) + f" | **{overall[model]:.2f}** |")
+    n_err = n_errored(run)
+    if n_err:
+        lines += ["", f"> ⚠️ errored cases: {n_err} — no response (timeout/HTTP error); "
+                  "excluded from the means above."]
     n_failed = n_parse_failures(run)
     if n_failed:
         lines += ["", f"> ⚠️ judge parse failures: {n_failed} — these are scored 0.0 but "
                   "mean the judge was unreadable, not that the response was bad."]
     return "\n".join(lines)
+
+
+def n_errored(run) -> int:
+    """How many cases got no response and so are excluded from the means."""
+    return sum(1 for r in run.results if r.errored)
 
 
 def n_parse_failures(run) -> int:

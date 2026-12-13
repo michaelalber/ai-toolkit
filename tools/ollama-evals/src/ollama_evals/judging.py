@@ -145,7 +145,8 @@ def build_judge(config, client):
     if jc.provider == "local":
         from .client import OllamaClient  # local import: judging stays importable without httpx
 
-        return RubricJudge(OllamaClient(jc.base_url) if jc.base_url else client, jc.model)
+        own = OllamaClient(jc.base_url, timeout=config.timeout) if jc.base_url else client
+        return RubricJudge(own, jc.model)
     if jc.provider == "remote":
         return DeepEvalJudge(jc.remote_model or jc.model)
     raise ValueError(f"unknown judge provider: {jc.provider!r}")

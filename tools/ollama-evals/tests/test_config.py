@@ -13,6 +13,16 @@ def test_defaults_when_no_path_and_no_env():
     assert cfg.judge.provider == "local"
 
 
+def test_timeout_and_max_tokens_defaults_and_yaml(tmp_path: Path):
+    cfg = load_config(path=None, env={})
+    assert cfg.timeout == 600.0
+    assert cfg.max_tokens == 32768
+    yaml_file = tmp_path / "models.yaml"
+    yaml_file.write_text("defaults: {timeout: 30, max_tokens: 512}\n")
+    cfg = load_config(path=yaml_file, env={})
+    assert (cfg.timeout, cfg.max_tokens) == (30.0, 512)
+
+
 def test_env_var_overrides_base_url(tmp_path: Path):
     yaml_file = tmp_path / "models.yaml"
     yaml_file.write_text("base_url: http://127.0.0.1:11434/v1\nmodels: [a, b]\n")

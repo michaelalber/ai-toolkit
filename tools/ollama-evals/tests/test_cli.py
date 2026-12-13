@@ -31,6 +31,13 @@ def _patch_client(monkeypatch, client):
     monkeypatch.setattr(cli, "resolve_client", lambda cfg: client)
 
 
+def test_resolve_client_uses_configured_timeout():
+    from ollama_evals.config import Config
+
+    client = cli.resolve_client(Config(timeout=42.0))
+    assert client._client.timeout.read == 42.0
+
+
 def test_list_models(monkeypatch):
     _patch_client(monkeypatch, FakeClient(models=["m1", "m2"]))
     result = runner.invoke(cli.app, ["list-models"])

@@ -42,12 +42,32 @@ class OllamaClient:
         is_cloud = url.scheme == "https" and url.host == "ollama.com"
         self._headers = {"Authorization": f"Bearer {key}"} if key and is_cloud else {}
 
-    def _tags_url(self) -> str:
-        # /api/tags is the native Ollama endpoint and is NOT under /v1.
+    def _native_url(self, path: str) -> str:
+        # Native endpoints (/api/tags, /api/ps) are NOT under /v1.
         root = self.base_url
         if root.endswith("/v1"):
             root = root[: -len("/v1")]
-        return f"{root}/api/tags"
+        return f"{root}{path}"
+
+    def _tags_url(self) -> str:
+        return self._native_url("/api/tags")
+
+    def loaded_context(self, model: str) -> int | None:
+        """Context length the server actually loaded `model` with, or None if unknown.
+
+        /v1 ignores a per-request num_ctx, so this is the only trustworthy value. Needs the
+        model to be loaded (call right after a request) and a server whose /api/ps reports
+        `context_length`; any failure returns None rather than aborting a run.
+        """
+        try:
+            resp = self._client.get(self._native_url("/api/ps"), headers=self._headers)
+            resp.raise_for_status()
+            for m in resp.json().get("models", []):
+                if model in (m.get("name"), m.get("model")):
+                    return m.get("context_length")
+        except (httpx.HTTPError, ValueError):
+            pass
+        return None
 
     def chat(
         self,

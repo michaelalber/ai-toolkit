@@ -8,6 +8,34 @@ def _mock_client(handler) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler))
 
 
+def test_loaded_context_reads_api_ps():
+    urls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        urls.append(str(request.url))
+        return httpx.Response(200, json={"models": [
+            {"name": "other:1b", "model": "other:1b", "context_length": 2048},
+            {"name": "m:7b", "model": "m:7b", "context_length": 32768},
+        ]})
+
+    client = OllamaClient("http://host:11434/v1", http_client=_mock_client(handler))
+    assert client.loaded_context("m:7b") == 32768
+    assert client.loaded_context("absent:1b") is None
+    assert urls[0] == "http://host:11434/api/ps"
+
+
+def test_loaded_context_is_none_when_server_omits_it_or_errors():
+    def no_field(request):
+        return httpx.Response(200, json={"models": [{"name": "m", "model": "m"}]})
+
+    def boom(request):
+        return httpx.Response(500)
+
+    for handler in (no_field, boom):
+        client = OllamaClient("http://h/v1", http_client=_mock_client(handler))
+        assert client.loaded_context("m") is None
+
+
 def test_chat_posts_to_completions_endpoint_and_parses_content():
     captured = {}
 

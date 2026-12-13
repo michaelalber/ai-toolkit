@@ -95,6 +95,112 @@ def test_run_suite_records_error_without_crashing():
     assert any("model offline" in r.detail for r in run.results)
 
 
+class FlakyClient:
+    """Raises for case prompts in `fail_prompts`, otherwise answers '4 ok'."""
+
+    def __init__(self, fail_prompts=(), fail_on_call=()):
+        self.fail_prompts = set(fail_prompts)
+        self.fail_on_call = set(fail_on_call)
+        self.n = 0
+
+    def chat(self, model, messages, **kwargs):
+        self.n += 1
+        if messages[-1]["content"] in self.fail_prompts or self.n in self.fail_on_call:
+            raise TimeoutError("read timed out")
+
+        class R:
+            content = "4 ok"
+            tool_calls = []
+
+        return R()
+
+
+def test_errored_case_is_excluded_from_means_not_scored_zero():
+    run = run_suite(FlakyClient(fail_prompts=["j"]), [
+        Case(id="c1", category="chat", prompt="2+2?", scorer={"type": "contains", "value": "4"}),
+        Case(id="c2", category="chat", prompt="j", scorer={"type": "contains", "value": "4"}),
+    ], models=["m"], run_id="r", created_at="t")
+    assert run.results[1].errored
+    assert run.overall_means()["m"] == 1.0
+    assert run.category_means()["m"]["chat"] == 1.0
+
+
+def test_errored_sample_keeps_the_good_samples():
+    run = run_suite(FlakyClient(fail_on_call=[2]), _cases()[:1], models=["m"],
+                    samples=3, run_id="r", created_at="t")
+    assert not run.results[0].errored
+    assert run.results[0].score == 1.0
+
+
+def test_report_flags_errored_cases():
+    from ollama_evals.report import run_to_markdown
+
+    run = run_suite(FlakyClient(fail_prompts=["j"]), [
+        Case(id="c1", category="chat", prompt="2+2?", scorer={"type": "contains", "value": "4"}),
+        Case(id="c2", category="chat", prompt="j", scorer={"type": "contains", "value": "4"}),
+    ], models=["m"], run_id="r", created_at="t")
+    assert "errored" in run_to_markdown(run)
+
+
+def test_all_errored_model_does_not_crash_report():
+    from ollama_evals.report import run_to_html, run_to_markdown
+
+    run = run_suite(FlakyClient(fail_prompts=["2+2?"]), _cases()[:1], models=["m"],
+                    run_id="r", created_at="t")
+    assert "errored" in run_to_markdown(run)
+    run_to_html(run)
+
+
+def test_compare_ignores_errored_cases():
+    from ollama_evals.compare import compare_runs
+
+    cases = [
+        Case(id="c1", category="chat", prompt="2+2?", scorer={"type": "contains", "value": "4"}),
+        Case(id="c2", category="chat", prompt="j", scorer={"type": "contains", "value": "4"}),
+    ]
+    base = run_suite(FlakyClient(), cases, models=["m"], run_id="b", created_at="t")
+    cand = run_suite(FlakyClient(fail_prompts=["j"]), cases, models=["m"], run_id="c",
+                     created_at="t")
+    assert not compare_runs(base, cand).regressed
+
+
+def test_manifest_records_effective_context_per_model():
+    class Ctx(ScriptedClient):
+        def loaded_context(self, model):
+            return {"a": 32768}.get(model)
+
+    run = run_suite(Ctx({"a": {"content": "4"}, "b": {"content": "4"}}), _cases()[:1],
+                    models=["a", "b"], run_id="r", created_at="t")
+    assert run.manifest["effective_num_ctx"] == {"a": 32768, "b": None}
+
+
+def test_manifest_effective_context_is_none_for_clients_without_the_probe():
+    run = run_suite(ScriptedClient({"a": {"content": "4"}}), _cases()[:1], models=["a"],
+                    run_id="r", created_at="t")
+    assert run.manifest["effective_num_ctx"] == {"a": None}
+
+
+def test_run_suite_passes_max_tokens_and_records_it():
+    from ollama_evals.config import Config
+
+    seen = []
+
+    class Spy:
+        def chat(self, model, messages, **kwargs):
+            seen.append(kwargs.get("max_tokens"))
+
+            class R:
+                content = "4"
+                tool_calls = []
+
+            return R()
+
+    run = run_suite(Spy(), _cases()[:1], models=["m"], config=Config(max_tokens=99),
+                    run_id="r", created_at="t")
+    assert seen == [99]
+    assert run.manifest["max_tokens"] == 99
+
+
 def test_tool_use_case_passes_tool_calls_to_scorer():
     call = {"name": "get_weather", "arguments": {"city": "Paris"}}
     client = ScriptedClient({"m": {"content": "", "tool_calls": [call]}})

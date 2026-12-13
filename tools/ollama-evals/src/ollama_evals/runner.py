@@ -34,6 +34,11 @@ class CaseResult:
     output: str = ""
     metadata: dict = field(default_factory=dict)
 
+    @property
+    def errored(self) -> bool:
+        """True when no sample got a response (timeout, HTTP error); not a model failure."""
+        return bool((self.metadata or {}).get("error"))
+
 
 @dataclass
 class RunResult:
@@ -43,12 +48,16 @@ class RunResult:
     def category_means(self) -> dict[str, dict[str, float]]:
         out: dict[str, dict[str, list[float]]] = {}
         for r in self.results:
+            if r.errored:
+                continue
             out.setdefault(r.model, {}).setdefault(r.category, []).append(r.score)
         return {m: {c: statistics.mean(v) for c, v in cats.items()} for m, cats in out.items()}
 
     def overall_means(self) -> dict[str, float]:
         by_model: dict[str, list[float]] = {}
         for r in self.results:
+            if r.errored:
+                continue
             by_model.setdefault(r.model, []).append(r.score)
         return {m: statistics.mean(v) for m, v in by_model.items()}
 
@@ -79,6 +88,8 @@ def run_suite(
         temperature = getattr(config, "temperature", 0.0)
         seed = getattr(config, "seed", 7)
         num_ctx = getattr(config, "num_ctx", None)
+    # A cap, not sampling: applies in modelfile mode too.
+    max_tokens = getattr(config, "max_tokens", None)
 
     manifest = {
         "run_id": run_id or uuid.uuid4().hex[:12],
@@ -88,7 +99,8 @@ def run_suite(
         "sampling": "modelfile" if modelfile_defaults else "fixed",
         "temperature": temperature,
         "seed": seed,
-        "num_ctx": num_ctx,
+        "num_ctx": num_ctx,  # REQUESTED; /v1 ignores it. See effective_num_ctx (set below).
+        "max_tokens": max_tokens,
         "n_cases": len(cases),
         "samples": samples,
         "suite": suite,
@@ -99,14 +111,19 @@ def run_suite(
     }
 
     results: list[CaseResult] = []
+    probe = getattr(client, "loaded_context", lambda _model: None)
+    effective: dict[str, int | None] = {}
     for model in models:
         for case in cases:
             results.append(
                 _run_one(
                     client, model, case, judge, samples,
                     temperature, seed, num_ctx, system_prompt, output_preview_chars,
+                    max_tokens,
                 )
             )
+        effective[model] = probe(model)  # while the model is still loaded
+    manifest["effective_num_ctx"] = effective
     return RunResult(manifest=manifest, results=results)
 
 
@@ -116,15 +133,16 @@ def _sha256(text: str | None) -> str | None:
 
 def _run_one(
     client, model, case, judge, samples, temperature, seed, num_ctx, system_prompt,
-    output_preview_chars=OUTPUT_PREVIEW_CHARS,
+    output_preview_chars=OUTPUT_PREVIEW_CHARS, max_tokens=None,
 ):
-    try:
-        scores: list[float] = []
-        passes: list[bool] = []
-        last_detail = ""
-        last_output = ""
-        last_metadata: dict = {}
-        for _ in range(max(1, samples)):
+    scores: list[float] = []
+    passes: list[bool] = []
+    last_detail = ""
+    last_output = ""
+    last_metadata: dict = {}
+    last_error = ""
+    for _ in range(max(1, samples)):
+        try:
             messages = list(case.messages or [])
             # A per-case system prompt wins: a suite may front each case with its own.
             effective_system = case.system or system_prompt
@@ -137,6 +155,7 @@ def _run_one(
                 seed=seed,
                 num_ctx=num_ctx,
                 tools=case.tools,
+                max_tokens=max_tokens,
             )
             context = {
                 "tool_calls": getattr(result, "tool_calls", []),
@@ -150,19 +169,23 @@ def _run_one(
             last_detail = scored.detail
             last_output = result.content
             last_metadata = scored.metadata
-        passed = sum(passes) > len(passes) / 2 if len(passes) > 1 else passes[0]
-        return CaseResult(
-            model=model,
-            case_id=case.id,
-            category=case.category,
-            score=statistics.mean(scores),
-            passed=passed,
-            detail=last_detail,
-            output=last_output[:output_preview_chars],
-            metadata=last_metadata,
-        )
-    except Exception as exc:  # noqa: BLE001 - a bad response must not abort the run
-        return CaseResult(model, case.id, case.category, 0.0, False, detail=f"error: {exc}")
+        except Exception as exc:  # noqa: BLE001 - a bad response must not abort the run
+            last_error = str(exc)
+    if not scores:
+        # No sample got a response: record it, but flag it so means and compare skip it.
+        return CaseResult(model, case.id, case.category, 0.0, False,
+                          detail=f"error: {last_error}", metadata={"error": True})
+    passed = sum(passes) > len(passes) / 2 if len(passes) > 1 else passes[0]
+    return CaseResult(
+        model=model,
+        case_id=case.id,
+        category=case.category,
+        score=statistics.mean(scores),
+        passed=passed,
+        detail=last_detail,
+        output=last_output[:output_preview_chars],
+        metadata=last_metadata,
+    )
 
 
 def save_run(run: RunResult, out_dir: str | Path) -> Path:
