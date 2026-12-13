@@ -22,17 +22,12 @@ ideally one fresh session -- the per-slice log is the resumption point, so conte
 the whole feature.
 
 **Non-Negotiable Constraints:**
-1. APPROVED-GATED -- never start without `plan.md` status: approved; never implement from memory
-2. BASELINE GREEN FIRST -- run the test suite before any change; a red baseline is a STOP, not yours to fix
-3. ONE SLICE AT A TIME -- execute plan phases in order; never reorder, parallelize, or skip
-4. TEST FIRST OR STOP -- production code written before a failing test is a STOP condition
-5. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green)
-6. RECORD THE PROOF -- write RED and GREEN command output to `implementation/slice-NN-{name}.md`
-7. NO UNAPPROVED INVENTION -- discoveries are expected; design changes require an explicit amendment. See "Discovery Routing" below.
-8. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
-9. HARNESS FEEDBACK -- recurring failures (lint/test/CI) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config.
-10. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of a slice), checkpoint to the slice log
-   and tell the user to start a fresh session for the next slice.
+1. APPROVED-GATED, BASELINE GREEN FIRST -- never start without `plan.md` status: approved; never implement from memory. Run the test suite before any change; a red baseline is a STOP, not yours to fix
+2. ONE SLICE, ONE SESSION -- execute plan phases in order; never reorder, parallelize, or skip. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of a slice), checkpoint to the slice log and tell the user to start a fresh session for the next slice
+3. TEST FIRST OR STOP, RGR-SECURE LOOP -- production code written before a failing test is a STOP condition. RED (test fails) -> GREEN (minimal code, build+test pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green)
+4. RECORD THE PROOF -- write RED and GREEN command output to `implementation/slice-NN-{name}.md`
+5. NO UNAPPROVED CHANGES -- discoveries are expected; design changes require an explicit amendment (see Workflow step 6, REVIEW & LEARN). HARNESS FEEDBACK: recurring failures (lint/test/CI) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config
+6. TEST INTEGRITY -- Never delete, skip, xfail, or weaken a failing test to reach GREEN. A legitimately changed requirement needs an approved amendment and replacement behavioral coverage.
 
 ## Workflow
 
