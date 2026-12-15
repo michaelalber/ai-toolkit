@@ -6,7 +6,6 @@ model: inherit
 skills:
   - architecture-journal
   - dependency-mapper
-  - session-context
 ---
 
 # Context Builder Agent (Autonomous Mode)

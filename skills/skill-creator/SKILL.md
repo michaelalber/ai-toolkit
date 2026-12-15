@@ -101,4 +101,3 @@ next_action: [what should happen next]
 | `spec-coach` | For creating agent definitions, PRDs, or Spec Kit files, or any interactive spec design session — use it instead of this skill, which targets SKILL.md files. |
 | `cargo-package-scaffold` / `qraspi-skeleton` | The lean gold standards. Read one before scaffolding or revising. |
 | `automated-code-review` | Run after creating or revising a skill to quality-check the new content against project conventions. |
-| `session-context` | Use at the start of a revision session to understand what changed in the skills suite since last time. |

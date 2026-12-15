@@ -90,7 +90,7 @@ The skill emits a `<jira-comment-state>` block with every response. The three fu
 ## Integration with Other Skills
 
 - **`pr-feedback-writer`** — A complementary communication skill. PR feedback targets fellow engineers; Jira comments target stakeholders. The underlying craft (audience awareness, clarity, honesty) is the same.
-- **`session-context`** — Use to understand the state of the work before drafting a progress comment.
+- **`/context-prime`** (command) — Use to understand the state of the work before drafting a progress comment.
 
 ## Discipline & Recovery
 

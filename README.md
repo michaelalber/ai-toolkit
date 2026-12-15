@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-66-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-65-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-43-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**66 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**65 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -158,7 +158,6 @@ Each language also has its own feature slice, scaffolders and migrations:
 | `doc-sync`                  | Find and fix stale docs                                          |
 | `environment-health`        | Diagnose Docker, services, ports                                 |
 | `research-synthesis`        | Multi-source research with citations                             |
-| `session-context`           | Prime a session from git state                                   |
 | `task-decomposition`        | Break goals into agent-assigned tasks                            |
 | `transcript-capture`        | Meeting transcript → requirements                                |
 | `email-capture`             | Email / SOW → requirements                                       |
@@ -209,7 +208,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              66 skills (flat; one directory per skill)
+skills/              65 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)
