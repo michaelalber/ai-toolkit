@@ -1,5 +1,5 @@
 # <AI-Generated START>
-"""SK030-SK033 — state block presence and tag ownership.
+"""SK031-SK033 — state tag balance and ownership (SK030 retired 2026-12-15).
 
 Tag uniqueness is scoped to *families*, not to every skill. 31 skills currently share a
 tag with a sibling (all six ``*-security-review`` use ``<security-review-state>``, all six
@@ -16,7 +16,6 @@ from __future__ import annotations
 import re
 
 from ..findings import Finding, Severity
-from ..tier import Tier, classify
 from . import rule
 
 _STATE_CLOSE = re.compile(r"</([a-z0-9]+(?:-[a-z0-9]+)*-state)>")
@@ -24,15 +23,6 @@ _STATE_CLOSE = re.compile(r"</([a-z0-9]+(?:-[a-z0-9]+)*-state)>")
 
 def _f(rule_id, severity, skill, message, *, line=None, evals_tc=None) -> Finding:
     return Finding(rule_id, severity, message, skill.name, skill.skill_md, line, evals_tc)
-
-
-@rule("SK030", severity=Severity.ERROR, summary="state block present", evals_tc="TC1")
-def sk030_state_block_present(skill, ctx):
-    if classify(skill) is not Tier.FULL:
-        return
-    if not skill.state_tags:
-        yield _f("SK030", Severity.ERROR, skill,
-                 "full-template skill has no <*-state> block", evals_tc="TC1")
 
 
 @rule("SK031", severity=Severity.ERROR, summary="state tags are balanced", evals_tc="Rubric D5")

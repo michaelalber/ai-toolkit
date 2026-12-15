@@ -64,7 +64,7 @@ Mode: REVISE — fix an existing skill
   REPORT     Revision diff summary (references/templates.md).
 
 Mode: SCORE — audit against the rubric
-  Load references/scoring-rubric.md; score each of 10 dimensions 1–5 with evidence; classify
+  Load tools/skill-evals/rubric.md; score each of 10 dimensions 1–5 with evidence; classify
   (≥45 EXEMPLARY · 35–44 PASS · 25–34 REVISE · <25 DEPRECATE); emit the scorecard (templates.md).
 ```
 
@@ -91,7 +91,7 @@ next_action: [what should happen next]
 
 - **Blank 5-section skill scaffold + what goes in references/** — `references/skill-template.md`.
 - **Revision diff summary, quality scorecard** — `references/templates.md`.
-- **SCORE rubric (10 dimensions, 1–5 criteria, thresholds)** — `references/scoring-rubric.md`.
+- **SCORE rubric (10 dimensions, 1–5 criteria, thresholds)** — `tools/skill-evals/rubric.md`.
 - **Principle table, discipline rules, anti-patterns, error recovery** — `references/conventions.md`.
 
 ## Integration with Other Skills

@@ -24,10 +24,10 @@ Enable software development teams to immediately install and use high-quality AI
 
 ## Values (What We Optimize For)
 
-1. **Quality** — every skill must be correct, complete, and follow the 5-section lean layout (depth in `references/`); agents follow the agent template
+1. **Quality** — every skill passes the four-part house test (the model gets it wrong without it, a repeatable workflow, can't be a script, beats no skill when measured) and follows the lean layout; agents follow the agent template
 2. **Consistency** — conventions are enforced uniformly; no one-offs without documented rationale
 3. **Usability** — skills and agents must work out of the box; no configuration guessing
-4. **Completeness** — Claude Code and OpenCode versions stay in sync; references directories are populated
+4. **Completeness** — Claude Code and OpenCode versions stay in sync; every reference file is pointed at
 5. **Speed of delivery** — lowest priority; never trade quality or consistency for it
 
 ---
@@ -37,7 +37,7 @@ Enable software development teams to immediately install and use high-quality AI
 | Conflict | Resolution |
 |---|---|
 | Speed vs. quality | Quality wins. A skill that ships fast but breaks the template creates debt for every future contributor. |
-| Completeness vs. brevity | Completeness wins for skill/agent bodies. Brevity wins for frontmatter descriptions and comments. |
+| Completeness vs. brevity | Brevity wins: a skill carries only what the model gets wrong without it ("comprehensive" skills measured worse than none). Completeness wins only for house rules a skill exists to teach. |
 | New feature vs. fixing existing | Fix existing first. A broken skill is worse than a missing one. |
 | Claude Code vs. OpenCode parity | Keep both versions. If parity is temporarily broken, document it explicitly in the agent file. |
 

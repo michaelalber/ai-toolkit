@@ -17,13 +17,14 @@ def _with_tag(name: str, tag: str) -> str:
     return CANONICAL_BODY.replace("good-full-state", tag).replace("# Good Full", f"# {name}")
 
 
-# --- SK030 / SK031 -----------------------------------------------------------------
+# --- SK031 -----------------------------------------------------------------
 
 
-def test_sk030_flags_a_full_skill_without_a_state_block(skills_dir: Path):
+def test_a_full_skill_needs_no_state_block(skills_dir: Path):
+    """SK030 was retired 2026-12-15: a file on disk often records progress already."""
     body = CANONICAL_BODY.replace("<good-full-state>", "").replace("</good-full-state>", "")
     write_good_full(skills_dir, "s", body=body)
-    assert _ids(skills_dir, "SK030") == ["SK030"]
+    assert "SK030" not in {f.rule_id for f in lint(skills_dir).findings}
 
 
 def test_sk031_flags_an_unclosed_state_tag(skills_dir: Path):

@@ -80,7 +80,7 @@ def test_sha_changes_with_the_file(tmp_path: Path):
 
 
 def test_by_key_lookup(real):
-    assert real.by_key("d5").name.startswith("State Block")
+    assert real.by_key("d5").name.startswith("State Tracking")
     with pytest.raises(KeyError):
         real.by_key("d99")
 

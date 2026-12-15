@@ -1,5 +1,5 @@
 # <AI-Generated START>
-"""SK040-SK044 — the references/ contract.
+"""SK042-SK044 — the references/ contract (SK040/SK041 retired 2026-12-15: references/ is optional).
 
 SK042 is the rule that matters most: a SKILL.md naming a ``references/`` file that is not
 there sends the model to fetch nothing. It is silent — the skill still "loads" — so it
@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from ..findings import Finding, Severity
-from ..tier import Tier, classify, min_reference_files
+from ..tier import Tier, classify
 from . import rule
 
 STUB_MAX_LINES = 20
@@ -30,30 +30,6 @@ def _placeholder_patterns(text: str) -> list[re.Pattern]:
 
 def _f(rule_id, severity, skill, message, *, line=None, evals_tc=None) -> Finding:
     return Finding(rule_id, severity, message, skill.name, skill.skill_md, line, evals_tc)
-
-
-@rule("SK040", severity=Severity.ERROR, summary="references/ exists", evals_tc="CI Gate")
-def sk040_references_dir_exists(skill, ctx):
-    tier = classify(skill)
-    if tier is Tier.EXEMPT:
-        return  # under 20 lines there is no depth to relocate
-    if not (skill.path / "references").is_dir():
-        yield _f("SK040", Severity.ERROR, skill,
-                 f"{tier.value}-tier skill has no references/ directory", evals_tc="CI Gate")
-
-
-@rule("SK041", severity=Severity.ERROR, summary="enough reference files for the tier",
-      evals_tc="constraints.md")
-def sk041_reference_count(skill, ctx):
-    tier = classify(skill)
-    required = min_reference_files(tier)
-    if required == 0 or not (skill.path / "references").is_dir():
-        return  # SK040 already reports a missing directory
-    actual = len(skill.reference_files)
-    if actual < required:
-        yield _f("SK041", Severity.ERROR, skill,
-                 f"{actual} reference file(s); {tier.value} tier requires {required}",
-                 evals_tc="constraints.md")
 
 
 @rule("SK042", severity=Severity.ERROR, summary="every references/ pointer resolves",

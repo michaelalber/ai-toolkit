@@ -24,18 +24,18 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
 ### Test Case 1: New Skill Completeness
 
 - **Input:** A newly created or modified skill in `skills/<name>/SKILL.md`
-- **Known-Good Output:** `skills/package-scaffold/SKILL.md` — the gold standard
+- **Known-Good Output:** `skills/tdd-loop/SKILL.md` — the gold standard
 - **Pass Criteria:**
-  - [ ] The 5 lean sections present and in order (Core Philosophy, Workflow, State Block, Output Template, Integration), after the title + epigraph
+  - [ ] Passes the four-part house test (CLAUDE.md § House Rules); test 4 shown by an L2 or L3 run
+  - [ ] Core Philosophy and Workflow present; optional sections (State Block, Output Template, Integration) in canonical order when present; no other `##` sections
   - [ ] SKILL.md ≤ 200 lines; no inline principle/anti-pattern/error-recovery tables (depth lives in `references/`)
-  - [ ] Core Philosophy includes a numbered Non-Negotiable Constraints list (the Critical/High principles)
-  - [ ] Output Template names each report/code template with a `references/...` pointer
+  - [ ] Core Philosophy includes a numbered Non-Negotiable Constraints list (3–6)
+  - [ ] Long report/code templates are named by a `references/...` pointer, not inlined
   - [ ] Frontmatter has `name` and `description` with at least 2 trigger phrases and a "Do NOT use when..." clause
-  - [ ] State block XML tag is unique — not used by any other skill or agent
-  - [ ] `references/` directory exists with at least 2 files, each named by a pointer in SKILL.md
-  - [ ] `references/conventions.md` (or equivalents) carries the depth: principle table, ≥ 3 WRONG/RIGHT rules, ≥ 8-row anti-patterns table, ≥ 3 error-recovery scenarios
+  - [ ] A state block, if present, has a tag no other skill or agent uses (outside a declared family)
+  - [ ] Every file in `references/` (optional) is named by a pointer in SKILL.md; reference content is what the model gets wrong without it, not generic background
   - [ ] No placeholder text remaining (`TODO`, `[fill in]`, `[e.g., ...]`)
-- **Automated by:** `tools/skill-evals` — SK001–SK010 (frontmatter), SK020–SK027 (layout), SK030–SK033 (state), SK040–SK044 (references). Run `skill-evals lint`.
+- **Automated by:** `tools/skill-evals` — SK001–SK010 (frontmatter), SK020–SK027 (layout), SK031–SK033 (state), SK042–SK044 (references). Run `skill-evals lint`. Test 4 of the house test is L2/L3.
 - **Last Run:** 2026-08-02 (`skill-evals lint`) | **Result:** PASS — 0 error(s), 394 warning(s) over 94 skills
 - **Notes:** —
 
@@ -115,12 +115,12 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
 - **Pass Criteria:**
   - [ ] The agent follows the skill's defined workflow phases in order and does not skip phases
   - [ ] The output matches the Output Templates section (correct headings, table structure, checklist format)
-  - [ ] State block XML tag is emitted and populated when the skill is multi-turn
+  - [ ] State block XML tag is emitted and populated when the skill has one
   - [ ] No phase produces output that contradicts the skill's Core Philosophy or AI Discipline Rules
   - [ ] The skill reaches a natural conclusion (does not stall, loop, or produce an empty final report)
 - **Partially automated by:** `tools/skill-evals` — `skill-evals quality` injects a SKILL.md as the system prompt and judges the output against that skill's own acceptance criteria, over the curated set in `tools/skill-evals/datasets/quality.jsonl`. Still a manual spot-check for skills outside that set.
 - **Last Run:** — | **Result:** —
-- **Notes:** This is a manual spot-check, not automated. Run it on the gold-standard skill (`package-scaffold`) after any structural template change to confirm baseline behavior holds, then run it on any new skill before marking it done. Structural completeness (TC1) is necessary but not sufficient — a skill can pass TC1 and still produce incoherent output.
+- **Notes:** This is a manual spot-check, not automated. Run it on the gold-standard skill (`tdd-loop`) after any structural template change to confirm baseline behavior holds, then run it on any new skill before marking it done. Structural completeness (TC1) is necessary but not sufficient — a skill can pass TC1 and still produce incoherent output.
 
 ---
 
@@ -156,7 +156,7 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
 ### Test Case 9: Skill Rubric Scorecard
 
 - **Input:** All `skills/*/SKILL.md`
-- **Known-Good Output:** `skills/skill-creator/references/scoring-rubric.md` — parsed at run time, so the rubric file stays the single source of truth
+- **Known-Good Output:** `tools/skill-evals/rubric.md` — parsed at run time, so the rubric file stays the single source of truth
 - **Pass Criteria:**
   - [ ] No skill lands a DEPRECATE verdict (< 25 / 50)
   - [ ] The REVISE count has not increased against the committed baseline in `tools/skill-evals/baselines/`

@@ -1,6 +1,13 @@
-# Skill Quality Scoring Rubric (5-Section Lean Layout)
+# Skill Quality Scoring Rubric (Lean Layout)
 
-Use this rubric when running `/skill-creator` in SCORE mode. Apply each dimension independently.
+Parsed at run time by `skill-evals scorecard` (L4).
+
+House rules (2026-12-15): a skill earns its place only if the model gets the task wrong without it,
+it is a repeatable workflow, it cannot be a script or template, and it beats no skill on a measured
+task (L2/L3). Required sections are Core Philosophy and Workflow; State Block, Output Template,
+Integration and `references/` are optional.
+
+Apply each dimension independently. Apply each dimension independently.
 Assign an integer 1–5 based on the evidence criteria below. The rubric scores a full-template skill
 against the 5-section lean layout: lean SKILL.md, depth in `references/`.
 
@@ -13,7 +20,7 @@ vocabulary provider like `domain-model`) was never attempting this layout by des
 against these six dimensions is a category error, not a finding. Score it on Dimensions 1, 2, 9, 10
 only, and rescale the verdict thresholds below to the applicable max (5 points × dimensions
 scored) instead of the full 50. A minimal-tier skill that *does* adopt all 5 sections by choice
-(the QRSPI/QRASPI phase drivers, `package-scaffold`) is graded on all 10 as normal —
+(the QRSPI/QRASPI phase drivers, `tdd-loop`) is graded on all 10 as normal —
 applicability is decided by measured section count, never by tier label alone.
 
 **Score thresholds:**
@@ -57,9 +64,9 @@ Does SKILL.md follow the 5-section layout and stay within budget?
 
 | Score | Criteria |
 |-------|----------|
-| 5 | Exactly the 5 sections (Core Philosophy, Workflow, State Block, Output Template, Integration) + title/epigraph. SKILL.md ≤ 200 lines. No inline principle/anti-pattern/error-recovery tables. |
-| 4 | 5-section layout; ≤ 250 lines; at most one heavy table still inline. |
-| 3 | Mostly lean but 1–2 extra sections, or 250–320 lines, or some depth not yet moved to references. |
+| 5 | Core Philosophy and Workflow present; any optional sections (State Block, Output Template, Integration) in canonical order; no other `##` sections. SKILL.md ≤ 200 lines. No inline principle/anti-pattern/error-recovery tables. |
+| 4 | Required sections present; ≤ 250 lines; at most one heavy table still inline. |
+| 3 | 1–2 extra sections, or 250–320 lines, or depth that belongs in references still inline. |
 | 2 | Still on the legacy 10-section shape, or 320–400 lines. |
 | 1 | > 400 lines, or depth fully inline with no references offload. |
 
@@ -75,21 +82,21 @@ Is the Workflow a deterministic decision tree an agent can execute?
 | 2 | Numbered list of phases with minimal detail; no branching. |
 | 1 | Missing, or describes what the skill does rather than how to execute it. |
 
-## Dimension 5 — State Block Presence and Uniqueness
+## Dimension 5 — State Tracking
 
-Is the state block present, well-formed, and non-conflicting?
+Can a multi-turn run be resumed, without a state block the skill does not need?
 
 | Score | Criteria |
 |-------|----------|
-| 5 | XML tag unique across the suite (grep-verified), derives from the skill name, covers all phases; `last_action`/`next_action` present. |
-| 4 | Tag present and unique; missing `last_action`/`next_action` or one phase unrepresented. |
-| 3 | Present but tag doesn't derive from the name, or < 4 fields. |
-| 2 | Tag conflicts with another skill (potential collision). |
-| 1 | Missing (and the skill has multi-step state worth tracking). |
+| 5 | No state block because progress is already recorded in a file on disk or the skill is single-turn; or a 3–5 field block with a unique tag derived from the skill name. |
+| 4 | State block present and unique, but carries more fields than resuming needs. |
+| 3 | State block present but its tag does not derive from the name, or it duplicates a progress file. |
+| 2 | Tag conflicts with another skill outside a declared family (potential collision). |
+| 1 | Multi-turn skill with no way to resume: no state block and no progress file. |
 
 ## Dimension 6 — Output Template as Pointers
 
-Does the Output Template section point to the report/code templates in `references/`?
+Is the output format stated, with long templates named by pointer rather than inlined?
 
 | Score | Criteria |
 |-------|----------|
@@ -99,41 +106,41 @@ Does the Output Template section point to the report/code templates in `referenc
 | 2 | Templates inline in SKILL.md rather than referenced. |
 | 1 | No output guidance at all. |
 
-## Dimension 7 — Integration Declaration
+## Dimension 7 — Handoff Declaration
 
-Does the Integration section name every related skill?
-
-| Score | Criteria |
-|-------|----------|
-| 5 | Table naming every skill this one references, depends on, or hands off to, each with a relationship. No implicit dependencies. |
-| 4 | Most relationships named; one handoff implied but not stated. |
-| 3 | Some integrations listed; relationships terse. |
-| 2 | Section present but lists names without relationships. |
-| 1 | Missing. |
-
-## Dimension 8 — References Depth
-
-Do `references/` hold the relocated depth — principle table, discipline rules, anti-patterns, error recovery?
+Are the skills this one hands off to named, and do they exist?
 
 | Score | Criteria |
 |-------|----------|
-| 5 | `conventions.md` (or equivalents) contains a 10-row principle table, ≥ 3 WRONG/RIGHT discipline rules, ≥ 8-row anti-patterns table, and ≥ 3 error-recovery scenarios (Symptom + numbered steps). |
-| 4 | All four present; one is thin (e.g., 6-row anti-patterns or 2 recovery scenarios). |
-| 3 | Two or three of the four present. |
-| 2 | Only one present, or all are stubs. |
-| 1 | Depth missing entirely (neither inline nor in references). |
+| 5 | Every skill this one hands off to or depends on is named (a table is optional), and every name resolves. No implicit handoffs. |
+| 4 | Handoffs named; one implied but not stated. |
+| 3 | Some handoffs named; others left for the model to guess. |
+| 2 | Names skills without saying when to hand off. |
+| 1 | Names a skill that does not exist, or hands off with no target named. |
+
+## Dimension 8 — References Value
+
+Does the depth (inline or in `references/`) hold only what the model would get wrong without it?
+
+| Score | Criteria |
+|-------|----------|
+| 5 | Every reference file carries only what the model would get wrong without it: house conventions, project rules, decision tables. No generic tutorial content. |
+| 4 | Mostly house-specific; one section restates what the model already knows. |
+| 3 | Half house-specific, half generic background. |
+| 2 | Mostly generic content the model already knows. |
+| 1 | Depth the skill needs is missing (neither inline nor in references), or references are padding. |
 
 ## Dimension 9 — Reference Hygiene
 
-Is the `references/` directory well-formed and wired to SKILL.md?
+If `references/` exists, is every file named well, pointed at, and navigable?
 
 | Score | Criteria |
 |-------|----------|
-| 5 | ≥ 2 descriptively named files; every file is named by a pointer in SKILL.md's Output Template section. |
-| 4 | ≥ 2 files; not all are explicitly pointed to but all are relevant. |
-| 3 | 1 file only, or files present but not referenced. |
-| 2 | Directory exists but empty. |
-| 1 | `references/` missing. |
+| 5 | Every reference file is descriptively named and pointed at from SKILL.md; files over 100 lines open with a table of contents. Or no references/ at all because SKILL.md carries everything. |
+| 4 | All files pointed at; one long file lacks a table of contents. |
+| 3 | A file is present but not pointed at, or names are vague (`notes.md`). |
+| 2 | Several files unpointed or redundant with each other. |
+| 1 | A pointer names a file that does not exist. |
 
 ## Dimension 10 — AI-First Phrasing
 
@@ -141,7 +148,7 @@ Is the prose written for an AI agent — imperatives, no hedging, concrete ancho
 
 | Score | Criteria |
 |-------|----------|
-| 5 | Imperatives throughout; no hedging ("you might", "consider"); WRONG/RIGHT anchors present in `references/conventions.md`. |
+| 5 | Imperatives throughout; no hedging ("you might", "consider"); a concrete example wherever a rule is easy to misread. |
 | 4 | Mostly imperative; occasional hedging. |
 | 3 | Mix of imperative and narrative; few concrete anchors. |
 | 2 | Largely narrative; open-ended conditionals ("use your judgment"). |

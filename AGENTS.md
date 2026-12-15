@@ -20,7 +20,7 @@ repeated here. Related project context files: `intent.md` (goals, values, tradeo
 - **Purpose:** A collection of 41 shareable skills and autonomous agents for AI-assisted software development. Supports Claude Code, OpenCode, and Pi. Edge AI, ML, robotics, and industrial-automation skills live in the companion `edge-ai-robotics-automation-toolkit`.
 - **Phase:** Maintain — stable toolkit; work consists of adding new skills/agents, fixing existing ones, and keeping platform parity.
 - **Jira project key:** N/A — task specs are tracked in conversation context or ad hoc
-- **Definition of success:** Every skill and agent installs cleanly, follows its template (skills: the 5-section lean layout; agents: the agent section template), and works out of the box without requiring external documentation.
+- **Definition of success:** Every skill and agent installs cleanly, follows its template (skills: the house rules and lean layout; agents: the agent section template), and works out of the box without requiring external documentation.
 
 ---
 
@@ -73,7 +73,7 @@ repeated here. Related project context files: `intent.md` (goals, values, tradeo
 
 ## Quick Reference
 
-- **Skills:** `skills/<n>/SKILL.md` — flat, no subdir; `audience:` frontmatter (`team` | `professional`) is metadata only. 5-section lean layout (depth → `references/`), gold standard: `skills/package-scaffold/SKILL.md`
+- **Skills:** `skills/<n>/SKILL.md` — flat, no subdir; `audience:` frontmatter (`team` | `professional`) is metadata only. lean layout (required: Core Philosophy + Workflow; depth → `references/`), gold standard: `skills/tdd-loop/SKILL.md`
 - **Agents:** `claude/agents/<n>.md` (Claude Code) | `opencode/agents/<n>.md` (OpenCode) — flat, must stay in parity
 - **Commands:** `claude/commands/<n>.md` (Claude Code) | `opencode/commands/<n>.md` (OpenCode) — flat, no audience subdir
 - **Global files:** `claude/global/` → installs to `~/.claude/` | `opencode/global/` → installs to `~/.config/opencode/` | `pi/global/` → installs to `~/.pi/agent/`
@@ -87,7 +87,7 @@ repeated here. Related project context files: `intent.md` (goals, values, tradeo
 
 | File | Why It Matters |
 |---|---|
-| `skills/package-scaffold/SKILL.md` | Gold standard for the 5-section lean skill layout (depth in `references/`) |
+| `skills/tdd-loop/SKILL.md` | Gold standard for the lean skill layout (depth in `references/`) |
 | `project-templates/AGENTS.md` | Template pattern this file follows |
 | `claude/global/CLAUDE.md` | Global Claude Code standards — do not duplicate here |
 | `opencode/global/AGENTS.md` | Global OpenCode standards — do not duplicate here |
@@ -124,15 +124,27 @@ disable-model-invocation: true  # optional: prevents auto-invocation; use for in
 ---
 ```
 
+### House Rules (2026-12-15)
+
+A skill exists only if **all four** hold:
+
+1. **The model gets it wrong without it.** It carries house rules or conventions, not what the model already knows.
+2. **It is a repeatable workflow you actually run**, not a one-off.
+3. **It can't be a script, template or tool.**
+4. **It beats no skill on a measured task** — an L2 (routing) or L3 (output) run in `tools/skill-evals`.
+
+`skill-evals lint` checks integrity (pointers resolve, tags have one owner, budgets, frontmatter);
+it cannot check quality. Test 4 is the quality gate.
+
 ### Skill Tiers
 
-| Tier | When to use | SKILL.md size | References required |
-|------|------------|--------------|---------------------|
-| **Minimal** | Mode switches, conversational tools, single-instruction skills, thin workflow-phase drivers (≤ ~40 imperative directives) | ≤ 100 lines | ≥ 1 file — none required under 20 lines |
-| **Full-template** | Domain-expert skills with workflow, state tracking, and output templates | ≤ 200 lines (depth → `references/`) | ≥ 2 files |
+| Tier | When to use | SKILL.md size | References |
+|------|------------|--------------|------------|
+| **Minimal** | Mode switches, conversational tools, single-instruction skills, thin workflow-phase drivers (≤ ~40 imperative directives) | ≤ 100 lines | optional |
+| **Full-template** | Domain-expert skills with a workflow | ≤ 200 lines (depth → `references/`) | optional — add a file only for depth the model needs |
 
 Minimal-tier skills have no prescribed section structure — just focused instructions.
-Full-template skills follow the **5-section lean layout** below. Every always-loaded section is a
+Full-template skills follow the **lean layout** below. Every always-loaded section is a
 per-invocation token tax, so depth — principle tables, anti-patterns, discipline rules, recovery
 steps, and code/report templates — lives in `references/` and loads just-in-time, not in SKILL.md.
 
@@ -161,32 +173,30 @@ description: >
   Very useful for .NET developers.
 ```
 
-### 5-Section Lean Layout (in order)
+### Lean Layout (in order)
 
 A full-template SKILL.md carries only what the model needs to *act*. Everything else is depth that
-loads on demand from `references/`.
+loads on demand from `references/`. Required sections are marked; the rest are optional and, when
+present, come in this order (SK021/SK022). No other `##` sections (SK023).
 
-1. **Title + Epigraph** -- `# Skill Name` with 1 relevant quote
-2. **Core Philosophy** -- design rationale + a numbered **Non-Negotiable Constraints** list. The
-   Critical/High principles live here as constraints; the full principle table goes to `references/`.
-3. **Workflow** -- phased lifecycle (e.g., DETECT, SCAN, REPORT, RECOMMEND) in one compact block,
-   with exit criteria. Decision trees and long step prose go to `references/`.
-4. **State Block** -- unique XML tag (e.g., `<tdd-state>`, `<arch-review-state>`) for multi-turn tracking
-5. **Output Template** -- **pointers** to the report/code templates in `references/`, not the
-   templates inline
-6. **Integration with Other Skills** -- a table cross-referencing related skills
+1. **Title** -- `# Skill Name`. No epigraph needed.
+2. **Core Philosophy** (required) -- design rationale + a numbered **Non-Negotiable Constraints**
+   list (3–6): the rules the model gets wrong without this skill.
+3. **Workflow** (required) -- phased lifecycle (e.g., DETECT, SCAN, REPORT, RECOMMEND) in one
+   compact block, with exit criteria. Decision trees and long step prose go to `references/`.
+4. **State Block** (optional) -- a unique XML tag (e.g., `<tdd-state>`) with 3–5 fields, only for a
+   multi-turn skill with no progress file on disk.
+5. **Output Template** (optional) -- **pointers** to the report/code templates in `references/`, not
+   the templates inline.
+6. **Integration with Other Skills** (optional) -- name the skills this one hands off to; every
+   name must resolve (SK050).
 
-**Pushed to `references/` (depth, loaded just-in-time):** the full Domain Principles table,
-Anti-Patterns table, AI Discipline (WRONG/RIGHT) rules, Error Recovery scenarios, and all
-code/report templates. These remain authoritative — they are relocated, not deleted, and every
-reference file is named by a pointer in SKILL.md so nothing becomes undiscoverable.
+**Pushed to `references/` (depth, loaded just-in-time):** house conventions, decision tables and
+code/report templates the model would otherwise get wrong. Every reference file is named by a
+pointer in SKILL.md (SK043), and files over 100 lines open with a table of contents. Don't write
+generic background the model already knows.
 
-Gold-standard lean examples: `skills/qraspi-skeleton/SKILL.md` (phase driver) and
-`skills/package-scaffold/SKILL.md` (domain scaffolder with `references/<lang>.md` depth).
-
-### References Directory
-
-Each `references/` directory contains 2-5 supporting files: code examples, decision matrices, checklists, configuration templates.
+Gold-standard lean example: `skills/tdd-loop/SKILL.md`.
 
 ### When Adding a Skill
 
@@ -197,16 +207,17 @@ the README's Team/Professional sections. `scripts/add_frontmatter.py` backfills 
 **Minimal-tier steps:**
 1. Create `skills/<new-name>/SKILL.md` with focused instructions (no template to copy)
 2. Add `disable-model-invocation: true` for interactive or conversational skills
-3. Create `skills/<new-name>/references/` with ≥ 1 supporting file — skip it if the SKILL.md is under 20 lines and has no depth to split out
+3. Add `skills/<new-name>/references/` only if there is depth to split out
 4. Skip the agent/command/registration steps below unless the skill is user-invocable
 
 **Full-template steps:**
-1. Copy the gold standard's layout: `mkdir -p skills/<new-name>/references && cp skills/package-scaffold/SKILL.md skills/<new-name>/`
-2. 5-section lean layout — keep Core Philosophy / Workflow / State / Output Template / Integration in SKILL.md; push depth to `references/`; ≥ 2 reference files
-3. Add agent entries in **both** `claude/agents/` and `opencode/agents/`
-4. Add command entries in **both** `claude/commands/` and `opencode/commands/` if user-invocable
-5. Update counts and tables: README.md badge + at-a-glance + structure comments; this file's Purpose line + Open Loops + Skill Suites table
-6. Add a Green / Yellow / Red entry for the new skill in `pi/SKILLS-local.md`
+1. Check the four-part test above; copy the gold standard's layout: `mkdir -p skills/<new-name> && cp skills/tdd-loop/SKILL.md skills/<new-name>/`
+2. Lean layout — Core Philosophy + Workflow required, optional sections only when they earn their place; push depth to `references/`
+3. Measure it: an L2 or L3 run with and without the skill (test 4)
+4. Add agent entries in **both** `claude/agents/` and `opencode/agents/`
+5. Add command entries in **both** `claude/commands/` and `opencode/commands/` if user-invocable
+6. Update counts and tables: README.md badge + at-a-glance + structure comments; this file's Purpose line + Open Loops + Skill Suites table
+7. Add a Green / Yellow / Red entry for the new skill in `pi/SKILLS-local.md`
 
 ---
 
@@ -337,8 +348,8 @@ No compiled artifacts. Validation is structural.
 # Count skills
 find skills -name "SKILL.md" | wc -l
 
-# Verify a full-template skill has the 5 lean sections (in-fence template headers may push this higher)
-grep -c "^## " skills/<n>/SKILL.md
+# Structural check for every skill (required sections, pointers, budgets)
+cd tools/skill-evals && uv run skill-evals lint && cd ../..
 
 # Check agent parity (counts must match) — agents live under team/ and professional/ subdirs
 find claude/agents -name "*.md" | wc -l
@@ -356,10 +367,10 @@ diff CLAUDE.md AGENTS.md
 
 ## Editing Guidelines
 
-- Follow the 5-section lean layout when creating or modifying skills; push depth to `references/`.
+- Follow the house rules and lean layout when creating or modifying skills; push depth to `references/`.
 - Keep both `claude/agents/` and `opencode/agents/` versions in sync.
-- Every full-template skill must have a `references/` directory with at least 2 supporting files (minimal-tier: ≥ 1, or none if the SKILL.md is under 20 lines).
-- State block XML tags must be unique across all skills and agents.
+- `references/` is optional; every file in it is pointed at from SKILL.md.
+- State block XML tags, where a skill has one, must be unique across all skills and agents (or shared within a declared family).
 - Frontmatter `description` fields must include trigger phrases for slash-command discovery.
 - In Python code examples, avoid PyTorch evaluation mode calls that trigger security hooks. Use `model.train(False)` instead.
 - **Keep `CLAUDE.md` and `AGENTS.md` byte-identical** — any edit to one must be made to the other; confirm with `diff CLAUDE.md AGENTS.md`.
@@ -453,6 +464,10 @@ particular user has ingested. Personal enrichment belongs in the installed copie
 | 2026-12-15 | **Merged the four package scaffolds into `package-scaffold`; it is the new lean gold standard** (session 9, third step-4 family merge; user decision: gold standard → `package-scaffold`, corpus test renamed). `nuget-`, `pypi-`, `php-` and `cargo-package-scaffold` became `skills/package-scaffold/` with one entry file per stack (`references/{dotnet,python,php,rust}.md` = the old SKILL.md body, moved; the state tag renamed to `<package-scaffold-state>`) and deeper files renamed `references/<lang>-<topic>.md`, all named in SKILL.md. SKILL.md is 95 lines — minimal tier by size with all 5 canonical sections — so it keeps the role `cargo-package-scaffold` held in `skill-evals` (`test_real_corpus.py` case 2, `tier.py`); every gold-standard pointer (`CLAUDE.md`/`AGENTS.md`, `constraints.md`, `evals.md`, `skill-creator`) moved to it. `package-scaffold-agent` replaces `pypi-package-agent`, `php-package-agent` and `cargo-package-scaffold-agent` in both runtimes (NuGet had none); it pushes a package or release tag only with the user's go-ahead (the old PHP agent tagged and pushed on its own). Counts: skills 51 → 48, agents 37/37 → 35/35, commands unchanged. | Same pattern as the feature-slice and migration-manager merges. The gold standard has to be a live skill; the merged SKILL.md is itself the layout example (5 sections, depth in `references/`), so it replaces the deleted one rather than picking an unrelated skill. |
 | 2026-12-15 | **Merged the four React/Vue app and component scaffolders into `frontend-scaffolder`** (session 9, fourth step-4 family merge). `react-app-`, `vue-app-`, `react-component-` and `vue-component-scaffolder` became `skills/frontend-scaffolder/` with two scopes per framework: one entry file per framework and scope (`references/{react,vue}-{app,component}.md` = the old SKILL.md body, moved; the state tag renamed to `<frontend-scaffolder-state>`) and deeper files renamed `references/<framework>-<scope>-<topic>.md`, all named in SKILL.md. DETECT picks the framework from `package.json` and the scope from whether an app exists. `frontend-scaffold-agent` replaces the four per-framework app/component agents in both runtimes. Callers repointed. Counts: skills 48 → 45, agents 35/35 → 32/32, commands unchanged. | Same pattern as the earlier family merges; app and component share one skill with two scopes (as `architecture-review` has modes), because they share the toolchain, the a11y baseline and the grounding note, and DETECT can tell them apart. |
 | 2026-12-15 | **Merged the five API scaffolders into `api-scaffolder`** (session 9, fifth and last step-4 family merge). `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder` and `axum-scaffolder` became `skills/api-scaffolder/` with one entry file per stack and .NET style (`references/{dotnet-minimal,dotnet-controller,python,php,rust}.md` = the old SKILL.md body, moved; the state tag renamed to `<api-scaffolder-state>`) and deeper files renamed `references/<stack>-<topic>.md`, all named in SKILL.md. DETECT keeps the .NET split: `[ApiController]`/`ControllerBase` → the controller entry, which conforms to the existing codebase and never converts it; `MapGet`/`MapGroup` or a new project → the Minimal API entry. `feature-slice` now routes a layered .NET controller API to `api-scaffolder` (controller style). `api-scaffold-agent` replaces `fastapi-`, `php-api-` and `axum-scaffold-agent` in both runtimes and also covers .NET, which had no API agent. Callers repointed; the README's per-language scaffolder table and the Enterprise .NET, Python, PHP and Rust suite rows are gone. Counts: skills 45 → 41, agents 32/32 → 30/30, commands unchanged. | Completes step 4 of `thoughts/shared/2026-12-14-skill-list-complexity.md`: the language × job grid is now one skill per job (54 → 41 skills this session). Same pattern as the earlier merges. |
+| 2026-12-15 | **House rules replaced: the four-part test, and only Core Philosophy + Workflow required** (supersedes the "≥ 2 reference files", mandatory state block, epigraph and Integration requirements of the 2026-06-03 lean-layout decision and the 2026-07-22 minimal-tier relaxation; zero-based roster plan Phase 0.1). A skill exists only if the model gets the task wrong without it, it is a repeatable workflow, it can't be a script or template, and it beats no skill on a measured L2/L3 task. Lint: SK021 requires only Core Philosophy and Workflow (SK022 order and SK023 no-extra-sections stay); SK030 (state block required), SK040 (`references/` required) and SK041 (reference count per tier) retired; SK031–SK033 and SK042–SK044 still check any state block or reference file that exists. `intent.md` "Completeness wins for skill bodies" → brevity wins. No skill changes; lint stays clean. | The three retired rules checked shape as a stand-in for quality, and forced filler (the 2026-07-22 decision already found the count rule did). SkillsBench measured "comprehensive" skills worse than none. Lint checks integrity; quality is measured by L2/L3 (`thoughts/shared/2026-12-15-skills-zero-based.md` §1). Owner decision, session 10. |
+| 2026-12-15 | **Gold standard → `tdd-loop`** (supersedes the same-day `package-scaffold` choice, which Phase 2 drops). 87 lines, minimal tier by size, all five canonical sections. `test_real_corpus.py` case 2 and the `tier.py` docstrings now name it; pointers in this file, `constraints.md`, `evals.md` moved. | The gold standard must outlive the roster cut; `tdd-loop` is kept in every version of the plan. Owner decision, session 10. |
+| 2026-12-15 | **L4 rubric moved to `tools/skill-evals/rubric.md`** (was `skills/skill-creator/references/scoring-rubric.md`) and re-checked against the new house rules. Still 10 dimensions, so baselines keep their keys; D3 (layout) grades the required sections, D5 renamed State Tracking (a state block is optional; a multi-turn skill with no way to resume scores 1), D7 renamed Handoff Declaration (no table required), D8 renamed References Value (house-specific content, not principle/anti-pattern table counts), D9 (hygiene: pointed-at files, a table of contents over 100 lines; no `references/` is fine), D10 drops the WRONG/RIGHT requirement. Overrides: D5's "no state block → 1" and D9's "count → 1 or 3" removed; D3 line bands and the D5 collision override stay. The rubric sha changes, so earlier L4 baselines are not comparable. | `skill-creator` is dropped in Phase 2, and the rubric is harness data, not a skill reference. Dimensions that rewarded the retired rules would score lean skills down. Owner decision, session 10. |
+| 2026-12-15 | **Phase 6 workflow shape decided: keep the `qrspi-*` names, add a greenfield mode, phases stay model-invocable.** One artifact folder per feature with `mode: brownfield \| greenfield` in `questions.md`; QRASPI's greenfield phases fold in as that mode. Agents keep preloading phase skills via `skills:`. Implemented in Phase 6, not yet. | Keeps the existing command names and agent preloading working; the one prefix avoids a rename across 4 agents and 12 commands. Owner decision, session 10. |
 
 ---
 

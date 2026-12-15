@@ -41,10 +41,19 @@ def test_sk020_never_applies_to_an_exempt_skill(skills_dir: Path):
 # --- SK021 / SK022 / SK023 sections ------------------------------------------------
 
 
-def test_sk021_flags_missing_canonical_sections(skills_dir: Path):
-    body = CANONICAL_BODY.replace("## Output Template", "## Something Else")
+def test_sk021_flags_a_missing_required_section(skills_dir: Path):
+    body = CANONICAL_BODY.replace("## Workflow", "## Something Else")
     write_good_full(skills_dir, "s", body=body)
-    assert "Output Template" in _messages(skills_dir, "SK021")[0]
+    assert "Workflow" in _messages(skills_dir, "SK021")[0]
+
+
+def test_sk021_accepts_a_skill_without_the_optional_sections(skills_dir: Path):
+    """2026-12-15: only Core Philosophy and Workflow are required."""
+    body = (CANONICAL_BODY.replace("## State Block", "State:")
+            .replace("## Output Template", "Output:")
+            .replace("## Integration with Other Skills", "Related:"))
+    write_good_full(skills_dir, "s", body=body)
+    assert _ids(skills_dir, "SK021") == []
 
 
 def test_sk021_does_not_apply_to_minimal_skills(skills_dir: Path):

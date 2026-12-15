@@ -110,19 +110,19 @@ def test_d5_does_not_punish_a_declared_family(rubric):
     assert scorecard.deterministic_override(rubric.by_key("d5"), ev) is None
 
 
-def test_d5_override_fires_on_a_missing_state_block(rubric):
+def test_d5_leaves_a_missing_state_block_to_the_judge(rubric):
+    """2026-12-15: a state block is optional; whether one was needed is judgement."""
     ev = {"state_tag_shared_with": {}, "state_tag_declared_family": [],
           "state_tags": [], "tier": "full"}
-    assert scorecard.deterministic_override(rubric.by_key("d5"), ev)[0] == 1
+    assert scorecard.deterministic_override(rubric.by_key("d5"), ev) is None
 
 
-def test_d9_override_scales_with_reference_count(rubric):
+def test_d9_does_not_score_by_reference_count(rubric):
+    """2026-12-15: references/ is optional, so the count decides nothing."""
     d9 = rubric.by_key("d9")
-    assert scorecard.deterministic_override(d9, {"reference_files": [], "tier": "full"})[0] == 1
-    assert scorecard.deterministic_override(d9, {"reference_files": ["a"], "tier": "full"})[0] == 3
-    assert scorecard.deterministic_override(
-        d9, {"reference_files": ["a", "b"], "tier": "full"}
-    ) is None
+    for files in ([], ["a"], ["a", "b"]):
+        ev = {"reference_files": files, "tier": "full"}
+        assert scorecard.deterministic_override(d9, ev) is None
 
 
 def test_d9_exempts_a_sub_20_line_skill(rubric):
@@ -290,22 +290,22 @@ def test_a_tiny_skill_is_not_punished_for_having_no_references(skills_dir: Path,
     assert d9.source == scorecard.JUDGE  # left to judgement, not forced to 1
 
 
-def test_a_full_skill_with_no_references_is_forced_to_one(skills_dir: Path, rubric):
+def test_a_full_skill_with_no_references_is_left_to_the_judge(skills_dir: Path, rubric):
     write_skill(skills_dir, "bare", body=CANONICAL_BODY)
     result = scorecard.score_skill(
         load_skill(skills_dir / "bare"), rubric, FakeJudge([Verdict(1.0)] * 10)
     )
     d9 = next(d for d in result.dimensions if d.key == "d9")
-    assert d9.score == 1.0 and d9.source == scorecard.STATIC
+    assert d9.source == scorecard.JUDGE
 
 
-def test_a_single_reference_file_caps_hygiene_at_three(skills_dir: Path, rubric):
+def test_a_single_reference_file_is_left_to_the_judge(skills_dir: Path, rubric):
     write_skill(skills_dir, "thin", body=CANONICAL_BODY, references={"conventions.md": filler()})
     result = scorecard.score_skill(
         load_skill(skills_dir / "thin"), rubric, FakeJudge([Verdict(1.0)] * 10)
     )
     d9 = next(d for d in result.dimensions if d.key == "d9")
-    assert d9.score == 3.0
+    assert d9.source == scorecard.JUDGE
 
 
 # --- section-gated dimensions (2026-08-03: grilling/domain-model false-DEPRECATE fix) ----
@@ -370,7 +370,7 @@ def test_verdict_is_rescaled_to_the_applicable_max(rubric):
 
 
 def test_a_full_shaped_skill_is_never_section_gated(skills_dir: Path, rubric):
-    """cargo-package-scaffold is minimal-tier by size (99 lines) but has all 5 canonical
+    """tdd-loop (the gold standard) is minimal-tier by size (87 lines) but has all 5 canonical
     sections — it must be judged on all 10 dimensions like any full-template skill."""
     body = CANONICAL_BODY.split("Supplementary note 0")[0].replace("good-full", "lean-full")
     write_skill(skills_dir, "lean-full", body=body,

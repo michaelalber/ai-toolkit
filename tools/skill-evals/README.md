@@ -90,9 +90,9 @@ today — a lint that fails on 43% of skills on day one gets switched off rather
 | Group | Rules | Covers |
 |---|---|---|
 | Frontmatter | SK001–SK010 | schema, description length, trigger and boundary clauses |
-| Structure | SK020–SK027 | line budget, the 5 canonical sections, constraints, placeholders |
-| State | SK030–SK033 | block presence, balanced tags, family ownership, agent collisions |
-| References | SK040–SK044 | directory presence, count per tier, **pointer resolution**, reachability, stubs |
+| Structure | SK020–SK027 | line budget, required sections (Core Philosophy, Workflow) and canonical order, constraints, placeholders |
+| State | SK031–SK033 | balanced tags, family ownership, agent collisions (a state block is optional; SK030 retired 2026-12-15) |
+| References | SK042–SK044 | **pointer resolution**, reachability, stubs (`references/` is optional; SK040/SK041 retired 2026-12-15) |
 | Cross-reference | SK050–SK059 | Integration targets, Pi triage coverage and counts, README listings, published counts, agent parity, the CLAUDE.md/AGENTS.md mirror |
 | Global files | SK060–SK065 | the shared CORE block across the three harness globals, size budgets, no confirm-gate, no private data, referenced paths exist |
 | Agents & commands | SK070–SK074 | agent skill references resolve (Claude `skills:` and OpenCode `skill()`), each agent pair loads the same skills, command parity, stale skill names in agent/command bodies, read-only agents hold no Edit/Write (`baselines/read-only-agents.yaml`; OWASP LLM06 / ASI02) |
@@ -117,12 +117,13 @@ A scope note worth knowing before you read the output:
 
 Which rules apply depends on the tier, decided before any structural rule runs:
 
-- **EXEMPT** — under 20 lines. No sections, no `references/` required. A 19-line skill has
-  no depth to relocate, and a filler reference file satisfies the letter of the rule while
-  defeating its purpose.
-- **MINIMAL** — ≤ 100 lines, ≥ 1 reference file, no prescribed structure.
-- **FULL** — ≥ 3 canonical sections, or over 100 lines. ≤ 200 lines, all 5 sections,
-  ≥ 2 reference files.
+- **EXEMPT** — under 20 lines. No sections required.
+- **MINIMAL** — ≤ 100 lines, no prescribed structure.
+- **FULL** — over 100 lines. ≤ 200 lines; Core Philosophy and Workflow required, the other
+  canonical sections optional but in order.
+
+No tier requires `references/` (2026-12-15 house rules): a filler file satisfies the letter of
+a count rule while defeating its purpose. Pointers that exist must resolve (SK042).
 
 ### State-tag families
 
@@ -286,7 +287,7 @@ that triage. Thresholds are per-case in the dataset — raise them for a frontie
 
 ## L4 — rubric scorecard: which skills are weak?
 
-Scores every skill against `skill-creator/references/scoring-rubric.md`, parsed **at run
+Scores every skill against `rubric.md` (in this directory), parsed **at run
 time** so the rubric file stays the single source of truth. Its sha256 enters the manifest, so
 editing the rubric explicitly invalidates a baseline.
 

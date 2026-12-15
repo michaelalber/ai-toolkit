@@ -1,5 +1,5 @@
 # <AI-Generated START>
-"""Parsing of ``skills/skill-creator/references/scoring-rubric.md``.
+"""Parsing of ``tools/skill-evals/rubric.md``.
 
 The rubric file stays the single source of truth — it is parsed at run time, not
 transcribed here. Its sha256 goes into the run manifest, so editing the rubric explicitly
@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-RUBRIC_PATH = Path("skills/skill-creator/references/scoring-rubric.md")
+RUBRIC_PATH = Path("tools/skill-evals/rubric.md")
 
 _DIMENSION = re.compile(r"^##\s+Dimension\s+(\d+)\s*[—-]\s*(.+?)\s*$")
 _SCORE_ROW = re.compile(r"^\|\s*([1-5])\s*\|\s*(.+?)\s*\|\s*$")

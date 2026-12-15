@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from conftest import CANONICAL_BODY, filler, write_good_full, write_skill, write_tiny
+from conftest import CANONICAL_BODY, filler, write_good_full, write_skill
 
 from skill_evals.lint import lint
 
@@ -13,33 +13,24 @@ def _findings(skills_dir: Path, rule: str):
     return lint(skills_dir, only=[rule]).findings
 
 
-# --- SK040 / SK041 -----------------------------------------------------------------
+# --- references/ is optional (2026-12-15 house rules) ------------------------------
 
 
-def test_sk040_flags_a_full_skill_without_references(skills_dir: Path):
-    write_skill(skills_dir, "s", body=CANONICAL_BODY)
-    assert "no references/ directory" in _findings(skills_dir, "SK040")[0].message
+def _rule_ids(skills_dir: Path) -> set[str]:
+    return {f.rule_id for f in lint(skills_dir).findings}
 
 
-def test_sk040_exempts_a_sub_20_line_skill(skills_dir: Path):
-    """The 2026-07-22 decision: a 19-line skill has no depth to relocate."""
-    write_tiny(skills_dir)
-    assert _ids(skills_dir, "SK040") == []
+def test_a_full_skill_needs_no_references_directory(skills_dir: Path):
+    """The ≥2-reference rule forced filler files; SK040/SK041 were retired."""
+    body = CANONICAL_BODY.replace("references/", "docs/")
+    write_skill(skills_dir, "s", body=body)
+    assert not {"SK040", "SK041"} & _rule_ids(skills_dir)
 
 
-def test_sk041_flags_a_full_skill_with_one_reference(skills_dir: Path):
-    write_skill(skills_dir, "s", body=CANONICAL_BODY, references={"conventions.md": filler()})
-    assert "full tier requires 2" in _findings(skills_dir, "SK041")[0].message
-
-
-def test_sk041_accepts_two_references_for_full(clean_corpus: Path):
-    assert _ids(clean_corpus, "SK041") == []
-
-
-def test_sk041_requires_only_one_for_minimal(skills_dir: Path):
-    body = "# T\n\nSee `references/notes.md`.\n\n" + "\n".join(f"step {i}" for i in range(30))
-    write_skill(skills_dir, "s", body=body, references={"notes.md": filler()})
-    assert _ids(skills_dir, "SK041") == []
+def test_a_full_skill_with_one_reference_is_fine(skills_dir: Path):
+    body = CANONICAL_BODY.replace("references/templates.md", "references/conventions.md")
+    write_skill(skills_dir, "s", body=body, references={"conventions.md": filler()})
+    assert not {"SK040", "SK041"} & _rule_ids(skills_dir)
 
 
 # --- SK042: the dangling-pointer rule ----------------------------------------------

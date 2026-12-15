@@ -20,6 +20,10 @@ CANONICAL_SECTIONS = (
     "Integration",
 )
 
+# 2026-12-15 house rules: only these two are required (SK021); the rest are optional
+# but still must come in canonical order when present (SK022).
+REQUIRED_SECTIONS = ("Core Philosophy", "Workflow")
+
 EXEMPT_MAX_LINES = 19
 MINIMAL_MAX_LINES = 100
 FULL_MAX_LINES = 200
@@ -58,15 +62,11 @@ def max_lines(tier: Tier) -> int | None:
     return {Tier.EXEMPT: None, Tier.MINIMAL: MINIMAL_MAX_LINES, Tier.FULL: FULL_MAX_LINES}[tier]
 
 
-def min_reference_files(tier: Tier) -> int:
-    return {Tier.EXEMPT: 0, Tier.MINIMAL: 1, Tier.FULL: 2}[tier]
-
-
 def canonical_section_count(skill) -> int:
     """How many of the 5 canonical section headings this skill actually has.
 
     Independent of tier: a minimal-tier skill can adopt all 5 (QRSPI/QRASPI phase
-    drivers, ``package-scaffold``) while a genuinely conversational skill
+    drivers, ``tdd-loop``) while a genuinely conversational skill
     (``grilling``, ``domain-model``) adopts none. A purely informational count — the
     scorecard's applicability decision uses ``attempts_five_section_layout`` below,
     not this count directly.
@@ -91,7 +91,7 @@ def attempts_five_section_layout(skill) -> bool:
     (SK021 in ``baselines/known-defects.yaml``), not evidence it was never attempting
     one. Below full tier, "trying" is decided by evidence: a minimal/exempt skill with
     at least one of the four distinctive headings (the QRSPI/QRASPI phase drivers,
-    ``package-scaffold``) is judged on the full rubric like any full-template
+    ``tdd-loop``) is judged on the full rubric like any full-template
     skill; one with none of them (``grilling``, ``domain-model``,
     ``improve-codebase-architecture``, ``codebase-design``) was never attempting it by
     design, and grading it against that yardstick is a category error, not a finding.

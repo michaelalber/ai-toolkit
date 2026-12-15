@@ -11,10 +11,10 @@
 ## Must Do
 
 - Read `AGENTS.md` (root), `intent.md`, and this file before beginning any task.
-- Follow the 5-section lean layout for skills — use `skills/package-scaffold/SKILL.md` as the gold standard; keep SKILL.md ≤ 200 lines and push depth (principle tables, anti-patterns, discipline rules, error recovery, templates) to `references/`.
+- Apply the four-part house test before adding a skill (CLAUDE.md § House Rules), and follow the lean layout — use `skills/tdd-loop/SKILL.md` as the gold standard; keep SKILL.md ≤ 200 lines and push depth the model needs (house conventions, decision tables, templates) to `references/`.
 - Follow the 10-section agent template exactly — both Claude Code and OpenCode versions must be present.
-- Ensure every new skill has a `references/` directory with at least 2 supporting files.
-- Ensure every new state block XML tag is unique **across families** before committing. A skill
+- Point at every file in a skill's `references/` from its SKILL.md; `references/` itself is optional.
+- Ensure every new state block XML tag (state blocks are optional) is unique **across families** before committing. A skill
   *family* — a set of skills running one workflow over different subject matter, such as the six
   `*-security-review` — may share a tag, provided the family is declared in
   `tools/skill-evals/baselines/state-tag-families.yaml` with a written rationale. Verify with

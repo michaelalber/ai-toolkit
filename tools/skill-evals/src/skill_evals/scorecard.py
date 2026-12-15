@@ -165,8 +165,8 @@ def _score_dimension(skill, dimension, evidence, judge, samples: int) -> Dimensi
 def deterministic_override(dimension, evidence) -> tuple[int, str] | None:
     """Where a measured fact decides the score outright, the fact wins.
 
-    Roughly three of the ten dimensions become fully reproducible this way, which is what
-    makes a scorecard usable as a regression baseline on a local model.
+    Line count (d3) and state-tag collisions (d5) become fully reproducible this way,
+    which is what makes a scorecard usable as a regression baseline on a local model.
     """
     key = dimension.key
 
@@ -180,25 +180,13 @@ def deterministic_override(dimension, evidence) -> tuple[int, str] | None:
             return 3, f"{lines} lines — 250-320 band"
         return None
 
-    if key == "d5":  # State Block Presence and Uniqueness
+    if key == "d5":  # State Tracking
         undeclared = [
             tag for tag in evidence["state_tag_shared_with"]
             if tag not in evidence["state_tag_declared_family"]
         ]
         if undeclared:
             return 2, f"state tag collides outside a declared family: {', '.join(undeclared)}"
-        if not evidence["state_tags"] and evidence["tier"] == "full":
-            return 1, "no state block in a full-template skill"
-        return None
-
-    if key == "d9":  # Reference Hygiene
-        n = len(evidence["reference_files"])
-        if evidence["tier"] == "exempt":
-            return None  # a sub-20-line skill needs no references at all
-        if n == 0:
-            return 1, "references/ missing or empty"
-        if n == 1:
-            return 3, "only one reference file"
         return None
 
     return None

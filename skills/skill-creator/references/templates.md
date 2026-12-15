@@ -31,7 +31,7 @@ Unchanged: `<<skill-name>-state>` ✓
 
 ## Scorecard (SCORE mode)
 
-Dimensions and 1–5 criteria are defined in `scoring-rubric.md`.
+Dimensions and 1–5 criteria are defined in `tools/skill-evals/rubric.md`.
 
 ```markdown
 ## Skill Quality Scorecard: <skill-name>

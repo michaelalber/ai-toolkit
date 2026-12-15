@@ -201,9 +201,9 @@ def test_conversational_skills_never_attempted_the_layout_but_others_do_or_shoul
        ``tier._LAYOUT_SIGNAL_SECTIONS``). The scorecard's 2026-08-02 full sweep
        DEPRECATE-verdicted these purely for lacking a layout they were never meant to
        have — that's the bug this gate fixes.
-    2. Adopting it despite being short: ``package-scaffold`` is MINIMAL-tier by
-       size (95 lines) yet has all 5 canonical sections — the documented full-template
-       gold standard, just lean. Must stay judged on every dimension.
+    2. Adopting it despite being short: ``tdd-loop`` is MINIMAL-tier by
+       size (87 lines) yet has all 5 canonical sections — the documented
+       gold standard (2026-12-15), just lean. Must stay judged on every dimension.
     3. Meant to have it but hasn't yet: ``substack-writer`` is FULL-tier with zero
        matching sections — a real, already-tracked lean-layout defect (SK021 in
        ``baselines/known-defects.yaml``), not evidence it was never attempting one.
@@ -215,7 +215,7 @@ def test_conversational_skills_never_attempted_the_layout_but_others_do_or_shoul
     # Case 1's examples were all deleted (2026-08-08); it is now pinned synthetically in
     # test_tier.py. Case 3's example moved from substack-writer (deleted) to evaluate-tests,
     # the remaining FULL-tier skill baselined under SK021.
-    for name in ("package-scaffold", "evaluate-tests"):
+    for name in ("tdd-loop", "evaluate-tests"):
         skill = load_skill(SKILLS / name)
         assert attempts_five_section_layout(skill), f"{name} must stay judged on all dimensions"
 

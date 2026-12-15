@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from ..findings import Finding, Severity
-from ..tier import CANONICAL_SECTIONS, Tier, classify, max_lines
+from ..tier import CANONICAL_SECTIONS, REQUIRED_SECTIONS, Tier, classify, max_lines
 from . import rule
 
 # 3-6 rather than the rubric's 3-5: qraspi-skeleton, a stated gold standard, carries 6.
@@ -55,15 +55,15 @@ def sk020_line_budget(skill, ctx):
                  evals_tc="TC1")
 
 
-@rule("SK021", severity=Severity.ERROR, summary="all 5 canonical sections present",
+@rule("SK021", severity=Severity.ERROR, summary="required sections present",
       evals_tc="TC1")
 def sk021_sections_present(skill, ctx):
     if classify(skill) is not Tier.FULL:
         return
-    missing = [name for name in CANONICAL_SECTIONS if not skill.has_section(name)]
+    missing = [name for name in REQUIRED_SECTIONS if not skill.has_section(name)]
     if missing:
         yield _f("SK021", Severity.ERROR, skill,
-                 f"missing canonical section(s): {', '.join(missing)}", evals_tc="TC1")
+                 f"missing required section(s): {', '.join(missing)}", evals_tc="TC1")
 
 
 @rule("SK022", severity=Severity.WARNING, summary="canonical sections in order", evals_tc="TC1")

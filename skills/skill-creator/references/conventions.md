@@ -2,7 +2,7 @@
 
 Depth behind the Core Philosophy constraints: the principle set, discipline rules, anti-patterns,
 and recovery. The blank 5-section scaffold is in `skill-template.md`; the SCORE rubric in
-`scoring-rubric.md`; revision/scorecard output templates in `templates.md`.
+`tools/skill-evals/rubric.md`; revision/scorecard output templates in `templates.md`.
 
 ## Domain Principles
 
@@ -14,7 +14,7 @@ and recovery. The blank 5-section scaffold is in `skill-template.md`; the SCORE 
 | 4 | **AI-First Phrasing** | Skills are read by agents, not humans. "Use your best judgment" produces inconsistent behavior; deterministic decision trees produce consistent behavior. | Every conditional has an explicit branch: "If X then Y, else Z." No open-ended conditionals. |
 | 5 | **Token Budget Discipline** | A skill that grows without bound overflows the context of the agents that load it. Every always-loaded line is a per-invocation tax. | Target SKILL.md ≤ 200 lines. Depth (tables, templates, recovery) lives in `references/`, loaded on demand. |
 | 6 | **State Block Uniqueness** | State blocks use XML-style tags; two skills sharing a tag cannot be distinguished by an agent running both. Collisions are silent bugs. | Before finalizing, grep `skills/` for the tag name; if it exists, rename. |
-| 7 | **References Directory Hygiene** | Reference files keep SKILL.md lean by externalizing reusable tables, templates, and catalogs. | Every skill gets `references/` with ≥ 2 descriptively named files (`scoring-rubric.md`, not `refs.md`), each named by a pointer in SKILL.md. |
+| 7 | **References Directory Hygiene** | Reference files keep SKILL.md lean by externalizing reusable tables, templates, and catalogs. | Every skill gets `references/` with ≥ 2 descriptively named files (`conventions.md`, not `refs.md`), each named by a pointer in SKILL.md. |
 | 8 | **WRONG/RIGHT Evidence Pattern** | The most effective format for anchoring AI behavior: show the failure mode concretely, name it, follow with the correct behavior. | Use fenced or prose blocks with explicit `WRONG:`/`RIGHT:` labels in `conventions.md`. Never bury them in narrative. |
 | 9 | **Interop Declaration** | Agents combine skills and skills reference each other; undeclared interop breaks when names change. | The Integration table names every skill this one references, depends on, or hands off to. No implicit dependencies. |
 | 10 | **Currency Maintenance** | A skill written for one version of a tool degrades silently as the tool evolves. Stale skills produce confident wrong answers. | Note version-sensitive content explicitly; add `# VERIFY:` on any API/library/framework behavior that may change. |
