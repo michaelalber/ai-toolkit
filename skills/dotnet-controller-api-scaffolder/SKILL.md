@@ -138,7 +138,7 @@ Full controller, DTO, validator, ProblemDetails, and testing templates:
 | **feature-slice** | Alternative for teams that have chosen CQRS/vertical slice | Only when the team uses that architecture — not for layered projects |
 | **test-scaffold** | Generate controller integration tests | `WebApplicationFactory<Program>` tests exercising the new actions |
 | **owasp-security-review** | Security audit of the new endpoints | Verify auth, validation, CORS, and no entity leakage |
-| **ef-migration-manager** | Schema changes behind new endpoints | When new actions require entities or migrations |
+| **migration-manager** | Schema changes behind new endpoints | When new actions require entities or migrations |
 | **feature-slice** | Front-end consumer of these endpoints | Generate the typed React data layer that calls the new controller |
 
 References: `references/principles-and-pitfalls.md` (principles, KB lookups, discipline,

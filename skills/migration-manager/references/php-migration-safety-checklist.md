@@ -39,7 +39,7 @@ return new class extends Migration {
 - [ ] New columns on existing tables are `nullable()` or have `->default(...)`
 - [ ] No column is renamed in the same migration code that still reads the old name
 - [ ] Foreign keys declare `onDelete` behavior (`cascadeOnDelete` / `nullOnDelete` / `restrictOnDelete`)
-- [ ] Indexes intended for a large table use a concurrent path (see dangerous-operations.md)
+- [ ] Indexes intended for a large table use a concurrent path (see php-dangerous-operations.md)
 - [ ] Data backfill, if any, is a **separate** migration and is batched
 - [ ] No `migrate:fresh` / `migrate:refresh` / `db:wipe` anywhere near shared data
 - [ ] Rollback rehearsed in a scratch DB (`migrate` → `migrate:rollback --step=1`)

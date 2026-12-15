@@ -69,7 +69,7 @@ TESTS       Solution + xUnit projects (Shouldly, Moq; integration via WebApplica
             (repo-files.md → "Solution and test projects", "E2E suite").
 
 DB          EF Core 10 + SqlServer provider, initial DbContext and first migration via
-            ef-migration-manager; connection string from User Secrets — never hardcoded.
+            migration-manager; connection string from User Secrets — never hardcoded.
             InMemory serves unit/integration tests; E2E runs the real API on SQL Server with
             migrations applied, so the schema is exercised once.
 
@@ -132,7 +132,7 @@ next_action: [description]
 | `feature-slice` | Scaffolds `src/Api` features (FreeMediator + FluentValidation + Mapster) — the default. |
 | `dotnet-controller-api-scaffolder` | Endpoints instead, when the team's API is controller-based. |
 | `react-app-scaffolder` | Scaffolds `src/web` (Vite + strict TS + Vitest + RTL + ESLint); this skill adds the stack packages. |
-| `ef-migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
+| `migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
 | `tdd-loop` | The inner loop for all domain logic once the skeleton is up. |
 | `test-scaffold` | .NET test structure and naming — with Shouldly instead of FluentAssertions and Moq instead of NSubstitute. |
 | `owasp-security-review` | Run after the security baseline lands to verify it. |

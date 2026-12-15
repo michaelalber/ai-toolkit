@@ -21,7 +21,7 @@ accepted ADRs -- these are the path-dependent picks Architecture locked.
 
 ## Slice layer (delegate)
 Invoke `feature-slice` (CQRS + FreeMediator, optional Telerik Blazor UI) for the one slice.
-Use `ef-migration-manager` if the ADRs require an initial migration.
+Use `migration-manager` if the ADRs require an initial migration.
 
 ## Fitness gates typical here (wire via `fitness-functions`)
 Richest set: NetArchTest layer-direction rules (UI never imports persistence directly), coverage

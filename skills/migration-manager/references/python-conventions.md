@@ -2,7 +2,7 @@
 
 Depth behind the Core Philosophy constraints: principles, knowledge-base grounding, discipline
 rules, anti-patterns, and recovery. Per-operation locking/data-loss detail is in
-`dangerous-operations.md`; apply/rollback checklists in `migration-safety-checklist.md`.
+`python-dangerous-operations.md`; apply/rollback checklists in `python-migration-safety-checklist.md`.
 
 ## Domain Principles
 
@@ -11,7 +11,7 @@ rules, anti-patterns, and recovery. Per-operation locking/data-loss detail is in
 | 1 | **Data Integrity First** | Changes that could lose data need review + a backup confirmation. Dropping a column, tightening NOT NULL, narrowing a type are all risks. | Flag migrations that drop columns, change types, or add NOT NULL without defaults |
 | 2 | **Rollback Safety** | Every `upgrade()` has a `downgrade()` that fully reverses it. | Test `alembic downgrade -1` on dev before applying upgrade to staging |
 | 3 | **Idempotent Scripts** | Safe to run on a database already at the target state. | `IF NOT EXISTS`/`IF EXISTS`/conditional guards where appropriate |
-| 4 | **Zero-Downtime Awareness** | Some DDL locks tables; large-table ops need zero-downtime strategies. | Check `dangerous-operations.md` for lock behavior by database |
+| 4 | **Zero-Downtime Awareness** | Some DDL locks tables; large-table ops need zero-downtime strategies. | Check `python-dangerous-operations.md` for lock behavior by database |
 | 5 | **Migration Ordering** | Alembic maintains a linear revision chain; branching breaks `upgrade head`. | Verify `alembic history` shows a linear chain before applying |
 | 6 | **SQL Review Mandatory** | Autogenerate isn't always correct — it misses some changes and emits wrong SQL. | Run `alembic upgrade head --sql` and review before every apply |
 | 7 | **Schema Validation** | `alembic check` reveals model/database drift. | Run `alembic check` before `revision --autogenerate` |

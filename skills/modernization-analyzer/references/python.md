@@ -78,5 +78,5 @@ async_usage: none | partial | full
 |-------|-------------|
 | `architecture-checklist` | Run architecture review after modernization to verify the new structure meets quality gates. |
 | `owasp-security-review` | Run security review after framework migration — new frameworks have different security patterns. |
-| `alembic-migration-manager` | Database migration is often part of modernization. Use this skill for the migration lifecycle. |
+| `migration-manager` | Database migration is often part of modernization. Use this skill for the migration lifecycle. |
 | `fastapi-scaffolder` | When the modernization plan includes FastAPI adoption, use this skill for endpoint scaffolding. |

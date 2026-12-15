@@ -150,7 +150,7 @@ oversized controller) live in `references/php-discipline-and-recovery.md`.
 | Skill | Relationship |
 |-------|-------------|
 | `php-api-scaffolder` | Endpoint-level quality (Sanctum auth, throttle, versioning, OpenAPI). Use together when a new slice needs production-grade endpoints. |
-| `php-migration-manager` | When a slice needs schema changes, manage the Laravel migration lifecycle and rollback safety. |
+| `migration-manager` | When a slice needs schema changes, manage the Laravel migration lifecycle and rollback safety. |
 | `owasp-security-review` | After scaffolding, audit the slice's validation, authorization, and query safety against OWASP. |
 | `architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation and coupling. |
 | `tdd-loop` | Drive each service method test-first (RED → GREEN → REFACTOR) rather than scaffolding code ahead of tests. |

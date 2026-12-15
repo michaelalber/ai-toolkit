@@ -2,8 +2,8 @@
 
 Depth behind the Core Philosophy constraints: principles, knowledge-base grounding, discipline
 rules, anti-patterns, and recovery. Per-operation locking/data-loss detail is in
-`dangerous-operations.md`; the apply/rollback checklists and command reference in
-`migration-safety-checklist.md`.
+`rust-dangerous-operations.md`; the apply/rollback checklists and command reference in
+`rust-migration-safety-checklist.md`.
 
 ## Domain Principles
 

@@ -321,7 +321,7 @@ grep -r "ObjectContext\|EntityObject" --include="*.cs" .
 2. Compare generated model with EDMX model for discrepancies
 3. Add Fluent API configuration for any customizations from the EDMX
 4. Remove EDMX file and related generated code
-5. Coordinate new migration baseline with `ef-migration-manager`
+5. Coordinate new migration baseline with `migration-manager`
 
 ---
 

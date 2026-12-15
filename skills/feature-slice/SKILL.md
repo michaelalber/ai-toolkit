@@ -112,4 +112,4 @@ Full per-stack checklists and folder diagrams are in each `references/<lang>.md`
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
 - **Endpoint and component scaffolders** — `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `react-component-scaffolder`, `vue-component-scaffolder`: production-grade endpoints or components inside a slice.
 - **App scaffolders** — `react-app-scaffolder`, `vue-app-scaffolder`: when there is no app yet, scaffold it first, then add slices.
-- **Migration managers** — `ef-migration-manager`, `alembic-migration-manager`, `php-migration-manager`, `sqlx-migration-manager`: when a slice needs a schema change.
+- **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic, Laravel or SQLx).

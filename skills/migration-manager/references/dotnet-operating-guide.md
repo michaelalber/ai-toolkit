@@ -1,4 +1,4 @@
-# ef-migration-manager — operating guide
+# migration-manager (.NET / EF Core) — operating guide
 
 Depth relocated from SKILL.md; load it when the Workflow points here.
 
@@ -35,7 +35,7 @@ Search before REVIEW SQL and TEST ROLLBACK phases. Cite source paths in migratio
 
 **Always verify rollback before production.** Apply to development, run `dotnet ef database update <PreviousMigration>`, verify the schema returns to its prior state, re-apply to confirm. A migration without a working `Down()` is not production-ready.
 
-**Never ignore data loss warnings.** When `dotnet ef migrations add` warns about data loss, STOP. Assess impact using `references/data-loss-matrix.md`. Create a data preservation step (new column → copy data → drop old column) rather than suppressing the warning. Explicit acknowledgment and mitigation must be in place before proceeding.
+**Never ignore data loss warnings.** When `dotnet ef migrations add` warns about data loss, STOP. Assess impact using `references/dotnet-data-loss-matrix.md`. Create a data preservation step (new column → copy data → drop old column) rather than suppressing the warning. Explicit acknowledgment and mitigation must be in place before proceeding.
 
 **Always check pending migrations before creating new ones.** Run `dotnet ef migrations list` first. If any migrations are marked as pending, apply them before adding new ones. Creating a migration on top of unapplied migrations creates ordering risks and conflicts.
 

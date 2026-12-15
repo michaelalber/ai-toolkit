@@ -149,6 +149,6 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
 |-------|-------------|
 | `feature-slice` | Provides the feature folder + service layer the controller delegates to. Use together for a full slice with production endpoints. |
 | `owasp-security-review` | Audit the new endpoints for OWASP API risks (authz, mass assignment, rate limits) after scaffolding. |
-| `php-migration-manager` | When an endpoint needs new tables/columns, manage the migration lifecycle. |
+| `migration-manager` | When an endpoint needs new tables/columns, manage the migration lifecycle. |
 | `php-package-scaffold` | When the API client/SDK is published as a Composer package. |
 | `tdd-loop` | Drive each endpoint test-first (request → 422/401/200) before generating the action. |

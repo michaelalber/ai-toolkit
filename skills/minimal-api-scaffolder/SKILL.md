@@ -117,6 +117,6 @@ Full templates (Project Setup Checklist with packages, Endpoint Group Report wit
 | **architecture-checklist** | Review scaffolded API projects | Run after scaffolding to verify architectural best practices |
 | **test-scaffold** | Generate API integration tests | Create test classes exercising endpoints via `WebApplicationFactory<Program>` |
 | **owasp-security-review** | Security audit of API configuration | Verify JWT configuration, authorization policies, CORS settings, and rate limiting |
-| **ef-migration-manager** | Database setup for API data access | Use when endpoints need new entities or schema changes |
+| **migration-manager** | Database setup for API data access | Use when endpoints need new entities or schema changes |
 
 References: `references/endpoint-patterns.md` (full endpoint group templates, request models, validators, OpenAPI patterns, error handling) | `references/versioning-strategies.md` (URL/header/query versioning with deprecation) | `references/security-patterns.md` (authorization, rate limiting, CORS, health checks, JWT setup)

@@ -1,14 +1,6 @@
----
-name: ef-migration-manager
-audience: team
-description: >
-  EF Core migration lifecycle with safety checks and rollback planning. Use when
-  creating, reviewing, or applying database migrations in .NET projects.
-  Do NOT use when the goal is initial schema design or ad-hoc SQL management;
-  Do NOT use when the project uses Dapper or raw SQL without an EF Core DbContext.
----
+# .NET / EF Core — migration manager
 
-# EF Core Migration Manager
+Load this after DETECT finds a `*.csproj` with `Microsoft.EntityFrameworkCore` and a `DbContext`. It holds this stack's constraints, steps, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [data loss matrix](dotnet-data-loss-matrix.md) · [migration commands](dotnet-migration-commands.md) · [operating guide](dotnet-operating-guide.md).
 
 > "Data is a precious thing and will last longer than the systems themselves."
 > -- Tim Berners-Lee
@@ -39,7 +31,7 @@ Before creating any migration:
 
 ### Data Loss Assessment
 
-Before creating a migration, classify the change: column drop or table drop with data → **Critical**; type narrowing or NOT NULL addition on existing rows → **High**; widening type change or empty table removal → **Low**; additive change → **None**. See `references/data-loss-matrix.md` for full risk matrix.
+Before creating a migration, classify the change: column drop or table drop with data → **Critical**; type narrowing or NOT NULL addition on existing rows → **High**; widening type change or empty table removal → **Low**; additive change → **None**. See `references/dotnet-data-loss-matrix.md` for full risk matrix.
 
 ### Step-by-Step Workflow
 
@@ -71,12 +63,12 @@ dotnet ef database update --project <DataProject> --startup-project <StartupProj
 
 **Step 5: APPLY** — Development: `dotnet ef database update`. Staging/production: generate an idempotent script or migration bundle.
 
-**Load on demand — `references/operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Anti-Patterns, Error Recovery.
+**Load on demand — `references/dotnet-operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Anti-Patterns, Error Recovery.
 
 ## State Block
 
 ```
-<ef-migration-state>
+<migration-manager-state>
 step: [PLAN | CREATE | REVIEW_SQL | TEST_ROLLBACK | APPLY | ROLLBACK | ERROR_RECOVERY]
 migration_name: [descriptive name, e.g., AddUserEmailIndex]
 data_loss_risk: [none | low | high | critical]
@@ -85,13 +77,13 @@ sql_reviewed: [true | false]
 last_action: [what was just done]
 next_action: [what should happen next]
 blockers: [any issues preventing progress]
-</ef-migration-state>
+</migration-manager-state>
 ```
 
 **Example:**
 
 ```
-<ef-migration-state>
+<migration-manager-state>
 step: PLAN
 migration_name: SplitCustomerAddress
 data_loss_risk: high
@@ -100,7 +92,7 @@ sql_reviewed: false
 last_action: Identified need to extract Address columns into separate table
 next_action: Create migration with data copy logic
 blockers: Must verify all existing customers have address data
-</ef-migration-state>
+</migration-manager-state>
 ```
 
 ## Output Templates
@@ -117,7 +109,7 @@ blockers: Must verify all existing customers have address data
 **Rollback Command**: `dotnet ef database update [PreviousMigration] ...`
 ```
 
-Full report templates (Creation Report, SQL Review Report, Apply Report): `references/migration-commands.md`.
+Full report templates (Creation Report, SQL Review Report, Apply Report): `references/dotnet-migration-commands.md`.
 
 ## Integration with Other Skills
 

@@ -329,7 +329,7 @@ Apply these multipliers to the base effort:
 | Heavy System.Web usage (100+ refs) | 1.5x | Extensive API replacement work |
 | Custom authentication | 1.3x | Security migration requires extra care |
 | COM Interop present | 1.5x | Wrapper development and testing |
-| Database schema migration | 1.3x | Coordinate with ef-migration-manager |
+| Database schema migration | 1.3x | Coordinate with migration-manager |
 | Large solution (20+ projects) | 1.2x | Integration testing overhead |
 | Team is new to .NET 10 | 1.3x | Learning curve and ramp-up time |
 | Parallel development continues | 1.4x | Merge conflicts and dual maintenance |
@@ -716,7 +716,7 @@ Step 5: ONLY after all applications are migrated, consider schema improvements
 2. EF Core is read-only initially (EF6 owns schema changes)
 3. Gradually move write operations to EF Core
 4. When all operations are on EF Core, remove EF6
-5. Use `ef-migration-manager` to manage the transition
+5. Use `migration-manager` to manage the transition
 
 ---
 
@@ -807,7 +807,7 @@ After the migration is complete, verify the following:
 | **Ignoring transitive dependencies** | A compatible direct dependency may have incompatible transitive deps. | Use `dotnet list package --include-transitive`. Resolve before migrating. |
 | **Changing business logic during migration** | Conflates infrastructure modernization and feature changes. | Migration is infrastructure only; logic changes go in separate PRs after validation. |
 | **Skipping the Upgrade Assistant** | Manual analysis misses hundreds of breaking-change rules. | Always run `upgrade-assistant analyze` first. |
-| **Migrating database and application simultaneously** | Two high-risk changes at once; rollback is ambiguous. | Migrate data layer first (via `ef-migration-manager`), verify, then application layer. |
+| **Migrating database and application simultaneously** | Two high-risk changes at once; rollback is ambiguous. | Migrate data layer first (via `migration-manager`), verify, then application layer. |
 
 ## Output Report Template
 

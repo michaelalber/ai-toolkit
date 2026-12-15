@@ -97,5 +97,5 @@ migration_phases_planned: [N]
 |-------|-------------|
 | `architecture-checklist` | After migration, run it to verify the migrated code follows Rust idioms. |
 | `owasp-security-review` | After migration, run it to verify the migrated code is secure. |
-| `sqlx-migration-manager` | If the migration includes database schema changes, use `sqlx-migration-manager` for the database migration lifecycle. |
+| `migration-manager` | If the migration includes database schema changes, use `migration-manager` for the database migration lifecycle. |
 | `supply-chain-audit` | When `cargo audit` finds CVEs during the assessment, `supply-chain-audit` provides deeper analysis. |

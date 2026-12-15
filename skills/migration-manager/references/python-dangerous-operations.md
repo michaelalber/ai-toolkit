@@ -1,6 +1,6 @@
 # Dangerous DDL Operations — Alembic Migration Manager
 
-Reference for the `alembic-migration-manager` skill. Catalog of DDL operations that carry elevated risk, organized by database engine.
+Reference for the `migration-manager` skill (Python / Alembic). Catalog of DDL operations that carry elevated risk, organized by database engine.
 
 ---
 

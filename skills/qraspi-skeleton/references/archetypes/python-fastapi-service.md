@@ -20,7 +20,7 @@ Alembic), pytest + httpx. Confirm against the accepted ADRs -- never assume the 
 
 ## Slice layer (delegate)
 Invoke `feature-slice` (FastAPI router + Pydantic v2 + service layer) for the one route. Use
-`alembic-migration-manager` if the ADRs require an initial schema.
+`migration-manager` if the ADRs require an initial schema.
 
 ## Fitness gates typical here (wire via `fitness-functions`)
 `import-linter` layer-contract gate (router never imports persistence directly), coverage threshold,

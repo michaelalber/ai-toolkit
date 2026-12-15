@@ -1,6 +1,6 @@
 # Migration Safety Checklist — Alembic
 
-Reference for the `alembic-migration-manager` skill. Use before applying any migration to staging or production.
+Reference for the `migration-manager` skill (Python / Alembic). Use before applying any migration to staging or production.
 
 ---
 
@@ -36,7 +36,7 @@ Complete all items before running `alembic upgrade head` on any non-development 
 ### 4. Zero-Downtime Assessment
 
 - [ ] Table size assessed (rows, GB) — large tables require special handling
-- [ ] Lock behavior reviewed (see `dangerous-operations.md`)
+- [ ] Lock behavior reviewed (see `python-dangerous-operations.md`)
 - [ ] If locking operation: maintenance window scheduled or zero-downtime alternative used
 - [ ] If PostgreSQL: `CREATE INDEX CONCURRENTLY` used for new indexes on large tables
 

@@ -75,6 +75,6 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `fastapi-scaffolder` | Endpoint-level scaffolding (OpenAPI metadata, security, rate limiting). Use together for full endpoint quality within a feature. |
-| `alembic-migration-manager` | When a feature needs schema changes, use it for the migration lifecycle. |
+| `migration-manager` | When a feature needs schema changes, use it for the migration lifecycle. |
 | `owasp-security-review` | After scaffolding, verify the feature's authentication, authorization, and input validation. |
 | `architecture-checklist` | Quality gate — run after several features to verify isolation and coupling metrics. |

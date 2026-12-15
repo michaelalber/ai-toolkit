@@ -1,17 +1,6 @@
----
-name: php-migration-manager
-audience: team
-description: >
-  Manages the full Laravel database migration lifecycle with safety checks and rollback planning
-  (PHP analog of ef-/alembic-/sqlx-migration-manager). Covers create, review, apply, and
-  rollback; enforces a reversible down(), expand-contract for zero-downtime changes, and guards
-  against destructive operations in production. Use when creating or reviewing Laravel
-  migrations, planning a schema change, applying/rolling back, or designing a zero-downtime
-  migration.
-  Do NOT use for Alembic, EF Core, or SQLx migrations — use alembic-migration-manager, ef-migration-manager, or sqlx-migration-manager.
----
+# PHP / Laravel — migration manager
 
-# PHP Migration Manager (Laravel)
+Load this after DETECT finds `composer.json` with `laravel/framework` and a `database/migrations/` directory. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [dangerous operations](php-dangerous-operations.md) · [discipline and recovery](php-discipline-and-recovery.md) · [principles and anti-patterns](php-domain-principles-and-anti-patterns.md) · [safety checklist](php-migration-safety-checklist.md) · [output templates](php-output-templates.md).
 
 > "A migration you cannot roll back is a deployment you cannot reverse."
 
@@ -39,8 +28,8 @@ sequence across multiple deploys.
 6. **Indexes on large tables are added concurrently** where the driver supports it
 
 The full domain principles, knowledge-base lookups, and anti-pattern catalog live in
-`references/domain-principles-and-anti-patterns.md`. The AI discipline rules and error-recovery
-procedures live in `references/discipline-and-recovery.md`.
+`references/php-domain-principles-and-anti-patterns.md`. The AI discipline rules and error-recovery
+procedures live in `references/php-discipline-and-recovery.md`.
 
 ## Workflow
 
@@ -52,13 +41,13 @@ php artisan make:migration add_phone_to_users_table     # alter
 ```
 
 Write both `up()` and `down()`. Prefer additive, nullable changes. See
-`references/migration-safety-checklist.md` for column-by-column guidance.
+`references/php-migration-safety-checklist.md` for column-by-column guidance.
 
 ### Phase 2: REVIEW
 
 Read the migration and risk-rate it **before** applying. Classify each operation as
-SAFE / CAUTION / DANGEROUS using `references/dangerous-operations.md`. Produce the Migration Review
-report (see `references/output-templates.md`). DANGEROUS operations require an expand-contract plan.
+SAFE / CAUTION / DANGEROUS using `references/php-dangerous-operations.md`. Produce the Migration Review
+report (see `references/php-output-templates.md`). DANGEROUS operations require an expand-contract plan.
 
 ### Phase 3: TEST ROLLBACK
 
@@ -82,12 +71,12 @@ php artisan migrate:status
 ### Phase 5: VERIFY
 
 Confirm the schema, run the backfill (batched), and re-run the app's test suite. Produce the
-Post-Apply Verification report (see `references/output-templates.md`).
+Post-Apply Verification report (see `references/php-output-templates.md`).
 
 ## State Block
 
 ```xml
-<php-migration-manager-state>
+<migration-manager-state>
   phase: CREATE | REVIEW | TEST_ROLLBACK | APPLY | VERIFY | COMPLETE
   migration: [migration file]
   laravel_version: [detected]
@@ -98,12 +87,12 @@ Post-Apply Verification report (see `references/output-templates.md`).
   backfill_required: true | false
   applied: true | false
   last_action: [description]
-</php-migration-manager-state>
+</migration-manager-state>
 ```
 
 ## Output Template
 
-Two reports drive the lifecycle gates; full markdown templates are in `references/output-templates.md`:
+Two reports drive the lifecycle gates; full markdown templates are in `references/php-output-templates.md`:
 
 - **Migration Review** — operation(s), risk class, reversibility, findings table, rollback plan, and the
   apply/backfill/expand-contract decision. Produced in Phase 2 before any apply.

@@ -29,7 +29,7 @@ Then prove it: `migrate` → `migrate:rollback --step=1` → `migrate:status`.
 
 Dropping or renaming a column that running code still uses causes errors mid-deploy. Split it:
 **expand** (add the new shape, dual-write), **migrate** (backfill), **contract** (drop the old shape in a
-later deploy once no code references it). See `references/dangerous-operations.md`.
+later deploy once no code references it). See `references/php-dangerous-operations.md`.
 
 ## Error Recovery
 

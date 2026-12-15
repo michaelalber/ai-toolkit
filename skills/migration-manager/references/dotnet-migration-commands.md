@@ -644,7 +644,7 @@ public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<AppDbConte
 
 **Fix:**
 - Review the generated migration carefully
-- Consult the [Data Loss Matrix](data-loss-matrix.md)
+- Consult the [Data Loss Matrix](dotnet-data-loss-matrix.md)
 - Add data preservation steps before destructive operations
 - See the SKILL.md AI Discipline Rule: "Never Ignore Data Loss Warnings"
 
