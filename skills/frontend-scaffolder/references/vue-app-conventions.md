@@ -103,7 +103,7 @@ Symptoms: the scaffolder cannot reach the registry.
 
 Recovery:
 1. Confirm Node ≥ 18 and registry access (npm ping).
-2. If offline, create the structure manually from references/project-structure.md.
+2. If offline, create the structure manually from references/vue-app-project-structure.md.
 3. Pin versions in package.json and install once connectivity returns.
 ```
 

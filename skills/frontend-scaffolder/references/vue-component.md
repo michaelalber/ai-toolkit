@@ -1,16 +1,6 @@
----
-name: vue-component-scaffolder
-audience: team
-description: >
-  Scaffolds a single Vue / TypeScript single-file component (SFC) or route with typed props
-  via defineProps, a co-located Vue Testing Library test, an accessibility baseline, and an
-  optional Storybook story. Vue analog of fastapi-scaffolder — the SFC/route is the front-end
-  "unit". Use when creating a new Vue component, adding a route/page, generating a typed
-  presentational or container SFC, or standing up a component with its test and story.
-  Do NOT use for a whole feature with a data layer — use feature-slice.
----
+# Vue component — frontend scaffolder
 
-# Vue Component Scaffolder
+Load this for the **component** scope on Vue (an existing app with `vue` in `package.json`). It holds this scope's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [component template](vue-component-component-template.md) · [accessibility baseline](vue-component-accessibility-baseline.md) · [conventions](vue-component-conventions.md).
 
 > "A component is a contract. Make its props explicit, its output accessible, its behavior tested."
 > -- Adapted from API design practice
@@ -41,11 +31,11 @@ ticket. The inaccessible `<div @click>` must be the path that requires extra jus
 
 **What this skill is NOT:**
 - It is NOT a feature-architecture tool — use `feature-slice` to organize many components
-- It is NOT an app bootstrapper — use `vue-app-scaffolder` to create the project skeleton
+- It is NOT an app bootstrapper — use this skill's app scope (`references/vue-app.md`) to create the project skeleton
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
 The 10 domain principles, KB lookup queries, AI discipline rules, anti-patterns, and error-recovery
-procedures live in `references/conventions.md`.
+procedures live in `references/vue-component-conventions.md`.
 
 ## Workflow
 
@@ -70,7 +60,7 @@ Record: Vue version, test runner (Vitest), whether Storybook is present, naming/
 
 **Objective:** Create the component with its typed props, test, and (optional) story.
 
-See `references/component-template.md` for full skeletons (presentational, container, form).
+See `references/vue-component-component-template.md` for full skeletons (presentational, container, form).
 
 ```
 src/<location>/<Name>/
@@ -82,7 +72,7 @@ src/<location>/<Name>/
 
 ### Phase 3: ACCESSIBILITY
 
-**Objective:** Meet the a11y baseline. See `references/accessibility-baseline.md`.
+**Objective:** Meet the a11y baseline. See `references/vue-component-accessibility-baseline.md`.
 
 ```bash
 npx eslint src/<location>/<Name> --plugin vuejs-accessibility
@@ -101,7 +91,7 @@ npx --no-install storybook build --quiet >/dev/null 2>&1 && echo "stories build 
 ## State Block
 
 ```xml
-<vue-component-scaffold-state>
+<frontend-scaffolder-state>
   phase: DETECT | SCAFFOLD | ACCESSIBILITY | VERIFY | COMPLETE
   component_name: [name]
   kind: presentational | container | form | route
@@ -112,20 +102,20 @@ npx --no-install storybook build --quiet >/dev/null 2>&1 && echo "stories build 
   a11y_clean: true | false | not_run
   last_action: [description]
   next_action: [description]
-</vue-component-scaffold-state>
+</frontend-scaffolder-state>
 ```
 
 ## Output Template
 
 The scaffold checklist (Contract / Accessibility / Tests / Story / Verification) lives in
-`references/conventions.md` under "Output: Scaffold Checklist". Emit it filled-in at COMPLETE.
+`references/vue-component-conventions.md` under "Output: Scaffold Checklist". Emit it filled-in at COMPLETE.
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
-| `vue-app-scaffolder` | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
+| App scope (`references/vue-app.md`) | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
 | `owasp-security-review` | After scaffolding, audit link/URL handling and any `v-html` usage in the component. |
 | `architecture-checklist` | Quality gate for reactivity discipline and render performance across components. |
 | `tdd-loop` | Drive the component test-first (RED → GREEN → REFACTOR) instead of scaffolding code ahead of the test. |

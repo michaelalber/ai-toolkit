@@ -1,17 +1,6 @@
----
-name: react-app-scaffolder
-audience: team
-description: >
-  Scaffolds a production-ready React + TypeScript application skeleton with Vite, a router,
-  strict TypeScript, Vitest + React Testing Library, ESLint (hooks + jsx-a11y), Prettier,
-  environment handling, an error boundary, and a feature-folder layout. React analog of an
-  app/project scaffolder. Use when starting a new React app, bootstrapping a Vite + React +
-  TypeScript project, setting up the testing/lint toolchain, or establishing the base folder
-  structure and app shell.
-  Do NOT use inside an existing app — use feature-slice or react-component-scaffolder.
----
+# React app — frontend scaffolder
 
-# React App Scaffolder
+Load this for the **app** scope on React (new project, or `react` in `package.json` with no app shell yet). It holds this scope's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [project structure](react-app-project-structure.md) · [toolchain config](react-app-toolchain-config.md) · [conventions](react-app-conventions.md).
 
 > "Make the right thing the easy thing. A project's defaults become its culture."
 > -- Adapted from engineering practice
@@ -42,12 +31,12 @@ target for a new project — if an existing CRA app is in play, route to `modern
 6. **Env via Vite convention** — only `VITE_*` exposed to the client; secrets stay server-side
 
 **What this skill is NOT:**
-- It is NOT a feature generator — use `feature-slice` / `react-component-scaffolder` for that
+- It is NOT a feature generator — use `feature-slice` or this skill's component scope (`references/react-component.md`) for that
 - It is NOT a deployment/CI guide — it covers the application skeleton; CI is a follow-up
 - It is NOT a styling-framework decision — leave styling choice to the team
 
 The 10 domain principles, knowledge-base lookups, discipline rules, the anti-pattern catalog, and
-error-recovery procedures live in `references/conventions.md`.
+error-recovery procedures live in `references/react-app-conventions.md`.
 
 ## Workflow
 
@@ -75,7 +64,7 @@ npm install react-router-dom
 
 ### Phase 3: CONFIGURE
 
-Apply the structure and config. See `references/project-structure.md` for full file contents.
+Apply the structure and config. See `references/react-app-project-structure.md` for full file contents.
 
 ```
 src/
@@ -95,7 +84,7 @@ vitest.config.ts
 tsconfig.json          # strict
 ```
 
-See `references/toolchain-config.md` for `tsconfig`, `eslint.config.js` (incl. compiler lint rules),
+See `references/react-app-toolchain-config.md` for `tsconfig`, `eslint.config.js` (incl. compiler lint rules),
 `vite.config.ts` (React Compiler babel plugin), `vitest.config.ts`, and scripts.
 
 ### Phase 4: VERIFY
@@ -110,7 +99,7 @@ npm run build          # production build succeeds
 ## State Block
 
 ```xml
-<react-app-scaffold-state>
+<frontend-scaffolder-state>
   phase: DETECT | CREATE | CONFIGURE | VERIFY | COMPLETE
   app_name: [name]
   existing_project: true | false
@@ -123,20 +112,20 @@ npm run build          # production build succeeds
   compiler_enabled: true | false
   last_action: [description]
   next_action: [description]
-</react-app-scaffold-state>
+</frontend-scaffolder-state>
 ```
 
 ## Output Template
 
 Emit the scaffold checklist (Toolchain · App Shell · Scripts · Verification) as the progress report.
-Full markdown checklist: `references/conventions.md` → "Scaffold Checklist (Output Template)".
+Full markdown checklist: `references/react-app-conventions.md` → "Scaffold Checklist (Output Template)".
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
-| `react-component-scaffolder` | Generates individual components/routes within the scaffolded app. |
+| Component scope (`references/react-component.md`) | Generates individual components/routes within the scaffolded app. |
 | `modernization-analyzer` | For an existing CRA / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
 | `owasp-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
 | `tdd-loop` | Drive the first features test-first on top of the scaffolded Vitest harness. |

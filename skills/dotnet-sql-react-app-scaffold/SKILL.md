@@ -59,7 +59,7 @@ SCAFFOLD    Create the repo layout and root files (references/repo-files.md):
 API+WEB     src/Api: ASP.NET Core Web API via feature-slice (FreeMediator +
             FluentValidation + Mapster); Serilog from configuration; `/health` mapped; CORS
             origins from `Cors:AllowedOrigins`. Use dotnet-controller-api-scaffolder for the
-            endpoints if the team's API is controller-based. src/web: react-app-scaffolder,
+            endpoints if the team's API is controller-based. src/web: frontend-scaffolder,
             then add React Aria, TanStack Table, RTK Query, Tailwind v4 and the design-system
             packages (repo-files.md → "Web packages"). Wire web → API via VITE_API_BASE_URL.
 
@@ -131,7 +131,7 @@ next_action: [description]
 |-------|-------------|
 | `feature-slice` | Scaffolds `src/Api` features (FreeMediator + FluentValidation + Mapster) — the default. |
 | `dotnet-controller-api-scaffolder` | Endpoints instead, when the team's API is controller-based. |
-| `react-app-scaffolder` | Scaffolds `src/web` (Vite + strict TS + Vitest + RTL + ESLint); this skill adds the stack packages. |
+| `frontend-scaffolder` | Scaffolds `src/web` (Vite + strict TS + Vitest + RTL + ESLint); this skill adds the stack packages. |
 | `migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
 | `tdd-loop` | The inner loop for all domain logic once the skeleton is up. |
 | `test-scaffold` | .NET test structure and naming — with Shouldly instead of FluentAssertions and Moq instead of NSubstitute. |

@@ -1,16 +1,6 @@
----
-name: react-component-scaffolder
-audience: team
-description: >
-  Scaffolds a single React / TypeScript component or route with a typed props interface, a
-  co-located React Testing Library test, an accessibility baseline, and an optional Storybook
-  story. React analog of fastapi-scaffolder — the component/route is the front-end "unit". Use
-  when creating a new React component, adding a route/page, generating a typed presentational or
-  container component, or standing up a component with its test and story.
-  Do NOT use for a whole feature with a data layer — use feature-slice.
----
+# React component — frontend scaffolder
 
-# React Component Scaffolder
+Load this for the **component** scope on React (an existing app with `react` in `package.json`). It holds this scope's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [component template](react-component-component-template.md) · [accessibility baseline](react-component-accessibility-baseline.md) · [conventions](react-component-conventions.md).
 
 > "A component is a contract. Make its props explicit, its output accessible, its behavior tested."
 > -- Adapted from API design practice
@@ -40,11 +30,11 @@ ticket. The inaccessible `<div onClick>` must be the path that requires extra ju
 
 **What this skill is NOT:**
 - It is NOT a feature-architecture tool — use `feature-slice` to organize many components
-- It is NOT an app bootstrapper — use `react-app-scaffolder` to create the project skeleton
+- It is NOT an app bootstrapper — use this skill's app scope (`references/react-app.md`) to create the project skeleton
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
 The 10 domain principles, KB lookup queries, AI discipline rules, anti-patterns, and error-recovery
-procedures live in `references/conventions.md`.
+procedures live in `references/react-component-conventions.md`.
 
 ## Workflow
 
@@ -69,7 +59,7 @@ Record: React version, test runner (Vitest/Jest), whether Storybook is present, 
 
 **Objective:** Create the component with its typed props, test, and (optional) story.
 
-See `references/component-template.md` for full skeletons (presentational, container, form).
+See `references/react-component-component-template.md` for full skeletons (presentational, container, form).
 
 ```
 src/<location>/<Name>/
@@ -81,7 +71,7 @@ src/<location>/<Name>/
 
 ### Phase 3: ACCESSIBILITY
 
-**Objective:** Meet the a11y baseline. See `references/accessibility-baseline.md`.
+**Objective:** Meet the a11y baseline. See `references/react-component-accessibility-baseline.md`.
 
 ```bash
 npx eslint src/<location>/<Name> --plugin jsx-a11y
@@ -100,7 +90,7 @@ npx --no-install storybook build --quiet >/dev/null 2>&1 && echo "stories build 
 ## State Block
 
 ```xml
-<react-component-scaffold-state>
+<frontend-scaffolder-state>
   phase: DETECT | SCAFFOLD | ACCESSIBILITY | VERIFY | COMPLETE
   component_name: [name]
   kind: presentational | container | form | route
@@ -111,20 +101,20 @@ npx --no-install storybook build --quiet >/dev/null 2>&1 && echo "stories build 
   a11y_clean: true | false | not_run
   last_action: [description]
   next_action: [description]
-</react-component-scaffold-state>
+</frontend-scaffolder-state>
 ```
 
 ## Output Template
 
 The scaffold checklist (Contract / Accessibility / Tests / Story / Verification) lives in
-`references/conventions.md` under "Output: Scaffold Checklist". Emit it filled-in at COMPLETE.
+`references/react-component-conventions.md` under "Output: Scaffold Checklist". Emit it filled-in at COMPLETE.
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
-| `react-app-scaffolder` | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
+| App scope (`references/react-app.md`) | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
 | `owasp-security-review` | After scaffolding, audit link/URL handling and any raw-HTML usage in the component. |
 | `architecture-checklist` | Quality gate for hooks discipline and render performance across components. |
 | `tdd-loop` | Drive the component test-first (RED → GREEN → REFACTOR) instead of scaffolding code ahead of the test. |

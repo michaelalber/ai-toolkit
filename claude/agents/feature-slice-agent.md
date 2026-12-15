@@ -37,7 +37,7 @@ restating it.
 
 For production-grade endpoints or components inside the slice, the stack's companion skill
 (`fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `minimal-api-scaffolder`,
-`react-component-scaffolder`, `vue-component-scaffolder`) may be loaded on demand.
+`frontend-scaffolder`) may be loaded on demand.
 
 ## Guardrails
 

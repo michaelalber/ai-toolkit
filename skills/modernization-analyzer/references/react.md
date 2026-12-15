@@ -19,7 +19,7 @@ Toolkit.
 Paths: class components to function components + hooks, Create React App to Vite, React 16/17 to 18
 to 19, JavaScript to TypeScript, Enzyme to React Testing Library, legacy Redux to Redux Toolkit /
 Zustand / Context, and deprecated lifecycle/API removal. Execution is a separate task (often via
-`feature-slice` / `react-app-scaffolder`).
+`feature-slice` / `frontend-scaffolder`).
 
 > **Grounding note:** the KB has no React corpus. Use `collection="javascript"` for the JS→TS path and
 > cite **react.dev** (upgrade guides) + Vite/RTL docs for version-specific detail. Never invent a `react` collection.
@@ -112,7 +112,7 @@ compiler_wired: true | false
 
 | Skill | Relationship |
 |-------|-------------|
-| `react-app-scaffolder` | When the plan includes CRA → Vite, scaffold the target Vite + TS skeleton and migrate into it. |
+| `frontend-scaffolder` | When the plan includes CRA → Vite, scaffold the target Vite + TS skeleton and migrate into it. |
 | `feature-slice` | Modernized components are reorganized into feature slices; use during the component phase. |
 | `architecture-checklist` | Run after modernization to verify the new structure meets quality gates. |
 | `owasp-security-review` | Run after the upgrade — new React/deps have different security characteristics. |

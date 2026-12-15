@@ -11,7 +11,7 @@ description: >
   hooks or composables and a typed data layer. Use when adding a feature, creating a slice or
   feature folder, scaffolding a service layer, or organizing code by feature. Do NOT use for
   a single endpoint (fastapi-scaffolder, php-api-scaffolder, axum-scaffolder,
-  minimal-api-scaffolder), a single component (react-/vue-component-scaffolder), or a
+  minimal-api-scaffolder), a single component (frontend-scaffolder), or a
   layered (N-tier) .NET controller API (dotnet-controller-api-scaffolder).
 ---
 
@@ -110,6 +110,6 @@ Full per-stack checklists and folder diagrams are in each `references/<lang>.md`
 - **`tdd-loop`** — Drive each handler, service, hook or composable test-first instead of scaffolding ahead of tests.
 - **`architecture-checklist`** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
-- **Endpoint and component scaffolders** — `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `react-component-scaffolder`, `vue-component-scaffolder`: production-grade endpoints or components inside a slice.
-- **App scaffolders** — `react-app-scaffolder`, `vue-app-scaffolder`: when there is no app yet, scaffold it first, then add slices.
+- **Endpoint and component scaffolders** — `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `frontend-scaffolder` (component scope): production-grade endpoints or components inside a slice.
+- **`frontend-scaffolder` (app scope)** — When there is no React or Vue app yet, scaffold it first, then add slices.
 - **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic, Laravel or SQLx).

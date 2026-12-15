@@ -1,17 +1,6 @@
----
-name: vue-app-scaffolder
-audience: team
-description: >
-  Scaffolds a production-ready Vue 3 + TypeScript application skeleton with Vite, Vue Router,
-  strict TypeScript, Vitest + Vue Testing Library, ESLint (vue + a11y plugins), Prettier,
-  environment handling, app-level error handling, and a feature-folder layout. Vue analog of
-  an app/project scaffolder. Use when starting a new Vue app, bootstrapping a Vite + Vue +
-  TypeScript project, setting up the testing/lint toolchain, or establishing the base folder
-  structure and app shell.
-  Do NOT use inside an existing app — use feature-slice or vue-component-scaffolder.
----
+# Vue app — frontend scaffolder
 
-# Vue App Scaffolder
+Load this for the **app** scope on Vue (new project, or `vue` in `package.json` with no app shell yet). It holds this scope's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [project structure](vue-app-project-structure.md) · [toolchain config](vue-app-toolchain-config.md) · [conventions](vue-app-conventions.md).
 
 > "Make the right thing the easy thing. A project's defaults become its culture."
 > -- Adapted from engineering practice
@@ -43,12 +32,12 @@ app is in play, route to `modernization-analyzer`.
 6. **Env via Vite convention** — only `VITE_*` exposed to the client; secrets stay server-side
 
 **What this skill is NOT:**
-- It is NOT a feature generator — use `feature-slice` / `vue-component-scaffolder` for that
+- It is NOT a feature generator — use `feature-slice` or this skill's component scope (`references/vue-component.md`) for that
 - It is NOT a deployment/CI guide — it covers the application skeleton; CI is a follow-up
 - It is NOT a styling-framework decision — leave styling choice to the team
 
 The 10 domain principles, knowledge-base lookups, discipline rules, the anti-pattern catalog, and
-error-recovery procedures live in `references/conventions.md`.
+error-recovery procedures live in `references/vue-app-conventions.md`.
 
 ## Workflow
 
@@ -76,7 +65,7 @@ npm install vue-router@4
 
 ### Phase 3: CONFIGURE
 
-Apply the structure and config. See `references/project-structure.md` for full file contents.
+Apply the structure and config. See `references/vue-app-project-structure.md` for full file contents.
 
 ```
 src/
@@ -95,7 +84,7 @@ vitest.config.ts
 tsconfig.json            # strict
 ```
 
-See `references/toolchain-config.md` for `tsconfig`, `eslint.config.js`, `vitest.config.ts`, and scripts.
+See `references/vue-app-toolchain-config.md` for `tsconfig`, `eslint.config.js`, `vitest.config.ts`, and scripts.
 
 ### Phase 4: VERIFY
 
@@ -109,7 +98,7 @@ npm run build          # production build succeeds
 ## State Block
 
 ```xml
-<vue-app-scaffold-state>
+<frontend-scaffolder-state>
   phase: DETECT | CREATE | CONFIGURE | VERIFY | COMPLETE
   app_name: [name]
   existing_project: true | false
@@ -121,20 +110,20 @@ npm run build          # production build succeeds
   error_handler_added: true | false
   last_action: [description]
   next_action: [description]
-</vue-app-scaffold-state>
+</frontend-scaffolder-state>
 ```
 
 ## Output Template
 
 Emit the scaffold checklist (Toolchain · App Shell · Scripts · Verification) as the progress report.
-Full markdown checklist: `references/conventions.md` → "Scaffold Checklist (Output Template)".
+Full markdown checklist: `references/vue-app-conventions.md` → "Scaffold Checklist (Output Template)".
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
-| `vue-component-scaffolder` | Generates individual components/routes within the scaffolded app. |
+| Component scope (`references/vue-component.md`) | Generates individual components/routes within the scaffolded app. |
 | `modernization-analyzer` | For an existing Vue CLI / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
 | `owasp-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
 | `tdd-loop` | Drive the first features test-first on top of the scaffolded Vitest harness. |
