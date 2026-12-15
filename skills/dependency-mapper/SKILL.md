@@ -119,5 +119,3 @@ Full templates (Main Sequence Chart, Violation List, Refactoring Suggestions): `
 | **architecture-review** | Use dependency-mapper metrics as quantitative input; metrics provide evidence for architectural concerns |
 | **pattern-tradeoff-analyzer** | When coupling patterns are revealed, use this skill to evaluate whether a design pattern would improve structure |
 | **architecture-journal** | Record metric trends and refactoring decisions for longitudinal tracking |
-| **technical-debt-assessor** | SDP violations, cycles, and Zone of Pain modules feed directly into technical debt assessment |
-| **technical-debt-assessor** | When breaking a cycle or fixing an SDP violation, use this skill to evaluate the refactoring approach |

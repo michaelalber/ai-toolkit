@@ -108,5 +108,4 @@ Full retrospective templates (30/90/180-day), decision inventory, and learning e
 
 - **`architecture-review`** — Use architecture-review for evaluating current system state; use architecture-journal for recording and reviewing decisions over time. Architecture reviews often surface decisions that should be recorded as ADRs.
 - **`pattern-tradeoff-analyzer`** — Use it when evaluating which pattern to apply. Record the decision as an ADR — the trade-off analysis becomes the "Alternatives Considered" section.
-- **`technical-debt-assessor`** — Technical debt often originates from architecture decisions. When debt is identified, check for a related ADR; if absent, write a retrospective ADR.
 - **`dependency-mapper`** — Dependency maps reveal the consequences of architecture decisions. Use at 90/180-day reviews to see how decisions affected coupling and dependencies.

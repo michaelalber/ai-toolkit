@@ -35,13 +35,11 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "dependency-mapper" })` | During INVENTORY phase to map dependency graphs and compute coupling metrics |
-| `skill({ name: "technical-debt-assessor" })` | During ASSESS phase to quantify cost-to-carry of dependency debt and build business cases |
 | `skill({ name: "supply-chain-audit" })` | During SCAN phase for vulnerability database references, license compatibility matrices, and CVE correlation |
 
 **Skill Loading Protocol:**
 1. Load `supply-chain-audit` at session start for vulnerability source references and license matrices
 2. Load `dependency-mapper` during INVENTORY if you need to analyze coupling patterns in the dependency graph
-3. Load `technical-debt-assessor` during RECOMMEND if you need to build business cases for dependency upgrades
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.
 

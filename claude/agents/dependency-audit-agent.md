@@ -5,7 +5,6 @@ tools: Read, Bash, Grep, Glob
 model: inherit
 skills:
   - dependency-mapper
-  - technical-debt-assessor
   - supply-chain-audit
 ---
 

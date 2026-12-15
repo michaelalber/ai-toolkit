@@ -101,6 +101,5 @@ Full templates (Problem Framing Prompt, Golden Hammer Challenge, Tradeoff Deep-D
 | **architecture-review** | Pattern choices aggregate into architectural style; use after selection to validate the whole |
 | **dependency-mapper** | Understand current coupling before selecting patterns that change dependency directions |
 | **architecture-journal** | Record each CACR decision: forces, alternatives, tradeoffs accepted, revisit conditions |
-| **technical-debt-assessor** | Challenge existing pattern implementations when requirements have evolved |
 
 Reference files: [Pattern Catalog](references/pattern-catalog.md) | [Tradeoff Matrices](references/tradeoff-matrices.md)
