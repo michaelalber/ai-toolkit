@@ -176,6 +176,21 @@ def quality_to_text(result) -> str:
             if per:
                 worst = min(per, key=lambda c: c["score"])
                 lines.append(f"- `{r.case_id}` — {worst['criterion']} ({worst['score']:.2f})")
+
+    uplift = getattr(result, "uplift", [])
+    if uplift:
+        lines += [
+            "", "## Skill vs no skill", "",
+            "Same task, preamble and criteria; the control has no SKILL.md. Criteria on the "
+            "skill's own state block or phase names favour the skill by construction.", "",
+            "| Model | Case | With skill | Without | Delta |",
+            "|---|---|---|---|---|",
+        ]
+        for u in sorted(uplift, key=lambda u: u["delta"]):
+            lines.append(
+                f"| {u['model']} | `{u['case_id']}` | {u['with_skill']:.2f} | "
+                f"{u['without_skill']:.2f} | {u['delta']:+.2f} |"
+            )
     return "\n".join(lines)
 
 

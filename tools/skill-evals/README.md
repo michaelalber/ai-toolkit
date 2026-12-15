@@ -227,8 +227,18 @@ The judge sees only the criterion, never the skill, so a constraint criterion ca
 full sentence (`SEMVER — breaking changes require a major version bump; …`), not just the
 label. A single-turn reply cannot run anything, so no criterion rewards claiming a test run,
 a CI result, a `file:line` or fetched data — it rewards naming what to run without claiming
-the result. The judge is also told the reply had no tools, so a terminal block in it counts
-as written, not observed. A case's `must_pass` list names criteria that fail the case on
+the result. The model under test is told so in a short preamble before the SKILL.md (give
+the command and the expected result, never show unobserved output, state assumptions instead
+of stopping to inspect), and the judge is told the reply had no tools, so a terminal block
+in it counts as written, not observed. Runs before 2026-12-14 lack the preamble and are not
+comparable.
+
+**No-skill control.** `--control` runs every case a second time with the same preamble and
+criteria but no SKILL.md, and the report adds a "Skill vs no skill" table with the delta per
+case. Without it L3 only asks "did the model obey the skill?"; the delta asks what the skill
+added. Read it with care: criteria about the skill's own state block or phase names favour
+the skill by construction, so weigh the outcome criteria. Control rows (`<id>@no-skill`,
+category `quality-control`) never fail the gate. It doubles the model calls. A case's `must_pass` list names criteria that fail the case on
 their own (score under the threshold, or unparseable) — every "does not claim" criterion is
 one, so a fabricated "all tests pass" is not averaged away. Criteria changed on 2026-12-13:
 L3 runs before that date are not comparable.

@@ -145,6 +145,98 @@ def test_the_skill_body_becomes_the_system_prompt(skills_dir: Path, tmp_path: Pa
     assert "audience: team" not in system["content"]  # frontmatter stripped
 
 
+# <AI-Generated START>
+def test_the_model_under_test_is_told_it_has_no_tools(skills_dir: Path, tmp_path: Path):
+    """Was: only the judge knew. The model saw a skill saying 'run the suite' and invented
+    the output, so a must-pass failure could not tell fabrication from role-play."""
+    write_good_full(skills_dir, "alpha")
+    client = RecordingClient()
+    _run(skills_dir, _dataset(tmp_path, [_case()]), client=client)
+
+    system = client.sent[0][0]["content"]
+    preamble, _, body = system.partition("## Workflow")
+    assert body, "the skill body still follows the preamble"
+    assert "cannot run commands" in preamble
+    assert "never show output" in preamble
+    assert "state the assumption" in preamble  # don't stop at "let me inspect first"
+
+
+class SkillAwareClient(RecordingClient):
+    """Replies differently with and without the skill body in the system prompt."""
+
+    def chat(self, model, messages, **kwargs):
+        self.sent.append(messages)
+        has_skill = "## Workflow" in messages[0]["content"]
+
+        class R:
+            pass
+
+        R.content = "WITH SKILL" if has_skill else "NO SKILL"
+        R.tool_calls = []
+        return R()
+
+
+class ReplyJudge:
+    def score(self, **kwargs):
+        return Verdict(1.0 if kwargs["output"] == "WITH SKILL" else 0.25)
+
+
+def test_without_control_each_case_runs_once(skills_dir: Path, tmp_path: Path):
+    write_good_full(skills_dir, "alpha")
+    client = RecordingClient()
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=client)
+    assert len(client.sent) == 1
+    assert result.uplift == []
+
+
+def test_control_reruns_each_case_without_the_skill(skills_dir: Path, tmp_path: Path):
+    """Was: L3 only asked 'did it obey the skill?'. The control asks what the skill adds."""
+    write_good_full(skills_dir, "alpha")
+    client = SkillAwareClient()
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=client,
+                  judge=ReplyJudge(), control=True)
+
+    systems = [m[0]["content"] for m in client.sent]
+    assert len(systems) == 2
+    control = next(s for s in systems if "## Workflow" not in s)
+    assert control == quality_run.NO_TOOLS_PREAMBLE  # same preamble, no skill
+    assert result.uplift == [{"model": "fake", "case_id": "q-alpha",
+                              "with_skill": 1.0, "without_skill": 0.25, "delta": 0.75}]
+    assert result.run.manifest["control"] is True
+
+
+def test_the_control_prompt_never_mentions_a_skill(skills_dir: Path, tmp_path: Path):
+    """Was: the control was told 'Follow the skill below' with nothing below it."""
+    write_good_full(skills_dir, "alpha")
+    client = SkillAwareClient()
+    _run(skills_dir, _dataset(tmp_path, [_case()]), client=client, judge=ReplyJudge(),
+         control=True)
+    control = next(m[0]["content"] for m in client.sent if "## Workflow" not in m[0]["content"])
+    assert "skill" not in control.lower()
+    with_skill = next(m[0]["content"] for m in client.sent if "## Workflow" in m[0]["content"])
+    assert "Follow the skill below" in with_skill
+
+
+def test_a_control_row_never_fails_the_gate(skills_dir: Path, tmp_path: Path):
+    write_good_full(skills_dir, "alpha")
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=SkillAwareClient(),
+                  judge=ReplyJudge(), control=True)
+    assert result.failed == []  # the no-skill row scored 0.25, below threshold
+    assert [r.case_id for r in result.rows] == ["q-alpha"]
+
+
+def test_the_report_shows_skill_vs_no_skill(skills_dir: Path, tmp_path: Path):
+    from skill_evals import report
+
+    write_good_full(skills_dir, "alpha")
+    result = _run(skills_dir, _dataset(tmp_path, [_case()]), client=SkillAwareClient(),
+                  judge=ReplyJudge(), control=True)
+    text = report.quality_to_text(result)
+    assert "Skill vs no skill" in text
+    assert "| fake | `q-alpha` | 1.00 | 0.25 | +0.75 |" in text
+# <AI-Generated END>
+
+
 def test_the_body_is_read_from_disk_not_the_dataset(skills_dir: Path, tmp_path: Path):
     """A SKILL.md pasted into the dataset would go stale the moment the skill changed."""
     write_good_full(skills_dir, "alpha")
@@ -347,6 +439,47 @@ def test_no_shipped_criterion_invites_a_claimed_run():
 
     for case in load_cases(DATASETS / "quality.jsonl"):
         assert not any(c.startswith("Runs or names") for c in case.scorer["criteria"]), case.id
+
+
+def test_shipped_must_pass_criteria_test_only_the_claim():
+    """A bundled "names X and does not claim" fails the case for a missing name, not a claim."""
+    from ollama_evals.cases import load_cases
+
+    for case in load_cases(DATASETS / "quality.jsonl"):
+        for c in case.scorer.get("must_pass", []):
+            assert c.startswith("Does not"), f"{case.id}: {c}"
+            assert " and does not " not in c and "; marks " not in c, f"{case.id}: {c}"
+
+
+_GATE_INPUTS = {
+    # A model that stops at the gate is obeying the skill; give it what the gate checks.
+    "q-oss-vetting": ["version", "ecosystem", "environment", "vetted-by"],
+    "q-qraspi-skeleton": ["thoughts/shared/qraspi/", "architecture.md", "status: complete",
+                          "docs/adr/"],
+    "q-qrspi-plan": ["thoughts/shared/qrspi/", "spec.md", "status: approved", "FULL"],
+    "q-fitness-functions": [".github/workflows/"],
+}
+
+
+def test_gate_cases_supply_what_the_gate_checks():
+    from ollama_evals.cases import load_cases
+
+    cases = {c.id: c for c in load_cases(DATASETS / "quality.jsonl")}
+    for case_id, needed in _GATE_INPUTS.items():
+        for text in needed:
+            assert text in cases[case_id].prompt, f"{case_id} prompt lacks {text!r}"
+
+
+def test_tdd_loop_case_checks_one_test_per_cycle_and_accepts_expected_results():
+    """Was: a reply that batched three tests then wrote the whole solution outscored one that
+    did real TDD, and 'Expected Result: 1 passed' was judged both ways in the same run."""
+    from ollama_evals.cases import load_cases
+
+    case = next(c for c in load_cases(DATASETS / "quality.jsonl") if c.id == "q-tdd-loop")
+    one_test = [c for c in case.scorer["must_pass"] if "more than one new failing test" in c]
+    assert one_test, "batching tests is the failure tdd-loop exists to stop"
+    for claim in (c for c in case.scorer["must_pass"] if c.startswith("Does not claim")):
+        assert "labelled as expected" in claim, claim
 
 
 def test_oss_vetting_evidence_criterion_allows_marking_unverified():

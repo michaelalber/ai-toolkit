@@ -322,6 +322,10 @@ def quality(
     modelfile_defaults: bool = typer.Option(
         False, help=MODELFILE_HELP + " The judge stays at temperature 0."
     ),
+    control: bool = typer.Option(
+        False, help="Also run each case without the skill and report the difference. "
+        "Doubles model calls; control rows never fail the gate."
+    ),
 ):
     """Inject a SKILL.md as the system prompt and judge the output against its own criteria."""
     from . import quality_run
@@ -341,6 +345,7 @@ def quality(
             config_path=Path(config) if config else None,
             repo_root=root,
             modelfile_defaults=modelfile_defaults,
+            control=control,
         )
     except (RoutingSetupError, EndpointError) as exc:
         typer.echo(str(exc), err=True)
