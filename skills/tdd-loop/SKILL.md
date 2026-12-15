@@ -54,7 +54,7 @@ phase: RED | GREEN | REFACTOR
 iteration: N
 current_test: [test name]
 failure_reason: [semantic description — not "syntax error"]
-tests_passing: true | false
+tests_passing: true | false | unknown   # true/false only from test output you saw
 </tdd-state>
 ```
 

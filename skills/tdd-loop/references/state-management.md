@@ -12,7 +12,7 @@ phase: RED | GREEN | REFACTOR
 iteration: [positive integer]
 feature: [string, brief description of feature being developed]
 current_test: [string, test name or file:testname format]
-tests_passing: true | false | unknown
+tests_passing: true | false | unknown   # true/false only from observed test output; else unknown
 test_count: [integer, total tests in suite]
 failing_count: [integer, number of failing tests]
 last_action: [string, what was just completed]
