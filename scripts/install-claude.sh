@@ -21,13 +21,21 @@ mkdir -p "${CLAUDE_DIR}/commands"
 # removed agent lingers and stays spawnable. These two dirs are wholly repo-owned.
 rm -f "${CLAUDE_DIR}/agents/"*.md "${CLAUDE_DIR}/commands/"*.md
 find "${REPO_ROOT}/claude/agents" -name "*.md" -exec cp -v {} "${CLAUDE_DIR}/agents/" \;
-# Full resync of the repo-owned skills. cp -r overwrites and adds but never
-# deletes, so a skill removed from the repo would linger here and stay
-# invocable. Prune by what the repo currently ships -- skills/ is flat, so the
-# old `rm -rf team professional` no longer matches anything. Skills you added
-# by hand under skills/ are not in the repo listing, so they are left untouched.
-for d in "${REPO_ROOT}/skills/"*/; do rm -rf "${CLAUDE_DIR}/skills/$(basename "$d")"; done
+# <AI-Generated START>
+# Full resync, same as install-agents.sh. cp -r never deletes, so remove (a)
+# every skill the repo ships now and (b) every skill the last run installed, per
+# the manifest -- (b) is what drops a skill that was deleted from the repo.
+# Skills you added by hand are in neither list and are left untouched.
+MANIFEST="${CLAUDE_DIR}/skills/.ai-toolkit-installed"
+if [[ -f "${MANIFEST}" ]]; then
+  while IFS= read -r name; do
+    [[ -n "${name}" && "${name}" != */* && "${name}" != .* ]] && rm -rf "${CLAUDE_DIR:?}/skills/${name}"
+  done < "${MANIFEST}"
+fi
+for d in "${REPO_ROOT}/skills/"*/; do rm -rf "${CLAUDE_DIR:?}/skills/$(basename "$d")"; done
 cp -rv "${REPO_ROOT}/skills/"* "${CLAUDE_DIR}/skills/"
+for d in "${REPO_ROOT}/skills/"*/; do basename "$d"; done > "${MANIFEST}"
+# <AI-Generated END>
 find "${REPO_ROOT}/claude/commands" -name "*.md" -exec cp -v {} "${CLAUDE_DIR}/commands/" \;
 cp -v "${REPO_ROOT}/claude/global/statusline.sh" "${CLAUDE_DIR}/statusline.sh"
 chmod +x "${CLAUDE_DIR}/statusline.sh"
