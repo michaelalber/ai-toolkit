@@ -28,7 +28,7 @@ hooks and a11y plugins, a router, an error boundary, and a feature-folder layout
 feature drops into a structured, tested, type-safe project.
 
 Vite is the default bundler (fast, modern, ESM-native). Create React App is deprecated and is never the
-target for a new project — if an existing CRA app is in play, route to `react-modernization-analyzer`.
+target for a new project — if an existing CRA app is in play, route to `modernization-analyzer`.
 
 > **Grounding note:** the KB has no React corpus. Use `collection="javascript"` for TS/tooling and cite
 > **react.dev** / Vite + Vitest docs as the authority. Never invent a `react` collection.
@@ -56,7 +56,7 @@ error-recovery procedures live in `references/conventions.md`.
 ```bash
 node -v && npm -v
 ls package.json 2>/dev/null && echo "existing project — confirm before overwriting"
-# If a Create React App project exists, STOP and route to react-modernization-analyzer.
+# If a Create React App project exists, STOP and route to modernization-analyzer.
 grep -l "react-scripts" package.json 2>/dev/null && echo "CRA detected → modernization, not fresh scaffold"
 ```
 
@@ -138,6 +138,6 @@ Full markdown checklist: `references/conventions.md` → "Scaffold Checklist (Ou
 |-------|-------------|
 | `react-feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
 | `react-component-scaffolder` | Generates individual components/routes within the scaffolded app. |
-| `react-modernization-analyzer` | For an existing CRA / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
-| `react-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
+| `modernization-analyzer` | For an existing CRA / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
+| `owasp-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
 | `tdd-loop` | Drive the first features test-first on top of the scaffolded Vitest harness. |

@@ -93,7 +93,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `rust-architecture-checklist` | Run after scaffold to verify the crate's internal architecture. |
-| `rust-security-review` | Run before first publish to audit for security issues. |
-| `rust-migration-analyzer` | Use when migrating an existing crate to a new Rust edition. |
+| `architecture-checklist` | Run after scaffold to verify the crate's internal architecture. |
+| `owasp-security-review` | Run before first publish to audit for security issues. |
+| `modernization-analyzer` | Use when migrating an existing crate to a new Rust edition. |
 | `supply-chain-audit` | Audit crate dependencies for CVEs and license compliance before publish. |

@@ -150,11 +150,10 @@ def test_no_agent_reuses_a_skill_state_tag(findings):
     assert findings.for_rule("SK033") == []
 
 
-def test_the_declared_families_are_the_two_parity_families():
+def test_no_state_tag_families_are_declared():
+    # The two parity families were merged into single skills on 2026-12-14; each tag has one owner.
     families = load_state_tag_families(REPO_ROOT)
-    assert set(families) == {"arch-checklist-state", "security-review-state"}
-    for tag, entry in families.items():
-        assert entry.get("rationale"), f"{tag} is declared without a written rationale"
+    assert families == {}
 
 
 # --- the false-positive guard ------------------------------------------------------

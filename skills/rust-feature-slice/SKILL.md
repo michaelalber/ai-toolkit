@@ -131,6 +131,6 @@ patterns (single state, `FromRef`, nested state, `Extension` vs `State`, mock in
 |-------|-------------|
 | `axum-scaffolder` | Provides the HTTP layer patterns (middleware, OpenAPI, auth). Use `rust-feature-slice` for module organization; use `axum-scaffolder` for HTTP infrastructure. |
 | `sqlx-migration-manager` | When the feature requires database access, `sqlx-migration-manager` provides the safe migration and query patterns for the service implementation. |
-| `rust-architecture-checklist` | After scaffolding, run `rust-architecture-checklist` to verify the feature follows ownership, trait, and error handling conventions. |
-| `rust-security-review` | After scaffolding, run `rust-security-review` to verify the feature's auth middleware, input validation, and error handling are secure. |
+| `architecture-checklist` | After scaffolding, run `architecture-checklist` to verify the feature follows ownership, trait, and error handling conventions. |
+| `owasp-security-review` | After scaffolding, run `owasp-security-review` to verify the feature's auth middleware, input validation, and error handling are secure. |
 | `dotnet-vertical-slice` | Parallel skill for .NET/Blazor codebases. Same vertical slice philosophy; different ecosystem. |

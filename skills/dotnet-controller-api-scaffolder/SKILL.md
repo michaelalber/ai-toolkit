@@ -133,11 +133,11 @@ Full controller, DTO, validator, ProblemDetails, and testing templates:
 
 | Skill | Integration Point | When to Use |
 |-------|-------------------|-------------|
-| **dotnet-architecture-checklist** | Review the controller/N-tier project before and after scaffolding | Confirms the detected style and grades against it |
+| **architecture-checklist** | Review the controller/N-tier project before and after scaffolding | Confirms the detected style and grades against it |
 | **minimal-api-scaffolder** | Sibling for the Minimal API paradigm | When the project is (or should be) Minimal API, not controllers |
 | **dotnet-vertical-slice** | Alternative for teams that have chosen CQRS/vertical slice | Only when the team uses that architecture — not for layered projects |
 | **test-scaffold** | Generate controller integration tests | `WebApplicationFactory<Program>` tests exercising the new actions |
-| **dotnet-security-review** | Security audit of the new endpoints | Verify auth, validation, CORS, and no entity leakage |
+| **owasp-security-review** | Security audit of the new endpoints | Verify auth, validation, CORS, and no entity leakage |
 | **ef-migration-manager** | Schema changes behind new endpoints | When new actions require entities or migrations |
 | **react-feature-slice** | Front-end consumer of these endpoints | Generate the typed React data layer that calls the new controller |
 

@@ -99,5 +99,5 @@ is configured in `Program.cs`/`Startup.cs` rather than assuming.
 
 **.NET Framework / legacy `ApiController` (System.Web.Http):** This skill targets ASP.NET
 Core. If the project is classic ASP.NET Web API on .NET Framework, note it and route to
-`legacy-migration-analyzer` before scaffolding new endpoints into a framework slated for
+`modernization-analyzer` before scaffolding new endpoints into a framework slated for
 migration.

@@ -50,7 +50,7 @@ KB has a Vue 2/3 corpus under `collection="javascript"` — cite **vuejs.org** +
 Check for an existing `package.json`. If present, scaffold only missing pieces and confirm first — never overwrite.
 
 ### Guardrail 2: Vue CLI Is Not a Target
-If `@vue/cli-service` is detected, STOP and route to `vue-modernization-analyzer` — do not scaffold fresh over a Vue CLI app.
+If `@vue/cli-service` is detected, STOP and route to `modernization-analyzer` — do not scaffold fresh over a Vue CLI app.
 
 ### Guardrail 3: Strict From the First Commit
 `tsconfig` ships with `strict: true`. Fix the initial strict errors now; never disable strict to "move fast".

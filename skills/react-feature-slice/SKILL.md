@@ -146,6 +146,6 @@ feature-folder diagram. Both full templates live in `references/output-templates
 |-------|-------------|
 | `react-component-scaffolder` | Component-level quality (props typing, RTL test, story, a11y). Use to generate the individual components inside a slice. |
 | `react-app-scaffolder` | When there is no app yet, scaffold the Vite + TS + router + Vitest skeleton first, then add slices. |
-| `react-security-review` | After scaffolding, audit the slice's boundary validation, link/URL handling, and token usage against OWASP. |
-| `react-architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation, hooks discipline, and coupling. |
+| `owasp-security-review` | After scaffolding, audit the slice's boundary validation, link/URL handling, and token usage against OWASP. |
+| `architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation, hooks discipline, and coupling. |
 | `tdd-loop` | Drive each hook and component test-first (RED → GREEN → REFACTOR) rather than scaffolding code ahead of tests. |

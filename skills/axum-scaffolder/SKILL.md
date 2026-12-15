@@ -88,7 +88,7 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `rust-feature-slice` | Provides feature module organization; this skill provides the HTTP infrastructure (middleware, OpenAPI, auth). Use both together. |
-| `rust-security-review` | After scaffolding, verify auth middleware, CORS, and input validation. |
-| `rust-architecture-checklist` | After scaffolding, verify handler thinness, error handling, and trait design. |
+| `owasp-security-review` | After scaffolding, verify auth middleware, CORS, and input validation. |
+| `architecture-checklist` | After scaffolding, verify handler thinness, error handling, and trait design. |
 | `sqlx-migration-manager` | When the API needs database access, use it for the migration lifecycle. |
 | `minimal-api-scaffolder` | Parallel skill for .NET Minimal API — same OpenAPI-first philosophy, different ecosystem. |

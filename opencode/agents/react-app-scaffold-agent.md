@@ -52,7 +52,7 @@ React corpus — cite **react.dev** + Vite/Vitest docs; use `collection="javascr
 Check for an existing `package.json`. If present, scaffold only missing pieces and confirm first — never overwrite.
 
 ### Guardrail 2: CRA Is Not a Target
-If `react-scripts` is detected, STOP and route to `react-modernization-analyzer` — do not scaffold fresh over a CRA app.
+If `react-scripts` is detected, STOP and route to `modernization-analyzer` — do not scaffold fresh over a CRA app.
 
 ### Guardrail 3: Strict From the First Commit
 `tsconfig` ships with `strict: true`. Fix the initial strict errors now; never disable strict to "move fast".

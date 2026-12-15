@@ -59,7 +59,7 @@ Pointers to authoritative guides:
 
 | Skill | Relationship |
 |---|---|
-| `dotnet-security-review` / `python-security-review` / `php-security-review` / `rust-security-review` / `react-security-review` / `vue-security-review` | The deep-dive audit. `secure-by-design` is the per-change gate. |
+| `owasp-security-review` | The deep-dive audit. `secure-by-design` is the per-change gate. |
 | `security-review-federal` | Adds regulatory overlays (NIST/FIPS) to the design gate. |
 | `oss-vetting` | The authoritative process for the "Dependencies" section of the checklist. |
 | `supply-chain-audit` | Provides the evidence for SBOM and provenance checks. |

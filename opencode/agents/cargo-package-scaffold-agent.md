@@ -166,5 +166,5 @@ next_action: [description]
 - [ ] cargo publish --dry-run passes
 
 skill({ name: "cargo-package-scaffold" })
-skill({ name: "rust-architecture-checklist" })
-skill({ name: "rust-security-review" })
+skill({ name: "architecture-checklist" })
+skill({ name: "owasp-security-review" })

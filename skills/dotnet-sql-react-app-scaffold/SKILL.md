@@ -9,7 +9,7 @@ description: >
   GitLab NuGet/npm registry access, protected-branch setup, and a ready-to-enable CI template.
   Use when starting a new full-stack .NET + MS SQL + React project on self-hosted GitLab, "stand
   up dotnet sql react gitlab", or "bootstrap a new web app repo". Do NOT use for an existing
-  repo (use dotnet-architecture-checklist / react-architecture-checklist), for GitHub Actions,
+  repo (use architecture-checklist), for GitHub Actions,
   or for a single feature in an existing codebase (use dotnet-vertical-slice / react-feature-slice).
 ---
 
@@ -46,7 +46,7 @@ The full principle set, discipline rules, anti-patterns, and recovery steps live
 DETECT      Check `dotnet --version`, `node -v`, `python3 --version`, and whether the target
             holds code. An empty dir, or an empty GitLab project (no commits, or only
             README/LICENSE/.gitignore), proceeds. Existing source → STOP and route to
-            dotnet-architecture-checklist / react-architecture-checklist. Ask for the org's
+            architecture-checklist. Ask for the org's
             GitLab host, the npm scope of the design system, and the NuGet group/project id.
 
 SCAFFOLD    Create the repo layout and root files (references/repo-files.md):
@@ -135,8 +135,8 @@ next_action: [description]
 | `ef-migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
 | `tdd-loop` | The inner loop for all domain logic once the skeleton is up. |
 | `test-scaffold` | .NET test structure and naming — with Shouldly instead of FluentAssertions and Moq instead of NSubstitute. |
-| `dotnet-security-review` / `react-security-review` | Run after the security baseline lands to verify it. |
+| `owasp-security-review` | Run after the security baseline lands to verify it. |
 | `security-review-federal` | Overlay if the project is federal/CUI (runner network and data handling change). |
 | `fitness-functions` | Wire architecture rules (e.g. layering) as gates once CI is enabled. |
 | `qraspi-skeleton` | If this project is a brand-new system being designed first, run QRASPI and let its Skeleton phase produce this layout from ADRs. |
-| `dotnet-architecture-checklist` / `react-architecture-checklist` | Grade the finished scaffold — or an existing repo, instead of this skill. |
+| `architecture-checklist` | Grade the finished scaffold — or an existing repo, instead of this skill. |

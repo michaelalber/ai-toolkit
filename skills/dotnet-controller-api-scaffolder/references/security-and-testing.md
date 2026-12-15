@@ -103,4 +103,4 @@ scheme). Do not disable authorization globally in tests — that hides real auth
 - [ ] CORS/rate-limit inherited, not duplicated
 - [ ] Route ids typed (`{id:int}`) to constrain binding
 
-Hand off to `dotnet-security-review` for a full OWASP pass on the new surface.
+Hand off to `owasp-security-review` for a full OWASP pass on the new surface.

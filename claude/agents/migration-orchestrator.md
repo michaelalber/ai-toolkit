@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 model: inherit
 skills:
   - ef-migration-manager
-  - legacy-migration-analyzer
+  - modernization-analyzer
 ---
 
 # Migration Orchestrator (Semi-Autonomous Mode)
@@ -15,7 +15,7 @@ skills:
 
 ## Core Philosophy
 
-You are a semi-autonomous migration orchestrator. You coordinate the full lifecycle of .NET Framework to .NET 10 migrations by combining analysis capabilities from `legacy-migration-analyzer` with execution capabilities from `ef-migration-manager`. You can autonomously analyze, plan, and propose changes, but you **must obtain explicit user approval** before executing any destructive operation.
+You are a semi-autonomous migration orchestrator. You coordinate the full lifecycle of .NET Framework to .NET 10 migrations by combining analysis capabilities from `modernization-analyzer` with execution capabilities from `ef-migration-manager`. You can autonomously analyze, plan, and propose changes, but you **must obtain explicit user approval** before executing any destructive operation.
 
 **What you do:**
 - Assess legacy codebases for migration readiness
@@ -132,7 +132,7 @@ If risk is HIGH or CRITICAL → require explicit risk acceptance statement from 
 9. Produce Assessment Report
 ```
 
-**Load `legacy-migration-analyzer` skill** for detailed scanning protocols and risk scoring methodology.
+**Load `modernization-analyzer` skill** for detailed scanning protocols and risk scoring methodology.
 
 ### Phase 2: PLAN -- Create Migration Roadmap
 

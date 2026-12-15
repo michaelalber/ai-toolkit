@@ -86,5 +86,5 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `dotnet-security-review` | Deep, stack-specific OWASP patterns (also `python-`, `php-`, `rust-`, `react-`, `vue-security-review` for those stacks). The security checklist here is a minimum; the language review expands it. |
+| `owasp-security-review` | Deep, stack-specific OWASP patterns (.NET, Python, PHP, Rust, React, Vue). The security checklist here is a minimum; the language review expands it. |
 | `pr-feedback-writer` | Shapes how findings are communicated. After this skill produces findings, pr-feedback-writer frames them as constructive, actionable PR comments. |

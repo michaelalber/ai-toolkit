@@ -13,8 +13,8 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
   - cargo-package-scaffold
-  - rust-architecture-checklist
-  - rust-security-review
+  - architecture-checklist
+  - owasp-security-review
 ---
 
 # Cargo Package Scaffold Agent

@@ -14,7 +14,7 @@ model: inherit
 skills:
   - axum-scaffolder
   - rust-feature-slice
-  - rust-security-review
+  - owasp-security-review
 ---
 
 # Axum Scaffold Agent

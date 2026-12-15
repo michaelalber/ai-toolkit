@@ -20,18 +20,12 @@ agents:
   spec-extractor-agent: drafts a spec from a codebase into its reply
   # oss-vetting-agent removed 2026-12-01: it now writes its report to docs/oss-vetting/ only (Claude
   # Write, OpenCode edit=ask, no Bash); least privilege is enforced by its tools line, not this list.
-  python-security-agent: security review report
+  # The per-language security/arch/modernization agents were merged into the three below on
+  # 2026-12-14.
+  owasp-security-agent: security review report
   python-federal-security-agent: federal security review report
-  rust-security-agent: security review report
-  react-security-agent: security review report
-  vue-security-agent: security review report
-  rust-arch-checklist-agent: architecture grade report
-  react-arch-checklist-agent: architecture grade report
-  vue-arch-checklist-agent: architecture grade report
-  python-modernization-agent: produces a plan; "does NOT perform the migration"
-  react-modernization-agent: produces a plan; "does NOT perform the migration"
-  vue-modernization-agent: produces a plan; "does NOT perform the migration"
-  rust-migration-agent: produces a plan; "does NOT perform the migration"
+  arch-checklist-agent: architecture grade report
+  modernization-agent: produces a plan; "does NOT perform the migration"
   # Read-and-report roles that currently hold Edit/Write — baselined in known-defects.yaml
   # pending the owner's decision (2026-11-13).
   code-review-agent: reviews diffs and produces findings

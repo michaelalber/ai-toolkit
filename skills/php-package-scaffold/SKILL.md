@@ -123,8 +123,8 @@ checklists. The full report markdown lives in `references/conventions.md` (Outpu
 
 | Skill | Relationship |
 |-------|-------------|
-| `php-architecture-checklist` | Run before the first tag to verify the package's internal structure and boundaries. |
-| `php-security-review` | Audit the package (and its dependencies) for OWASP and supply-chain risks before publishing. |
+| `architecture-checklist` | Run before the first tag to verify the package's internal structure and boundaries. |
+| `owasp-security-review` | Audit the package (and its dependencies) for OWASP and supply-chain risks before publishing. |
 | `supply-chain-audit` | Review the dependency tree for known-vulnerable or unmaintained packages. |
 | `php-feature-slice` | When the package provides Laravel integration, ship a service provider following slice conventions. |
 | `tdd-loop` | Drive the public API test-first so the released contract is the tested contract. |

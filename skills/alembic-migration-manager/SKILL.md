@@ -85,6 +85,6 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `python-feature-slice` | When a feature needs schema changes, use this skill for the migration lifecycle. |
-| `python-architecture-checklist` | May identify schema design issues before migrations are generated. |
-| `python-security-review` | Migration files may carry sensitive defaults/seed data — review for CUI and credentials. |
+| `architecture-checklist` | May identify schema design issues before migrations are generated. |
+| `owasp-security-review` | Migration files may carry sensitive defaults/seed data — review for CUI and credentials. |
 | `ef-migration-manager` / `sqlx-migration-manager` | Cross-references for .NET and Rust stacks — identical safety philosophy, different tooling. |

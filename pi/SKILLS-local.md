@@ -86,7 +86,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (40)
+## 🟡 Yellow — usable, author a lite variant (26)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -96,31 +96,17 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | Skill | Flags | Local caveat |
 |-------|-------|--------------|
 | architecture-review | 📚 | Socratic critique needs the model to *be* the expert; shallower challenges |
-| dotnet-architecture-checklist | | Checklist exec; interpretation is judgment |
-| python-architecture-checklist | | Checklist exec |
-| php-architecture-checklist | | Checklist exec |
-| rust-architecture-checklist | | Checklist exec |
-| react-architecture-checklist | | Checklist exec |
-| vue-architecture-checklist | | Checklist exec |
+| architecture-checklist | | Checklist exec per language; interpretation is judgment |
 | dependency-mapper | 📚 | Metrics are mechanical; the interpretation is judgment |
 | technical-debt-assessor | 📚 | Cost/interest estimation needs judgment |
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
 | evaluate-tests | | Judges test quality against Beck criteria |
 | doc-sync | | Staleness detection + generation; judgment |
-| dotnet-security-review | | Exploitability judgment; tooling is mechanical |
-| python-security-review | | Exploitability judgment |
-| php-security-review | | Exploitability judgment |
-| rust-security-review | | Exploitability + `unsafe` audit judgment |
-| react-security-review | | Exploitability judgment |
-| vue-security-review | | Exploitability judgment |
+| owasp-security-review | | Exploitability judgment (+ `unsafe` audit for Rust); tooling is mechanical |
 | security-review-federal | | NIST overlay on a base review; heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | automated-code-review | 📚 | Single-pass review engine; finding quality varies |
-| legacy-migration-analyzer | 📚 | Assessment + plan synthesis |
-| python-modernization-analyzer | 📚 | Assessment + plan synthesis |
-| react-modernization-analyzer | 📚 | Assessment + plan synthesis |
-| vue-modernization-analyzer | 📚 | Assessment + plan synthesis |
-| rust-migration-analyzer | 📚 | Assessment + plan synthesis |
+| modernization-analyzer | 📚 | Assessment + plan synthesis |
 | confluence-guide-writer | 📚 | Doc synthesis; bounded by source but prose-quality-sensitive |
 | transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |
 | email-capture | 📚 | **Large input** — full thread can saturate a 32K window |
@@ -157,7 +143,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 39 skills).** Roughly half the library cites the local
+**`grounded-code-mcp` (📚 — 35 skills).** Roughly half the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -188,7 +174,7 @@ loop. The 24–32B/128K tier removes most of this risk.
 
 1. **Wire `install-pi.sh`** to deploy the shared `skills/` tree to PI's skill dir
    (it currently installs no skills). Single source of truth — no fork.
-2. **Stand up `grounded-code-mcp` locally** to keep the 39 📚 skills functional offline.
+2. **Stand up `grounded-code-mcp` locally** to keep the 35 📚 skills functional offline.
 3. **Author lite variants** in `pi/skills/` for the handful of 🟡 skills you actually
    use most — start with the security reviews and architecture checklists, since those
    are the highest-value/highest-judgment combination.
@@ -196,5 +182,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 35 · 🟡 40 · 🔴 5 = 80. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 35 · 🟡 26 · 🔴 5 = 66. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

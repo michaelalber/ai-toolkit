@@ -29,7 +29,7 @@ real feature drops into a structured, tested, type-safe project.
 
 Vite is the default bundler (fast, modern, ESM-native, the official Vue tooling recommendation). The
 legacy Vue CLI is in maintenance mode and is never the target for a new project — if an existing Vue CLI
-app is in play, route to `vue-modernization-analyzer`.
+app is in play, route to `modernization-analyzer`.
 
 > **Grounding note:** the KB has a Vue 2/3 corpus under `collection="javascript"` (alongside TS/tooling).
 > Cite **vuejs.org** / Vite + Vitest docs as the authority. Never invent a `vue` collection.
@@ -57,7 +57,7 @@ error-recovery procedures live in `references/conventions.md`.
 ```bash
 node -v && npm -v
 ls package.json 2>/dev/null && echo "existing project — confirm before overwriting"
-# If a Vue CLI project exists, STOP and route to vue-modernization-analyzer.
+# If a Vue CLI project exists, STOP and route to modernization-analyzer.
 grep -l "@vue/cli-service" package.json 2>/dev/null && echo "Vue CLI detected → modernization, not fresh scaffold"
 ```
 
@@ -136,6 +136,6 @@ Full markdown checklist: `references/conventions.md` → "Scaffold Checklist (Ou
 |-------|-------------|
 | `vue-feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
 | `vue-component-scaffolder` | Generates individual components/routes within the scaffolded app. |
-| `vue-modernization-analyzer` | For an existing Vue CLI / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
-| `vue-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
+| `modernization-analyzer` | For an existing Vue CLI / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
+| `owasp-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |
 | `tdd-loop` | Drive the first features test-first on top of the scaffolded Vitest harness. |

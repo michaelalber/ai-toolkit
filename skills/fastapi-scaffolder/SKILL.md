@@ -85,6 +85,6 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `python-feature-slice` | Feature slice provides the service layer; this skill provides endpoint quality (OpenAPI, security, rate limiting). Use together for complete feature scaffolding. |
-| `python-security-review` | After scaffolding, verify authentication, authorization, and input validation. |
+| `owasp-security-review` | After scaffolding, verify authentication, authorization, and input validation. |
 | `alembic-migration-manager` | When new endpoints require schema changes, use it for the migration lifecycle. |
 | `minimal-api-scaffolder` | Parallel skill for .NET Minimal API — same OpenAPI-first, security-by-default philosophy, different ecosystem. |

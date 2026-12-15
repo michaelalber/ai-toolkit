@@ -11,7 +11,7 @@ grep -rhoE "<TargetFramework[s]?>[^<]+" --include="*.csproj" . | sort -u
 ```
 
 - `net8.0` / `net9.0` / `net10.0` → ASP.NET Core. Proceed.
-- `net4*` with `System.Web.Http` → classic ASP.NET Web API. **Stop**, route to `legacy-migration-analyzer`.
+- `net4*` with `System.Web.Http` → classic ASP.NET Web API. **Stop**, route to `modernization-analyzer`.
 
 ## 2. Base controller
 

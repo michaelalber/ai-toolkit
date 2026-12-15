@@ -161,4 +161,4 @@ next_action: [description]
 
 skill({ name: "axum-scaffolder" })
 skill({ name: "rust-feature-slice" })
-skill({ name: "rust-security-review" })
+skill({ name: "owasp-security-review" })

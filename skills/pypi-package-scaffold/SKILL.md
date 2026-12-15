@@ -85,6 +85,6 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `supply-chain-audit` | After scaffolding, audit the package's dependencies for CVEs and license compliance. |
-| `python-security-review` | Review the package for security issues before publishing to PyPI. |
-| `python-architecture-checklist` | Ensure the package's internal structure is maintainable. |
+| `owasp-security-review` | Review the package for security issues before publishing to PyPI. |
+| `architecture-checklist` | Ensure the package's internal structure is maintainable. |
 | `nuget-package-scaffold` | Cross-reference for teams publishing both Python and .NET packages — identical philosophy, different tooling. |
