@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-59-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-43-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-54-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-39-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**59 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**54 skills, 39 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -100,7 +100,7 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 
 ### Language families
 
-Three skills cover every language. Each one detects the stack and loads that language's
+Four skills cover every language. Each one detects the stack and loads that language's
 reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
@@ -108,32 +108,27 @@ reference file (`references/<lang>.md`):
 | `architecture-checklist` | Grade a .NET / Python / PHP / Rust / React / Vue codebase against its own style |
 | `owasp-security-review`  | OWASP Top 10 review per stack (bandit, cargo-audit, npm audit, Telerik, `unsafe`), or a per-change Secure-by-Design gate |
 | `modernization-analyzer` | Upgrade / migration plan: .NET Framework → .NET 10, Python, React, Vue, C/C++ → Rust |
+| `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, Axum, React, Vue |
 
-Each language also has its own feature slice, scaffolders and migrations:
+Each language also has its own scaffolders and migrations:
 
 | Skill                              | Purpose                                           |
 | ---------------------------------- | ------------------------------------------------- |
-| `dotnet-vertical-slice`            | CQRS + FreeMediator feature slice                 |
 | `dotnet-controller-api-scaffolder` | Controller API that matches existing conventions  |
 | `minimal-api-scaffolder`           | .NET Minimal API endpoints                        |
 | `ef-migration-manager`             | EF Core migrations with safety checks             |
 | `nuget-package-scaffold`           | NuGet package + CI                                |
-| `python-feature-slice`             | FastAPI feature slice                             |
 | `fastapi-scaffolder`               | FastAPI endpoints                                 |
 | `alembic-migration-manager`        | Alembic migrations                                |
 | `pypi-package-scaffold`            | PyPI package + CI                                 |
-| `php-feature-slice`                | Laravel feature slice                             |
 | `php-api-scaffolder`               | Laravel API endpoints                             |
 | `php-migration-manager`            | Laravel migrations                                |
 | `php-package-scaffold`             | Composer package + CI                             |
-| `rust-feature-slice`               | Axum feature slice                                |
 | `axum-scaffolder`                  | Axum endpoints                                    |
 | `sqlx-migration-manager`           | SQLx migrations                                   |
 | `cargo-package-scaffold`           | Crate + CI + crates.io publish                    |
-| `react-feature-slice`              | React feature slice                               |
 | `react-component-scaffolder`       | Component + test + story                          |
 | `react-app-scaffolder`             | Vite + React + TS app skeleton                    |
-| `vue-feature-slice`                | Vue feature slice                                 |
 | `vue-component-scaffolder`         | SFC + test + story                                |
 | `vue-app-scaffolder`               | Vite + Vue + TS app skeleton                      |
 
@@ -162,15 +157,14 @@ Each language also has its own feature slice, scaffolders and migrations:
 
 ## Agents
 
-43 agents, identical in Claude Code and OpenCode format.
+39 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `test-generation-agent`, `documentation-agent`,
   `dependency-audit-agent`, `environment-health-agent`, `research-agent`, `context-builder-agent`,
   `task-decomposition-agent`, `migration-orchestrator`, `spec-extractor-agent`, `pm-capture-agent`,
   `confluence-guide-writer`, `oss-vetting-agent`, `arch-checklist-agent`, `owasp-security-agent`,
-  `modernization-agent` (the last three work on any supported language)
-- **Per language:** feature-slice and scaffolding agents (`<lang>-feature-slice-agent`,
-  `<lang>-*-scaffold-agent`, …), plus `python-federal-security-agent`. Browse
+  `modernization-agent`, `feature-slice-agent` (the last four work on any supported language)
+- **Per language:** scaffolding and migration agents (`<lang>-*-scaffold-agent`, …), plus `python-federal-security-agent`. Browse
   [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
   `qrspi-implement`, `qraspi-orchestrator`, `qraspi-builder`, and the read-only `research-file-locator`,
@@ -202,7 +196,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              59 skills (flat; one directory per skill)
+skills/              54 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

@@ -34,7 +34,7 @@ health check. You follow the DETECT → SCAFFOLD → SECURE → VERIFY workflow.
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "php-api-scaffolder" })` | At session start — endpoint templates, security patterns |
-| `skill({ name: "php-feature-slice" })` | When the endpoint should delegate to a feature service layer |
+| `skill({ name: "feature-slice" })` | When the endpoint should delegate to a feature service layer |
 
 ## Knowledge Base Lookups
 

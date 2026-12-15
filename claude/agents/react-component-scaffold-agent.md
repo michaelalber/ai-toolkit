@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
   - react-component-scaffolder
-  - react-feature-slice
+  - feature-slice
 ---
 
 # React Component Scaffold Agent
@@ -32,7 +32,7 @@ You follow the DETECT → SCAFFOLD → ACCESSIBILITY → VERIFY workflow. The KB
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "react-component-scaffolder" })` | At session start — component templates, a11y baseline, test patterns |
-| `skill({ name: "react-feature-slice" })` | When the component belongs in a feature slice and needs the slice's data layer |
+| `skill({ name: "feature-slice" })` | When the component belongs in a feature slice and needs the slice's data layer |
 
 ## Knowledge Base Lookups
 

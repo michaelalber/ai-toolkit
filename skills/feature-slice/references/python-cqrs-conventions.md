@@ -1,6 +1,6 @@
 # CQRS Conventions — Python Feature Slice
 
-Reference for the `python-feature-slice` skill. Structural CQRS naming and separation conventions for Python without a mediator library.
+Reference for the `feature-slice` skill. Structural CQRS naming and separation conventions for Python without a mediator library.
 
 ---
 

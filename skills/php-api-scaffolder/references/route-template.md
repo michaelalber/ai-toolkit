@@ -66,7 +66,7 @@ final class StoreUserRequest extends FormRequest
 ## `app/Http/Controllers/Api/V1/UserController.php`
 
 Thin actions; the OpenAPI contract lives on each method. Business logic is delegated to a service
-(see `php-feature-slice`).
+(see `feature-slice`).
 
 ```php
 <?php

@@ -91,5 +91,5 @@ See `references/spec-template.md` for the full `spec.md` structure and frontmatt
 | `qrspi-research` | Prior phase. Its objective `research.md` is the factual ground for the Brain-Dump. |
 | `qrspi-plan` | Next phase. Consumes the approved `spec.md`; refuses to plan without it. |
 | `owasp-security-review` | Per-change Secure-by-Design mode: expert provider for risk identification and mitigation mapping in the Structure Outline. |
-| `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the vertical slices the Structure Outline defines. |
+| `feature-slice` | Stack scaffolders for the vertical slices the Structure Outline defines. |
 | `spec-coach` | Use instead for an open-ended interactive design chat; `qrspi-spec` is a gated brain-dump -> outline. |

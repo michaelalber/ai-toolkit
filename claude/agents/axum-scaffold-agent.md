@@ -13,7 +13,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
   - axum-scaffolder
-  - rust-feature-slice
+  - feature-slice
   - owasp-security-review
 ---
 

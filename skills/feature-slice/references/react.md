@@ -1,17 +1,6 @@
----
-name: react-feature-slice
-audience: team
-description: >
-  Scaffolds feature-based React / TypeScript architecture using feature folders, presentational
-  + container components, custom hooks, a typed data layer, and structural CQRS (query hooks vs
-  mutation hooks). React analog of dotnet-vertical-slice and python-feature-slice — no DI
-  framework; uses props/context for dependency injection and a query cache for server state. Use
-  when creating feature-based React projects, adding React features, organizing components by
-  feature rather than by technical type, or scaffolding a feature's data layer.
-  Do NOT use for a single component — use react-component-scaffolder.
----
+# React / TypeScript — feature slice
 
-# React Feature Slice Architecture
+Load this after DETECT finds `react` in `package.json`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [cqrs conventions](react-cqrs-conventions.md) · [discipline and recovery](react-discipline-and-recovery.md) · [domain principles](react-domain-principles.md) · [feature folder template](react-feature-folder-template.md) · [output templates](react-output-templates.md).
 
 > "The best code is code that never has to be written."
 > -- Jeff Atwood
@@ -49,9 +38,9 @@ state, never a library contract.
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
 The 10 domain principles (applied-as examples) and the grounding query map live in
-`references/domain-principles.md`. The structural CQRS conventions live in `references/react-cqrs-conventions.md`.
+`references/react-domain-principles.md`. The structural CQRS conventions live in `references/react-cqrs-conventions.md`.
 AI discipline rules, the anti-patterns catalog, and error-recovery procedures live in
-`references/discipline-and-recovery.md`.
+`references/react-discipline-and-recovery.md`.
 
 ## Workflow
 
@@ -77,7 +66,7 @@ Record: React version, bundler (Vite/CRA/Next), TS strict on/off, state/query li
 
 ### Phase 2: SCAFFOLD
 
-Create the feature folder. See `references/feature-folder-template.md` for file-by-file content.
+Create the feature folder. See `references/react-feature-folder-template.md` for file-by-file content.
 
 ```
 src/features/<name>/
@@ -120,7 +109,7 @@ grep -rn "features/" "src/features/<name>" | grep -v "features/<name>"
 ## State Block
 
 ```xml
-<react-feature-slice-state>
+<feature-slice-state>
   phase: DETECT | SCAFFOLD | WIRE | VERIFY | COMPLETE
   feature_name: [name]
   react_version: [detected]
@@ -132,13 +121,13 @@ grep -rn "features/" "src/features/<name>" | grep -v "features/<name>"
   tests_scaffolded: true | false
   last_action: [description]
   next_action: [description]
-</react-feature-slice-state>
+</feature-slice-state>
 ```
 
 ## Output Template
 
 Emit a "Feature Slice Scaffold" report (Files Created / Wiring / Verification checklist) plus the
-feature-folder diagram. Both full templates live in `references/output-templates.md`.
+feature-folder diagram. Both full templates live in `references/react-output-templates.md`.
 
 ## Integration with Other Skills
 

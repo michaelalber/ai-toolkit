@@ -8,7 +8,7 @@ description: >
   nuget-package-scaffold, pypi-package-scaffold, and cargo-package-scaffold. Use when creating a
   reusable PHP library, configuring composer.json metadata, setting up Composer/Packagist
   publishing, or building a PHP package CI pipeline.
-  Do NOT use for an application or a Laravel feature — use php-feature-slice.
+  Do NOT use for an application or a Laravel feature — use feature-slice.
 ---
 
 # PHP Package Scaffold (Composer / Packagist)
@@ -126,5 +126,5 @@ checklists. The full report markdown lives in `references/conventions.md` (Outpu
 | `architecture-checklist` | Run before the first tag to verify the package's internal structure and boundaries. |
 | `owasp-security-review` | Audit the package (and its dependencies) for OWASP and supply-chain risks before publishing. |
 | `supply-chain-audit` | Review the dependency tree for known-vulnerable or unmaintained packages. |
-| `php-feature-slice` | When the package provides Laravel integration, ship a service provider following slice conventions. |
+| `feature-slice` | When the package provides Laravel integration, ship a service provider following slice conventions. |
 | `tdd-loop` | Drive the public API test-first so the released contract is the tested contract. |

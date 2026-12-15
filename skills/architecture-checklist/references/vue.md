@@ -49,7 +49,7 @@ Sections: Reactivity / Watchers / Cohesion / State / Render / Types / a11y / Bou
 
 **F** examples: broken reactivity throughout, `any` everywhere, no a11y, server state in ad-hoc fetch everywhere.
 
-Language companions: `vue-feature-slice` (correct pattern for structural/cross-feature violations) ·
+Language companions: `feature-slice` (correct pattern for structural/cross-feature violations) ·
 `modernization-analyzer` (findings cluster around legacy patterns — Options API sprawl, Vue CLI → modernization plan).
 
 ## Vue Checklist (language-specific)

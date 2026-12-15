@@ -1,15 +1,6 @@
----
-name: dotnet-vertical-slice
-audience: team
-description: >
-  Scaffold vertical slice architecture with CQRS + FreeMediator, including optional Telerik
-  Blazor UI generation. Use when creating feature-based .NET projects with command/query
-  separation and pipeline behaviors. Do NOT use when the project uses layer-based (N-tier)
-  architecture — this skill enforces feature folder structure and will conflict with existing
-  layer conventions.
----
+# .NET — vertical slice (CQRS + FreeMediator)
 
-# Vertical Slice Architecture with CQRS + FreeMediator
+Load this after DETECT finds `*.csproj` / `*.sln` and a vertical-slice or new feature-based project. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [feature folder patterns](dotnet-feature-folder-patterns.md) · [operating guide](dotnet-operating-guide.md) · [pipeline behaviors](dotnet-pipeline-behaviors.md) · [testing](dotnet-testing.md).
 
 > "The whole idea is that the abstraction we use to reason about the system should be the feature, not the layer."
 > -- Jimmy Bogard
@@ -39,12 +30,12 @@ Scaffold proceeds in phases: **SCAFFOLD** (create folder and stub files) → **C
 - [ ] Pipeline behaviors registered in correct order
 - [ ] `Features/` directory exists in the project
 
-**Load on demand — `references/operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Telerik Blazor UI Generation (Conditional), Anti-Patterns, Error Recovery.
+**Load on demand — `references/dotnet-operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Telerik Blazor UI Generation (Conditional), Anti-Patterns, Error Recovery.
 
 ## State Block Format
 
 ```
-<vslice-state>
+<feature-slice-state>
 step: [SCAFFOLD | COMMAND | QUERY | NOTIFICATION | PIPELINE | VALIDATE]
 feature: [description]
 pattern: [command | query | notification]
@@ -52,13 +43,13 @@ folder_path: [path to feature folder]
 last_action: [what was just done]
 next_action: [what should happen next]
 blockers: [any issues]
-</vslice-state>
+</feature-slice-state>
 ```
 
 **Example:**
 
 ```
-<vslice-state>
+<feature-slice-state>
 step: SCAFFOLD
 feature: CreateOrder - creates a new order from a cart
 pattern: command
@@ -66,7 +57,7 @@ folder_path: src/MyApp/Features/Orders/CreateOrder/
 last_action: Created feature folder structure
 next_action: Define CreateOrderCommand record and CreateOrderResponse record
 blockers: none
-</vslice-state>
+</feature-slice-state>
 ```
 
 ## Output Templates
@@ -81,9 +72,9 @@ blockers: none
 
 **Reference files:**
 
-- [Feature Folder Patterns](references/feature-folder-patterns.md) — Folder layouts, request/response records, handler classes, validators, FreeMediator registration
-- [Pipeline Behaviors](references/pipeline-behaviors.md) — Behavior implementations for validation, logging, transactions, caching
-- [Vertical Slice Testing](references/dotnet-vertical-testing.md) — Testing patterns for handlers, validators, endpoints using xUnit and FluentAssertions
+- [Feature Folder Patterns](references/dotnet-feature-folder-patterns.md) — Folder layouts, request/response records, handler classes, validators, FreeMediator registration
+- [Pipeline Behaviors](references/dotnet-pipeline-behaviors.md) — Behavior implementations for validation, logging, transactions, caching
+- [Vertical Slice Testing](references/dotnet-testing.md) — Testing patterns for handlers, validators, endpoints using xUnit and FluentAssertions
 
 ## Integration with Other Skills
 

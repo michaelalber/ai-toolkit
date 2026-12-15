@@ -96,5 +96,5 @@ See `references/plan-slice-template.md` for the full `plan-{slice}.md` structure
 | `qraspi-implement` | Next phase. Consumes the approved `plan-{slice}.md`; refuses to run without `status: approved`. |
 | `qraspi-architecture` | The accepted ADRs the plan must respect, not re-open -- a design change routes back there. |
 | `tdd-loop` | The inner loop Implement runs per phase; Plan's test-first steps map onto RED-GREEN-REFACTOR. |
-| `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the slice. |
+| `feature-slice` | Stack scaffolders for the slice. |
 | `qrspi-plan` | Brownfield sibling: same horizontal-refusal gate, on an existing codebase's single `plan.md`. |

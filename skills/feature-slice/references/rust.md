@@ -1,17 +1,6 @@
----
-name: rust-feature-slice
-audience: team
-description: >
-  Feature-based vertical-slice architecture for Rust using Axum routers, handler functions, and
-  service traits. No DI framework — dependencies wired manually via Arc<dyn Trait> in Axum
-  State. CQRS via trait separation: reader traits for queries, writer traits for commands. Use
-  when scaffolding Rust features, creating Axum feature modules, adding service layers, or
-  organizing Rust code by feature rather than technical layer. Not for
-  microservice/inter-process boundaries — scopes to module organization within a single Rust
-  binary.
----
+# Rust / Axum — feature slice
 
-# Rust Feature Slice Architecture
+Load this after DETECT finds `Cargo.toml` with `axum`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [discipline and recovery](rust-discipline-and-recovery.md) · [feature module template](rust-feature-module-template.md) · [principles and anti patterns](rust-principles-and-anti-patterns.md) · [state injection patterns](rust-state-injection-patterns.md).
 
 > "Organize code by what it does, not by what it is. A feature folder contains everything needed to deliver a capability — not everything that happens to be a handler."
 > -- Adapted from Jimmy Bogard
@@ -36,9 +25,9 @@ CQRS in Rust is a naming convention enforced by trait design: `OrderReader` (que
 5. **Handler thinness** — handlers extract request data, call the service, and return the response. Business logic belongs in the service, not the handler.
 
 The 10 domain principles, the knowledge-base lookup map, and the anti-pattern catalog live in
-`references/principles-and-anti-patterns.md`. The AI discipline rules (trait-not-concrete-in-state,
+`references/rust-principles-and-anti-patterns.md`. The AI discipline rules (trait-not-concrete-in-state,
 thin handlers, async-trait selection) and error-recovery procedures live in
-`references/discipline-and-recovery.md`.
+`references/rust-discipline-and-recovery.md`.
 
 ## Workflow
 
@@ -84,7 +73,7 @@ VERIFY
 ## State Block
 
 ```
-<rust-feature-slice-state>
+<feature-slice-state>
 phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
 feature_name: [name]
 edition: [2015 | 2018 | 2021 | 2024]
@@ -97,7 +86,7 @@ build_status: [pass | fail | not-run]
 test_status: [pass | fail | not-run]
 last_action: [description]
 next_action: [description]
-</rust-feature-slice-state>
+</feature-slice-state>
 ```
 
 ## Output Template
@@ -121,16 +110,15 @@ The scaffold reports the files it creates and modifies, then a verification gate
 ```
 
 Full, ready-to-fill code for every file (mod/models/errors/service/router, `AppState`, `AppError`,
-integration test) is in `references/feature-module-template.md`. The five Axum state-injection
+integration test) is in `references/rust-feature-module-template.md`. The five Axum state-injection
 patterns (single state, `FromRef`, nested state, `Extension` vs `State`, mock injection) are in
-`references/state-injection-patterns.md`.
+`references/rust-state-injection-patterns.md`.
 
 ## Integration with Other Skills
 
 | Skill | Relationship |
 |-------|-------------|
-| `axum-scaffolder` | Provides the HTTP layer patterns (middleware, OpenAPI, auth). Use `rust-feature-slice` for module organization; use `axum-scaffolder` for HTTP infrastructure. |
+| `axum-scaffolder` | Provides the HTTP layer patterns (middleware, OpenAPI, auth). Use `feature-slice` for module organization; use `axum-scaffolder` for HTTP infrastructure. |
 | `sqlx-migration-manager` | When the feature requires database access, `sqlx-migration-manager` provides the safe migration and query patterns for the service implementation. |
 | `architecture-checklist` | After scaffolding, run `architecture-checklist` to verify the feature follows ownership, trait, and error handling conventions. |
 | `owasp-security-review` | After scaffolding, run `owasp-security-review` to verify the feature's auth middleware, input validation, and error handling are secure. |
-| `dotnet-vertical-slice` | Parallel skill for .NET/Blazor codebases. Same vertical slice philosophy; different ecosystem. |

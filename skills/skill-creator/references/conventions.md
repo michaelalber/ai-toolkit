@@ -32,7 +32,7 @@ and recovery. The blank 5-section scaffold is in `skill-template.md`; the SCORE 
 - **Every description must have a negative trigger.** A description that only says what the skill
   does triggers in every adjacent scenario. The `Do NOT use when...` clause prevents inappropriate
   invocation. *Right:* "Scaffolds NuGet packages… Do NOT use for internal workspace-only libraries
-  or application projects — use dotnet-vertical-slice instead."
+  or application projects — use feature-slice instead."
 - **Push depth to references, don't inline it.** When scaffolding or revising, the Domain Principles
   table, anti-patterns, discipline rules, error recovery, and code/report templates go to
   `references/`. SKILL.md keeps only the 5 sections, with the Critical/High principles folded into

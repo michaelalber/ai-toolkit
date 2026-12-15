@@ -1,8 +1,8 @@
 # Python Feature Slice Conventions
 
 Depth behind the Core Philosophy constraints: principles, knowledge-base grounding, discipline
-rules, anti-patterns, and recovery. File-by-file scaffold content is in `feature-folder-template.md`;
-read/write CQRS conventions in `cqrs-conventions.md`.
+rules, anti-patterns, and recovery. File-by-file scaffold content is in `python-feature-folder-template.md`;
+read/write CQRS conventions in `python-cqrs-conventions.md`.
 
 ## Domain Principles
 

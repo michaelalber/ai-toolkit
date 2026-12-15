@@ -20,7 +20,7 @@ accepted ADRs -- these are the path-dependent picks Architecture locked.
   secrets / env); parameterized EF queries only; auth per the ADR.
 
 ## Slice layer (delegate)
-Invoke `dotnet-vertical-slice` (CQRS + FreeMediator, optional Telerik Blazor UI) for the one slice.
+Invoke `feature-slice` (CQRS + FreeMediator, optional Telerik Blazor UI) for the one slice.
 Use `ef-migration-manager` if the ADRs require an initial migration.
 
 ## Fitness gates typical here (wire via `fitness-functions`)

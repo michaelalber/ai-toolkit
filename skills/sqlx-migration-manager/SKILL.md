@@ -90,7 +90,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `rust-feature-slice` | When a feature needs database tables, this skill provides the migration lifecycle; the feature's service uses `sqlx::query!` against the migrated schema. |
+| `feature-slice` | When a feature needs database tables, this skill provides the migration lifecycle; the feature's service uses `sqlx::query!` against the migrated schema. |
 | `architecture-checklist` | Verifies `sqlx::query!` macros are used (not raw SQL strings) and the offline cache is committed. |
 | `owasp-security-review` | Checks for SQL injection via `format!()` in SQL contexts; this skill enforces parameterized queries. |
 | `ef-migration-manager` | Parallel skill for .NET/EF Core — same safety philosophy, different tooling. |

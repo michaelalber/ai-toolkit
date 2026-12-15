@@ -735,7 +735,7 @@ public class GetOrderByIdEndpointTests : IClassFixture<WebAppFactory>
 
 ## Testing Pipeline Behaviors
 
-Pipeline behaviors are infrastructure. Test them in isolation -- see [Pipeline Behaviors](pipeline-behaviors.md) for complete behavior test examples.
+Pipeline behaviors are infrastructure. Test them in isolation -- see [Pipeline Behaviors](dotnet-pipeline-behaviors.md) for complete behavior test examples.
 
 Summary of what to test for each behavior:
 

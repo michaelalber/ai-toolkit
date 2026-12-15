@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
   - vue-component-scaffolder
-  - vue-feature-slice
+  - feature-slice
 ---
 
 # Vue Component Scaffold Agent
@@ -32,7 +32,7 @@ corpus under `collection="javascript"` — cite **vuejs.org**; use `collection="
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "vue-component-scaffolder" })` | At session start — component templates, a11y baseline, test patterns |
-| `skill({ name: "vue-feature-slice" })` | When the component belongs in a feature slice and needs the slice's data layer |
+| `skill({ name: "feature-slice" })` | When the component belongs in a feature slice and needs the slice's data layer |
 
 ## Knowledge Base Lookups
 

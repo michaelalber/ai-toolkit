@@ -7,7 +7,7 @@ description: >
   story. React analog of fastapi-scaffolder — the component/route is the front-end "unit". Use
   when creating a new React component, adding a route/page, generating a typed presentational or
   container component, or standing up a component with its test and story.
-  Do NOT use for a whole feature with a data layer — use react-feature-slice.
+  Do NOT use for a whole feature with a data layer — use feature-slice.
 ---
 
 # React Component Scaffolder
@@ -39,7 +39,7 @@ ticket. The inaccessible `<div onClick>` must be the path that requires extra ju
 5. **No business logic in JSX** — branching/logic goes in a hook or a prop callback
 
 **What this skill is NOT:**
-- It is NOT a feature-architecture tool — use `react-feature-slice` to organize many components
+- It is NOT a feature-architecture tool — use `feature-slice` to organize many components
 - It is NOT an app bootstrapper — use `react-app-scaffolder` to create the project skeleton
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
@@ -123,7 +123,7 @@ The scaffold checklist (Contract / Accessibility / Tests / Story / Verification)
 
 | Skill | Relationship |
 |-------|-------------|
-| `react-feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
+| `feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
 | `react-app-scaffolder` | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
 | `owasp-security-review` | After scaffolding, audit link/URL handling and any raw-HTML usage in the component. |
 | `architecture-checklist` | Quality gate for hooks discipline and render performance across components. |

@@ -1,4 +1,4 @@
-# dotnet-vertical-slice — operating guide
+# .NET feature slice — operating guide
 
 Depth relocated from SKILL.md; load it when the Workflow points here.
 

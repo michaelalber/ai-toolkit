@@ -32,7 +32,7 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "fastapi-scaffolder" })` | At session start — load full scaffold workflow and templates |
-| `skill({ name: "python-feature-slice" })` | When the endpoint needs a full feature slice (service layer, tests) |
+| `skill({ name: "feature-slice" })` | When the endpoint needs a full feature slice (service layer, tests) |
 | `skill({ name: "owasp-security-review" })` | After scaffolding — verify authentication and authorization |
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.

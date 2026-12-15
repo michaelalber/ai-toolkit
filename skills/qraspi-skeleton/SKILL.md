@@ -7,7 +7,7 @@ description: >
   specified fitness functions as CI gates, and proves it with a real CI run (exit 0). Use for
   '/qraspi-skeleton <project>', 'scaffold the walking skeleton for X', 'stand up V0 of X with
   CI'. Exit gate is CI green, not a claim. Not for a single feature slice in an existing repo
-  (*-feature-slice scaffolders), QRSPI (existing codebase), or the deprecated RPI workflow.
+  (feature-slice), QRSPI (existing codebase), or the deprecated RPI workflow.
 ---
 
 # QRASPI Skeleton
@@ -34,7 +34,7 @@ the builder agent (edit access), on the far side of the alignment phases' edit b
 2. EXECUTABLE, NOT ASPIRATIONAL -- the exit gate is a real CI/test run with exit 0; `ci_green` is a
    captured command result; you CANNOT report COMPLETE with `ci_green: false`
 3. ONE WALKING SLICE -- scaffold exactly one vertical slice end-to-end through every layer (delegate
-   to a `*-feature-slice`/`*-scaffold` skill); breadth is later slices, not now
+   to a `feature-slice`/`*-scaffold` skill); breadth is later slices, not now
 4. FITNESS FUNCTIONS ARE GATES -- every fitness function `architecture.md` specified is wired into CI
    as merge-blocking (delegate to `fitness-functions`); their passing is PART OF CI green
 5. RECIPE, NOT RIGID REPO -- archetype recipes are instructions you adapt to the ADRs, never
@@ -56,7 +56,7 @@ PRE-FLIGHT
 SCAFFOLD  (archetype recipe (+) feature-slice scaffolder)
     Repo layer (archetype recipe): project layout, CI workflow, health check, observability hook,
       secure-by-default config -- the repo+CI scaffold the feature-slice tools do NOT supply
-    Slice layer: invoke the matching *-feature-slice / *-scaffold skill for the ONE vertical slice
+    Slice layer: invoke feature-slice or the matching *-scaffold skill for the ONE vertical slice
       that walks every layer end-to-end
 
 GATE  (land the fitness functions)
@@ -117,6 +117,6 @@ CI status, landed gates, slice backlog) and the recipe-not-rigid-repo principle,
 | `qraspi-architecture` | Prior phase. Its `architecture.md` + accepted ADRs declare the stack and the fitness-function spec this phase instantiates. |
 | `fitness-functions` | Authors and wires each specified fitness function as a merge-blocking CI gate; their passing is part of CI green. |
 | `qraspi-plan` | Next phase. Consumes the slice backlog in `skeleton.md` to plan the next vertical increment on the skeleton. |
-| `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | The feature-slice scaffolders invoked for the one walking slice; the archetype recipe supplies the repo+CI layer they do not. |
+| `feature-slice` | Invoked for the one walking slice; the archetype recipe supplies the repo+CI layer it does not. |
 | `tdd-loop` | Used from `/qraspi-implement` when growing later slices; the skeleton itself is scaffolded, not TDD'd into existence. |
 | `qrspi-implement` | Brownfield sibling's execution phase. Skeleton is greenfield-only -- it stands V0 up once, then features graduate to QRSPI. |

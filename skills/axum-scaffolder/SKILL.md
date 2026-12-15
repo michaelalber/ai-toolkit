@@ -87,7 +87,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `rust-feature-slice` | Provides feature module organization; this skill provides the HTTP infrastructure (middleware, OpenAPI, auth). Use both together. |
+| `feature-slice` | Provides feature module organization; this skill provides the HTTP infrastructure (middleware, OpenAPI, auth). Use both together. |
 | `owasp-security-review` | After scaffolding, verify auth middleware, CORS, and input validation. |
 | `architecture-checklist` | After scaffolding, verify handler thinness, error handling, and trait design. |
 | `sqlx-migration-manager` | When the API needs database access, use it for the migration lifecycle. |

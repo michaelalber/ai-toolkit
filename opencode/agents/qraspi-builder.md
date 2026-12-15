@@ -114,7 +114,7 @@ Step 1 — PRE-FLIGHT: locate thoughts/shared/qraspi/YYYY-MM-DD-{slug}/; read ar
 Step 2 — ARCHETYPE DETECT: match the ADR stack to references/archetypes/<archetype>.md; no match →
           the generic recipe. Record archetype.
 Step 3 — SCAFFOLD: repo layer (layout, CI, health check, observability, secure-by-default) (+) the
-          matching *-feature-slice/*-scaffold skill for the ONE slice that walks every layer end-to-end
+          feature-slice or matching *-scaffold skill for the ONE slice that walks every layer end-to-end
 Step 4 — GATE: skill({ name: "fitness-functions" }); author + wire each specified fitness function into
           CI as a merge-blocking gate traced to its ADR id
 Step 5 — VERIFY: run CI/test suite via Bash; require exit 0 (Guardrail 2); capture ci_command / ci_green

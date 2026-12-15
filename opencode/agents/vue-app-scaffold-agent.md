@@ -36,7 +36,7 @@ KB has a Vue 2/3 corpus under `collection="javascript"` — cite **vuejs.org** +
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "vue-app-scaffolder" })` | At session start — structure, app-shell files, toolchain config |
-| `skill({ name: "vue-feature-slice" })` | When adding the first feature slice into the new skeleton |
+| `skill({ name: "feature-slice" })` | When adding the first feature slice into the new skeleton |
 
 ## Knowledge Base Lookups
 

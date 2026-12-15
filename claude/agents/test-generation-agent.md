@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 model: inherit
 skills:
   - tdd-loop
-  - dotnet-vertical-slice
+  - feature-slice
   - test-scaffold
 ---
 

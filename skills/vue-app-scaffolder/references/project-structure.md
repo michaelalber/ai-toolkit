@@ -10,7 +10,7 @@ Full contents for the app shell. TypeScript `strict`. Replace `<app-name>` as ne
 │   ├── app/
 │   │   ├── App.vue
 │   │   └── routes.ts
-│   ├── features/            # vue-feature-slice drops slices here
+│   ├── features/            # feature-slice drops slices here
 │   ├── shared/
 │   │   └── http.ts          # shared API client (placeholder)
 │   ├── test/

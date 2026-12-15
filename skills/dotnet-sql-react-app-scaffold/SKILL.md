@@ -10,7 +10,7 @@ description: >
   Use when starting a new full-stack .NET + MS SQL + React project on self-hosted GitLab, "stand
   up dotnet sql react gitlab", or "bootstrap a new web app repo". Do NOT use for an existing
   repo (use architecture-checklist), for GitHub Actions,
-  or for a single feature in an existing codebase (use dotnet-vertical-slice / react-feature-slice).
+  or for a single feature in an existing codebase (use feature-slice).
 ---
 
 # .NET + SQL + React App Scaffold (Self-Hosted GitLab)
@@ -56,7 +56,7 @@ SCAFFOLD    Create the repo layout and root files (references/repo-files.md):
               src/Api · src/web (.npmrc, .env.example) · tests/Api.UnitTests
               tests/Api.IntegrationTests · tests/e2e-python
 
-API+WEB     src/Api: ASP.NET Core Web API via dotnet-vertical-slice (FreeMediator +
+API+WEB     src/Api: ASP.NET Core Web API via feature-slice (FreeMediator +
             FluentValidation + Mapster); Serilog from configuration; `/health` mapped; CORS
             origins from `Cors:AllowedOrigins`. Use dotnet-controller-api-scaffolder for the
             endpoints if the team's API is controller-based. src/web: react-app-scaffolder,
@@ -129,7 +129,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `dotnet-vertical-slice` | Scaffolds `src/Api` features (FreeMediator + FluentValidation + Mapster) — the default. |
+| `feature-slice` | Scaffolds `src/Api` features (FreeMediator + FluentValidation + Mapster) — the default. |
 | `dotnet-controller-api-scaffolder` | Endpoints instead, when the team's API is controller-based. |
 | `react-app-scaffolder` | Scaffolds `src/web` (Vite + strict TS + Vitest + RTL + ESLint); this skill adds the stack packages. |
 | `ef-migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |

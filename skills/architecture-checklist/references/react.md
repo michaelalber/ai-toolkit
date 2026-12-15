@@ -49,7 +49,7 @@ Sections: Hooks / Effects / Cohesion / State / Render / Types / a11y / Boundarie
 
 **F** examples: conditional hooks, `any` everywhere, no a11y, server state in effects throughout.
 
-Language companions: `react-feature-slice` (correct pattern for structural/cross-feature violations) ·
+Language companions: `feature-slice` (correct pattern for structural/cross-feature violations) ·
 `modernization-analyzer` (findings cluster around legacy patterns — class components, CRA → modernization plan).
 
 ## React Checklist (language-specific)

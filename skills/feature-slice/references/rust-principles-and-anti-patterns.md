@@ -1,6 +1,6 @@
 # Domain Principles, Knowledge Lookups, and Anti-Patterns
 
-The design judgment behind `rust-feature-slice`. SKILL.md carries the constraints and workflow;
+The design judgment behind the Rust feature slice. `rust.md` carries the constraints and workflow;
 this file carries the reasoning and the failure modes to avoid.
 
 ## Domain Principles

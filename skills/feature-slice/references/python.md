@@ -1,16 +1,6 @@
----
-name: python-feature-slice
-audience: team
-description: >
-  Scaffolds feature-based Python architecture using FastAPI routers, Pydantic v2 models, and a
-  service layer. Python analog of dotnet-vertical-slice — no mediator library, uses FastAPI
-  Depends() for dependency injection and structural CQRS conventions. Use when creating
-  feature-based Python projects, adding FastAPI features, scaffolding service layers, or
-  organizing Python code by feature.
-  Do NOT use for a single bare endpoint — use fastapi-scaffolder.
----
+# Python / FastAPI — feature slice
 
-# Python Feature Slice Architecture
+Load this after DETECT finds `pyproject.toml`, `setup.py` or `requirements*.txt` with FastAPI. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [conventions](python-conventions.md) · [cqrs conventions](python-cqrs-conventions.md) · [feature folder template](python-feature-folder-template.md) · [output templates](python-output-templates.md).
 
 > "Organize around business capabilities, not technical layers."
 > -- Sam Newman, *Building Microservices*
@@ -32,7 +22,7 @@ library contract.
 5. ASYNC-FIRST — all I/O uses `async def`; no blocking calls in async context (`asyncio.to_thread()` if unavoidable).
 
 Full principle table, KB lookups, discipline rules, anti-patterns, and error recovery live in
-`references/conventions.md`.
+`references/python-conventions.md`.
 
 ## Workflow
 
@@ -44,7 +34,7 @@ DETECT     Identify existing structure (flat/layered/feature-based), the FastAPI
 SCAFFOLD   Create the feature package:
              features/<name>/{__init__.py, router.py, service.py, models.py, dependencies.py}
              tests/features/<name>/{test_router.py, test_service.py}
-           (File-by-file content in references/feature-folder-template.md; read/write split in cqrs-conventions.md.)
+           (File-by-file content in references/python-feature-folder-template.md; read/write split in python-cqrs-conventions.md.)
 
 REGISTER   Wire the router: app.include_router(<name>_router, prefix="/api/v1", tags=["<name>"]).
 
@@ -59,7 +49,7 @@ pass, and no cross-feature imports exist.
 ## State Block
 
 ```
-<python-feature-slice-state>
+<feature-slice-state>
 phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
 feature_name: [name]
 existing_structure: flat | layered | feature-based | unknown
@@ -70,15 +60,15 @@ read_service_created: true | false
 write_service_created: true | false
 last_action: [description]
 next_action: [description]
-</python-feature-slice-state>
+</feature-slice-state>
 ```
 
 ## Output Template
 
-- **Scaffold checklist, feature folder structure** — `references/output-templates.md`.
-- **File-by-file scaffold content (router, service, models, dependencies, tests)** — `references/feature-folder-template.md`.
-- **Read/write service separation conventions** — `references/cqrs-conventions.md`.
-- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/conventions.md`.
+- **Scaffold checklist, feature folder structure** — `references/python-output-templates.md`.
+- **File-by-file scaffold content (router, service, models, dependencies, tests)** — `references/python-feature-folder-template.md`.
+- **Read/write service separation conventions** — `references/python-cqrs-conventions.md`.
+- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/python-conventions.md`.
 
 ## Integration with Other Skills
 

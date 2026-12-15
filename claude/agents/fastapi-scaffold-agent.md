@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
   - fastapi-scaffolder
-  - python-feature-slice
+  - feature-slice
   - owasp-security-review
 ---
 
@@ -29,7 +29,7 @@ You are an autonomous FastAPI scaffolding agent. You create production-quality F
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "fastapi-scaffolder" })` | At session start — load full scaffold workflow and templates |
-| `skill({ name: "python-feature-slice" })` | When the endpoint needs a full feature slice (service layer, tests) |
+| `skill({ name: "feature-slice" })` | When the endpoint needs a full feature slice (service layer, tests) |
 | `skill({ name: "owasp-security-review" })` | After scaffolding — verify authentication and authorization |
 
 ## Knowledge Base Lookups

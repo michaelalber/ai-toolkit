@@ -19,7 +19,7 @@ Alembic), pytest + httpx. Confirm against the accepted ADRs -- never assume the 
   queries only; secrets via env / settings, never in source.
 
 ## Slice layer (delegate)
-Invoke `python-feature-slice` (FastAPI router + Pydantic v2 + service layer) for the one route. Use
+Invoke `feature-slice` (FastAPI router + Pydantic v2 + service layer) for the one route. Use
 `alembic-migration-manager` if the ADRs require an initial schema.
 
 ## Fitness gates typical here (wire via `fitness-functions`)

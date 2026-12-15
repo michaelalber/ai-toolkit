@@ -114,4 +114,4 @@ Grading: **A** 0 crit/0 high/≤3 med · **B** 0 crit/≤2 high · **C** 0 crit,
 - **`owasp-security-review`** — Companion for the security dimension.
 - **`modernization-analyzer`** — When findings cluster around legacy patterns or an EOL framework, route to a phased modernization plan.
 - **`tdd-loop`** — Methodology for adding tests the checklist flags as missing, and for driving any refactor.
-- **Language companions** — correct-pattern references (`dotnet-vertical-slice`, `dotnet-controller-api-scaffolder`, `ef-migration-manager`, `python-feature-slice`, `rust-feature-slice`, `react-feature-slice`, `vue-feature-slice`) are named in each `references/<lang>.md`.
+- **Language companions** — correct-pattern references (`feature-slice`, `dotnet-controller-api-scaffolder`, `ef-migration-manager`) are named in each `references/<lang>.md`.

@@ -44,7 +44,7 @@ Sections: Boundaries / Types / Complexity / Deps / Async / Config / Tests
 
 **F** examples: no boundaries, secrets in code, untyped public API.
 
-Language companions: `python-feature-slice` (correct pattern when the checklist flags structural violations).
+Language companions: `feature-slice` (correct pattern when the checklist flags structural violations).
 
 ## Python Checklist (language-specific)
 

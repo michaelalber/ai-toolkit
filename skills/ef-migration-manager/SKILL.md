@@ -121,5 +121,5 @@ Full report templates (Creation Report, SQL Review Report, Apply Report): `refer
 
 ## Integration with Other Skills
 
-- **`dotnet-vertical-slice`** -- When creating a new vertical slice feature, use this skill to manage schema changes required by the feature's data layer. The migration should be part of the slice implementation.
+- **`feature-slice`** -- When creating a new vertical slice feature, use this skill to manage schema changes required by the feature's data layer. The migration should be part of the slice implementation.
 - **`modernization-analyzer`** -- When analyzing legacy systems, use this skill to plan the EF Core schema replacing the legacy database. Coordinate between legacy analysis findings and the new migration plan.

@@ -8,7 +8,7 @@ description: >
   app/project scaffolder. Use when starting a new React app, bootstrapping a Vite + React +
   TypeScript project, setting up the testing/lint toolchain, or establishing the base folder
   structure and app shell.
-  Do NOT use inside an existing app — use react-feature-slice or react-component-scaffolder.
+  Do NOT use inside an existing app — use feature-slice or react-component-scaffolder.
 ---
 
 # React App Scaffolder
@@ -42,7 +42,7 @@ target for a new project — if an existing CRA app is in play, route to `modern
 6. **Env via Vite convention** — only `VITE_*` exposed to the client; secrets stay server-side
 
 **What this skill is NOT:**
-- It is NOT a feature generator — use `react-feature-slice` / `react-component-scaffolder` for that
+- It is NOT a feature generator — use `feature-slice` / `react-component-scaffolder` for that
 - It is NOT a deployment/CI guide — it covers the application skeleton; CI is a follow-up
 - It is NOT a styling-framework decision — leave styling choice to the team
 
@@ -83,7 +83,7 @@ src/
     App.tsx            # shell: providers + router + error boundary
     routes.tsx         # typed route table (home, layout, 404)
     ErrorBoundary.tsx  # top-level error boundary
-  features/            # feature slices land here (react-feature-slice)
+  features/            # feature slices land here (feature-slice)
   shared/              # cross-cutting UI + utilities (http client, etc.)
   test/setup.ts        # RTL + jest-dom setup
   main.tsx             # createRoot
@@ -135,7 +135,7 @@ Full markdown checklist: `references/conventions.md` → "Scaffold Checklist (Ou
 
 | Skill | Relationship |
 |-------|-------------|
-| `react-feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
+| `feature-slice` | The first thing to use after the skeleton — adds feature slices into `src/features/`. |
 | `react-component-scaffolder` | Generates individual components/routes within the scaffolded app. |
 | `modernization-analyzer` | For an existing CRA / legacy app, assess and plan the move to this Vite skeleton instead of scaffolding fresh. |
 | `owasp-security-review` | Run once features land to verify CSP, env exposure, and dependency posture. |

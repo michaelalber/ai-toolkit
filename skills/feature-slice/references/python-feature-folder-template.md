@@ -1,6 +1,6 @@
 # Feature Folder Template — Python Feature Slice
 
-Reference for the `python-feature-slice` skill. Complete file-by-file content for scaffolding a new feature.
+Reference for the `feature-slice` skill. Complete file-by-file content for scaffolding a new feature.
 
 Replace `<name>` with the feature name (e.g., `orders`, `users`, `payments`).
 Replace `<Name>` with the PascalCase feature name (e.g., `Order`, `User`, `Payment`).

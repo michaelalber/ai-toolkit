@@ -1,17 +1,6 @@
----
-name: vue-feature-slice
-audience: team
-description: >
-  Scaffolds feature-based Vue / TypeScript architecture using feature folders, presentational
-  + container SFCs, composables, a typed data layer, and structural CQRS (query composables vs
-  mutation composables). Vue analog of dotnet-vertical-slice and react-feature-slice — no DI
-  framework; uses props/provide-inject for dependency injection and a query layer for server
-  state. Use when creating feature-based Vue projects, adding Vue features, organizing
-  components by feature rather than by technical type, or scaffolding a feature's data layer.
-  Do NOT use for a single component — use vue-component-scaffolder.
----
+# Vue / TypeScript — feature slice
 
-# Vue Feature Slice Architecture
+Load this after DETECT finds `vue` in `package.json`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [cqrs conventions](vue-cqrs-conventions.md) · [discipline and recovery](vue-discipline-and-recovery.md) · [domain principles](vue-domain-principles.md) · [feature folder template](vue-feature-folder-template.md) · [output templates](vue-output-templates.md).
 
 > "The best code is code that never has to be written."
 > -- Jeff Atwood
@@ -50,9 +39,9 @@ Query for Vue / Pinia actions) for server state, never a library contract.
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
 The 10 domain principles (applied-as examples) and the grounding query map live in
-`references/domain-principles.md`. The structural CQRS conventions live in `references/vue-cqrs-conventions.md`.
+`references/vue-domain-principles.md`. The structural CQRS conventions live in `references/vue-cqrs-conventions.md`.
 AI discipline rules, the anti-patterns catalog, and error-recovery procedures live in
-`references/discipline-and-recovery.md`.
+`references/vue-discipline-and-recovery.md`.
 
 ## Workflow
 
@@ -78,7 +67,7 @@ Record: Vue version, bundler (Vite/Vue CLI/Nuxt), TS strict on/off, state/query 
 
 ### Phase 2: SCAFFOLD
 
-Create the feature folder. See `references/feature-folder-template.md` for file-by-file content.
+Create the feature folder. See `references/vue-feature-folder-template.md` for file-by-file content.
 
 ```
 src/features/<name>/
@@ -121,7 +110,7 @@ grep -rn "features/" "src/features/<name>" | grep -v "features/<name>"
 ## State Block
 
 ```xml
-<vue-feature-slice-state>
+<feature-slice-state>
   phase: DETECT | SCAFFOLD | WIRE | VERIFY | COMPLETE
   feature_name: [name]
   vue_version: [detected]
@@ -133,13 +122,13 @@ grep -rn "features/" "src/features/<name>" | grep -v "features/<name>"
   tests_scaffolded: true | false
   last_action: [description]
   next_action: [description]
-</vue-feature-slice-state>
+</feature-slice-state>
 ```
 
 ## Output Template
 
 Emit a "Feature Slice Scaffold" report (Files Created / Wiring / Verification checklist) plus the
-feature-folder diagram. Both full templates live in `references/output-templates.md`.
+feature-folder diagram. Both full templates live in `references/vue-output-templates.md`.
 
 ## Integration with Other Skills
 

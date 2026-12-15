@@ -97,4 +97,4 @@ Load on demand: `references/slice-log-template.md` for AI discipline and error r
 |-------|-------------|
 | `qrspi-plan` | Prior phase. Its approved `plan.md` is the contract this phase executes; refuses to run without `status: approved`. |
 | `tdd-loop` | The inner loop. Each slice IS a RED-GREEN-REFACTOR cycle; load `tdd-loop` for the test-first mechanics this skill enforces per slice. |
-| `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the slice each phase builds. |
+| `feature-slice` | Stack scaffolders for the slice each phase builds. |

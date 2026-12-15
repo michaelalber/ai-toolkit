@@ -160,5 +160,5 @@ next_action: [description]
 - [ ] cargo clippy passes
 
 skill({ name: "axum-scaffolder" })
-skill({ name: "rust-feature-slice" })
+skill({ name: "feature-slice" })
 skill({ name: "owasp-security-review" })

@@ -7,7 +7,7 @@ description: >
   health checks. PHP analog of fastapi-scaffolder, minimal-api-scaffolder, and axum-scaffolder.
   Use when creating REST APIs in Laravel, adding API endpoints, setting up API routing and
   middleware, or configuring API infrastructure.
-  Do NOT use to organize a whole feature — use php-feature-slice.
+  Do NOT use to organize a whole feature — use feature-slice.
 ---
 
 # PHP API Scaffolder (Laravel)
@@ -147,7 +147,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
 
 | Skill | Relationship |
 |-------|-------------|
-| `php-feature-slice` | Provides the feature folder + service layer the controller delegates to. Use together for a full slice with production endpoints. |
+| `feature-slice` | Provides the feature folder + service layer the controller delegates to. Use together for a full slice with production endpoints. |
 | `owasp-security-review` | Audit the new endpoints for OWASP API risks (authz, mass assignment, rate limits) after scaffolding. |
 | `php-migration-manager` | When an endpoint needs new tables/columns, manage the migration lifecycle. |
 | `php-package-scaffold` | When the API client/SDK is published as a Composer package. |

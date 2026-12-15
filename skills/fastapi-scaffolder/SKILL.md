@@ -6,7 +6,7 @@ description: >
   JWT authentication, rate limiting, and health checks. Python analog of minimal-api-scaffolder.
   Use when creating REST APIs, adding endpoints, setting up FastAPI projects, or configuring API
   infrastructure.
-  Do NOT use to organize a whole feature — use python-feature-slice — or for Laravel/Axum APIs — use php-api-scaffolder or axum-scaffolder.
+  Do NOT use to organize a whole feature — use feature-slice — or for Laravel/Axum APIs — use php-api-scaffolder or axum-scaffolder.
 ---
 
 # FastAPI Scaffolder
@@ -84,7 +84,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `python-feature-slice` | Feature slice provides the service layer; this skill provides endpoint quality (OpenAPI, security, rate limiting). Use together for complete feature scaffolding. |
+| `feature-slice` | Feature slice provides the service layer; this skill provides endpoint quality (OpenAPI, security, rate limiting). Use together for complete feature scaffolding. |
 | `owasp-security-review` | After scaffolding, verify authentication, authorization, and input validation. |
 | `alembic-migration-manager` | When new endpoints require schema changes, use it for the migration lifecycle. |
 | `minimal-api-scaffolder` | Parallel skill for .NET Minimal API — same OpenAPI-first, security-by-default philosophy, different ecosystem. |

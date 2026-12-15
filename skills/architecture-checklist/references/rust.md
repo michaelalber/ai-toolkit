@@ -45,7 +45,7 @@ Sections: Ownership / Traits / Errors / unsafe / Boundaries / Async / Tests
 Recommendation column is an **edition-gated** fix. **F** examples: unjustified `unsafe`, runtime
 conflict, library `.unwrap()` everywhere.
 
-Language companions: `rust-feature-slice` (correct pattern when the checklist flags structural violations).
+Language companions: `feature-slice` (correct pattern when the checklist flags structural violations).
 
 ## Rust Checklist (language-specific)
 

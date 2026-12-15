@@ -1,14 +1,14 @@
 ---
-description: Scaffolds a new vertical slice feature with CQRS + FreeMediator, generating command, query, handler, and validation files. Use when adding a new feature to a .NET vertical slice project. Usage: /new-feature <FeatureName>
-allowed-tools: Read, Write, Edit, Bash(dotnet build:*)
+description: Scaffolds a new feature as a vertical slice in the project's stack (.NET CQRS + FreeMediator, FastAPI, Laravel, Axum, React or Vue), with its tests, then registers and verifies it. Use when adding a new feature to an existing project. Usage: /new-feature <FeatureName>
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(dotnet build:*), Bash(dotnet test:*), Bash(pytest:*), Bash(php artisan route:list:*), Bash(vendor/bin/pest:*), Bash(cargo build:*), Bash(cargo test:*), Bash(cargo clippy:*), Bash(npx tsc:*), Bash(npx vue-tsc:*), Bash(npx eslint:*), Bash(npx vitest:*)
 ---
 
 <project_structure>
-!`find . -name "*.csproj" | head -10`
+!`find . -maxdepth 3 \( -name "*.csproj" -o -name pyproject.toml -o -name composer.json -o -name Cargo.toml -o -name package.json \) -not -path "*/node_modules/*" | head -10`
 !`ls -la src/ 2>/dev/null || ls -la`
 </project_structure>
 
-Use the dotnet-vertical-slice skill to scaffold: $ARGUMENTS
+Use the feature-slice skill to scaffold: $ARGUMENTS
 
-Follow the existing project structure shown above.
-Run dotnet build after scaffolding to confirm no compilation errors.
+Detect the stack from the manifest files above and follow the existing project structure.
+Run the stack's verify checks from the skill (build or type check, lint, the slice's tests) and show their output.

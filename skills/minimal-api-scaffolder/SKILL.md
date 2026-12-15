@@ -5,7 +5,7 @@ description: >
   Scaffolds .NET 10 Minimal API endpoints with OpenAPI documentation, versioning strategies, and
   security patterns. Use when creating REST APIs, adding endpoints, setting up API projects, or
   configuring API infrastructure. Do NOT use when the project is controller-based MVC — use
-  dotnet-vertical-slice for handler architecture instead.
+  feature-slice for handler architecture instead.
 ---
 
 # .NET 10 Minimal API Scaffolder
@@ -113,7 +113,7 @@ Full templates (Project Setup Checklist with packages, Endpoint Group Report wit
 
 | Skill | Integration Point | When to Use |
 |-------|-------------------|-------------|
-| **dotnet-vertical-slice** | Feature architecture for handlers behind endpoints | Scaffold CQRS handlers, commands, queries, and validators that endpoint groups delegate to |
+| **feature-slice** | Feature architecture for handlers behind endpoints | Scaffold CQRS handlers, commands, queries, and validators that endpoint groups delegate to |
 | **architecture-checklist** | Review scaffolded API projects | Run after scaffolding to verify architectural best practices |
 | **test-scaffold** | Generate API integration tests | Create test classes exercising endpoints via `WebApplicationFactory<Program>` |
 | **owasp-security-review** | Security audit of API configuration | Verify JWT configuration, authorization policies, CORS settings, and rate limiting |

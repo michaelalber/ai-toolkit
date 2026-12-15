@@ -96,5 +96,5 @@ See `references/implementation-log-template.md` for the per-slice `implementatio
 | `qraspi-plan` | Prior phase. Its approved `plan-{slice}.md` is the contract this phase executes. |
 | `qraspi-skeleton` | Supplies the green skeleton this phase grows on and the live fitness gates GREEN must keep passing. |
 | `tdd-loop` | The inner loop each phase runs -- the test-first mechanics this skill enforces per phase. |
-| `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the slice's phases. |
+| `feature-slice` | Stack scaffolders for the slice's phases. |
 | `qrspi-implement` | Brownfield sibling: same per-slice RGR, on an existing codebase's `plan.md`. |

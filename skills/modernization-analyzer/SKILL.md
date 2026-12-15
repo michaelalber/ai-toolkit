@@ -105,5 +105,5 @@ Shared skeleton; the stack's entry file names its full template and any extra ar
 | `architecture-checklist` | Grade the structure after modernization; this skill plans, that one grades. |
 | `owasp-security-review` | Re-review after a framework or version change; security patterns move with it. |
 | `ef-migration-manager` / `alembic-migration-manager` / `sqlx-migration-manager` | Database schema migration that a plan calls for. |
-| `react-app-scaffolder` / `vue-app-scaffolder` / `fastapi-scaffolder` / `dotnet-vertical-slice` | Scaffold the target structure the plan migrates into. |
+| `react-app-scaffolder` / `vue-app-scaffolder` / `fastapi-scaffolder` / `feature-slice` | Scaffold the target structure the plan migrates into. |
 | `supply-chain-audit` | Deeper CVE / license analysis when the scan finds vulnerable dependencies. |

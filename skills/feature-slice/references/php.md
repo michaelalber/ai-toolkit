@@ -1,17 +1,6 @@
----
-name: php-feature-slice
-audience: team
-description: >
-  Scaffolds feature-based PHP / Laravel architecture using feature folders, thin controllers,
-  Form Requests, a service/action layer, and API Resources. PHP analog of dotnet-vertical-slice
-  and python-feature-slice — no mediator library; uses the Laravel service container for
-  dependency injection and structural CQRS conventions. Use when creating feature-based PHP
-  projects, adding Laravel features, scaffolding service layers, or organizing PHP code by
-  feature rather than by technical layer.
-  Do NOT use for a single bare endpoint — use php-api-scaffolder.
----
+# PHP / Laravel — feature slice
 
-# PHP Feature Slice Architecture
+Load this after DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [cqrs conventions](php-cqrs-conventions.md) · [discipline and recovery](php-discipline-and-recovery.md) · [domain principles](php-domain-principles.md) · [feature folder template](php-feature-folder-template.md).
 
 > "The best code is code that never has to be written."
 > -- Jeff Atwood
@@ -41,7 +30,7 @@ In PHP with Laravel, the mediator pattern (FreeMediator in .NET) is replaced by 
 The 10 domain principles (Feature Isolation, Service Autonomy, Minimal Abstractions, DI via the
 Container, Read/Write Separation, Validation at the Boundary, Explicit Output Shaping, Controller
 Thinness, Strict Typing, Test Proximity) and the grounding `search_knowledge` query map live in
-`references/domain-principles.md`. CQRS naming conventions live in `references/laravel-cqrs-conventions.md`.
+`references/php-domain-principles.md`. CQRS naming conventions live in `references/php-cqrs-conventions.md`.
 
 ## Workflow
 
@@ -66,7 +55,7 @@ Record: PHP version, Laravel version (5.5 / 6.x / 8+ / 12.x), current layout, ro
 
 ### Phase 2: SCAFFOLD
 
-Create the feature namespace. See `references/feature-folder-template.md` for file-by-file content.
+Create the feature namespace. See `references/php-feature-folder-template.md` for file-by-file content.
 
 ```
 app/Features/<Name>/
@@ -107,7 +96,7 @@ grep -rn "use App\\\\Features\\\\" app/Features/<Name> | grep -v "App\\\\Feature
 ## State Block
 
 ```xml
-<php-feature-slice-state>
+<feature-slice-state>
   phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
   feature_name: [name]
   laravel_version: [detected]
@@ -118,7 +107,7 @@ grep -rn "use App\\\\Features\\\\" app/Features/<Name> | grep -v "App\\\\Feature
   tests_scaffolded: true | false
   last_action: [description]
   next_action: [description]
-</php-feature-slice-state>
+</feature-slice-state>
 ```
 
 ## Output Template
@@ -151,10 +140,10 @@ grep -rn "use App\\\\Features\\\\" app/Features/<Name> | grep -v "App\\\\Feature
 - [ ] No cross-feature imports detected
 ```
 
-The feature folder diagram is in `references/domain-principles.md`. The AI discipline rules
+The feature folder diagram is in `references/php-domain-principles.md`. The AI discipline rules
 (no-logic-in-controllers, Form Request + DTO boundary, no cross-feature imports), the 10-row
 anti-patterns table, and the error-recovery procedures (cross-feature import, oversized service,
-oversized controller) live in `references/discipline-and-recovery.md`.
+oversized controller) live in `references/php-discipline-and-recovery.md`.
 
 ## Integration with Other Skills
 

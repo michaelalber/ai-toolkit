@@ -7,7 +7,7 @@ description: >
   optional Storybook story. Vue analog of fastapi-scaffolder — the SFC/route is the front-end
   "unit". Use when creating a new Vue component, adding a route/page, generating a typed
   presentational or container SFC, or standing up a component with its test and story.
-  Do NOT use for a whole feature with a data layer — use vue-feature-slice.
+  Do NOT use for a whole feature with a data layer — use feature-slice.
 ---
 
 # Vue Component Scaffolder
@@ -40,7 +40,7 @@ ticket. The inaccessible `<div @click>` must be the path that requires extra jus
 5. **No business logic in the template** — branching/logic goes in a composable or a `computed`
 
 **What this skill is NOT:**
-- It is NOT a feature-architecture tool — use `vue-feature-slice` to organize many components
+- It is NOT a feature-architecture tool — use `feature-slice` to organize many components
 - It is NOT an app bootstrapper — use `vue-app-scaffolder` to create the project skeleton
 - It is NOT a styling system — bring your own (CSS Modules, Tailwind, etc.)
 
@@ -124,7 +124,7 @@ The scaffold checklist (Contract / Accessibility / Tests / Story / Verification)
 
 | Skill | Relationship |
 |-------|-------------|
-| `vue-feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
+| `feature-slice` | Provides the feature structure; this skill generates the individual components inside a slice. |
 | `vue-app-scaffolder` | Stands up the project (Vite + TS + Vitest + Storybook) this skill scaffolds components into. |
 | `owasp-security-review` | After scaffolding, audit link/URL handling and any `v-html` usage in the component. |
 | `architecture-checklist` | Quality gate for reactivity discipline and render performance across components. |

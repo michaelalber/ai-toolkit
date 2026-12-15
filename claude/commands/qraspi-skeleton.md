@@ -1,5 +1,5 @@
 ---
-description: Start the QRASPI Skeleton phase -- stand up a RUNNABLE walking skeleton for a new system from the accepted ADRs. Scaffold the repo, walk one vertical slice end-to-end, land the specified fitness functions as CI gates, and prove it with a real CI run (exit 0). Use for "/qraspi-skeleton <project>". Reads architecture.md + docs/adr/, writes a runnable repo + skeleton.md. To scaffold a single feature slice in an existing repo use the *-feature-slice scaffolders; for QRSPI (existing codebase) use /qrspi-implement.
+description: Start the QRASPI Skeleton phase -- stand up a RUNNABLE walking skeleton for a new system from the accepted ADRs. Scaffold the repo, walk one vertical slice end-to-end, land the specified fitness functions as CI gates, and prove it with a real CI run (exit 0). Use for "/qraspi-skeleton <project>". Reads architecture.md + docs/adr/, writes a runnable repo + skeleton.md. To scaffold a single feature slice in an existing repo use the feature-slice skill; for QRSPI (existing codebase) use /qrspi-implement.
 allowed-tools: Bash(ls:*), Bash(date:*), Read
 ---
 
@@ -19,7 +19,7 @@ the project folder above and read its `architecture.md` (`status: complete`) plu
 **Detect the archetype** by matching the ADR stack declaration to a recipe
 (`python-mcp-server`, `dotnet-blazor-vertical-slice`, `python-fastapi-service`, `edge-ai-device`,
 `eval-harness`, or the generic recipe). **Scaffold a runnable repo**: the archetype supplies the
-repo+CI+observability+secure-by-default layer; invoke the matching `*-feature-slice`/`*-scaffold` skill
+repo+CI+observability+secure-by-default layer; invoke `feature-slice` or the matching `*-scaffold` skill
 for the **one** vertical slice that walks every layer end-to-end. Recipes are instructions to adapt to
 the ADRs, not templates to copy verbatim.
 
@@ -34,4 +34,4 @@ Write `skeleton.md` (`status: complete`) with the CI status and a **slice backlo
 suggest a commit, and tell me to review before `/qraspi-plan`.
 
 This stands up V0 of a NEW system. To scaffold a single feature slice in an existing repo, use a
-`*-feature-slice` scaffolder; for a feature in an existing codebase (QRSPI), use `/qrspi-implement`.
+`feature-slice` skill; for a feature in an existing codebase (QRSPI), use `/qrspi-implement`.

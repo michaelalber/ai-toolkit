@@ -11,7 +11,7 @@ Full contents for the app shell. TypeScript `strict`. Replace `<app-name>` as ne
 │   │   ├── App.tsx
 │   │   ├── routes.tsx
 │   │   └── ErrorBoundary.tsx
-│   ├── features/            # react-feature-slice drops slices here
+│   ├── features/            # feature-slice drops slices here
 │   ├── shared/
 │   │   └── http.ts          # shared API client (placeholder)
 │   ├── test/

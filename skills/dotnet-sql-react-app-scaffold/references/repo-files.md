@@ -206,7 +206,7 @@ dotnet add src/Api package Serilog.AspNetCore
 dotnet new tool-manifest && dotnet tool install dotnet-ef   # pinned in .config/dotnet-tools.json
 ```
 
-FreeMediator, FluentValidation and Mapster arrive with `dotnet-vertical-slice`. Serilog reads its
+FreeMediator, FluentValidation and Mapster arrive with `feature-slice`. Serilog reads its
 sinks and levels from the `Serilog` section of `appsettings.json`; never log connection strings,
 tokens or PII. Program reads the connection string **inside** the `AddDbContext` lambda, so the
 integration-test factory can replace the provider before any connection string is needed.

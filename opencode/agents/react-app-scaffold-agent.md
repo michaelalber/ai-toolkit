@@ -36,7 +36,7 @@ React corpus — cite **react.dev** + Vite/Vitest docs; use `collection="javascr
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "react-app-scaffolder" })` | At session start — structure, app-shell files, toolchain config |
-| `skill({ name: "react-feature-slice" })` | When adding the first feature slice into the new skeleton |
+| `skill({ name: "feature-slice" })` | When adding the first feature slice into the new skeleton |
 
 ## Knowledge Base Lookups
 
