@@ -72,8 +72,8 @@ Ensure every endpoint is fully documented via OpenAPI metadata.
 - [ ] Verify every endpoint has `.WithName()` and `.WithSummary()`
 - [ ] Verify every endpoint declares all `.Produces<T>()` responses
 - [ ] Add `.WithDescription()` for complex endpoints
-- [ ] Test Swagger UI renders correctly for all versions
-- [ ] Verify versioned Swagger docs are accessible
+- [ ] Fetch `/openapi/v1.json` (and each other version) and check it lists every endpoint
+- [ ] Verify each version's document holds only that version's endpoints
 - [ ] Confirm request/response schemas appear in OpenAPI spec
 
 **Load on demand — `references/operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Anti-Patterns, Error Recovery.
@@ -98,7 +98,7 @@ next_action: Create OrdersEndpoints group
 
 ```markdown
 ## API Project: [Name] | .NET 10 | Versioning: [URL/Header/Query] | Auth: [JWT/Azure AD]
-Packages: Swashbuckle, Asp.Versioning.Http, FluentValidation, FreeMediator
+Packages: Microsoft.AspNetCore.OpenApi, Asp.Versioning.Http, FluentValidation, FreeMediator
 
 ## Endpoint Group: [Resource]
 Base Path: /api/v{version}/[resource] | Auth: Required | Rate Limited: [Yes/No]

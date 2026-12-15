@@ -42,21 +42,20 @@ v2.MapGet("/users", GetUsersV2);
 - When you want explicit version awareness in logs and monitoring
 - REST APIs that follow resource-oriented design
 
-### URL Versioning with Swagger
+### URL Versioning with OpenAPI documents
 
 ```csharp
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc("v1", new() { Title = "My API", Version = "v1" });
-    options.SwaggerDoc("v2", new() { Title = "My API", Version = "v2" });
-});
+// Built-in Microsoft.AspNetCore.OpenApi (.NET 9+): one document per version
+builder.Services.AddOpenApi("v1");
+builder.Services.AddOpenApi("v2");
 
-// In pipeline
-app.UseSwaggerUI(c =>
-{
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
-    c.SwaggerEndpoint("/swagger/v2/swagger.json", "My API V2");
-});
+// Asp.Versioning.Mvc.ApiExplorer gives each endpoint GroupName "v1"/"v2",
+// which the default ShouldInclude matches against the document name
+builder.Services.AddApiVersioning(/* ... */)
+    .AddApiExplorer(options => options.GroupNameFormat = "'v'VVV");
+
+// In pipeline: /openapi/v1.json, /openapi/v2.json
+app.MapOpenApi();
 ```
 
 ## Header Versioning

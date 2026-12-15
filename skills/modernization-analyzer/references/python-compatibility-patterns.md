@@ -18,7 +18,7 @@ print("Hello, world")
 print("Value:", x)
 ```
 
-**Tool:** `2to3` handles this automatically.
+**Tool:** `2to3` handles this automatically; run it from Python 3.12 or older (`python3.12 -m lib2to3 -w`), since it was removed in 3.13.
 
 ---
 
@@ -58,7 +58,7 @@ d.values()
 "key" in d  # has_key() removed
 ```
 
-**Tool:** `2to3` handles this automatically.
+**Tool:** `2to3` handles this automatically; run it from Python 3.12 or older (`python3.12 -m lib2to3 -w`), since it was removed in 3.13.
 
 ---
 
@@ -90,7 +90,7 @@ except Exception as e:
     print(e)
 ```
 
-**Tool:** `2to3` handles this automatically.
+**Tool:** `2to3` handles this automatically; run it from Python 3.12 or older (`python3.12 -m lib2to3 -w`), since it was removed in 3.13.
 
 ---
 
@@ -106,7 +106,7 @@ for i in range(1000000):  # range() is now an iterator in Python 3
     pass
 ```
 
-**Tool:** `2to3` handles this automatically.
+**Tool:** `2to3` handles this automatically; run it from Python 3.12 or older (`python3.12 -m lib2to3 -w`), since it was removed in 3.13.
 
 ---
 

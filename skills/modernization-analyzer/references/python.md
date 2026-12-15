@@ -34,7 +34,7 @@ Inventory the codebase: Python version(s); framework (Flask/Django/FastAPI/bare/
 (`requirements.txt`/`setup.py`/`setup.cfg`/`pyproject.toml`); test framework and coverage; async
 usage; ORM/database access pattern; deployment method.
 Full detection command set (Python 2 markers, framework greps, packaging, coverage, async,
-`2to3 -l`, `pyupgrade --dry-run`) is in `python-scan-commands.md`.
+`lib2to3` diff, `ruff --select UP`, both report-only) is in `python-scan-commands.md`.
 
 ## Phase 2: ASSESS
 Score each migration path by effort, risk, and blocker potential. The migration-path catalog (tool

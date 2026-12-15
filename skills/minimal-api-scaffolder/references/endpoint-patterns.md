@@ -14,11 +14,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- OpenAPI / Swagger -->
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.*" />
+    <!-- OpenAPI: built in since .NET 9; Swashbuckle is no longer in the template -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.*" />
 
-    <!-- Versioning -->
+    <!-- Versioning (ApiExplorer sets each endpoint's GroupName to v1, v2, ...) -->
     <PackageReference Include="Asp.Versioning.Http" Version="10.*" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.*" />
 
     <!-- Validation -->
     <PackageReference Include="FluentValidation" Version="12.*" />
@@ -40,12 +41,9 @@ using MyApp.Features;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc("v1", new() { Title = "My API", Version = "v1" });
-    options.SwaggerDoc("v2", new() { Title = "My API", Version = "v2" });
-});
+// One OpenAPI document per API version; each includes endpoints whose GroupName matches
+builder.Services.AddOpenApi("v1");
+builder.Services.AddOpenApi("v2");
 
 // API Versioning
 builder.Services.AddApiVersioning(options =>
@@ -56,7 +54,8 @@ builder.Services.AddApiVersioning(options =>
     options.ApiVersionReader = ApiVersionReader.Combine(
         new UrlSegmentApiVersionReader(),
         new HeaderApiVersionReader("X-Api-Version"));
-});
+})
+.AddApiExplorer(options => options.GroupNameFormat = "'v'VVV"); // GroupName "v1"/"v2" matches the document names
 
 // FreeMediator
 builder.Services.AddFreeMediator(typeof(Program).Assembly);
@@ -77,12 +76,7 @@ var app = builder.Build();
 // Configure pipeline
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
-        c.SwaggerEndpoint("/swagger/v2/swagger.json", "My API V2");
-    });
+    app.MapOpenApi(); // serves /openapi/v1.json and /openapi/v2.json; add a UI (e.g. Scalar) separately if wanted
 }
 
 app.UseHttpsRedirection();
@@ -116,7 +110,6 @@ public static class UsersEndpoints
     {
         var group = app.MapGroup("/api/v{version:apiVersion}/users")
             .WithTags("Users")
-            .WithOpenApi()
             .RequireAuthorization();
 
         group.MapGet("/", GetUsers)
@@ -332,12 +325,12 @@ group.MapPost("/", CreateUser)
         ## Response
         Returns the created user with its assigned ID.
         """)
-    .WithOpenApi(operation =>
+    // WithOpenApi is deprecated in .NET 10 (ASPDEPR002); use an operation transformer
+    .AddOpenApiOperationTransformer((operation, context, ct) =>
     {
-        operation.RequestBody.Description = "User creation data";
-        operation.Responses["201"].Description = "User created successfully";
-        operation.Responses["400"].Description = "Validation failed";
-        return operation;
+        if (operation.RequestBody is not null)
+            operation.RequestBody.Description = "User creation data";
+        return Task.CompletedTask;
     })
     .Accepts<CreateUserRequest>("application/json")
     .Produces<UserDto>(201)

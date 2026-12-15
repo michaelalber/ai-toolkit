@@ -38,7 +38,7 @@ PRE-FLIGHT
     [ ] Locate the project folder thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
     [ ] Read skeleton.md: status: complete AND ci_green: true. If not green -> STOP; route to /qraspi-skeleton
     [ ] Read plan-{slice}.md for the target slice. If absent -> STOP; route the user to /qraspi-plan
-    [ ] Confirm plan-{slice}.md status: approved (else STOP, ask the human) and run the baseline suite (tests + fitness gates). If red -> STOP; report; do not fix it
+    [ ] Confirm plan-{slice}.md status: approved (if ready-for-review, ask the human; an explicit yes sets approved, else STOP) and run the baseline suite (tests + fitness gates). If red -> STOP; report; do not fix it
     [ ] Read the ENTIRE plan-{slice}.md; identify the next unfinished phase from implementation-log-{slice}.md
 
 PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop delegated to tdd-loop)

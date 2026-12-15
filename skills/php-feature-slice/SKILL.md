@@ -59,7 +59,7 @@ find app -type d -not -path '*/vendor/*' | head -30
 
 # Existing route registration and service bindings
 grep -rn "Route::" routes/ | head -20
-grep -rn "->bind\|->singleton" app/Providers/ | head -20
+grep -rnE -e "->(bind|singleton)" app/Providers/ | head -20
 ```
 
 Record: PHP version, Laravel version (5.5 / 6.x / 8+ / 12.x), current layout, route file (`routes/api.php` vs `web.php`), auth pattern.

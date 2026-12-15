@@ -42,7 +42,7 @@ PRE-FLIGHT
     [ ] Check routing: is this a LIGHT or FULL route?
     [ ] If FULL: Read spec.md. If absent -> STOP; route the user to /qrspi-spec
         Confirm spec.md status: approved AND design_approved: true.
-        If only ready-for-review -> STOP; ask the human to approve the spec design first
+        If ready-for-review -> ask the human to approve; on an explicit yes set status: approved, else STOP
     [ ] If LIGHT: Prepare to incorporate compact design into plan.md. Read research.md for citations.
 
 RE-SLICE GATE  (the vertical-not-horizontal refusal)

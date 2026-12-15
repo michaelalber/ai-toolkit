@@ -48,7 +48,7 @@ Blockers to assess: [list dependencies that may not support FastAPI]
 | 4 | **Combining multiple migrations** | Flask→FastAPI + sync→async + Python 2→3 simultaneously is unmanageable | Sequence migrations; one major change at a time |
 | 5 | **Recommending auth migration early** | Auth affects every user; failure is catastrophic | Auth migration is always last, after the framework is stable |
 | 6 | **No effort estimates** | A plan without estimates cannot be scheduled | Every phase must have an effort estimate (S/M/L/XL or days) |
-| 7 | **Assessing without running tools** | `2to3` and `pyupgrade` dry-run output is evidence; intuition is not | Always run assessment tools before scoring |
+| 7 | **Assessing without running tools** | `lib2to3` diff and `ruff --select UP` output is evidence; intuition is not | Always run assessment tools before scoring |
 | 8 | **Recommending async migration without ORM assessment** | Async SQLAlchemy requires different session management than sync | Assess ORM before recommending async migration |
 | 9 | **Skipping deployment assessment** | A modernized app that cannot be deployed is not modernized | Assess CI/CD and Docker maturity as prerequisites |
 | 10 | **Treating all codebases the same** | A 500-line script and a 500,000-line monolith require different approaches | Scale recommendations to codebase size and team capacity |
@@ -57,15 +57,15 @@ Blockers to assess: [list dependencies that may not support FastAPI]
 
 ## Error Recovery
 
-### `2to3` or `pyupgrade` not installed
+### `lib2to3` or `ruff` not available
 
 ```
-Symptoms: Assessment tools not available
+Symptoms: Assessment tools not available (`No module named lib2to3` on Python 3.13+)
 
 Recovery:
-1. Install: pip install 2to3 pyupgrade
-2. If not installable in the current environment: run in a separate venv
-3. If the codebase is Python 2 only: install Python 2 first, then 2to3
+1. lib2to3 ships with Python up to 3.12 only (not on PyPI): use a 3.12 interpreter, e.g. `uv run --python 3.12 python -m lib2to3 .`
+2. ruff: `uvx ruff check --select UP .` (or install into a separate venv)
+3. Never run either with a write flag (`-w`, `--fix`) during assessment
 4. Document the tool versions used in the assessment report
 ```
 

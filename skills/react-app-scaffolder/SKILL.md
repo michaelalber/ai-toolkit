@@ -105,7 +105,6 @@ npm run typecheck      # tsc --noEmit, strict
 npm run lint           # eslint clean
 npm run test           # smoke test green
 npm run build          # production build succeeds
-npm run dev            # dev server boots
 ```
 
 ## State Block

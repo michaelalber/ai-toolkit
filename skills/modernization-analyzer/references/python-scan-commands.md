@@ -38,9 +38,9 @@ grep -r "import pytest\|import unittest" --include="*.py" | wc -l
 # Async usage
 grep -r "async def\|await\|asyncio" --include="*.py" | wc -l
 
-# Python 2 compatibility tools
-2to3 -l .  # List required changes (dry run)
-pyupgrade --py312-plus --dry-run $(find . -name "*.py") 2>&1 | head -30
+# Python 2 compatibility (report only; lib2to3/2to3 were removed in Python 3.13)
+python3.12 -m lib2to3 . 2>/dev/null | grep -c "^+++"   # files 2to3 would change; needs Python <= 3.12; writes nothing without -w
+ruff check --select UP --target-version py312 --statistics .   # pyupgrade rules, report only (never --fix here)
 ```
 
 ---
@@ -52,7 +52,7 @@ Score each migration path by effort, risk, and blocker potential. See
 
 | Path | Tool | Assessment Method |
 |------|------|------------------|
-| Python 2 → 3.12+ | `2to3`, `pyupgrade` | Run in dry-run mode; count required changes |
+| Python 2 → 3.12+ | `lib2to3` (Python ≤ 3.12), `ruff --select UP` | Report only, never write; count required changes |
 | Sync → async | Manual analysis | Count blocking I/O calls; assess framework support |
 | Flask/Django → FastAPI | Manual analysis | Map routes, middleware, auth; check dependency compatibility |
 | `requirements.txt` → `pyproject.toml` | `pip-audit`, `pip list --outdated` | Count unpinned deps; check for Python 3 compatibility |

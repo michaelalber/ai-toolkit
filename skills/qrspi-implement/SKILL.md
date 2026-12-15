@@ -35,7 +35,7 @@ the whole feature.
 PRE-FLIGHT
     [ ] Locate the feature folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
     [ ] Read plan.md. If absent -> STOP; route the user to /qrspi-plan
-    [ ] Confirm plan.md status: approved. If only ready-for-review -> STOP; ask the human to approve
+    [ ] Confirm plan.md status: approved. If ready-for-review -> ask the human; on an explicit yes set approved, else STOP
     [ ] Run the baseline test suite. If red -> STOP; report; do not fix the baseline
     [ ] Read the ENTIRE plan; identify the next unfinished slice from implementation/
 
