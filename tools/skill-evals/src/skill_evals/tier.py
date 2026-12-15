@@ -66,7 +66,7 @@ def canonical_section_count(skill) -> int:
     """How many of the 5 canonical section headings this skill actually has.
 
     Independent of tier: a minimal-tier skill can adopt all 5 (QRSPI/QRASPI phase
-    drivers, ``cargo-package-scaffold``) while a genuinely conversational skill
+    drivers, ``package-scaffold``) while a genuinely conversational skill
     (``grilling``, ``domain-model``) adopts none. A purely informational count — the
     scorecard's applicability decision uses ``attempts_five_section_layout`` below,
     not this count directly.
@@ -91,7 +91,7 @@ def attempts_five_section_layout(skill) -> bool:
     (SK021 in ``baselines/known-defects.yaml``), not evidence it was never attempting
     one. Below full tier, "trying" is decided by evidence: a minimal/exempt skill with
     at least one of the four distinctive headings (the QRSPI/QRASPI phase drivers,
-    ``cargo-package-scaffold``) is judged on the full rubric like any full-template
+    ``package-scaffold``) is judged on the full rubric like any full-template
     skill; one with none of them (``grilling``, ``domain-model``,
     ``improve-codebase-architecture``, ``codebase-design``) was never attempting it by
     design, and grading it against that yardstick is a category error, not a finding.

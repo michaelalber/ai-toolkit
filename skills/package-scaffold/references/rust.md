@@ -1,15 +1,6 @@
----
-name: cargo-package-scaffold
-audience: team
-description: >
-  Cargo crate creation with CI/CD pipeline setup, test harness, and crates.io publish workflow.
-  Use when creating new Rust crates, configuring Cargo.toml metadata, setting up GitHub Actions
-  for Rust CI, or publishing to crates.io. Do NOT use when the crate is internal-only and not
-  intended for crates.io publication; Do NOT use when the target is a binary application — this
-  skill targets library crates.
----
+# Rust / Cargo — package scaffold
 
-# Cargo Package Scaffold
+Load this after DETECT finds `Cargo.toml` with a `[lib]` target (or a request for a crates.io crate). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [Cargo.toml metadata](rust-cargo-metadata-reference.md) · [scaffold templates](rust-scaffold-templates.md) · [release checklist](rust-release-checklist.md) · [conventions](rust-conventions.md).
 
 > "A crate is a promise. Its Cargo.toml is the contract. Its tests are the proof.
 > Semver is a social contract — publish nothing you would not stake your reputation on."
@@ -31,7 +22,7 @@ runs `cargo test`, `cargo clippy`, `cargo fmt --check`, and `cargo publish --dry
 5. MINIMAL DEFAULTS — `default = []` features and an explicit `include` list; users opt in, and the publish never ships `.github/` or `target/`.
 
 The full principle set, anti-patterns, discipline rules, and recovery steps live in
-`references/conventions.md`.
+`references/rust-conventions.md`.
 
 ## Workflow
 
@@ -41,7 +32,7 @@ DETECT      Read workspace Cargo.toml (inherit [workspace.package] if present), 
 
 SCAFFOLD    Create the crate skeleton:
               <crate-root>/
-              ├── Cargo.toml          # complete metadata (see cargo-metadata-reference.md)
+              ├── Cargo.toml          # complete metadata (see rust-cargo-metadata-reference.md)
               ├── src/lib.rs          # deny(unsafe_code), warn(missing_docs), module structure
               ├── tests/integration.rs# integration stubs for the public API
               ├── examples/basic.rs   # minimal working example
@@ -54,7 +45,7 @@ CI          Create .github/workflows/ci.yml with jobs: test (stable + MSRV matri
 
 RELEASE     Create release.yml triggered on v* tags: full CI gate, then publish to crates.io via
             CARGO_REGISTRY_TOKEN secret, then a GitHub Release with the CHANGELOG excerpt.
-            (release.yml + secret documented in release-checklist.md.)
+            (release.yml + secret documented in rust-release-checklist.md.)
 
 VERIFY      Run and require pass: cargo build · test · clippy -- -D warnings · fmt --check ·
             doc --no-deps · publish --dry-run. A captured command result, never a claim.
@@ -66,7 +57,7 @@ CI and release workflows created; `CARGO_REGISTRY_TOKEN` documented for the user
 ## State Block
 
 ```
-<cargo-package-scaffold-state>
+<package-scaffold-state>
 phase: DETECT | SCAFFOLD | CI | RELEASE | VERIFY | COMPLETE
 crate_name: [name]
 crate_type: lib | bin | proc-macro
@@ -80,14 +71,14 @@ release_workflow_created: true | false
 build_status: pass | fail | not-run
 last_action: [description]
 next_action: [description]
-</cargo-package-scaffold-state>
+</package-scaffold-state>
 ```
 
 ## Output Template
 
-- **Cargo.toml** — `references/cargo-metadata-reference.md` (required + recommended fields, include/exclude).
-- **lib.rs, CI workflow, progress report** — `references/scaffold-templates.md`.
-- **release.yml, CHANGELOG format, semver/yanking policy, pre-release checklist** — `references/release-checklist.md`.
+- **Cargo.toml** — `references/rust-cargo-metadata-reference.md` (required + recommended fields, include/exclude).
+- **lib.rs, CI workflow, progress report** — `references/rust-scaffold-templates.md`.
+- **release.yml, CHANGELOG format, semver/yanking policy, pre-release checklist** — `references/rust-release-checklist.md`.
 
 ## Integration with Other Skills
 

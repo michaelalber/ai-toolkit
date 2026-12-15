@@ -212,7 +212,7 @@ skill's own Non-Negotiable Constraints, workflow phase names, and state-block fi
 then edit them into the dataset:
 
 ```bash
-skill-evals quality-scaffold --skill cargo-package-scaffold --task "Create a crate for crates.io."
+skill-evals quality-scaffold --skill package-scaffold --task "Create a crate for crates.io."
 ```
 
 Without that step an output eval degenerates into asking a model "is this good?", which

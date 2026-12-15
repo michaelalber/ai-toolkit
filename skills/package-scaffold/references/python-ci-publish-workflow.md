@@ -1,6 +1,6 @@
 # CI/CD Publish Workflow — PyPI Package Scaffold
 
-Reference for the `pypi-package-scaffold` skill. GitHub Actions workflows for testing and publishing Python packages using Trusted Publishing (OIDC — no API tokens required).
+Reference for the `package-scaffold` skill (Python / PyPI). GitHub Actions workflows for testing and publishing Python packages using Trusted Publishing (OIDC — no API tokens required).
 
 ---
 

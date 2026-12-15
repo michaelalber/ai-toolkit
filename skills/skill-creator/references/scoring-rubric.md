@@ -13,7 +13,7 @@ vocabulary provider like `domain-model`) was never attempting this layout by des
 against these six dimensions is a category error, not a finding. Score it on Dimensions 1, 2, 9, 10
 only, and rescale the verdict thresholds below to the applicable max (5 points × dimensions
 scored) instead of the full 50. A minimal-tier skill that *does* adopt all 5 sections by choice
-(the QRSPI/QRASPI phase drivers, `cargo-package-scaffold`) is graded on all 10 as normal —
+(the QRSPI/QRASPI phase drivers, `package-scaffold`) is graded on all 10 as normal —
 applicability is decided by measured section count, never by tier label alone.
 
 **Score thresholds:**

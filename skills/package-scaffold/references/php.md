@@ -1,17 +1,6 @@
----
-name: php-package-scaffold
-audience: team
-description: >
-  Scaffolds production-ready Composer packages for Packagist with a complete composer.json,
-  PSR-4 autoloading, a Pest/PHPUnit test harness, GitHub Actions CI (PHP version matrix,
-  PHPStan, PHP-CS-Fixer), and a semver tag-based publish workflow. PHP analog of
-  nuget-package-scaffold, pypi-package-scaffold, and cargo-package-scaffold. Use when creating a
-  reusable PHP library, configuring composer.json metadata, setting up Composer/Packagist
-  publishing, or building a PHP package CI pipeline.
-  Do NOT use for an application or a Laravel feature — use feature-slice.
----
+# PHP / Composer — package scaffold
 
-# PHP Package Scaffold (Composer / Packagist)
+Load this after DETECT finds `composer.json` with `"type": "library"` (or a request for a Packagist package). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [composer.json template](php-composer-json-template.md) · [CI publish workflow](php-ci-publish-workflow.md) · [conventions](php-conventions.md).
 
 > "A library is a contract. Once published, every breaking change is someone else's incident."
 
@@ -38,7 +27,7 @@ bump is the only place a breaking change is allowed. The public API surface is e
 6. **Declared, bounded dependency constraints** — caret ranges, no `dev-master`, no unbounded `*`
 
 The full domain principles, AI discipline rules, anti-pattern catalog, and error-recovery
-procedures live in `references/conventions.md`.
+procedures live in `references/php-conventions.md`.
 
 ## Workflow
 
@@ -56,7 +45,7 @@ Record: `vendor/package`, root namespace, license (SPDX id), supported PHP range
 
 ### Phase 2: SCAFFOLD
 
-See `references/composer-json-template.md` for the full manifest and `references/ci-publish-workflow.md`
+See `references/php-composer-json-template.md` for the full manifest and `references/php-ci-publish-workflow.md`
 for the GitHub Actions and Packagist setup.
 
 ```
@@ -94,12 +83,12 @@ git push origin v1.0.0
 First-time only: submit the repo URL once at packagist.org and enable the GitHub service hook so future
 tags publish automatically.
 
-**Load on demand — `references/conventions.md`:** Knowledge Base Lookups (`collection="php"`; run them before the first phase).
+**Load on demand — `references/php-conventions.md`:** Knowledge Base Lookups (`collection="php"`; run them before the first phase).
 
 ## State Block
 
 ```xml
-<php-package-scaffold-state>
+<package-scaffold-state>
   phase: PLAN | SCAFFOLD | VERIFY | PUBLISH | COMPLETE
   package: vendor/name
   namespace: [root namespace]
@@ -111,13 +100,13 @@ tags publish automatically.
   validate_passes: true | false
   packagist_registered: true | false
   last_action: [description]
-</php-package-scaffold-state>
+</package-scaffold-state>
 ```
 
 ## Output Template
 
 Emit a `## PHP Package Scaffold: vendor/name` report with Identity, Files Created, Gates, and Publish
-checklists. The full report markdown lives in `references/conventions.md` (Output Report Template).
+checklists. The full report markdown lives in `references/php-conventions.md` (Output Report Template).
 
 ## Integration with Other Skills
 

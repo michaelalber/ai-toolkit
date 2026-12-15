@@ -1,15 +1,6 @@
----
-name: pypi-package-scaffold
-audience: team
-description: >
-  Scaffolds production-ready PyPI packages with pyproject.toml, hatch/flit/build tooling, GitHub
-  Actions publish workflow, test harness, and documentation. Python analog of
-  nuget-package-scaffold. Use when creating Python packages, setting up PyPI publishing,
-  configuring package metadata, or building Python libraries.
-  Do NOT use for an application that will not be published to PyPI — use feature-slice.
----
+# Python / PyPI — package scaffold
 
-# PyPI Package Scaffold
+Load this after DETECT finds `pyproject.toml` or `setup.py` (or a request for a PyPI package). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [pyproject template](python-pyproject-template.md) · [CI publish workflow](python-ci-publish-workflow.md) · [conventions](python-conventions.md) · [output templates](python-output-templates.md).
 
 > "A library is only as good as its documentation and its tests. Semantic versioning is a contract
 > with your users — break it and you break trust."
@@ -30,7 +21,7 @@ establishes all of these before the first publish, using the `src/` layout and T
 5. DETERMINISTIC BUILDS — pinned build dependencies; `PYTHONHASHSEED=0` in CI; ship both sdist and wheel.
 
 Full principle table, KB lookups, command sequences, anti-patterns, discipline rules, and error
-recovery live in `references/conventions.md`.
+recovery live in `references/python-conventions.md`.
 
 ## Workflow
 
@@ -39,16 +30,16 @@ SCAFFOLD   Create the src-layout structure:
              src/<package>/{__init__.py (+__all__), py.typed, _internal/}
              tests/  docs/  pyproject.toml  README.md  LICENSE  CHANGELOG.md
              .github/workflows/{ci.yml, publish.yml}
-           (Full pyproject.toml in references/pyproject-template.md.)
+           (Full pyproject.toml in references/python-pyproject-template.md.)
 
-CONFIGURE  Set all required metadata + classifiers + [project.urls] (checklist in conventions.md).
+CONFIGURE  Set all required metadata + classifiers + [project.urls] (checklist in python-conventions.md).
 
 TEST       pip install -e ".[dev]"; pytest --cov; mypy --strict; ruff check + format --check.
 
 BUILD      python -m build; twine check dist/*; inspect wheel contents.
 
 PUBLISH    TestPyPI first (upload + install-verify), then PyPI. Use Trusted Publishing (OIDC), no tokens.
-           (Automated workflow in references/ci-publish-workflow.md.)
+           (Automated workflow in references/python-ci-publish-workflow.md.)
 ```
 
 **Exit criteria:** required metadata complete; `pytest`, `mypy --strict`, `ruff`, and
@@ -58,7 +49,7 @@ on the test matrix via `needs: test`.
 ## State Block
 
 ```
-<pypi-package-state>
+<package-scaffold-state>
 phase: SCAFFOLD | CONFIGURE | TEST | BUILD | PUBLISH | COMPLETE
 package_name: [name]
 version: [semver]
@@ -70,15 +61,15 @@ testpypi_published: true | false
 pypi_published: true | false
 last_action: [description]
 next_action: [description]
-</pypi-package-state>
+</package-scaffold-state>
 ```
 
 ## Output Template
 
-- **Package scaffold checklist** — `references/output-templates.md`.
-- **Complete `pyproject.toml` (metadata, tool config, build-system)** — `references/pyproject-template.md`.
-- **GitHub Actions test matrix + Trusted-Publishing workflow** — `references/ci-publish-workflow.md`.
-- **Principle table, KB lookups, command sequences, anti-patterns, discipline rules, error recovery** — `references/conventions.md`.
+- **Package scaffold checklist** — `references/python-output-templates.md`.
+- **Complete `pyproject.toml` (metadata, tool config, build-system)** — `references/python-pyproject-template.md`.
+- **GitHub Actions test matrix + Trusted-Publishing workflow** — `references/python-ci-publish-workflow.md`.
+- **Principle table, KB lookups, command sequences, anti-patterns, discipline rules, error recovery** — `references/python-conventions.md`.
 
 ## Integration with Other Skills
 
@@ -87,4 +78,3 @@ next_action: [description]
 | `supply-chain-audit` | After scaffolding, audit the package's dependencies for CVEs and license compliance. |
 | `owasp-security-review` | Review the package for security issues before publishing to PyPI. |
 | `architecture-checklist` | Ensure the package's internal structure is maintainable. |
-| `nuget-package-scaffold` | Cross-reference for teams publishing both Python and .NET packages — identical philosophy, different tooling. |

@@ -1,14 +1,6 @@
----
-name: nuget-package-scaffold
-audience: team
-description: >
-  NuGet package creation with CI/CD pipeline setup and test harness. Use when
-  creating new NuGet packages, configuring package metadata, or setting up publish
-  workflows. Do NOT use when the library is internal-only and not intended for
-  NuGet publication; Do NOT use when the target is an application project.
----
+# .NET / NuGet — package scaffold
 
-# NuGet Package Scaffold
+Load this after DETECT finds a `*.csproj` library (or a request for a NuGet package). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [csproj metadata](dotnet-csproj-metadata.md) · [CI/CD templates](dotnet-cicd-templates.md) · [conventions](dotnet-conventions.md).
 
 > "The best libraries are those that disappear into the code that uses them."
 > -- Krzysztof Cwalina, Framework Design Guidelines
@@ -25,7 +17,7 @@ This skill scaffolds production-ready NuGet packages with proper metadata, testi
 4. **Multi-target when possible** -- support the broadest reasonable set of target frameworks for your consumers
 5. **Deterministic builds** -- the same source must produce the same binary, every time
 
-The full domain principles, knowledge-base lookup protocol, AI discipline rules, anti-patterns, and error-recovery procedures live in `references/conventions.md`.
+The full domain principles, knowledge-base lookup protocol, AI discipline rules, anti-patterns, and error-recovery procedures live in `references/dotnet-conventions.md`.
 
 ## Workflow
 
@@ -72,7 +64,7 @@ Required metadata properties checklist:
 - [ ] `PackageTags` -- space-separated discovery tags
 - [ ] `TargetFrameworks` -- semicolon-separated TFMs
 
-Multi-target decision: `TargetFrameworks: netstandard2.0;net10.0` when pre-.NET 10 consumers need support; `TargetFrameworks: net10.0` otherwise. Full property reference: `references/csproj-metadata.md`.
+Multi-target decision: `TargetFrameworks: netstandard2.0;net10.0` when pre-.NET 10 consumers need support; `TargetFrameworks: net10.0` otherwise. Full property reference: `references/dotnet-csproj-metadata.md`.
 
 ### Step 3: Test
 
@@ -104,12 +96,12 @@ dotnet nuget push ./artifacts/PackageName.1.0.0.nupkg \
   --source https://pkgs.dev.azure.com/org/project/_packaging/feed/nuget/v3/index.json
 ```
 
-AI discipline rules (never publish without tests, validate metadata, multi-target verification, API-surface review), the anti-pattern catalog, and step-by-step error recovery all live in `references/conventions.md`.
+AI discipline rules (never publish without tests, validate metadata, multi-target verification, API-surface review), the anti-pattern catalog, and step-by-step error recovery all live in `references/dotnet-conventions.md`.
 
 ## State Block
 
 ```
-<nuget-scaffold-state>
+<package-scaffold-state>
 step: [scaffold | configure | test | pack | publish]
 package_name: [name]
 target_frameworks: [frameworks]
@@ -118,7 +110,7 @@ publish_target: [nuget.org | private feed | local]
 last_action: [what was done]
 next_action: [what's next]
 blockers: [issues]
-</nuget-scaffold-state>
+</package-scaffold-state>
 ```
 
 ## Output Template
@@ -129,13 +121,13 @@ blockers: [issues]
 | .csproj Configuration | Configured properties list (PackageId, Version, Authors, etc.), Build settings (Deterministic, Source Link, Nullable), state block |
 | CI/CD Pipeline Setup | Pipeline stages table (Stage / Trigger / Actions: Build=Push/PR, Pack=Tag push, Publish=Tag+approval), state block |
 
-Full templates: `references/cicd-templates.md`.
+Full templates: `references/dotnet-cicd-templates.md`.
 
 **Reference files:**
 
-- [.csproj Metadata Reference](references/csproj-metadata.md) -- Complete property reference for package metadata
-- [CI/CD Pipeline Templates](references/cicd-templates.md) -- GitHub Actions and Azure DevOps pipeline templates
-- [Conventions, Discipline & Recovery](references/conventions.md) -- Domain principles, KB lookups, discipline rules, anti-patterns, error recovery
+- [.csproj Metadata Reference](references/dotnet-csproj-metadata.md) -- Complete property reference for package metadata
+- [CI/CD Pipeline Templates](references/dotnet-cicd-templates.md) -- GitHub Actions and Azure DevOps pipeline templates
+- [Conventions, Discipline & Recovery](references/dotnet-conventions.md) -- Domain principles, KB lookups, discipline rules, anti-patterns, error recovery
 
 ## Integration with Other Skills
 

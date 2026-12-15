@@ -1,6 +1,6 @@
 # pyproject.toml Template — PyPI Package Scaffold
 
-Reference for the `pypi-package-scaffold` skill. Complete `pyproject.toml` template with all required and recommended fields.
+Reference for the `package-scaffold` skill (Python / PyPI). Complete `pyproject.toml` template with all required and recommended fields.
 
 Replace `<package-name>` with the package name (lowercase, hyphens).
 Replace `<Package>` with the import name (lowercase, underscores).

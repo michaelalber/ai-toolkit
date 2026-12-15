@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-51-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-37-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-48-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-35-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**51 skills, 37 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**48 skills, 35 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -100,7 +100,7 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 
 ### Language families
 
-Five skills cover every language. Each one detects the stack and loads that language's
+Six skills cover every language. Each one detects the stack and loads that language's
 reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
@@ -110,6 +110,7 @@ reference file (`references/<lang>.md`):
 | `modernization-analyzer` | Upgrade / migration plan: .NET Framework → .NET 10, Python, React, Vue, C/C++ → Rust |
 | `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, Axum, React, Vue |
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel, SQLx |
+| `package-scaffold`       | Publishable library + CI + release workflow: NuGet, PyPI, Packagist, crates.io |
 
 Each language also has its own scaffolders:
 
@@ -117,13 +118,9 @@ Each language also has its own scaffolders:
 | ---------------------------------- | ------------------------------------------------- |
 | `dotnet-controller-api-scaffolder` | Controller API that matches existing conventions  |
 | `minimal-api-scaffolder`           | .NET Minimal API endpoints                        |
-| `nuget-package-scaffold`           | NuGet package + CI                                |
 | `fastapi-scaffolder`               | FastAPI endpoints                                 |
-| `pypi-package-scaffold`            | PyPI package + CI                                 |
 | `php-api-scaffolder`               | Laravel API endpoints                             |
-| `php-package-scaffold`             | Composer package + CI                             |
 | `axum-scaffolder`                  | Axum endpoints                                    |
-| `cargo-package-scaffold`           | Crate + CI + crates.io publish                    |
 | `react-component-scaffolder`       | Component + test + story                          |
 | `react-app-scaffolder`             | Vite + React + TS app skeleton                    |
 | `vue-component-scaffolder`         | SFC + test + story                                |
@@ -154,13 +151,13 @@ Each language also has its own scaffolders:
 
 ## Agents
 
-37 agents, identical in Claude Code and OpenCode format.
+35 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `test-generation-agent`, `documentation-agent`,
   `dependency-audit-agent`, `environment-health-agent`, `research-agent`, `context-builder-agent`,
   `task-decomposition-agent`, `migration-orchestrator`, `spec-extractor-agent`, `pm-capture-agent`,
   `confluence-guide-writer`, `oss-vetting-agent`, `arch-checklist-agent`, `owasp-security-agent`,
-  `modernization-agent`, `feature-slice-agent`, `migration-agent` (the last five work on any supported language)
+  `modernization-agent`, `feature-slice-agent`, `migration-agent`, `package-scaffold-agent` (the last six work on any supported language)
 - **Per language:** scaffolding agents (`<lang>-*-scaffold-agent`, …), plus `python-federal-security-agent`. Browse
   [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
@@ -193,7 +190,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              51 skills (flat; one directory per skill)
+skills/              48 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

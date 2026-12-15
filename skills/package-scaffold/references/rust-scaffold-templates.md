@@ -1,8 +1,8 @@
 # Cargo Scaffold Templates
 
 Code and report templates emitted by the scaffold. The `Cargo.toml` template lives in
-`cargo-metadata-reference.md`; the `release.yml` workflow and CHANGELOG format live in
-`release-checklist.md`.
+`rust-cargo-metadata-reference.md`; the `release.yml` workflow and CHANGELOG format live in
+`rust-release-checklist.md`.
 
 ## lib.rs Template
 

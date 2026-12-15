@@ -92,7 +92,7 @@ def _phases(skill) -> list[str]:
         match = _PHASE.match(line)
         if match:
             name = match.group(1).strip()
-            # 2 chars is the floor, not 3: cargo-package-scaffold has a `CI` phase.
+            # 2 chars is the floor, not 3: a `CI` phase (package-scaffold's Rust file) is real.
             if 1 < len(name) <= 24 and name not in phases:
                 phases.append(name)
     return phases

@@ -104,4 +104,4 @@ next_action: [description]
 | `supply-chain-audit` | Run to scan a project's existing dependency tree; this skill vets one new package. |
 | `dependency-mapper` | Map where the vetted package sits in the dependency graph and its blast radius. |
 | `security-review-federal` | Pairs with a federal review of the consuming system when one applies. |
-| `nuget-package-scaffold` / `pypi-package-scaffold` | Apply the same evidence standard to first-party packages you publish. |
+| `package-scaffold` | Apply the same evidence standard to first-party packages you publish. |

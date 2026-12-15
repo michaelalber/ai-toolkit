@@ -1,8 +1,8 @@
 # PyPI Package Conventions
 
 Depth behind the Core Philosophy constraints: principles, knowledge-base grounding, anti-patterns,
-discipline rules, and recovery. The complete `pyproject.toml` is in `pyproject-template.md`; the
-GitHub Actions publish workflow in `ci-publish-workflow.md`.
+discipline rules, and recovery. The complete `pyproject.toml` is in `python-pyproject-template.md`; the
+GitHub Actions publish workflow in `python-ci-publish-workflow.md`.
 
 ## Domain Principles
 

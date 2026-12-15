@@ -42,16 +42,13 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (24)
+## 🟢 Green — ship as-is (21)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
 | Skill | Flags | Why it fits local |
 |-------|-------|-------------------|
-| cargo-package-scaffold | | Bounded scaffold + CI template; fixed step sequence |
-| nuget-package-scaffold | 📚 | Bounded scaffold; MCP only enriches conventions |
-| pypi-package-scaffold | 📚 | Bounded scaffold |
-| php-package-scaffold | 📚 | Bounded scaffold |
+| package-scaffold | 📚 | Bounded library scaffold + CI template for NuGet, PyPI, Packagist and crates.io; fixed step sequence once the stack's file is loaded |
 | axum-scaffolder | 📚 | Typed-endpoint scaffold, compile-time verified |
 | fastapi-scaffolder | 📚 | Router + Pydantic template |
 | minimal-api-scaffolder | 📚 | Endpoint template |
@@ -128,7 +125,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 26 skills).** Roughly half the library cites the local
+**`grounded-code-mcp` (📚 — 24 skills).** Roughly half the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -159,7 +156,7 @@ loop. The 24–32B/128K tier removes most of this risk.
 
 1. **Wire `install-pi.sh`** to deploy the shared `skills/` tree to PI's skill dir
    (it currently installs no skills). Single source of truth — no fork.
-2. **Stand up `grounded-code-mcp` locally** to keep the 26 📚 skills functional offline.
+2. **Stand up `grounded-code-mcp` locally** to keep the 24 📚 skills functional offline.
 3. **Author lite variants** in `pi/skills/` for the handful of 🟡 skills you actually
    use most — start with the security reviews and architecture checklists, since those
    are the highest-value/highest-judgment combination.
@@ -167,5 +164,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 24 · 🟡 22 · 🔴 5 = 51. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 21 · 🟡 22 · 🔴 5 = 48. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

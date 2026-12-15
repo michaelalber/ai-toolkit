@@ -24,7 +24,7 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
 ### Test Case 1: New Skill Completeness
 
 - **Input:** A newly created or modified skill in `skills/<name>/SKILL.md`
-- **Known-Good Output:** `skills/cargo-package-scaffold/SKILL.md` — the gold standard
+- **Known-Good Output:** `skills/package-scaffold/SKILL.md` — the gold standard
 - **Pass Criteria:**
   - [ ] The 5 lean sections present and in order (Core Philosophy, Workflow, State Block, Output Template, Integration), after the title + epigraph
   - [ ] SKILL.md ≤ 200 lines; no inline principle/anti-pattern/error-recovery tables (depth lives in `references/`)
@@ -120,7 +120,7 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
   - [ ] The skill reaches a natural conclusion (does not stall, loop, or produce an empty final report)
 - **Partially automated by:** `tools/skill-evals` — `skill-evals quality` injects a SKILL.md as the system prompt and judges the output against that skill's own acceptance criteria, over the curated set in `tools/skill-evals/datasets/quality.jsonl`. Still a manual spot-check for skills outside that set.
 - **Last Run:** — | **Result:** —
-- **Notes:** This is a manual spot-check, not automated. Run it on the gold-standard skill (`cargo-package-scaffold`) after any structural template change to confirm baseline behavior holds, then run it on any new skill before marking it done. Structural completeness (TC1) is necessary but not sufficient — a skill can pass TC1 and still produce incoherent output.
+- **Notes:** This is a manual spot-check, not automated. Run it on the gold-standard skill (`package-scaffold`) after any structural template change to confirm baseline behavior holds, then run it on any new skill before marking it done. Structural completeness (TC1) is necessary but not sufficient — a skill can pass TC1 and still produce incoherent output.
 
 ---
 
