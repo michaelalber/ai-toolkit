@@ -5,8 +5,8 @@ description: >
   Plain-language Jira comment drafter for project managers and clients. Translates
   technical progress, blockers, and decisions into clear, jargon-free updates.
   Use when adding a comment to a Jira issue that a non-technical stakeholder will read.
-  Do NOT use when the audience is engineers or technical peers — use pr-feedback-writer
-  instead; this skill targets non-technical stakeholders only.
+  Do NOT use when the audience is engineers or technical peers;
+  this skill targets non-technical stakeholders only.
 disable-model-invocation: true
 ---
 
@@ -89,7 +89,6 @@ The skill emits a `<jira-comment-state>` block with every response. The three fu
 
 ## Integration with Other Skills
 
-- **`pr-feedback-writer`** — A complementary communication skill. PR feedback targets fellow engineers; Jira comments target stakeholders. The underlying craft (audience awareness, clarity, honesty) is the same.
 - **`/context-prime`** (command) — Use to understand the state of the work before drafting a progress comment.
 
 ## Discipline & Recovery

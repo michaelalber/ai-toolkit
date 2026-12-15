@@ -4,8 +4,8 @@ description: Autonomous code review agent with strict guardrails. Reviews diffs,
 tools: Read, Bash, Grep, Glob
 model: inherit
 skills:
-  - pr-feedback-writer
   - automated-code-review
+  - owasp-security-review
 ---
 
 # Code Review Agent (Autonomous Mode)
@@ -38,8 +38,7 @@ autonomous guardrails, grounding, and session lifecycle around that engine.
 | Skill | Load when |
 |-------|-----------|
 | `automated-code-review` | Session start — the SCAN → ANALYZE → SYNTHESIZE → REPORT workflow, five-category checklists, phase gates, convention detection, and output templates. The maintainability category uses its Fowler code smell catalog (`references/code-smells.md`). |
-| `<lang>-security-review` (dotnet / python / php / rust / react / vue) | Analyzing security-sensitive code (auth, input handling, crypto, data access) — deeper OWASP patterns for that stack |
-| `pr-feedback-writer` | Formatting the final findings as constructive PR comments |
+| `owasp-security-review` | Analyzing security-sensitive code (auth, input handling, crypto, data access) — deeper OWASP patterns; it loads the checklist for the detected stack |
 
 ## Knowledge Base Lookups
 

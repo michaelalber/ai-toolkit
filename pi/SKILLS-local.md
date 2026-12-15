@@ -85,7 +85,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (26)
+## 🟡 Yellow — usable, author a lite variant (25)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -110,7 +110,6 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |
 | email-capture | 📚 | **Large input** — full thread can saturate a 32K window |
 | capture-consolidate | 📚 | Dedup + contradiction detection across docs; judgment |
-| pr-feedback-writer | | Communication coaching; needs nuance |
 | spec-coach | 📚 | Interactive coach — needs the model to coach well |
 | skill-creator | 📚 | Meta; must follow the 5-section template precisely |
 | research-synthesis | | Multi-source cross-referencing + credibility scoring |
@@ -181,5 +180,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 34 · 🟡 26 · 🔴 5 = 65. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 34 · 🟡 25 · 🔴 5 = 64. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

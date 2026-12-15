@@ -126,4 +126,3 @@ Full comparison, priority matrix, business case, roadmap, and reflection templat
 - **`dependency-mapper`** — Generates concrete dependency metrics that feed directly into cost-to-carry estimates for dependency debt.
 - **`automated-code-review`** — Code review is where debt is often first noticed; its maintainability findings (Fowler smell catalog) are raw input for an assessment.
 - **`architecture-review`** — Architecture debt is typically the highest-interest category. Use architecture-review to assess architectural decisions; this skill quantifies the cost.
-- **`pr-feedback-writer`** — Once the right fix is chosen, practice communicating it in PR comments.

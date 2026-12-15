@@ -41,8 +41,7 @@ in `~/.config/opencode/skills/`.
 | Skill | Load when |
 |-------|-----------|
 | `skill({ name: "automated-code-review" })` | Session start — the SCAN → ANALYZE → SYNTHESIZE → REPORT workflow, five-category checklists, phase gates, convention detection, and output templates. The maintainability category uses its Fowler code smell catalog (`references/code-smells.md`). |
-| `skill({ name: "<lang>-security-review" })` (dotnet / python / php / rust / react / vue) | Analyzing security-sensitive code (auth, input handling, crypto, data access) — deeper OWASP patterns for that stack |
-| `skill({ name: "pr-feedback-writer" })` | Formatting the final findings as constructive PR comments |
+| `skill({ name: "owasp-security-review" })` | Analyzing security-sensitive code (auth, input handling, crypto, data access) — deeper OWASP patterns; it loads the checklist for the detected stack |
 
 ## Knowledge Base Lookups
 
