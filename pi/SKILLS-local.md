@@ -42,7 +42,7 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (34)
+## 🟢 Green — ship as-is (33)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
@@ -81,7 +81,6 @@ These get *more* reliable on a weak model because the skill carries the procedur
 | qraspi-questions | | Surface unknowns (greenfield) |
 | qraspi-skeleton | | Walking-skeleton scaffold from accepted ADRs |
 | dotnet-sql-react-app-scaffold | | New .NET+SQL+React repo on self-hosted GitLab; fixed file/CI template sequence |
-| secure-by-design | | Bounded checklist exec; procedural |
 
 ---
 
@@ -100,7 +99,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
 | evaluate-tests | | Judges test quality against Beck criteria |
 | doc-sync | | Staleness detection + generation; judgment |
-| owasp-security-review | | Exploitability judgment (+ `unsafe` audit for Rust); tooling is mechanical |
+| owasp-security-review | | Exploitability judgment (+ `unsafe` audit for Rust); tooling is mechanical; per-change mode is a bounded checklist |
 | security-review-federal | | NIST overlay on a base review; heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | automated-code-review | 📚 | Single-pass review engine; finding quality varies |
@@ -177,5 +176,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 34 · 🟡 22 · 🔴 5 = 61. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 33 · 🟡 22 · 🔴 5 = 60. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

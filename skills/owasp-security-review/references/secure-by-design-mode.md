@@ -1,15 +1,9 @@
----
-name: secure-by-design
-audience: team
-description: >
-  Enforces "Secure by Design" principles during feature development and change review. 
-  Use when reviewing changes that touch input handling, auth, data access, or deployment, 
-  or when designing new system boundaries. It provides the authoritative Change Review 
-  Checklist for every PR.
-  Do NOT use for a full audit of a codebase — use the matching security-review skill for the language.
----
+# Per-change mode (Secure by Design)
 
-# Secure by Design
+Loaded by `owasp-security-review` when a single change or design (a PR, a new endpoint, a new
+trust boundary) needs a secure-design gate rather than a whole-codebase audit. Formerly the
+`secure-by-design` skill (merged 2026-12-14); content moved verbatim. The checklist is
+`references/change-review-checklist.md`; the principles are `references/secure-by-design.md`.
 
 > "Security is not a feature; it is a property of the system."
 
@@ -53,13 +47,12 @@ GATE        Final sign-off: all "Must" items in the checklist are checked. No "D
 
 Pointers to authoritative guides:
 - **Change Review Checklist**: [change-review-checklist.md](references/change-review-checklist.md)
-- **Secure-by-Design Principles**: [secure-by-design.md](references/secure-by-design.md) (placeholder)
+- **Secure-by-Design Principles**: [secure-by-design.md](references/secure-by-design.md)
 
-## Integration with Other Skills
+## Related skills
 
 | Skill | Relationship |
 |---|---|
-| `owasp-security-review` | The deep-dive audit. `secure-by-design` is the per-change gate. |
 | `security-review-federal` | Adds regulatory overlays (NIST/FIPS) to the design gate. |
 | `oss-vetting` | The authoritative process for the "Dependencies" section of the checklist. |
 | `supply-chain-audit` | Provides the evidence for SBOM and provenance checks. |

@@ -10,8 +10,9 @@ description: >
   secrets and token-storage checks for React and Vue), and emits a manager-friendly executive
   summary plus graded findings. Use when asked for a security review, a vulnerability audit,
   an OWASP check, "check this for vulnerabilities", or a bandit/cargo audit/npm audit review.
-  Not for architecture grading (architecture-checklist), per-PR secure-design checks
-  (secure-by-design), or federal controls on their own (security-review-federal runs after this).
+  Also gates a single PR or new design with the per-change Secure-by-Design checklist (input,
+  auth, data access, config, deps, deploy). Not for architecture grading (architecture-checklist)
+  or federal controls on their own (security-review-federal runs after this).
 ---
 
 # OWASP Security Review
@@ -72,6 +73,18 @@ report header, grade-F definition, Core Values table, Threat Checklist and AI Di
 A stack outside the table: say so, apply the shared workflow with the OWASP categories directly,
 and mark the review as lower confidence.
 
+### Per-change mode (Secure by Design)
+
+When the request is ONE change or design (a PR, a new endpoint, a new trust boundary), not a whole
+codebase, run `DETECT → ANALYZE → VERIFY → GATE` instead: find what the change touches (input, auth,
+data, config, deps, deploy), apply the Change Review Checklist, check class elimination (a fix
+patches every sibling path and adds a regression test for the class), and sign off only when every
+"Must" item holds and no danger pattern (`dangerouslySetInnerHTML`, `FromSqlRaw`, ...) is unjustified.
+Load [references/secure-by-design-mode.md](references/secure-by-design-mode.md) for its constraints
+and its own state block; the checklist is
+[references/change-review-checklist.md](references/change-review-checklist.md) and the principles
+[references/secure-by-design.md](references/secure-by-design.md).
+
 ## State Block
 
 ```
@@ -117,4 +130,3 @@ secrets in code + broken access control).
 - **`security-review-federal`** — Federal/gov overlay (NIST 800-53, FIPS, CUI, POA&M) applied on top of this base review.
 - **`architecture-checklist`** — Companion for structure/maintainability; run first for context.
 - **`supply-chain-audit`** — Deeper dependency/CVE and license analysis beyond the stack's audit command.
-- **`secure-by-design`** — Per-change secure-design checklist; this skill audits a whole codebase.

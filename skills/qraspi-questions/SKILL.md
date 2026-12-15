@@ -51,7 +51,7 @@ SURFACE
     Only write a question if the information is actually missing or blocks the architecture phase.
     Do not manufacture a question for information already supplied.
     Mark any question that BLOCKS architecture as [BLOCKING]
-    Use the `secure-by-design` skill to help identify the correct security questions to ask.
+    Use `owasp-security-review` (per-change Secure-by-Design mode) to help identify the correct security questions to ask.
 
 WRITE
     Create thoughts/shared/qraspi/YYYY-MM-DD-{slug}/questions.md

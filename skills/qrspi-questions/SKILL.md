@@ -57,7 +57,7 @@ SURFACE (for Light and Full routes)
       · SECURITY & TRUST BOUNDARIES (Identify potential threats, PII/CUI handling, trust levels)
     For each unknown, write a specific, answerable question -- never a vague prompt
     Group questions by area; mark any that BLOCK design as [BLOCKING]
-    Use the `secure-by-design` skill to help identify the correct security questions to ask.
+    Use `owasp-security-review` (per-change Secure-by-Design mode) to help identify the correct security questions to ask.
 
 WRITE
     Create thoughts/shared/qrspi/YYYY-MM-DD-{slug}/questions.md
