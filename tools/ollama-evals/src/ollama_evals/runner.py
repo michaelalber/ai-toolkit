@@ -141,6 +141,7 @@ def _run_one(
     last_output = ""
     last_metadata: dict = {}
     last_error = ""
+    per_sample: list[dict] = []  # every sample, so a 2-of-3 pass is visible
     for _ in range(max(1, samples)):
         try:
             messages = list(case.messages or [])
@@ -169,8 +170,13 @@ def _run_one(
             last_detail = scored.detail
             last_output = result.content
             last_metadata = scored.metadata
+            per_sample.append({"score": scored.score, "passed": scored.passed,
+                               "detail": scored.detail,
+                               "output": result.content[:output_preview_chars],
+                               "metadata": scored.metadata})
         except Exception as exc:  # noqa: BLE001 - a bad response must not abort the run
             last_error = str(exc)
+            per_sample.append({"error": last_error})
     if not scores:
         # No sample got a response: record it, but flag it so means and compare skip it.
         return CaseResult(model, case.id, case.category, 0.0, False,
@@ -184,7 +190,7 @@ def _run_one(
         passed=passed,
         detail=last_detail,
         output=last_output[:output_preview_chars],
-        metadata=last_metadata,
+        metadata={**last_metadata, "samples": per_sample} if samples > 1 else last_metadata,
     )
 
 

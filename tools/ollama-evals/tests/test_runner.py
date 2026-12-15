@@ -132,6 +132,53 @@ def test_errored_sample_keeps_the_good_samples():
     assert run.results[0].score == 1.0
 
 
+# <AI-Generated START>
+class SequenceClient:
+    """Answers with the next reply in `replies` on each call."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+
+    def chat(self, model, messages, **kwargs):
+        content = self.replies.pop(0)
+        if isinstance(content, Exception):
+            raise content
+
+        class R:
+            pass
+
+        R.content = content
+        R.tool_calls = []
+        return R()
+
+
+def test_each_sample_is_kept_when_sampling():
+    """Was: only the last sample's reply and detail survived, so a 2-of-3 pass could not be
+    told from a 3-of-3 one, nor which sample failed and why."""
+    run = run_suite(SequenceClient(["4", "5", "4"]), _cases()[:1], models=["m"],
+                    samples=3, run_id="r", created_at="t")
+    per = run.results[0].metadata["samples"]
+    assert [s["score"] for s in per] == [1.0, 0.0, 1.0]
+    assert [s["passed"] for s in per] == [True, False, True]
+    assert per[1]["output"] == "5"
+    assert run.results[0].passed  # majority unchanged
+
+
+def test_an_errored_sample_is_kept_as_an_error():
+    run = run_suite(SequenceClient(["4", TimeoutError("read timed out"), "4"]), _cases()[:1],
+                    models=["m"], samples=3, run_id="r", created_at="t")
+    per = run.results[0].metadata["samples"]
+    assert per[1] == {"error": "read timed out"}
+    assert run.results[0].score == 1.0
+
+
+def test_a_single_sample_run_has_no_samples_list():
+    run = run_suite(SequenceClient(["4"]), _cases()[:1], models=["m"],
+                    run_id="r", created_at="t")
+    assert "samples" not in run.results[0].metadata
+# <AI-Generated END>
+
+
 def test_report_flags_errored_cases():
     from ollama_evals.report import run_to_markdown
 
