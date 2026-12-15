@@ -1,16 +1,8 @@
----
-name: qraspi-graduate
-audience: team
-description: >
-  QRASPI Graduation — the terminal handoff from greenfield (QRASPI) to brownfield (QRSPI). Once
-  the walking skeleton is green and V0/V1 ships, captures repo + accepted ADRs + skeleton state
-  + fitness functions + stack into graduation.md and hands new feature work to QRSPI. Use for
-  '/qraspi-graduate <project>', 'graduate this to QRSPI', 'V1 is done, hand off to the feature
-  workflow'. Do not fire mid-workflow or on a generic 'we are done'/'ship it' — this is the END
-  of QRASPI. Not for the deprecated RPI workflow.
----
+# Graduation (QRASPI → QRSPI)
 
-# QRASPI Graduate
+Loaded by `qraspi-implement` at CLOSEOUT, once every backlog slice is built, and by
+`/qraspi-graduate`. Formerly the `qraspi-graduate` skill (merged 2026-12-14); content moved verbatim.
+The `graduation.md` structure is in `references/graduation-template.md`.
 
 > "A walking skeleton is grown, not thrown away. Once it walks and carries real features, it is just... the codebase."
 

@@ -71,10 +71,10 @@ folded into the phase skills.
 
 QRASPI is V0/V1 only. Once the walking skeleton is green and the first real slices are shipped, the
 system is no longer greenfield — new features are additions to an existing codebase, which is QRSPI's
-job. The **`qraspi-graduate`** terminal phase makes the seam explicit: it writes a `graduation.md` that
+job. The graduation step at the end of **`qraspi-implement`** (`/qraspi-graduate`) makes the seam explicit: it writes a `graduation.md` that
 captures the repo, the accepted ADRs, the skeleton state, the live fitness gates, and the stack, then
 hands off with the literal instruction to run `/qrspi-questions` in the same repo. Both workflows
-already share `tdd`, vertical slices, and the `research-*` subagents, so the seam is state capture +
+already share `tdd-loop`, vertical slices, and the `research-*` subagents, so the seam is state capture +
 documentation, not new machinery.
 
 ---
@@ -94,7 +94,7 @@ front door for designing a new skill, agent, or PRD from first principles.
 | Skill | Workflow | Summary |
 |---|---|---|
 | `qrspi-questions` … `qrspi-implement` | QRSPI (brownfield) | Five phase skills: Questions, Research, Spec, Plan, Implement. Artifact-gated, ticket-hidden research, vertical-slice plans, per-slice Red-Green-Refactor. |
-| `qraspi-questions` … `qraspi-graduate` | QRASPI (greenfield) | Seven phase/handoff skills: Questions, Research, Architecture, Skeleton, Plan, Implement, Graduate. MADR ADRs, Mermaid C4, runnable walking skeleton, CI-green gate. |
+| `qraspi-questions` … `qraspi-implement` | QRASPI (greenfield) | Six phase skills: Questions, Research, Architecture, Skeleton, Plan, Implement (ending in the Graduate handoff). MADR ADRs, Mermaid C4, runnable walking skeleton, CI-green gate. |
 | `fitness-functions` | QRASPI primitive | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, cargo-deny, Conftest). |
 | `spec-coach` | Spec-driven | Interactive specification of a new AI skill, agent, or PRD from first principles. |
 

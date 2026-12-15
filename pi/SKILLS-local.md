@@ -85,7 +85,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (23)
+## 🟡 Yellow — usable, author a lite variant (22)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -116,7 +116,6 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | qrspi-plan | | Spec → executable sliced plan; judgment |
 | qraspi-plan | | Slice plan (greenfield) |
 | qraspi-architecture | | Lock ADRs + C4 diagrams; design judgment |
-| qraspi-graduate | | Greenfield→brownfield handoff; judgment |
 
 ---
 
@@ -131,7 +130,7 @@ model, but the unattended loop will drift).
 |-------|-------|---------------|
 | task-decomposition | 🧩 | Multi-agent orchestration; PI subagent support uncertain |
 | qrspi-implement | | Slice-by-slice autonomous loop with checkpoints |
-| qraspi-implement | | Slice-by-slice autonomous loop (greenfield) |
+| qraspi-implement | | Slice-by-slice autonomous loop (greenfield), then the graduation handoff |
 | qrspi-research | 🧩 | Parallel fan-out — but ships a SEQUENTIAL FALLBACK; usable on Pi at 🟡 quality |
 | qraspi-research | 🧩 | Same — sequential fallback in the inherited-repo branch |
 
@@ -178,5 +177,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 34 · 🟡 23 · 🔴 5 = 62. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 34 · 🟡 22 · 🔴 5 = 61. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

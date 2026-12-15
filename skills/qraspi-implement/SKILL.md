@@ -4,9 +4,10 @@ audience: team
 description: >
   QRASPI Implement phase — grows the green walking skeleton ONE approved slice at a time with
   strict Red-Green-Refactor per phase, keeping fitness gates green, and writes a per-slice proof
-  log. Use for '/qraspi-implement <project>', 'implement the slice on the skeleton', 'build the
-  approved plan-{slice} with RGR'. Requires plan-{slice}.md status: approved and a green
-  skeleton. Not for a feature in an EXISTING codebase (qrspi-implement), the deprecated RPI
+  log; once every backlog slice is built, graduates the system to QRSPI (graduation.md). Use for
+  '/qraspi-implement <project>', 'build the approved plan-{slice} with RGR', '/qraspi-graduate
+  <project>', 'V1 is done, hand off to QRSPI'. Requires plan-{slice}.md status: approved and a
+  green skeleton. Not for a feature in an EXISTING codebase (qrspi-implement), the deprecated RPI
   workflow, or a bare TDD cycle with no plan (tdd-loop).
 ---
 
@@ -56,9 +57,10 @@ PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop del
 CLOSEOUT  (once all backlog slices are built)
     Record accepted outcomes and residual risks; promote durable decisions to ADRs;
     mark workflow artifacts as historical; write a compact durable summary.
+    GRADUATE: write graduation.md, hand off to QRSPI (references/graduation.md, references/graduation-template.md; not mid-workflow).
 
 REPORT
-    Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan) or "all backlog slices built -> /qraspi-graduate".
+    Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan), or graduation.md written -> "run /qrspi-questions".
 ```
 
 **Exit criteria:** every phase in `plan-{slice}.md` executed with RED + GREEN proof logged; build/tests AND fitness gates GREEN; the user knows the next slice or that the system can graduate.
@@ -85,8 +87,7 @@ context_budget: under-40 | approaching-60 | checkpoint-now
 
 ## Output Template
 
-See `references/implementation-log-template.md` for the per-slice `implementation-log-{slice}.md`
-structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note. Load on demand for AI discipline and error recovery.
+See `references/implementation-log-template.md` for the per-slice `implementation-log-{slice}.md` structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note. Load on demand for AI discipline and error recovery.
 
 ## Integration with Other Skills
 
@@ -95,6 +96,5 @@ structure -- the per-phase RED/GREEN proof, gate result, files changed, and resu
 | `qraspi-plan` | Prior phase. Its approved `plan-{slice}.md` is the contract this phase executes. |
 | `qraspi-skeleton` | Supplies the green skeleton this phase grows on and the live fitness gates GREEN must keep passing. |
 | `tdd-loop` | The inner loop each phase runs -- the test-first mechanics this skill enforces per phase. |
-| `qraspi-graduate` | Terminal next step once every backlog slice is built -- hands the repo to QRSPI. |
 | `dotnet-vertical-slice` / `python-feature-slice` / `rust-feature-slice` | Stack scaffolders for the slice's phases. |
 | `qrspi-implement` | Brownfield sibling: same per-slice RGR, on an existing codebase's `plan.md`. |

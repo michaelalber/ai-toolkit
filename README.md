@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-62-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-61-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-43-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**62 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**61 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -89,13 +89,12 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 | `qrspi-spec`          | 3/5: design brain-dump → structure outline      |
 | `qrspi-plan`          | 4/5: vertically sliced plan                     |
 | `qrspi-implement`     | 5/5: execute the plan slice by slice            |
-| `qraspi-questions`    | QRASPI (new system) 1/7: surface unknowns       |
-| `qraspi-research`     | 2/7: map the solution landscape                 |
-| `qraspi-architecture` | 3/7: MADR ADRs + Mermaid C4                     |
-| `qraspi-skeleton`     | 4/7: walking skeleton, CI green                 |
-| `qraspi-plan`         | 5/7: plan the next slice                        |
-| `qraspi-implement`    | 6/7: grow the skeleton slice by slice           |
-| `qraspi-graduate`     | 7/7: hand off to QRSPI                          |
+| `qraspi-questions`    | QRASPI (new system) 1/6: surface unknowns       |
+| `qraspi-research`     | 2/6: map the solution landscape                 |
+| `qraspi-architecture` | 3/6: MADR ADRs + Mermaid C4                     |
+| `qraspi-skeleton`     | 4/6: walking skeleton, CI green                 |
+| `qraspi-plan`         | 5/6: plan the next slice                        |
+| `qraspi-implement`    | 6/6: grow the skeleton, then graduate to QRSPI  |
 | `fitness-functions`   | Architecture rules as CI gates                  |
 | `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
 
@@ -205,7 +204,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              62 skills (flat; one directory per skill)
+skills/              61 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

@@ -1,12 +1,13 @@
 ---
 description: Graduate a NEW system from QRASPI (greenfield) to QRSPI (brownfield) -- once the walking skeleton is green and V0/V1 is shipped, capture the repo + ADRs + skeleton state + fitness functions + stack into graduation.md and hand new feature work to QRSPI. Terminal -- do not run mid-workflow. Usage: /qraspi-graduate <project>
-agent: qraspi-orchestrator
+agent: qraspi-builder
 subtask: true
 ---
 
 Run the QRASPI **Graduation** handoff for the system: $ARGUMENTS
 
-Load the `qraspi-graduate` skill. Locate the project folder under `thoughts/shared/qraspi/`. Read
+Load the `qraspi-implement` skill and its `references/graduation.md`. Locate the project folder under
+`thoughts/shared/qraspi/`. Read
 `skeleton.md` — confirm `status: complete` **and** `ci_green: true`; if the skeleton is not green, STOP
 and route me to `/qraspi-skeleton`. Confirm **V0/V1 is shipped**: `implementation-log-{slice}.md` files
 are present for the built slices, or I explicitly confirm V1 is done. If nothing is built yet, STOP —

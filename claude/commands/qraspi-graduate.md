@@ -11,7 +11,8 @@ QRASPI project folders and their artifacts:
 
 Run the QRASPI **Graduation** handoff for the system: $ARGUMENTS
 
-Use the `qraspi-orchestrator` agent (it loads the `qraspi-graduate` skill). Locate the project folder
+Use the `qraspi-builder` agent in GRADUATE mode (it loads `qraspi-implement`, whose
+`references/graduation.md` holds this step). Locate the project folder
 above. Read `skeleton.md` — confirm `status: complete` **and** `ci_green: true`; if the skeleton is not
 green, STOP and route me to `/qraspi-skeleton`. Confirm **V0/V1 is shipped**: `implementation-log-{slice}.md`
 files are present for the built slices, or I explicitly confirm V1 is done. If nothing is built yet,
