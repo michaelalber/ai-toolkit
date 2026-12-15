@@ -118,4 +118,4 @@ Full templates (Main Sequence Chart, Violation List, Refactoring Suggestions): `
 |-------|-------------------|
 | **architecture-review** | Use dependency-mapper metrics as quantitative input; metrics provide evidence for architectural concerns |
 | **architecture-review** | When coupling patterns are revealed, use its pattern-tradeoff mode to evaluate whether a design pattern would improve structure |
-| **architecture-journal** | Record metric trends and refactoring decisions for longitudinal tracking |
+| **architecture-review** | Decision-journal mode: record metric trends and refactoring decisions for longitudinal tracking |

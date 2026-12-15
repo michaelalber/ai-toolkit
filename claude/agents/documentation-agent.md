@@ -4,7 +4,7 @@ description: Autonomous documentation agent that detects stale docs, generates X
 tools: Read, Edit, Write, Bash, Grep, Glob
 model: inherit
 skills:
-  - architecture-journal
+  - architecture-review
   - doc-sync
 ---
 

@@ -4,7 +4,7 @@ description: Autonomous context builder agent that assembles relevant project co
 tools: Read, Bash, Grep, Glob
 model: inherit
 skills:
-  - architecture-journal
+  - architecture-review
   - dependency-mapper
 ---
 

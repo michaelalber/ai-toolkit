@@ -39,12 +39,12 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 
 | Skill | When to Load |
 |-------|--------------|
-| `skill({ name: "architecture-journal" })` | When context analysis reveals architecture decisions that should be recorded as ADRs |
+| `skill({ name: "architecture-review" })` | Decision-journal mode, when context analysis reveals architecture decisions that should be recorded as ADRs |
 | `skill({ name: "dependency-mapper" })` | During MAP phase for detailed coupling metrics, stability analysis, and dependency graph patterns |
 
 **Skill Loading Protocol:**
 1. Load `dependency-mapper` during MAP phase to confirm coupling metrics and stability assessment methodology
-2. Load `architecture-journal` if context analysis surfaces undocumented architecture decisions worth recording
+2. Load `architecture-review` (decision-journal mode) if context analysis surfaces undocumented architecture decisions worth recording
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.
 

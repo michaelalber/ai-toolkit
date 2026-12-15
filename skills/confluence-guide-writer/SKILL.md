@@ -137,6 +137,6 @@ sections and placeholder markers live in `references/page-templates.md`.
 
 - **`jira-comment-writer`** — After publishing, use `jira-comment-writer` to add a plain-language comment to the relevant Jira ticket linking to the published Confluence pages.
 
-- **`architecture-journal`** — For explanation-type pages (Why does the system work this way?), cross-reference ADRs maintained by `architecture-journal` to provide accurate rationale.
+- **`architecture-review`** (decision-journal mode) — For explanation-type pages (Why does the system work this way?), cross-reference the ADRs it maintains to provide accurate rationale.
 
 - **`context-builder-agent`** — For complex feature documentation sessions, use `context-builder-agent` first to gather context (recent changes, relevant ADRs, affected files) before INTAKE.

@@ -748,7 +748,7 @@ Produced by: `/speckit.plan` (architecture planning pass after `spec.md` is appr
 |----------|--------|-----------|----------------------|
 | [e.g., Database] | [e.g., PostgreSQL] | [Why] | [What else was considered] |
 
-[Record each significant decision as an ADR. See `architecture-journal` skill.]
+[Record each significant decision as an ADR. See the `architecture-review` skill (decision-journal mode).]
 
 ---
 
@@ -920,5 +920,5 @@ Text in/out protocol: stdin/args → stdout, errors → stderr."]
 - `tasks.md` is produced by `/speckit.tasks` only — **not** by `/speckit.plan`
 - Each task must reference an exact file path and exactly one user story
 - `[P]` markers enable safe parallel execution by agents
-- Use `architecture-journal` skill to record technical decisions from `plan.md` as ADRs
+- Use the `architecture-review` skill (decision-journal mode) to record technical decisions from `plan.md` as ADRs
 - **Always call `search_knowledge(query="...")` before generating any of these files**

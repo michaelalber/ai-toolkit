@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-60-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-59-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-43-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**60 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**59 skills, 43 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -144,9 +144,8 @@ Each language also has its own feature slice, scaffolders and migrations:
 | `security-review-federal`   | NIST 800-53 / FIPS / CUI overlay on `owasp-security-review`       |
 | `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
 | `supply-chain-audit`        | Dependency CVEs and license compliance                           |
-| `architecture-review`       | Socratic critique of a design, or compare 2–3 patterns           |
+| `architecture-review`       | Socratic design critique; compare 2–3 patterns; ADR journal      |
 | `dependency-mapper`         | Coupling and stability metrics                                   |
-| `architecture-journal`      | Lightweight ADRs with retrospectives                             |
 | `spec-coach`                | Interactive spec / PRD design                                    |
 | `automated-code-review`     | Review engine behind `/code-review`                              |
 | `test-scaffold`             | .NET test conventions                                            |
@@ -203,7 +202,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              60 skills (flat; one directory per skill)
+skills/              59 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

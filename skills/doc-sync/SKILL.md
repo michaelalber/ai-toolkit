@@ -90,4 +90,4 @@ last_verified: [description of last action]
 
 | Skill | Relationship |
 |-------|-------------|
-| `architecture-journal` | When an audit reveals undocumented architecture decisions, record them as ADRs there — documentation gaps often indicate decision gaps. Typical flow: doc-sync audit → discover an undocumented API redesign → architecture-journal records the decision → return to doc-sync to update XML docs + README. |
+| `architecture-review` | When an audit reveals undocumented architecture decisions, record them as ADRs with its decision-journal mode — documentation gaps often indicate decision gaps. Typical flow: doc-sync audit → discover an undocumented API redesign → architecture-review (decision-journal mode) records the decision → return to doc-sync to update XML docs + README. |

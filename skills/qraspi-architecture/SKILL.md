@@ -6,7 +6,7 @@ description: >
   (with alternatives), draws the C4 Context + Container in Mermaid, and specifies required
   fitness functions. Use for '/qraspi-architecture <project>', 'write the ADRs for new X', 'what
   architecture for new X', 'lock the stack decisions for X'. Not for critiquing an EXISTING
-  system (architecture-review), retrospective ADR journaling (architecture-journal), a feature
+  system (architecture-review), retrospective ADR journaling (architecture-review decision-journal mode), a feature
   in an existing codebase (qrspi-spec), or the deprecated RPI workflow.
 ---
 
@@ -119,5 +119,5 @@ that hands off to the `fitness-functions` primitive.
 | `qraspi-skeleton` | Next phase. Consumes `architecture.md` + the accepted ADRs; lands the specified fitness functions as CI gates. |
 | `owasp-security-review` | Per-change Secure-by-Design mode: expert provider for risk identification and mitigation mapping in the Fitness Spec. |
 | `fitness-functions` | Authors the fitness functions this phase specifies (it owns the per-stack tooling); Skeleton wires them as CI gates. |
-| `architecture-journal` | Reusable ADR + retrospective skill; this phase uses a MADR variant (`references/adr-template.md`) for the greenfield decision lock. |
+| `architecture-review` | Its decision-journal mode is the reusable ADR + retrospective workflow; this phase uses a MADR variant (`references/adr-template.md`) for the greenfield decision lock. |
 | `qrspi-spec` | Brownfield sibling's design gate. Architecture is the greenfield analog -- ADRs-with-alternatives instead of a design brain-dump. |

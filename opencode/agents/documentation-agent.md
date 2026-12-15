@@ -33,12 +33,12 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 
 | Skill | When to Load |
 |-------|--------------|
-| `skill({ name: "architecture-journal" })` | When documentation changes reveal architecture decisions that should be recorded as ADRs |
+| `skill({ name: "architecture-review" })` | Decision-journal mode, when documentation changes reveal architecture decisions that should be recorded as ADRs |
 | `skill({ name: "doc-sync" })` | At session start for staleness detection heuristics, XML doc patterns, and README sync strategies |
 
 **Skill Loading Protocol:**
 1. Load `doc-sync` at the start of each documentation session for detection patterns and XML doc guidance
-2. Load `architecture-journal` when documentation changes reveal undocumented architecture decisions
+2. Load `architecture-review` (decision-journal mode) when documentation changes reveal undocumented architecture decisions
 3. Reload `doc-sync` during VALIDATE phase if you need to re-check staleness heuristics
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.

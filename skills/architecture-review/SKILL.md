@@ -1,7 +1,7 @@
 ---
 name: architecture-review
 audience: professional
-description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system, or to compare 2-3 design patterns for one concrete design decision (pattern-tradeoff mode, which challenges golden-hammer defaults). Do NOT use to record a decision — use architecture-journal — or to grade a codebase against a checklist (use the matching architecture-checklist skill).
+description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system, or to compare 2-3 design patterns for one concrete design decision (pattern-tradeoff mode, which challenges golden-hammer defaults), or to record an architecture decision as an ADR and review past ones at 30/90/180 days (decision-journal mode). Do NOT use to grade a codebase against a checklist (use architecture-checklist).
 disable-model-invocation: true
 ---
 
@@ -119,6 +119,17 @@ workflow, its own pattern-coach state block and templates; deeper material is in
 [references/pattern-catalog.md](references/pattern-catalog.md) and
 [references/tradeoff-matrices.md](references/tradeoff-matrices.md).
 
+### Decision-journal mode
+
+When the user wants to RECORD a decision (an ADR in `docs/adr/NNNN-*.md`) or REVIEW past ones, run
+the journal instead: at least two genuine alternatives, context with dates and numbers, consequences
+as checkable predictions, and 30 / 90 / 180-day review dates; overdue reviews are raised at session
+start. A review answers "would you make it again?" against what is known now. Load
+[references/decision-journal.md](references/decision-journal.md) for its workflow, its own
+journal state block and the ADR template; deeper material is in
+[references/adr-templates.md](references/adr-templates.md) and
+[references/retrospective-prompts.md](references/retrospective-prompts.md).
+
 ## State Block
 
 ```
@@ -167,4 +178,3 @@ Full templates (Category Transition, Mid-Review Check-In, Session Closing): [Eva
 ## Integration with Other Skills
 
 - **`dependency-mapper`** -- When coupling analysis reveals complex relationships, generate a concrete dependency map from the codebase to verify the intended architecture matches the implemented architecture.
-- **`architecture-journal`** -- After the review, document ADRs for the decisions made, especially the accepted tradeoffs. The vulnerability report and Tradeoff Acceptance Form become inputs to the ADRs.

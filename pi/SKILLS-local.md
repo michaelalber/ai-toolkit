@@ -42,7 +42,7 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (33)
+## 🟢 Green — ship as-is (32)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
@@ -74,7 +74,6 @@ These get *more* reliable on a weak model because the skill carries the procedur
 | php-migration-manager | 📚 | Lifecycle checklist |
 | environment-health | | Docker/service diagnostics; deterministic checks |
 | jira-comment-writer | | Plain-language rewrite — bounded transform, ideal for local |
-| architecture-journal | 📚 | ADR template fill + retro prompts |
 | supply-chain-audit | 📚 | Tool-driven scan (cargo-audit/npm/pip); mechanical |
 | tdd-loop | | The RED-GREEN-REFACTOR discipline — exactly the guardrail a weak model needs |
 | qrspi-questions | | Surface unknowns; bounded interactive Q&A |
@@ -93,7 +92,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 
 | Skill | Flags | Local caveat |
 |-------|-------|--------------|
-| architecture-review | 📚 | Socratic critique needs the model to *be* the expert; shallower challenges |
+| architecture-review | 📚 | Socratic critique needs the model to *be* the expert; shallower challenges (decision-journal mode is an ADR fill + retro prompts) |
 | architecture-checklist | | Checklist exec per language; interpretation is judgment |
 | dependency-mapper | 📚 | Metrics are mechanical; the interpretation is judgment |
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
@@ -137,7 +136,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 34 skills).** Roughly half the library cites the local
+**`grounded-code-mcp` (📚 — 33 skills).** Roughly half the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -168,7 +167,7 @@ loop. The 24–32B/128K tier removes most of this risk.
 
 1. **Wire `install-pi.sh`** to deploy the shared `skills/` tree to PI's skill dir
    (it currently installs no skills). Single source of truth — no fork.
-2. **Stand up `grounded-code-mcp` locally** to keep the 34 📚 skills functional offline.
+2. **Stand up `grounded-code-mcp` locally** to keep the 33 📚 skills functional offline.
 3. **Author lite variants** in `pi/skills/` for the handful of 🟡 skills you actually
    use most — start with the security reviews and architecture checklists, since those
    are the highest-value/highest-judgment combination.
@@ -176,5 +175,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 33 · 🟡 22 · 🔴 5 = 60. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 32 · 🟡 22 · 🔴 5 = 59. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.
