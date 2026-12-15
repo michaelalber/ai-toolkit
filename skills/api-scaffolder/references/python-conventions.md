@@ -1,8 +1,8 @@
 # FastAPI Scaffolder Conventions
 
 Depth behind the Core Philosophy constraints: principles, knowledge-base grounding, discipline
-rules, anti-patterns, and recovery. The complete endpoint scaffold is in `router-template.md`; JWT
-and API-key patterns in `security-patterns.md`.
+rules, anti-patterns, and recovery. The complete endpoint scaffold is in `python-router-template.md`; JWT
+and API-key patterns in `python-security-patterns.md`.
 
 ## Domain Principles
 

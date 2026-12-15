@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-45-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-32-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-41-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-30-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**45 skills, 32 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**41 skills, 30 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -100,7 +100,7 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 
 ### Language families
 
-Seven skills cover every language. Each one detects the stack and loads that language's
+Eight skills cover every language. Each one detects the stack and loads that language's
 reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
@@ -112,16 +112,7 @@ reference file (`references/<lang>.md`):
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel, SQLx |
 | `package-scaffold`       | Publishable library + CI + release workflow: NuGet, PyPI, Packagist, crates.io |
 | `frontend-scaffolder`    | React or Vue: a Vite + strict TS app skeleton, or one component + test + story |
-
-Each language also has its own scaffolders:
-
-| Skill                              | Purpose                                           |
-| ---------------------------------- | ------------------------------------------------- |
-| `dotnet-controller-api-scaffolder` | Controller API that matches existing conventions  |
-| `minimal-api-scaffolder`           | .NET Minimal API endpoints                        |
-| `fastapi-scaffolder`               | FastAPI endpoints                                 |
-| `php-api-scaffolder`               | Laravel API endpoints                             |
-| `axum-scaffolder`                  | Axum endpoints                                    |
+| `api-scaffolder`         | API endpoints with OpenAPI, versioning and auth: .NET Minimal API or existing controllers, FastAPI, Laravel, Axum |
 
 ### Security, judgment, and support
 
@@ -148,14 +139,14 @@ Each language also has its own scaffolders:
 
 ## Agents
 
-32 agents, identical in Claude Code and OpenCode format.
+30 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `test-generation-agent`, `documentation-agent`,
   `dependency-audit-agent`, `environment-health-agent`, `research-agent`, `context-builder-agent`,
   `task-decomposition-agent`, `migration-orchestrator`, `spec-extractor-agent`, `pm-capture-agent`,
   `confluence-guide-writer`, `oss-vetting-agent`, `arch-checklist-agent`, `owasp-security-agent`,
-  `modernization-agent`, `feature-slice-agent`, `migration-agent`, `package-scaffold-agent`, `frontend-scaffold-agent` (the last seven work on any supported language)
-- **Per language:** API scaffolding agents (`fastapi-`, `php-api-`, `axum-scaffold-agent`), plus `python-federal-security-agent`. Browse
+  `modernization-agent`, `feature-slice-agent`, `migration-agent`, `package-scaffold-agent`, `frontend-scaffold-agent`, `api-scaffold-agent` (the last eight work on any supported language)
+- **Language-specific:** `python-federal-security-agent`. Browse
   [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
   `qrspi-implement`, `qraspi-orchestrator`, `qraspi-builder`, and the read-only `research-file-locator`,
@@ -187,7 +178,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              45 skills (flat; one directory per skill)
+skills/              41 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

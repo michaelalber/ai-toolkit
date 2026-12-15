@@ -118,7 +118,7 @@ patterns (single state, `FromRef`, nested state, `Extension` vs `State`, mock in
 
 | Skill | Relationship |
 |-------|-------------|
-| `axum-scaffolder` | Provides the HTTP layer patterns (middleware, OpenAPI, auth). Use `feature-slice` for module organization; use `axum-scaffolder` for HTTP infrastructure. |
+| `api-scaffolder` | Provides the HTTP layer patterns (middleware, OpenAPI, auth). Use `feature-slice` for module organization; use `api-scaffolder` for HTTP infrastructure. |
 | `migration-manager` | When the feature requires database access, `migration-manager` provides the safe migration and query patterns for the service implementation. |
 | `architecture-checklist` | After scaffolding, run `architecture-checklist` to verify the feature follows ownership, trait, and error handling conventions. |
 | `owasp-security-review` | After scaffolding, run `owasp-security-review` to verify the feature's auth middleware, input validation, and error handling are secure. |

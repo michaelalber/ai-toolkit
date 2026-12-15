@@ -1,16 +1,6 @@
----
-name: php-api-scaffolder
-audience: team
-description: >
-  Scaffolds Laravel API endpoints with API Resource responses, Form Request validation, Sanctum
-  authentication, throttle-based rate limiting, URI versioning, OpenAPI documentation, and
-  health checks. PHP analog of fastapi-scaffolder, minimal-api-scaffolder, and axum-scaffolder.
-  Use when creating REST APIs in Laravel, adding API endpoints, setting up API routing and
-  middleware, or configuring API infrastructure.
-  Do NOT use to organize a whole feature — use feature-slice.
----
+# PHP / Laravel — API scaffolder
 
-# PHP API Scaffolder (Laravel)
+Load this when DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [route template](php-route-template.md) · [security patterns](php-security-patterns.md) · [API conventions](php-api-conventions.md).
 
 > "A good API is easy to use correctly and hard to use incorrectly."
 > -- Joshua Bloch
@@ -39,7 +29,7 @@ shape with the correct HTTP status — `422` for validation, `401`/`403` for aut
 6. **OpenAPI annotations** kept next to the controller action they describe
 
 The full domain-principle set, knowledge-base lookups, AI discipline rules, anti-patterns, and
-error-recovery procedures live in `references/api-conventions.md`.
+error-recovery procedures live in `references/php-api-conventions.md`.
 
 ## Workflow
 
@@ -60,8 +50,8 @@ the file). Record version, whether Sanctum is present, existing limiters, and th
 
 ### Phase 2: SCAFFOLD
 
-See `references/route-template.md` for full controller, request, resource, and route content, and
-`references/security-patterns.md` for auth, throttle, CORS, and the error envelope.
+See `references/php-route-template.md` for full controller, request, resource, and route content, and
+`references/php-security-patterns.md` for auth, throttle, CORS, and the error envelope.
 
 ```
 app/Http/Controllers/Api/V1/<Name>Controller.php   # OpenAPI annotations + thin actions
@@ -98,7 +88,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
 ## State Block
 
 ```xml
-<php-api-scaffolder-state>
+<api-scaffolder-state>
   phase: DETECT | SCAFFOLD | SECURE | VERIFY | COMPLETE
   endpoint: [resource name]
   laravel_version: [detected]
@@ -110,7 +100,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
   request_created: true | false
   tests_scaffolded: true | false
   last_action: [description]
-</php-api-scaffolder-state>
+</api-scaffolder-state>
 ```
 
 ## Output Template

@@ -1,7 +1,7 @@
 # Axum Scaffolder Conventions
 
-Depth behind the Core Philosophy constraints. Code for every rule lives in `router-template.md`
-(Cargo.toml, errors/AppError, auth/JWT, openapi, main, health) and `middleware-patterns.md`
+Depth behind the Core Philosophy constraints. Code for every rule lives in `rust-router-template.md`
+(Cargo.toml, errors/AppError, auth/JWT, openapi, main, health) and `rust-middleware-patterns.md`
 (layer ordering, JWT, CORS, rate limiting, tracing, timeout, compression, security headers).
 
 ## Domain Principles
@@ -31,7 +31,7 @@ Depth behind the Core Philosophy constraints. Code for every rule lives in `rout
 
 ## Discipline Rules
 
-Full code in `router-template.md` / `middleware-patterns.md`.
+Full code in `rust-router-template.md` / `rust-middleware-patterns.md`.
 
 - **OpenAPI on every handler.** A bare `async fn create_order(...)` is wrong; every handler carries
   `#[utoipa::path(post, path=..., request_body=..., responses(...), security(...), tag=...)]` and
@@ -40,7 +40,7 @@ Full code in `router-template.md` / `middleware-patterns.md`.
   a handler; apply `middleware::from_fn(jwt_auth_middleware)` as a `.layer(...)` on the protected
   router so a route cannot accidentally ship unprotected.
 - **RFC 7807 Problem Details.** `AppError`'s `IntoResponse` maps each variant to `{type, title,
-  status, detail}` JSON — never a bare string body. (Full `impl` in `router-template.md`.)
+  status, detail}` JSON — never a bare string body. (Full `impl` in `rust-router-template.md`.)
 
 ## Anti-Patterns
 

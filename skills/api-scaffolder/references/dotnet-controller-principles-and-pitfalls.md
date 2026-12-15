@@ -83,8 +83,8 @@ guess. Report the mix with file:line evidence, recommend the team pick one, and 
 must proceed — generate against the style used by the most recently modified controllers,
 labeling the choice explicitly.
 
-**Project is Minimal-API based, not controllers:** Stop and route to
-`minimal-api-scaffolder`. Do not bolt controllers onto a Minimal API project without an
+**Project is Minimal-API based, not controllers:** Stop and switch to
+the Minimal API entry file (`references/dotnet-minimal.md`). Do not bolt controllers onto a Minimal API project without an
 explicit decision to run both paradigms.
 
 **Custom response envelope (`ApiResponse<T>`) detected:** Match it exactly — return the

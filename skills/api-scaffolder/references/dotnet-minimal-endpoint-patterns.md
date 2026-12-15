@@ -1,6 +1,6 @@
 # Endpoint Patterns Reference
 
-> Extracted from minimal-api-scaffolder SKILL.md for detailed endpoint group templates, request models, validators, and OpenAPI documentation patterns.
+> Extracted from the .NET Minimal API entry file (`dotnet-minimal.md`) for detailed endpoint group templates, request models, validators, and OpenAPI documentation patterns.
 
 ## Project Setup
 

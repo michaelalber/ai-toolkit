@@ -10,9 +10,8 @@ description: >
   traits as Arc<dyn Trait> in AppState; React or Vue feature folders with query/mutation
   hooks or composables and a typed data layer. Use when adding a feature, creating a slice or
   feature folder, scaffolding a service layer, or organizing code by feature. Do NOT use for
-  a single endpoint (fastapi-scaffolder, php-api-scaffolder, axum-scaffolder,
-  minimal-api-scaffolder), a single component (frontend-scaffolder), or a
-  layered (N-tier) .NET controller API (dotnet-controller-api-scaffolder).
+  a single endpoint (api-scaffolder), a single component (frontend-scaffolder), or a
+  layered (N-tier) .NET controller API (api-scaffolder, controller style).
 ---
 
 # Feature Slice
@@ -29,7 +28,7 @@ a change to the feature touches one folder.
 
 **Non-Negotiable Constraints:**
 1. **Detect before scaffolding** — load `references/<lang>.md` and record version, layout and wiring pattern before creating a file
-2. **Respect the existing style** — a layered (N-tier) .NET controller API is not converted; route it to `dotnet-controller-api-scaffolder`. Never restructure existing features unasked
+2. **Respect the existing style** — a layered (N-tier) .NET controller API is not converted; route it to `api-scaffolder` (controller style). Never restructure existing features unasked
 3. **Feature isolation** — no imports from another feature's internals; share only through a shared/domain module or a feature's public surface
 4. **Thin entry points** — controllers, routers, handlers and components extract input, call the logic, and shape the output; logic lives in the handler/service/hook layer the language file names
 5. **Reads and writes are separate** — command vs query handlers, read vs write services or traits, query vs mutation hooks
@@ -110,6 +109,6 @@ Full per-stack checklists and folder diagrams are in each `references/<lang>.md`
 - **`tdd-loop`** — Drive each handler, service, hook or composable test-first instead of scaffolding ahead of tests.
 - **`architecture-checklist`** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
-- **Endpoint and component scaffolders** — `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `frontend-scaffolder` (component scope): production-grade endpoints or components inside a slice.
+- **Endpoint and component scaffolders** — `api-scaffolder`, `frontend-scaffolder` (component scope): production-grade endpoints or components inside a slice.
 - **`frontend-scaffolder` (app scope)** — When there is no React or Vue app yet, scaffold it first, then add slices.
 - **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic, Laravel or SQLx).

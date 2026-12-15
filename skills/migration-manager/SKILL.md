@@ -121,4 +121,4 @@ Full per-stack report templates are in `references/dotnet-migration-commands.md`
 - **`architecture-checklist`** — Flags missing rollbacks, raw-SQL risks and an uncommitted SQLx offline cache.
 - **`owasp-security-review`** — Reviews migrations for unsafe raw SQL, over-broad grants, and credentials or CUI in seed data.
 - **`tdd-loop`** — Drive backfill logic and data transformations test-first against a scratch database.
-- **API scaffolders** — `minimal-api-scaffolder`, `dotnet-controller-api-scaffolder`, `fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`: sequence the migration before shipping an endpoint that needs it.
+- **`api-scaffolder`** — Sequence the migration before shipping an endpoint that needs it.

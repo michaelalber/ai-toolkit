@@ -42,18 +42,14 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (18)
+## 🟢 Green — ship as-is (14)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
 | Skill | Flags | Why it fits local |
 |-------|-------|-------------------|
 | package-scaffold | 📚 | Bounded library scaffold + CI template for NuGet, PyPI, Packagist and crates.io; fixed step sequence once the stack's file is loaded |
-| axum-scaffolder | 📚 | Typed-endpoint scaffold, compile-time verified |
-| fastapi-scaffolder | 📚 | Router + Pydantic template |
-| minimal-api-scaffolder | 📚 | Endpoint template |
-| dotnet-controller-api-scaffolder | 📚 | Conforms to detected conventions; mechanical |
-| php-api-scaffolder | 📚 | Laravel endpoint template |
+| api-scaffolder | 📚 | Endpoint templates for .NET (Minimal API or conform-to-existing controllers), FastAPI, Laravel and Axum; mechanical once the stack's file is loaded |
 | frontend-scaffolder | 📚 | React or Vue app skeleton (fixed layout) or one component + test (tightly bounded); procedural once the scope's file is loaded |
 | feature-slice | 📚 | Feature-folder scaffold for six stacks; procedural once the stack's file is loaded |
 | test-scaffold | | Naming/mock conventions; template-driven |
@@ -122,7 +118,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 21 skills).** Roughly half the library cites the local
+**`grounded-code-mcp` (📚 — 17 skills).** Roughly half the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -153,7 +149,7 @@ loop. The 24–32B/128K tier removes most of this risk.
 
 1. **Wire `install-pi.sh`** to deploy the shared `skills/` tree to PI's skill dir
    (it currently installs no skills). Single source of truth — no fork.
-2. **Stand up `grounded-code-mcp` locally** to keep the 21 📚 skills functional offline.
+2. **Stand up `grounded-code-mcp` locally** to keep the 17 📚 skills functional offline.
 3. **Author lite variants** in `pi/skills/` for the handful of 🟡 skills you actually
    use most — start with the security reviews and architecture checklists, since those
    are the highest-value/highest-judgment combination.
@@ -161,5 +157,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 18 · 🟡 22 · 🔴 5 = 45. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 14 · 🟡 22 · 🔴 5 = 41. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

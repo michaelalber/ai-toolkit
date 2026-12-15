@@ -1,15 +1,6 @@
----
-name: axum-scaffolder
-audience: team
-description: >
-  Scaffolds Axum HTTP endpoints with OpenAPI (utoipa), Tower middleware, JWT auth, rate
-  limiting, CORS, health checks, and versioning. Axum-first: typed extractors, typed responses,
-  compile-time route verification. Use when creating Rust REST APIs, scaffolding Axum
-  endpoints/projects, configuring Tower middleware, or adding OpenAPI/JWT to Axum. Not when the
-  codebase uses Actix-web — Axum-into-Actix needs manual integration not covered here.
----
+# Rust / Axum — API scaffolder
 
-# Axum Scaffolder
+Load this when DETECT finds `Cargo.toml` with `axum`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [router template](rust-router-template.md) · [middleware patterns](rust-middleware-patterns.md) · [conventions](rust-conventions.md).
 
 > "An API that is not documented is an API that is not finished. Security by default:
 > every route is protected unless explicitly marked public."
@@ -31,7 +22,7 @@ so anonymous access is explicit; request and response data flow through typed ex
 5. TYPED RESPONSES — `impl IntoResponse` with explicit status codes; errors as RFC 7807 Problem Details via `AppError`.
 
 Full principle table, KB lookups, discipline rules, anti-patterns, and error recovery live in
-`references/conventions.md`.
+`references/rust-conventions.md`.
 
 ## Workflow
 
@@ -40,13 +31,13 @@ DETECT      Existing Cargo.toml/deps, AppState/AppError/main router, Rust editio
             existing utoipa setup.
 
 CONFIGURE   Add deps to Cargo.toml; create src/errors.rs (AppError), src/state.rs (AppState),
-            src/openapi.rs (OpenApi derive).  (Templates in router-template.md.)
+            src/openapi.rs (OpenApi derive).  (Templates in rust-router-template.md.)
 
 SCAFFOLD    Feature router with typed handlers; request/response models with ToSchema;
             #[utoipa::path] on handlers; feature error type with From<FeatureError> for AppError.
 
 SECURE      Add JWT validation middleware; apply to protected route groups; leave /health + /docs
-            unprotected.  (Layer ordering + JWT in middleware-patterns.md.)
+            unprotected.  (Layer ordering + JWT in rust-middleware-patterns.md.)
 
 DOCUMENT    #[utoipa::path] on all handlers; ToSchema on all types; OpenApi derive with all
             paths/schemas; /docs route serving the OpenAPI UI.
@@ -60,7 +51,7 @@ VERIFY      cargo build · cargo test · cargo clippy -- -D warnings · curl /he
 ## State Block
 
 ```
-<axum-scaffold-state>
+<api-scaffolder-state>
 phase: DETECT | CONFIGURE | SCAFFOLD | SECURE | DOCUMENT | VERIFY | COMPLETE
 feature_name: [name]
 edition: [2015 | 2018 | 2021 | 2024]
@@ -74,14 +65,14 @@ openapi_ui: true | false
 build_status: pass | fail | not-run
 last_action: [description]
 next_action: [description]
-</axum-scaffold-state>
+</api-scaffolder-state>
 ```
 
 ## Output Template
 
-- **Cargo.toml deps, errors/AppError, auth/JWT, openapi, main, health, scaffold checklist** — `references/router-template.md`.
-- **Layer ordering, JWT, CORS, rate limiting, tracing, timeout, compression, security headers** — `references/middleware-patterns.md`.
-- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/conventions.md`.
+- **Cargo.toml deps, errors/AppError, auth/JWT, openapi, main, health, scaffold checklist** — `references/rust-router-template.md`.
+- **Layer ordering, JWT, CORS, rate limiting, tracing, timeout, compression, security headers** — `references/rust-middleware-patterns.md`.
+- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/rust-conventions.md`.
 
 ## Integration with Other Skills
 
@@ -91,4 +82,3 @@ next_action: [description]
 | `owasp-security-review` | After scaffolding, verify auth middleware, CORS, and input validation. |
 | `architecture-checklist` | After scaffolding, verify handler thinness, error handling, and trait design. |
 | `migration-manager` | When the API needs database access, use it for the migration lifecycle. |
-| `minimal-api-scaffolder` | Parallel skill for .NET Minimal API — same OpenAPI-first philosophy, different ecosystem. |

@@ -1,14 +1,6 @@
----
-name: minimal-api-scaffolder
-audience: team
-description: >
-  Scaffolds .NET 10 Minimal API endpoints with OpenAPI documentation, versioning strategies, and
-  security patterns. Use when creating REST APIs, adding endpoints, setting up API projects, or
-  configuring API infrastructure. Do NOT use when the project is controller-based MVC — use
-  feature-slice for handler architecture instead.
----
+# .NET Minimal API — API scaffolder
 
-# .NET 10 Minimal API Scaffolder
+Load this when DETECT finds an ASP.NET Core project that maps endpoints with `MapGet`/`MapGroup` (or a new API project). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [endpoint patterns](dotnet-minimal-endpoint-patterns.md) · [versioning strategies](dotnet-minimal-versioning-strategies.md) · [security patterns](dotnet-minimal-security-patterns.md) · [operating guide](dotnet-minimal-operating-guide.md).
 
 > "Minimal APIs are ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core."
 > -- Microsoft Documentation
@@ -36,7 +28,7 @@ The scaffold lifecycle flows: **CONFIGURE → SCAFFOLD → SECURE → DOCUMENT**
 
 Set up the project foundation before any endpoints are created.
 
-- [ ] Create or verify `.csproj` with required packages (see `references/endpoint-patterns.md`)
+- [ ] Create or verify `.csproj` with required packages (see `references/dotnet-minimal-endpoint-patterns.md`)
 - [ ] Configure `Program.cs` with service registrations: OpenAPI, versioning, FreeMediator, FluentValidation, DbContext
 - [ ] Set up authentication and authorization pipeline
 - [ ] Configure API versioning strategy (URL recommended)
@@ -76,12 +68,12 @@ Ensure every endpoint is fully documented via OpenAPI metadata.
 - [ ] Verify each version's document holds only that version's endpoints
 - [ ] Confirm request/response schemas appear in OpenAPI spec
 
-**Load on demand — `references/operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Anti-Patterns, Error Recovery.
+**Load on demand — `references/dotnet-minimal-operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase), AI Discipline Rules, Anti-Patterns, Error Recovery.
 
 ## State Block Format
 
 ```
-<api-scaffold-state>
+<api-scaffolder-state>
 mode: SCAFFOLD
 project_name: MyApp.Api
 dotnet_version: net10.0
@@ -91,7 +83,7 @@ auth_configured: true
 openapi_configured: true
 last_action: Scaffolded UsersEndpoints with full CRUD
 next_action: Create OrdersEndpoints group
-</api-scaffold-state>
+</api-scaffolder-state>
 ```
 
 ## Output Templates
@@ -107,7 +99,7 @@ Base Path: /api/v{version}/[resource] | Auth: Required | Rate Limited: [Yes/No]
 Error responses: 400 Validation | 401 Auth | 403 Forbidden | 404 Not Found | 500 Server Error
 ```
 
-Full templates (Project Setup Checklist with packages, Endpoint Group Report with request/response schemas, Validation Report, API Documentation Summary): `references/endpoint-patterns.md`
+Full templates (Project Setup Checklist with packages, Endpoint Group Report with request/response schemas, Validation Report, API Documentation Summary): `references/dotnet-minimal-endpoint-patterns.md`
 
 ## Integration with Other Skills
 
@@ -119,4 +111,4 @@ Full templates (Project Setup Checklist with packages, Endpoint Group Report wit
 | **owasp-security-review** | Security audit of API configuration | Verify JWT configuration, authorization policies, CORS settings, and rate limiting |
 | **migration-manager** | Database setup for API data access | Use when endpoints need new entities or schema changes |
 
-References: `references/endpoint-patterns.md` (full endpoint group templates, request models, validators, OpenAPI patterns, error handling) | `references/versioning-strategies.md` (URL/header/query versioning with deprecation) | `references/security-patterns.md` (authorization, rate limiting, CORS, health checks, JWT setup)
+References: `references/dotnet-minimal-endpoint-patterns.md` (full endpoint group templates, request models, validators, OpenAPI patterns, error handling) | `references/dotnet-minimal-versioning-strategies.md` (URL/header/query versioning with deprecation) | `references/dotnet-minimal-security-patterns.md` (authorization, rate limiting, CORS, health checks, JWT setup)

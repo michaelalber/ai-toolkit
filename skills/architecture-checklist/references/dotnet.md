@@ -56,7 +56,7 @@ hierarchy; *layered:* business logic + EF queries in controllers. Grade against 
 style — a coherent layered controller API with clean boundaries is an A.
 
 Language companions: `feature-slice` (correct pattern for vertical-slice/CQRS violations) ·
-`dotnet-controller-api-scaffolder` (correct pattern for layered controller violations: fat controllers,
+`api-scaffolder` (correct pattern for layered controller violations: fat controllers,
 entity leakage, inconsistent conventions) · `migration-manager` (EF Core lifetime/migration findings) ·
 `modernization-analyzer` (EOL/.NET Framework detected → phased upgrade plan).
 

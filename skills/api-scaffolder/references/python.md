@@ -1,15 +1,6 @@
----
-name: fastapi-scaffolder
-audience: team
-description: >
-  Scaffolds FastAPI endpoints with OpenAPI documentation, Pydantic v2 request/response models,
-  JWT authentication, rate limiting, and health checks. Python analog of minimal-api-scaffolder.
-  Use when creating REST APIs, adding endpoints, setting up FastAPI projects, or configuring API
-  infrastructure.
-  Do NOT use to organize a whole feature — use feature-slice — or for Laravel/Axum APIs — use php-api-scaffolder or axum-scaffolder.
----
+# Python / FastAPI — API scaffolder
 
-# FastAPI Scaffolder
+Load this when DETECT finds `fastapi` in `pyproject.toml` or `requirements*.txt`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [router template](python-router-template.md) · [security patterns](python-security-patterns.md) · [conventions](python-conventions.md) · [output templates](python-output-templates.md).
 
 > "An API is a contract — make it explicit, versioned, and documented. Security by default means the
 > insecure path requires more work than the secure path."
@@ -30,7 +21,7 @@ endpoint is a deliberate decision, not an oversight.
 5. TYPED RESPONSES — explicit `response_model=` on every route; no implicit response inference.
 
 Full principle table, KB lookups, discipline rules, anti-patterns, and error recovery live in
-`references/conventions.md`.
+`references/python-conventions.md`.
 
 ## Workflow
 
@@ -39,13 +30,13 @@ DETECT     Find the app entry point (main.py/app.py); check existing versioning,
            (get_current_user/OAuth2/HTTPBearer), and middleware (CORS) via grep.
 
 CONFIGURE  Project-level setup: app creation, config (pydantic-settings), shared dependencies,
-           exception handlers, CORS, health. (Structure in output-templates.md.)
+           exception handlers, CORS, health. (Structure in python-output-templates.md.)
 
 SCAFFOLD   Create the endpoint with full OpenAPI metadata, Pydantic v2 request/response models, and
-           security. (Complete scaffold in references/router-template.md.)
+           security. (Complete scaffold in references/python-router-template.md.)
 
 SECURE     Add authentication, authorization (role factories), and rate limiting (stricter on auth
-           endpoints). (JWT + API-key patterns in references/security-patterns.md.)
+           endpoints). (JWT + API-key patterns in references/python-security-patterns.md.)
 
 DOCUMENT   uvicorn up; verify /openapi.json and /docs render the new endpoints with metadata.
 
@@ -59,7 +50,7 @@ endpoints present; app starts, `/docs` renders, tests/ruff/mypy pass.
 ## State Block
 
 ```
-<fastapi-scaffold-state>
+<api-scaffolder-state>
 phase: DETECT | CONFIGURE | SCAFFOLD | SECURE | DOCUMENT | VERIFY | COMPLETE
 project_structure: new | existing
 versioning_configured: true | false
@@ -70,15 +61,15 @@ health_checks_added: true | false
 openapi_complete: true | false
 last_action: [description]
 next_action: [description]
-</fastapi-scaffold-state>
+</api-scaffolder-state>
 ```
 
 ## Output Template
 
-- **Endpoint scaffold checklist, project structure** — `references/output-templates.md`.
-- **Complete endpoint scaffold (router, models, OpenAPI metadata)** — `references/router-template.md`.
-- **JWT authentication, API key, role factory, rate limiting patterns** — `references/security-patterns.md`.
-- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/conventions.md`.
+- **Endpoint scaffold checklist, project structure** — `references/python-output-templates.md`.
+- **Complete endpoint scaffold (router, models, OpenAPI metadata)** — `references/python-router-template.md`.
+- **JWT authentication, API key, role factory, rate limiting patterns** — `references/python-security-patterns.md`.
+- **Principle table, KB lookups, discipline rules, anti-patterns, error recovery** — `references/python-conventions.md`.
 
 ## Integration with Other Skills
 
@@ -87,4 +78,3 @@ next_action: [description]
 | `feature-slice` | Feature slice provides the service layer; this skill provides endpoint quality (OpenAPI, security, rate limiting). Use together for complete feature scaffolding. |
 | `owasp-security-review` | After scaffolding, verify authentication, authorization, and input validation. |
 | `migration-manager` | When new endpoints require schema changes, use it for the migration lifecycle. |
-| `minimal-api-scaffolder` | Parallel skill for .NET Minimal API — same OpenAPI-first, security-by-default philosophy, different ecosystem. |

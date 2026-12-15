@@ -26,7 +26,7 @@ restating it.
 
 **Non-Negotiable Constraints:**
 1. Detect first — load `references/<lang>.md` and record version, layout and wiring before writing a file
-2. Respect the existing style — a layered (N-tier) .NET controller API is routed to `dotnet-controller-api-scaffolder`, not converted; never restructure existing features unasked
+2. Respect the existing style — a layered (N-tier) .NET controller API is routed to `api-scaffolder` (controller style), not converted; never restructure existing features unasked
 3. No cross-feature imports — features share only a shared/domain module or a public surface
 4. Thin entry points; reads and writes separated as the language file names them
 5. Tests are written with the slice and must pass in VERIFY
@@ -39,8 +39,7 @@ restating it.
 | `skill({ name: "feature-slice" })` | At session start — workflow, state block, and the stack table pointing to `references/<lang>.md` |
 
 For production-grade endpoints or components inside the slice, the stack's companion skill
-(`fastapi-scaffolder`, `php-api-scaffolder`, `axum-scaffolder`, `minimal-api-scaffolder`,
-`frontend-scaffolder`) may be loaded on demand.
+(`api-scaffolder`, `frontend-scaffolder`) may be loaded on demand.
 
 ## Guardrails
 
@@ -84,7 +83,7 @@ After VERIFY:
 
 **Cross-feature import found:** move the shared type to the shared/domain module, or import the other feature's public surface instead of its internals.
 
-**Existing layout is layered:** .NET controllers → route to `dotnet-controller-api-scaffolder`. Other stacks → report the layout and ask before adding the first feature folder.
+**Existing layout is layered:** .NET controllers → route to `api-scaffolder` (controller style). Other stacks → report the layout and ask before adding the first feature folder.
 
 **Verify tool missing or not configured:** report it, recommend the install/config, and run the checks that are available.
 
