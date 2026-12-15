@@ -1,7 +1,7 @@
 ---
 name: architecture-review
 audience: professional
-description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system. Do NOT use to record a decision — use architecture-journal — or to grade a codebase against a checklist (use the matching architecture-checklist skill).
+description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system, or to compare 2-3 design patterns for one concrete design decision (pattern-tradeoff mode, which challenges golden-hammer defaults). Do NOT use to record a decision — use architecture-journal — or to grade a codebase against a checklist (use the matching architecture-checklist skill).
 disable-model-invocation: true
 ---
 
@@ -109,6 +109,16 @@ Walk through each vulnerability. For each, the architect decides: Address, Accep
 
 **Load on demand — `references/operating-guide.md`:** AI Discipline Rules, Stack-Specific Guidance.
 
+### Pattern-tradeoff mode
+
+When the user brings ONE design decision (Strategy vs switch, Repository or not, events vs callbacks)
+rather than a whole system, run the pattern-tradeoff CACR loop instead: the user proposes first, you
+present 2–3 alternatives (always including the simplest) with an explicit cost column, and the user
+decides and says why. Load [references/pattern-tradeoffs.md](references/pattern-tradeoffs.md) for its
+workflow, its own pattern-coach state block and templates; deeper material is in
+[references/pattern-catalog.md](references/pattern-catalog.md) and
+[references/tradeoff-matrices.md](references/tradeoff-matrices.md).
+
 ## State Block
 
 ```
@@ -156,6 +166,5 @@ Full templates (Category Transition, Mid-Review Check-In, Session Closing): [Eva
 
 ## Integration with Other Skills
 
-- **`pattern-tradeoff-analyzer`** -- When the review identifies a design decision involving pattern selection, hand off for deeper tradeoff analysis of the specific patterns under consideration.
 - **`dependency-mapper`** -- When coupling analysis reveals complex relationships, generate a concrete dependency map from the codebase to verify the intended architecture matches the implemented architecture.
 - **`architecture-journal`** -- After the review, document ADRs for the decisions made, especially the accepted tradeoffs. The vulnerability report and Tradeoff Acceptance Form become inputs to the ADRs.

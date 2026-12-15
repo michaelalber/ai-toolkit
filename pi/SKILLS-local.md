@@ -85,7 +85,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (24)
+## 🟡 Yellow — usable, author a lite variant (23)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -112,7 +112,6 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | spec-coach | 📚 | Interactive coach — needs the model to coach well |
 | skill-creator | 📚 | Meta; must follow the 5-section template precisely |
 | research-synthesis | | Multi-source cross-referencing + credibility scoring |
-| pattern-tradeoff-analyzer | | Tradeoff reasoning |
 | qrspi-spec | | Design brain-dump + structure outline |
 | qrspi-plan | | Spec → executable sliced plan; judgment |
 | qraspi-plan | | Slice plan (greenfield) |
@@ -179,5 +178,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 34 · 🟡 24 · 🔴 5 = 63. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 34 · 🟡 23 · 🔴 5 = 62. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.
