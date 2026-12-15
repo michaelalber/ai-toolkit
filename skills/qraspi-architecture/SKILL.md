@@ -25,9 +25,9 @@ specifying the fitness function that will gate it in CI. The failure mode this p
 the human can redirect. So every ADR carries >= 2 considered options, is written `proposed`,
 presented, and set `accepted` only after the human aligns -- the greenfield analog of `qrspi-spec`'s
 "brain surgery" gate. An ADR that names a measurable quality attribute without a fitness function is
-an intention with no teeth; this phase requires both. For high-domain-complexity systems an optional
-pre-step builds a domain glossary in `CONTEXT.md` (use upstream mattpocock/skills domain-modeling if
-installed; no 7th phase -- it folds in here).
+an intention with no teeth; this phase requires both. The domain comes first: a **domain language**
+table (terms, invariants, bounded contexts) in `architecture.md` names the concepts the ADRs, C4
+containers and code will use -- sized to the domain, a few rows for a simple one.
 
 **Non-Negotiable Constraints:**
 1. RESEARCH-GATED -- never start without `research.md` (status: complete) on disk; never design from
@@ -49,10 +49,12 @@ PRE-FLIGHT
     [ ] Locate the project folder thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
     [ ] Read research.md (status: complete). If absent -> STOP; route the user to /qraspi-research
     [ ] Read the answered questions.md for quality attributes + hard constraints
-    [ ] OPTIONAL: high domain complexity? -> domain glossary pass -> CONTEXT.md the ADRs reference
     [ ] Determine adr_dir: default <target-repo>/docs/adr/ (overridable via --adr-dir / frontmatter)
 
-DRAFT  (decisions as PROPOSED ADRs)
+DRAFT  (domain first, then decisions as PROPOSED ADRs)
+    Draft the Domain language section of architecture.md (references/c4-conventions.md): terms from
+    the answered questions.md, invariants, and bounded contexts with how they relate
+
     For each path-dependent decision behind research's "Options on the table":
       write a MADR ADR (references/adr-template.md), NNNN-kebab-title.md, >= 2 Considered Options,
       status: proposed
@@ -60,7 +62,7 @@ DRAFT  (decisions as PROPOSED ADRs)
       + a fitness-function spec index (references/fitness-spec.md)
 
 ALIGN & LOOP  (the "brain surgery" gate -- mirrors qrspi-spec)
-    Present the proposed ADR set + C4. STOP. The human redirects -> revise -> re-present.
+    Present the domain language + proposed ADR set + C4. STOP. The human redirects -> revise -> re-present.
     Loop until approved. Only THEN set each ADR status: accepted; adrs_aligned: true.
 
 FITNESS SPEC  (required output)
@@ -80,7 +82,7 @@ REPORT
     "Review, then start a NEW session and run /qraspi-skeleton"
 ```
 
-**Exit criteria:** every ADR is MADR format with >= 2 alternatives and `status: accepted`;
+**Exit criteria:** `architecture.md` carries an approved domain language table; every ADR is MADR format with >= 2 alternatives and `status: accepted`;
 `adrs_aligned: true`; C4 Context + Container drawn in Mermaid; `architecture.md` written and indexes
 the accepted ADRs; `fitness_functions_specified > 0`; user told to review before `/qraspi-skeleton`.
 
@@ -92,7 +94,7 @@ phase: PRE-FLIGHT | DRAFT | ALIGN-LOOP | FITNESS-SPEC | WRITE | REPORT | COMPLET
 project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
 adr_dir: [target]/docs/adr/
 research_present: true | false          # MUST be true to proceed
-domain_model_invoked: true | false      # optional -- high domain complexity only
+domain_language: [term count]           # MUST be > 0 before ALIGN; bounded contexts named
 adrs_drafted: [count]
 adrs_min_alternatives_met: true | false # every ADR has >= 2 Considered Options
 adrs_aligned: true | false              # MUST be true before any ADR is set accepted

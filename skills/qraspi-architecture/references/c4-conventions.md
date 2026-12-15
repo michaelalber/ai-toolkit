@@ -60,6 +60,17 @@ status: complete
 [2-3 paragraphs: the shape of the system and the decisions that define it. The only section the
 Skeleton phase MUST read in full.]
 
+## Domain language   <!-- written before the ADRs; the names code, ADRs and containers use -->
+| Term | Meaning | Bounded context |
+|------|---------|-----------------|
+| [term] | [one sentence, in the business's words] | [context name] |
+
+Invariants: [rules that must always hold, e.g. "a booking never overlaps another for the same room"]
+
+| Bounded context | Owns | Relationship to other contexts | Container |
+|-----------------|------|--------------------------------|-----------|
+| [name] | [terms / data it is the source of truth for] | [upstream of X / shared kernel with Y / anti-corruption layer to Z] | [C4 container] |
+
 ## Accepted ADRs   <!-- the INDEX -- ADR bodies live in docs/adr/ -->
 | ADR | Decision | Gated by |
 |-----|----------|----------|
@@ -81,4 +92,8 @@ Skeleton phase MUST read in full.]
   skeleton's job.
 - **Containers reflect the ADRs.** Each container's technology tag is a decision from an accepted
   ADR, not a guess. If a container's stack is undecided, it is a missing ADR, not a diagram detail.
+- **Domain names everywhere.** C4 element names, ADR titles and the skeleton's types use the
+  Domain language terms; a new term goes in the table before it is used.
+- **Contexts map to containers.** Every bounded context lives in a container (one container may
+  hold several); one context is never split across containers by accident.
 - **Render-check.** The Mermaid must parse; a diagram that does not render is worse than prose.

@@ -13,9 +13,9 @@ Run the QRASPI **Architecture** phase for the new system: $ARGUMENTS
 
 Use the `qraspi-orchestrator` agent (it loads the `qraspi-architecture` skill). Locate the project
 folder above and read its `research.md` (`status: complete`) — if it is missing, STOP and route me to
-`/qraspi-research`. Read the answered `questions.md` for quality attributes and hard constraints. If
-the domain is complex, optionally invoke `domain-model` first to produce a `CONTEXT.md` the ADRs
-reference.
+`/qraspi-research`. Read the answered `questions.md` for quality attributes and hard constraints.
+First draft the **Domain language** section of `architecture.md` (terms, invariants, bounded
+contexts); the ADRs, C4 containers and code use those names.
 
 This is where the **picks happen**. Draft one **MADR ADR per path-dependent decision** in
 `<target>/docs/adr/NNNN-kebab-title.md`, each with **>= 2 Considered Options** drawn from research's

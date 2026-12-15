@@ -134,11 +134,11 @@ Step 5 — Report path + landscape facts + options surfaced (NOT a pick); remind
 ```
 Step 1 — Locate the project folder; read research.md (status: complete). If absent -> STOP, route to /qraspi-research
           Read the answered questions.md for quality attributes + hard constraints
-Step 2 — OPTIONAL: high domain complexity? -> invoke domain-model -> CONTEXT.md the ADRs reference
+Step 2 — Draft the Domain language section of architecture.md (terms, invariants, bounded contexts)
 Step 3 — skill({ name: "qraspi-architecture" }). Draft one MADR ADR per path-dependent decision
           (>= 2 Considered Options, drawn from research's "Options on the table"), status: proposed;
           draft architecture.md with C4 Context + Container in Mermaid
-Step 4 — ALIGN: present the proposed ADRs + C4. STOP. Redirect -> revise -> re-present. Loop until
+Step 4 — ALIGN: present the domain language + proposed ADRs + C4. STOP. Redirect -> revise -> re-present. Loop until
           the human approves, THEN set each ADR status: accepted (adrs_aligned: true)
 Step 5 — Specify >= 1 fitness function per measurable accepted ADR (fitness_functions_specified > 0);
           write docs/adr/NNNN-*.md (accepted) + architecture.md (status: complete, indexes the ADRs)
