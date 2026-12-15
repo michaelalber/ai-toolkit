@@ -40,20 +40,29 @@ PRE-FLIGHT
     [ ] Read research.md (status: complete). If absent -> STOP; route the user to /qrspi-research
     [ ] Read the answered questions.md for design intent
 
-DESIGN REVIEW  (iterative gate)
-    1. DRAFT — write a compact spec.md (target ≤200 lines) combining the Brain-Dump and Structure Outline.
-               Include: types/signatures, interaction tree, file-tree diff, boundaries, and acceptance behavior.
-    2. REVIEW — present the design. WAIT for human feedback.
-    3. AMEND — revise based on feedback and re-present until approved.
-    4. LOCK — set status: ready-for-review, design_approved: true.
-    SECURE-BY-DESIGN: Use `owasp-security-review` (per-change mode) to identify risks; add "Security Constraints" table.
+BRAIN-DUMP  (movement 1 -- the design, no signatures yet)
+    Write spec.md Movement 1 (status: draft, design_approved: false): current state (cited),
+    desired behavior, DOMAIN LANGUAGE (terms, invariants, bounded context touched -- reuse the
+    codebase's names), design decisions with rejected options, and a SECURITY CONSTRAINTS table
+    (trust boundaries, threats, mitigations) from `owasp-security-review` per-change mode.
+
+STOP-LOOP  (the human gate)
+    Present Movement 1 and WAIT. Revise and re-present on every redirection.
+    Only an explicit human approval sets design_approved: true.
+
+STRUCTURE-OUTLINE  (movement 2 -- only after design_approved: true)
+    Signatures/types named in the domain language (no bodies); VERTICAL slices, smallest valuable
+    increment first, each with an acceptance test stated as behavior (given/when/then) that
+    becomes the slice's first RED test; each security mitigation mapped to the slice that verifies it.
+    Set status: ready-for-review.
 
 REPORT
     Artifact path · slice list · "Review, then start a NEW session and run /qrspi-plan"
 ```
 
-**Exit criteria:** `spec.md` holds an approved Brain-Dump plus a vertically-sliced Structure
-Outline; `status: ready-for-review`; `design_approved: true`; user told to review before `/qrspi-plan`.
+**Exit criteria:** `spec.md` holds an approved Brain-Dump (with domain language and security
+constraints) plus a vertically-sliced Structure Outline with one acceptance test per slice;
+`status: ready-for-review`; `design_approved: true`; user told to review before `/qrspi-plan`.
 
 ## State Block
 

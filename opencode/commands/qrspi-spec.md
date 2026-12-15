@@ -16,5 +16,5 @@ then **STOP and present it**. Do NOT write the Structure Outline yet. When I red
 architecture, revise the Brain-Dump and re-present; loop until I approve (`design_approved: true`).
 
 Only then add the **Structure Outline**: type/function signatures and VERTICAL slices (mock-API ->
-front-end -> database, one checkpoint per slice -- never horizontal layers). Set
+front-end -> database, one given/when/then acceptance test per slice -- never horizontal layers). Set
 `status: ready-for-review` and tell me to review/approve before `/qrspi-plan`.

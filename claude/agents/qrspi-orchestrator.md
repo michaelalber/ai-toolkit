@@ -60,9 +60,9 @@ it new-or-an-artifact (not source)? If any check fails, report to the user inste
 ```
 SEQUENCE CHECK (the chain is artifact-gated, not phrase-gated):
   QUESTIONS  -> writes questions.md
-  RESEARCH   -> requires answered questions.md (or a stated topic fallback) -> writes research.md
-  SPEC       -> requires research.md (status: complete) -> writes spec.md
-  PLAN       -> requires spec.md (status: approved) -> writes plan.md
+  RESEARCH   -> requires questions.md (status: answered, no unanswered [BLOCKING]) -> writes research.md
+  SPEC       -> requires research.md (status: complete) -> writes spec.md   (FULL route only)
+  PLAN       -> FULL: requires spec.md (status: approved); LIGHT: requires research.md -> writes plan.md
   IMPLEMENT  -> requires plan.md (status: approved) -> runs in the qrspi-implement agent
 Never advance to a phase whose input artifact is missing. If missing, STOP and route the user
 to the prior phase.
@@ -78,7 +78,7 @@ FIREWALL CHECK (before spawning subagents):
 
 ### Guardrail 4: Subagent Parallelism
 Spawn `@research-file-locator`, `@research-code-analyzer`, and `@research-pattern-finder`
-concurrently via the Task tool; wait for all three before synthesizing. Never serial.
+concurrently via the Agent tool; wait for all three before synthesizing. Never serial.
 
 ## Autonomous Protocol
 
@@ -92,15 +92,17 @@ Step 4 — STOP. Tell the user to answer inline, then start a NEW session for Re
 
 ### RESEARCH Phase
 ```
-Step 1 — Locate the feature folder; read the ANSWERED questions.md
-          → If absent: derive a neutral topic from the user argument and note the gap
+Step 1 — Locate the feature folder; read questions.md
+          → If absent: STOP; route the user to /qrspi-questions
+          → If not answered, or a [BLOCKING] item has no answer: STOP; ask the human to answer it
 Step 2 — Derive the NEUTRAL topic string (firewall: no ticket text leaves this step)
-Step 3 — Load skill qrspi-research; spawn in PARALLEL via Task tool, passing ONLY the topic:
+Step 3 — Load skill qrspi-research; spawn in PARALLEL via the Agent tool, passing ONLY the topic:
           @research-file-locator   "Find all files related to: {topic}"
           @research-code-analyzer  "Analyze the implementation of: {topic}"
           @research-pattern-finder "Find patterns and conventions related to: {topic}"
 Step 4 — Wait for all three; synthesize objective-only; write research.md (status: complete)
 Step 5 — Report path + key findings + open questions; remind user to review before /qrspi-spec
+          (FULL route) or /qrspi-plan (LIGHT route)
 ```
 
 ### SPEC Phase
@@ -108,18 +110,22 @@ Step 5 — Report path + key findings + open questions; remind user to review be
 Step 1 — Locate the feature folder; read research.md (status: complete) and the answered questions.md
           → If research.md is absent: STOP; route the user to /qrspi-research. Never design from memory.
 Step 2 — skill({ name: "qrspi-spec" })
-Step 3 — Write the ~200-line Design Brain-Dump (current state / desired end state / decisions);
-          write spec.md (status: draft, design_approved: false). Do NOT write the Structure Outline yet.
+Step 3 — Write the ~200-line Design Brain-Dump (current state / desired end state / domain language /
+          decisions / security constraints); write spec.md (status: draft, design_approved: false).
+          Do NOT write the Structure Outline yet.
 Step 4 — STOP. Present the Brain-Dump and WAIT. On human redirection, revise and re-present; loop
           until the human approves (design_approved: true).
 Step 5 — Only then add the Structure Outline: signatures + VERTICAL slices (mock-API → front-end →
-          database, a checkpoint per slice). Set status: ready-for-review.
+          database), each with a given/when/then acceptance test and its security IDs.
+          Set status: ready-for-review.
 Step 6 — Report path + slice list; remind user to review/approve before /qrspi-plan.
 ```
 
 ### PLAN Phase
 ```
-Step 1 — Locate the feature folder; read spec.md (status: approved, design_approved: true).
+Step 1 — Locate the feature folder; read `route:` from questions.md.
+          LIGHT: read research.md; plan.md carries the compact design section. Skip the spec checks below.
+          FULL: read spec.md (status: approved, design_approved: true).
           → If spec.md is absent: STOP; route the user to /qrspi-spec. Never plan from memory.
           → If spec.md exists but is only ready-for-review: STOP; ask the human to approve the design first.
 Step 2 — skill({ name: "qrspi-plan" })

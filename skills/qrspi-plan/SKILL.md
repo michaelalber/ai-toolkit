@@ -39,7 +39,7 @@ slices.
 ```
 PRE-FLIGHT
     [ ] Locate the feature folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-    [ ] Check routing: is this a LIGHT or FULL route?
+    [ ] Read `route:` from questions.md (light | full); absent -> ask the human
     [ ] If FULL: Read spec.md. If absent -> STOP; route the user to /qrspi-spec
         Confirm spec.md status: approved AND design_approved: true.
         If ready-for-review -> ask the human to approve; on an explicit yes set status: approved, else STOP
@@ -53,8 +53,8 @@ RE-SLICE GATE  (the vertical-not-horizontal refusal)
 WRITE  (only after the gate passes)
     If LIGHT: draft the compact design section (≤200 lines; contents in references/plan-template.md).
     For each slice/phase: exact file paths · REMOVE/ADD change descriptions · a RED test step
-    before the code step · an automated verification command · a security verification step
-    mapped from the spec's mitigations · a rollback line.
+    (the spec's acceptance test first) before the code step · an automated verification command ·
+    a security verification step for the slice's SEC ids · a rollback line.
     Add "What we're NOT doing" (scope boundaries) and a rollback plan.
     Write plan.md, status: ready-for-review.
 

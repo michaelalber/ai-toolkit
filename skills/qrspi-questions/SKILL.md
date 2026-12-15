@@ -26,7 +26,7 @@ Before surfacing questions, determine the most proportional route based on **unc
 - **Direct:** Known, isolated, reversible change following an existing pattern; no contract, schema,
   trust-boundary, or architectural decision $\rightarrow$ Route to `tdd-loop` (no QRSPI artifacts).
 - **Light:** Clear medium-sized feature, normally 1–3 slices, using existing architecture and
-  requiring only targeted code reading $\rightarrow$ Route to `qrspi-plan` for a combined design/plan artifact.
+  requiring only targeted code reading $\rightarrow$ `qrspi-research`, then `qrspi-plan` writes a combined design/plan (no `spec.md`).
 - **Full:** Ambiguous requirements, several viable designs, cross-cutting behavior, public contracts,
   migrations, security/compliance impact, or substantial unknowns $\rightarrow$ Standard QRSPI sequence.
 
@@ -53,7 +53,8 @@ ROUTE
 
 SURFACE (for Light and Full routes)
     Enumerate unknowns across every area the feature could touch:
-      data model · API contract · UI/UX · integration points · auth · testing · edge cases · migration
+      domain language (terms, invariants, bounded context) · data model · API contract · UI/UX ·
+      integration points · auth · testing (acceptance behavior) · edge cases · migration
       · SECURITY & TRUST BOUNDARIES (Identify potential threats, PII/CUI handling, trust levels)
     For each unknown, write a specific, answerable question -- never a vague prompt
     Group questions by area; mark any that BLOCK design as [BLOCKING]
@@ -61,8 +62,7 @@ SURFACE (for Light and Full routes)
 
 WRITE
     Create thoughts/shared/qrspi/YYYY-MM-DD-{slug}/questions.md
-    Use references/questions-template.md
-    Set status: awaiting-answers
+    Use references/questions-template.md; set route: direct | light | full, status: awaiting-answers
 
 STOP
     Tell the user: answer the questions inline in questions.md, then start a NEW session
@@ -79,7 +79,7 @@ phase: PRE-FLIGHT | ROUTE | SURFACE | WRITE | STOP | COMPLETE
 feature_slug: [kebab-slug]
 feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
 route: direct | light | full
-areas_covered: [data | api | ui | integration | auth | testing | edge-cases | migration]
+areas_covered: [domain | data | api | ui | integration | auth | security | testing | edge-cases | migration]
 question_count: [count]
 blocking_count: [count]
 context_budget: under-40 | approaching-60 | checkpoint-now

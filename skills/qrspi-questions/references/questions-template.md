@@ -13,6 +13,7 @@ tags: [qrspi, questions, relevant-tag]
 git_commit: [short hash]
 phase: Questions (Q)
 qrspi_feature: [feature-slug]
+route: full                # direct | light | full -- read by /qrspi-plan; the human may override
 status: awaiting-answers   # -> answered (set by human once all A: lines are filled)
 ---
 
@@ -23,6 +24,10 @@ Answer each question inline on its `**A:**` line. Resolve every [BLOCKING] item 
 Research. Leave non-blocking items unanswered only if you accept the agent's stated assumption.
 
 ## Open questions
+
+### Domain language
+0. [specific question: what does the business call X; which rule must always hold; which module owns it]
+   **A:**
 
 ### Data model
 1. [BLOCKING] [specific question]
@@ -44,8 +49,12 @@ Research. Leave non-blocking items unanswered only if you accept the agent's sta
 5. [specific question]
    **A:**
 
+### Security & trust boundaries
+5a. [specific question: which input crosses a trust boundary; who may do this; is PII/CUI involved]
+   **A:**
+
 ### Testing
-6. [specific question]
+6. [specific question: what observable behavior proves this works]
    **A:**
 
 ### Edge cases

@@ -25,23 +25,24 @@ topic string, and synthesizes one objective artifact.
    (areas and component names only) and pass ONLY that to the subagents
 2. OBJECTIVE only -- no opinions, recommendations, or design; facts with file:line citations
 3. PARALLEL subagents -- spawn `research-file-locator`, `research-code-analyzer`, and
-   `research-pattern-finder` concurrently via the Task tool; never serially. On a harness with
+   `research-pattern-finder` concurrently via the subagent tool (Agent in Claude Code, task in
+   OpenCode); never serially. On a harness with
    NO subagent support (Pi), run the SEQUENTIAL FALLBACK below instead -- never skip the phase
 4. CITE every claim -- if you cannot cite a file, drop the claim
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `research.md` with progress and
-   tell the user to start a fresh session.
+5. CONTEXT BUDGET: under 40%. At 60%, write `research.md` with progress; tell the user to start fresh.
 
 ## Workflow
 
 ```
 PRE-FLIGHT
     [ ] Locate the feature folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-    [ ] Read the ANSWERED questions.md to derive a NEUTRAL topic string (areas/components only)
-        -> If no questions.md exists, derive the neutral topic from the argument and note the gap
+    [ ] Read questions.md. Absent -> STOP; route to /qrspi-questions. Status not answered, or a
+        [BLOCKING] item without an answer -> STOP; ask the human to answer it first
+    [ ] Derive a NEUTRAL topic string from it (areas, components, domain terms only)
     [ ] Record the current commit: git log --oneline -1
 
 DELEGATE (parallel)
-    Spawn concurrently via the Task tool, passing ONLY the neutral topic string:
+    Spawn concurrently via the subagent tool, passing ONLY the neutral topic string:
       @research-file-locator   -- "Find all files related to: {neutral topic}"
       @research-code-analyzer  -- "Analyze the implementation of: {neutral topic}"
       @research-pattern-finder -- "Find patterns and conventions related to: {neutral topic}"
@@ -64,12 +65,11 @@ WRITE
     Set status: complete
 
 REPORT
-    Artifact path · 3-5 key findings · open questions ·
-    "Review, then start a NEW session and run /qrspi-spec"
+    Artifact path · 3-5 key findings · open questions · next: /qrspi-spec (FULL) or /qrspi-plan (LIGHT), new session
 ```
 
 **Exit criteria:** `research.md` written objective-only; all three subagent outputs incorporated;
-every claim cites a file; open questions surfaced; user told to review before `/qrspi-spec`.
+every claim cites a file; open questions surfaced; user told to review before `/qrspi-spec` (FULL) or `/qrspi-plan` (LIGHT).
 
 ## State Block
 
