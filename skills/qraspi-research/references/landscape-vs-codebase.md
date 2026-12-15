@@ -35,7 +35,7 @@ QRSPI mechanic applied to a greenfield component.
 
 - **Engine:** derive a NEUTRAL topic string (areas/component names only, never the project goal);
   spawn `research-file-locator`, `research-code-analyzer`, and `research-pattern-finder` in
-  PARALLEL via the Task tool, passing ONLY that string; wait for all three.
+  PARALLEL via the subagent tool (Agent in Claude Code, task in OpenCode), passing ONLY that string; wait for all three.
 - **Output:** the host repo's conventions, integration seams, and constraints the new component
   must respect -- each cited `file:line`.
 - **Firewall:** ticket-hidden (the project goal never reaches the subagents) AND

@@ -55,8 +55,8 @@ PRE-FLIGHT
 GATHER
     external-domain:  invoke research-synthesis; survey libraries, prior art, patterns, and
                       constraints via WebSearch/WebFetch; score source credibility; facts + citations
-    inherited-repo:   derive a NEUTRAL topic string; spawn in PARALLEL via the Task tool, passing
-                      ONLY that string:
+    inherited-repo:   derive a NEUTRAL topic string; spawn in PARALLEL via the subagent tool
+                      (Agent in Claude Code, task in OpenCode), passing ONLY that string:
                         @research-file-locator   "Find all files related to: {neutral topic}"
                         @research-code-analyzer  "Analyze the implementation of: {neutral topic}"
                         @research-pattern-finder "Find patterns and conventions related to: {neutral topic}"

@@ -89,7 +89,7 @@ FIREWALL CHECK (before writing research.md):
 
 ### Guardrail 4: Subagent Parallelism (inherited-repo mode)
 In inherited-repo mode, spawn `@research-file-locator`, `@research-code-analyzer`, and
-`@research-pattern-finder` concurrently via the Task tool; wait for all three before synthesizing.
+`@research-pattern-finder` concurrently via the Agent tool; wait for all three before synthesizing.
 Never serial. In external-domain mode there is no codebase -- use `research-synthesis` + the web.
 
 ### Guardrail 5: ADR Alignment Gate (Architecture)
@@ -121,7 +121,7 @@ Step 1 — Locate the project folder; read the ANSWERED questions.md to scope th
 Step 2 — DETECT research_mode: populated source tree at the target? no -> external-domain; yes -> inherited-repo
 Step 3 — Load skill qraspi-research, then GATHER:
           external-domain: invoke research-synthesis; survey libraries/prior-art/patterns via the web; cite + score
-          inherited-repo:  spawn in PARALLEL via Task tool, passing ONLY a neutral topic:
+          inherited-repo:  spawn in PARALLEL via the Agent tool, passing ONLY a neutral topic:
                            @research-file-locator / @research-code-analyzer / @research-pattern-finder
 Step 4 — Synthesize a factual landscape map; convert every comparison to an open question;
           write research.md (status: complete, recommendations_made: false)
