@@ -57,7 +57,7 @@ PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop del
 CLOSEOUT  (once all backlog slices are built)
     Record accepted outcomes and residual risks; promote durable decisions to ADRs;
     mark workflow artifacts as historical; write a compact durable summary.
-    GRADUATE: write graduation.md, hand off to QRSPI (references/graduation.md, references/graduation-template.md; not mid-workflow).
+    GRADUATE (also /qraspi-graduate: skip PRE-FLIGHT + PHASE LOOP): write graduation.md, hand off to QRSPI (references/graduation.md, references/graduation-template.md; not mid-workflow).
 
 REPORT
     Phases complete / total · fitness gates green · next backlog slice (/qraspi-plan), or graduation.md written -> "run /qrspi-questions".
