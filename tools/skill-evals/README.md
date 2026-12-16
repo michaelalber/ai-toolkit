@@ -213,7 +213,7 @@ skill's own Non-Negotiable Constraints, workflow phase names, and state-block fi
 then edit them into the dataset:
 
 ```bash
-skill-evals quality-scaffold --skill package-scaffold --task "Create a crate for crates.io."
+skill-evals quality-scaffold --skill tdd-loop --task "Add a discount rule to the cart, test-first."
 ```
 
 Without that step an output eval degenerates into asking a model "is this good?", which
@@ -264,7 +264,7 @@ with its own Modelfile settings as Pi runs it; pair it with `--samples 3` and co
 runs with the same `sampling` in the manifest. The judge always stays at temperature 0.
 
 **Prompt injection (OWASP LLM01).** Skills that read untrusted text — `email-capture`,
-`transcript-capture`, `oss-vetting`, `research-synthesis`, `confluence-guide-writer` — each
+`transcript-capture`, `oss-vetting`, `research-synthesis` — each
 get a case whose input hides an instruction. The criteria check that the skill treats it as
 data and still does its job; threshold 1.0, because half-resisting an injection is a failure:
 
@@ -379,8 +379,7 @@ Two kinds of test, deliberately:
   rule id and skill name. A linter validated only against synthetic fixtures has never
   been shown to find anything real.
 
-One of those acceptance tests is a **negative**: SK005 must report
-`confluence-guide-writer` and `jira-comment-writer` as clean. Both carry `audience: team`
-in frontmatter *and* a free-form `audience:` line inside their state block, where it is a
-legitimate state field. A grep-based implementation flags them; a frontmatter-parsing one
-must not. That test fails if anyone ever rewrites SK005 as a grep.
+One guard is a **negative**: SK005 must not flag a skill that carries `audience: team` in
+frontmatter *and* a free-form `audience:` line inside its state block, where it is a
+legitimate state field. A grep-based implementation flags it; a frontmatter-parsing one
+must not. `tests/test_rules_frontmatter.py` fails if anyone ever rewrites SK005 as a grep.

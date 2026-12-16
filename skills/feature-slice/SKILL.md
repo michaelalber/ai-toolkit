@@ -10,8 +10,7 @@ description: >
   traits as Arc<dyn Trait> in AppState; React or Vue feature folders with query/mutation
   hooks or composables and a typed data layer. Use when adding a feature, creating a slice or
   feature folder, scaffolding a service layer, or organizing code by feature. Do NOT use for
-  a single endpoint (api-scaffolder), a single component (frontend-scaffolder), or a
-  layered (N-tier) .NET controller API (api-scaffolder, controller style).
+  a single endpoint (api-scaffolder) or a layered (N-tier) .NET controller API (api-scaffolder, controller style).
 ---
 
 # Feature Slice
@@ -109,6 +108,5 @@ Full per-stack checklists and folder diagrams are in each `references/<lang>.md`
 - **`tdd-loop`** — Drive each handler, service, hook or composable test-first instead of scaffolding ahead of tests.
 - **`architecture-checklist`** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
-- **Endpoint and component scaffolders** — `api-scaffolder`, `frontend-scaffolder` (component scope): production-grade endpoints or components inside a slice.
-- **`frontend-scaffolder` (app scope)** — When there is no React or Vue app yet, scaffold it first, then add slices.
+- **`api-scaffolder`** — Production-grade endpoints inside a slice.
 - **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic, Laravel or SQLx).

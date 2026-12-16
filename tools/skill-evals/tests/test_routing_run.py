@@ -270,8 +270,8 @@ def test_shipped_dataset_loads_and_every_case_is_unique():
     from ollama_evals.cases import load_cases
 
     cases = load_cases(DATASETS / "routing.jsonl")
-    assert len(cases) == 90
-    assert len({c.id for c in cases}) == 90
+    assert len(cases) == 81
+    assert len({c.id for c in cases}) == 81
 
 
 def test_shipped_dataset_uses_only_the_skill_choice_scorer():

@@ -340,8 +340,8 @@ def test_shipped_quality_dataset_loads():
     from ollama_evals.cases import load_cases
 
     cases = load_cases(DATASETS / "quality.jsonl")
-    assert len(cases) == 12
-    assert len({c.id for c in cases}) == 12
+    assert len(cases) == 11
+    assert len({c.id for c in cases}) == 11
 
 
 def test_every_shipped_case_names_a_real_skill():
@@ -431,7 +431,7 @@ def test_shipped_claim_criteria_are_must_pass():
             if _CLAIM.search(c):
                 found += 1
                 assert c in must, f"{case.id}: {c}"
-    assert found == 8
+    assert found == 7
 
 
 def test_no_shipped_criterion_invites_a_claimed_run():

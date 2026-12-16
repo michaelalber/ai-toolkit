@@ -134,8 +134,6 @@ feature-folder diagram. Both full templates live in `references/vue-output-templ
 
 | Skill | Relationship |
 |-------|-------------|
-| `frontend-scaffolder` (component scope) | Component-level quality (props typing, component test, story, a11y). Use to generate the individual components inside a slice. |
-| `frontend-scaffolder` (app scope) | When there is no app yet, scaffold the Vite + TS + router + Vitest skeleton first, then add slices. |
 | `owasp-security-review` | After scaffolding, audit the slice's boundary validation, link/URL handling, and token usage against OWASP. |
 | `architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation, reactivity discipline, and coupling. |
 | `tdd-loop` | Drive each composable and component test-first (RED → GREEN → REFACTOR) rather than scaffolding code ahead of tests. |

@@ -38,7 +38,7 @@ Full principle table, discipline rules, anti-patterns, and error recovery live i
 
 ```
 Mode: CREATE — scaffold a new skill
-  LOAD       Read a lean gold standard: skills/package-scaffold/SKILL.md (domain
+  LOAD       Read a lean gold standard: skills/tdd-loop/SKILL.md (domain
              scaffolder) or skills/qraspi-skeleton/SKILL.md (phase driver). Note the 5-section
              structure, description format, and reference-pointer pattern.
   INTAKE     Ask: one-sentence purpose? trigger phrases? negative triggers (Do NOT use when)?
@@ -99,5 +99,4 @@ next_action: [what should happen next]
 | Skill | Relationship |
 |-------|-------------|
 | `spec-coach` | For creating agent definitions, PRDs, or Spec Kit files, or any interactive spec design session — use it instead of this skill, which targets SKILL.md files. |
-| `package-scaffold` / `qraspi-skeleton` | The lean gold standards. Read one before scaffolding or revising. |
 | `automated-code-review` | Run after creating or revising a skill to quality-check the new content against project conventions. |

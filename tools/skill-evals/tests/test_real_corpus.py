@@ -159,23 +159,6 @@ def test_no_state_tag_families_are_declared():
 # --- the false-positive guard ------------------------------------------------------
 
 
-@pytest.mark.parametrize("name", ["confluence-guide-writer", "jira-comment-writer"])
-def test_sk005_does_not_fire_on_audience_inside_a_state_block(findings, name):
-    """Both carry `audience: team` in frontmatter and a free-form `audience:` in state.
-
-    A grep-based implementation reports these as malformed. This test fails if anyone
-    ever rewrites SK005 as a grep.
-    """
-    assert name not in _skills_for(findings, "SK005")
-
-
-@pytest.mark.parametrize("name", ["confluence-guide-writer", "jira-comment-writer"])
-def test_those_skills_really_do_have_a_state_block_audience_line(name):
-    skill = load_skill(SKILLS / name)
-    assert skill.audience == "team"
-    assert "audience:" in skill.text.split("---", 2)[2]  # after the frontmatter
-
-
 def test_sk027_does_not_fire_on_id_format_placeholders(findings):
     """capture-consolidate teaches `REQ-XXX` / `DRAFT-NNN` ID formats, not TODOs."""
     assert "capture-consolidate" not in _skills_for(findings, "SK027")

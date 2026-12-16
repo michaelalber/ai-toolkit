@@ -115,7 +115,7 @@ def sk005_audience_valid(skill, ctx):
     """Parsed from the frontmatter mapping, never grepped.
 
     Several skills legitimately carry an ``audience:`` line inside their *state block*
-    (jira-comment-writer's `client | pm_formal | pm_friendly`, for one). A grep-based
+    (an `audience: client | pm_formal` state field, for one). A grep-based
     implementation reports those as malformed frontmatter; they are not.
     """
     if skill.frontmatter is None:

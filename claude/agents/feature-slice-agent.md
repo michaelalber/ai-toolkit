@@ -36,7 +36,7 @@ restating it.
 | `feature-slice` | At session start — workflow, state block, and the stack table pointing to `references/<lang>.md` |
 
 For production-grade endpoints or components inside the slice, the stack's companion skill
-(`api-scaffolder`, `frontend-scaffolder`) may be loaded on demand.
+(`api-scaffolder`) may be loaded on demand.
 
 ## Guardrails
 

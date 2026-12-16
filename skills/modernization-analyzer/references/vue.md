@@ -19,7 +19,7 @@ implementation, and a Vuex store that predates Pinia's simpler, typed API.
 Paths: Options API to Composition API, Vue 2 to Vue 3, Vue CLI to Vite, JavaScript to TypeScript,
 Vue Test Utils/Karma/Mocha to Vitest + Vue Testing Library, legacy Vuex to Pinia, and
 removed-in-Vue-3 pattern cleanup (filters, event bus, `$listeners`). Execution is a separate task
-(often via `feature-slice` / `frontend-scaffolder`).
+(often via `feature-slice`).
 
 > **Grounding note:** the KB has a Vue 2/3 corpus under `collection="javascript"` (alongside the JS→TS
 > path). Cite **vuejs.org** (migration guide) + Vite/Vitest docs for version-specific detail. Never
@@ -108,7 +108,6 @@ state_lib: vuex | pinia | none
 
 | Skill | Relationship |
 |-------|-------------|
-| `frontend-scaffolder` | When the plan includes Vue CLI → Vite, scaffold the target Vite + TS skeleton and migrate into it. |
 | `feature-slice` | Modernized components are reorganized into feature slices; use during the component phase. |
 | `architecture-checklist` | Run after modernization to verify the new structure meets quality gates. |
 | `owasp-security-review` | Run after the upgrade — new Vue/deps have different security characteristics. |

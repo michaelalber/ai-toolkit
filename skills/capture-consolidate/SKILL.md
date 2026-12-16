@@ -153,4 +153,3 @@ Full REQ registry handling (Active/Retired tables, ID assignment across sessions
 - **`transcript-capture`** — Produces `DRAFT-NNN` capture documents from meeting transcripts. This skill is the downstream consumer.
 - **`email-capture`** — Produces `DRAFT-NNN` capture documents from email threads and documents. This skill is the downstream consumer.
 - **`task-decomposition`** — After consolidation produces `REQ-XXX` requirements, use this skill to decompose them into Jira-sized tickets.
-- **`confluence-guide-writer`** — If the consolidated capture bundle should be published to Confluence, use this skill after PM approval.

@@ -131,7 +131,7 @@ def test_sk005_accepts_professional(skills_dir: Path):
 
 
 def test_sk005_ignores_an_audience_line_inside_the_state_block(skills_dir: Path):
-    """The real corpus does this — confluence-guide-writer and jira-comment-writer.
+    """The real corpus once did this (confluence-guide-writer, jira-comment-writer).
 
     `audience:` is a legitimate *state field*. A grep-based rule flags them; a rule that
     parses the frontmatter mapping must not.
