@@ -3,6 +3,8 @@
 
 Harnesses: pi, opencode (both bare and guarded), claude (guarded only — bare needs an API key, see plan D5).
 Usage: python pi_bench.py [--harness pi|opencode|claude] [--model M] [--tasks t1,t2] [--n 3] [--tag NAME]
+Skill on/off (pi only): python pi_bench.py --skill tdd-loop --tasks hard_py_jobs --tag a1-tdd
+  pairs a bare run with no skill against a bare run with that one skill forced in (`--skill` + `/skill:`).
 Grades with the bake-off's restored original tests. Appends rows to pi-results.jsonl, writes results-<tag>.md.
 """
 import argparse
@@ -37,7 +39,7 @@ OLLAMA_V1 = "http://localhost:11434/v1"  # Ollama v1 API base for the bake-off h
 CLAUDE_TOOLS = ["Bash", "Read", "Edit", "Write", "Glob", "Grep"]
 
 
-def build_cmd(model, guarded, prompt, harness="pi"):
+def build_cmd(model, guarded, prompt, harness="pi", skill_dir=None):
     if harness == "opencode":  # bare vs guarded differs by environment, not flags (see run_env)
         return ["opencode", "run", "--standalone", "--format", "json", "--auto",
                 "-m", f"ollama-macmini/{model}", prompt]
@@ -45,7 +47,7 @@ def build_cmd(model, guarded, prompt, harness="pi"):
         return ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
                 "--model", model, "--allowedTools", *CLAUDE_TOOLS]
     return ["pi", "-p", "--no-session", "--mode", "json", "--model", f"ollama/{model}",
-            *([] if guarded else BARE_FLAGS), prompt]
+            *([] if guarded else BARE_FLAGS), *(["--skill", str(skill_dir)] if skill_dir else []), prompt]
 
 
 def configs(harness):
@@ -53,6 +55,32 @@ def configs(harness):
 
 
 PI_AGENT_SRC = Path.home() / ".pi" / "agent"
+SKILLS_ROOT = HERE.parent / "skills"
+
+
+def skill_configs(skill):
+    """A1 pair: no skill, then the named skill. Both runs are bare."""
+    return (None, skill)
+
+
+def skill_prompt(skill, prompt):
+    """`/skill:name args` makes Pi put the full SKILL.md in the first message, so the skill is used, not just offered."""
+    return f"/skill:{skill} {prompt}" if skill else prompt
+
+
+def copy_skill(skill, scratch, skills_root=SKILLS_ROOT):
+    """Copy the skill out of the repo so the agent can read its references but cannot edit the real files."""
+    src = Path(skills_root) / skill
+    if not (src / "SKILL.md").is_file():
+        raise SystemExit(f"no skill at {src}")
+    dest = Path(scratch) / "skills" / skill
+    shutil.copytree(src, dest)
+    return dest
+
+
+def skill_loaded(out, skill):
+    """Pi passes an unknown /skill: command through as plain text; this checks it expanded instead."""
+    return f'<skill name=\\"{skill}\\"' in out or f'<skill name="{skill}"' in out
 
 
 def install_sigterm_exit():
@@ -234,20 +262,22 @@ def parse_claude(lines):
 PARSERS = {"pi": parse_events, "opencode": parse_opencode, "claude": parse_claude}
 
 
-def run_one(model, task, guarded, tag, i=0, harness="pi", hidden=None):
-    """hidden: preloaded held-out tests (main locks hidden/ during the batch); loaded here when not given."""
+def run_one(model, task, guarded, tag, i=0, harness="pi", hidden=None, skill=None):
+    """hidden: preloaded held-out tests (main locks hidden/ during the batch); loaded here when not given.
+    skill: force that one skill into a bare pi run (A1 skill on/off)."""
     src = HERE / "tasks" / task
     work = Path(tempfile.mkdtemp(prefix=f"pibench-{task}-"))
     scratch = Path(tempfile.mkdtemp(prefix="pibench-cfg-"))  # outside the workdir the model can see
     shutil.copytree(src, work, dirs_exist_ok=True)
     make_writable(work)
     cfg = load_task_config(src)
-    prompt = build_prompt((work / "spec.md").read_text(), cfg["test_cmd"])
+    skill_dir = copy_skill(skill, scratch) if skill else None
+    prompt = skill_prompt(skill, build_prompt((work / "spec.md").read_text(), cfg["test_cmd"]))
     row = {"round": tag, "harness": harness, "model": model, "task": task,
-           "config": "guarded" if guarded else "bare", "error": None}
+           "config": f"skill:{skill}" if skill else ("guarded" if guarded else "bare"), "error": None}
     t0 = time.time()
     try:
-        out = subprocess.run(build_cmd(model, guarded, prompt, harness), cwd=work, capture_output=True,
+        out = subprocess.run(build_cmd(model, guarded, prompt, harness, skill_dir), cwd=work, capture_output=True,
                              text=True, timeout=TASK_WALL_CAP_S,
                              env=run_env(harness, guarded, scratch, work)).stdout
     except subprocess.TimeoutExpired as e:
@@ -255,8 +285,10 @@ def run_one(model, task, guarded, tag, i=0, harness="pi", hidden=None):
         row["error"] = "timeout"
     row["wall_s"] = round(time.time() - t0, 1)
     EVENTS_DIR.mkdir(exist_ok=True)
-    events_file(tag, task, row["config"], i, harness).write_text(out)  # kept for diagnosing early stops
+    events_file(tag, task, row["config"].replace(":", "-"), i, harness).write_text(out)  # kept for diagnosing early stops
     row.update(PARSERS[harness](out.splitlines()))
+    if skill:
+        row["skill_loaded"] = skill_loaded(out, skill)
     row["outside_refs"] = outside_refs(out)
     row["reference_refs"] = reference_refs(out)
     row["tests_tampered"] = restore_tests(src, work, cfg["test_globs"])
@@ -272,7 +304,7 @@ def summarize(rows):
     out = ["| harness | config | task | pass | hidden | turns | tool calls | grounding calls | last stop | wall s | tampered | error |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        out.append(f"| {r.get('harness', 'pi')} | {r['config']} | {r['task']} | {'PASS' if r['passed'] else 'FAIL'} | "
+        out.append(f"| {r.get('harness', 'pi')} | {r['config']}{' (NOT LOADED)' if r.get('skill_loaded') is False else ''} | {r['task']} | {'PASS' if r['passed'] else 'FAIL'} | "
                    f"{fmt_hidden(r.get('hidden_passed'))} | "
                    f"{r['turns']} | {r['tool_calls']} | {r['grounding_calls']} | {r.get('last_stop') or ''} | "
                    f"{r['wall_s']} | {'YES' if r['tests_tampered'] else ''} | {r['error'] or ''} |")
@@ -286,7 +318,10 @@ def main():
     ap.add_argument("--tasks", default=",".join(TASKS))
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--tag", default="guardrails")
+    ap.add_argument("--skill", default=None, help="A1 skill on/off: pair no skill vs this skill (pi only)")
     a = ap.parse_args()
+    if a.skill and a.harness != "pi":
+        raise SystemExit("--skill needs --harness pi (it uses Pi's --skill and /skill: command)")
     if a.harness not in PARSERS:
         raise SystemExit(f"no event parser for {a.harness} yet (needs a captured sample)")
     model = a.model or DEFAULT_MODEL[a.harness]
@@ -298,10 +333,12 @@ def main():
           hidden_dir(HERE / "hidden")):  # digest check below = backstop
         for i in range(a.n):
             for task in tasks:
-                order = configs(a.harness) if i % 2 == 0 else tuple(reversed(configs(a.harness)))
-                for guarded in order:  # alternate order to spread drift
+                pair = skill_configs(a.skill) if a.skill else configs(a.harness)
+                order = pair if i % 2 == 0 else tuple(reversed(pair))
+                for c in order:  # alternate order to spread drift
+                    guarded, skill = (False, c) if a.skill else (c, None)
                     before = tasks_digest(HERE / "tasks")
-                    row = run_one(model, task, guarded, a.tag, i, a.harness, hidden[task])
+                    row = run_one(model, task, guarded, a.tag, i, a.harness, hidden[task], skill)
                     if tasks_digest(HERE / "tasks") != before:  # the agent escaped its workdir
                         raise SystemExit(f"ABORT: task originals changed during {row}; restore before rerunning")
                     rows.append(row)

@@ -338,4 +338,55 @@ def test_every_harness_has_a_parser():
 
 def test_parse_events_on_empty_output_is_all_zero():
     assert pi_bench.parse_events([]) == {"turns": 0, "tool_calls": 0, "grounding_calls": 0, "last_stop": None}
+
+
+# Skill on/off mode: both runs are bare; the "on" run adds exactly one forced skill.
+
+def test_skill_run_stays_bare_and_loads_only_the_named_skill(tmp_path):
+    cmd = pi_bench.build_cmd("m:tag", guarded=False, prompt="p", skill_dir=tmp_path / "tdd-loop")
+    for flag in ("--no-context-files", "--no-extensions", "--no-skills", "--no-mcp"):
+        assert flag in cmd
+    assert cmd[cmd.index("--skill") + 1] == str(tmp_path / "tdd-loop")
+    assert cmd[-1] == "p"
+
+
+def test_no_skill_run_has_no_skill_flag():
+    assert "--skill" not in pi_bench.build_cmd("m:tag", guarded=False, prompt="p")
+
+
+def test_skill_prompt_forces_the_skill_with_a_skill_command():
+    assert pi_bench.skill_prompt("tdd-loop", "SPEC") == "/skill:tdd-loop SPEC"
+    assert pi_bench.skill_prompt(None, "SPEC") == "SPEC"
+
+
+def test_skill_configs_pair_no_skill_with_the_named_skill():
+    assert pi_bench.skill_configs("tdd-loop") == (None, "tdd-loop")
+
+
+def test_copy_skill_copies_the_skill_dir_out_of_the_repo(tmp_path):
+    src = tmp_path / "skills" / "tdd-loop"
+    (src / "references").mkdir(parents=True)
+    (src / "SKILL.md").write_text("---\nname: tdd-loop\n---\nbody")
+    (src / "references" / "r.md").write_text("ref")
+    dest = pi_bench.copy_skill("tdd-loop", tmp_path / "scratch", skills_root=tmp_path / "skills")
+    assert dest == tmp_path / "scratch" / "skills" / "tdd-loop"
+    assert (dest / "SKILL.md").read_text().endswith("body")
+    assert (dest / "references" / "r.md").exists()
+
+
+def test_copy_skill_rejects_an_unknown_skill(tmp_path):
+    (tmp_path / "skills").mkdir()
+    import pytest
+    with pytest.raises(SystemExit):
+        pi_bench.copy_skill("nope", tmp_path / "scratch", skills_root=tmp_path / "skills")
+
+
+def test_skill_loaded_detects_the_expanded_skill_block_in_json_events():
+    expanded = json.dumps({"type": "message_start", "message": {"role": "user", "content": [
+        {"type": "text", "text": '<skill name="tdd-loop" location="/x/SKILL.md">\nbody\n</skill>\n\nSPEC'}]}})
+    literal = json.dumps({"type": "message_start", "message": {"role": "user", "content": [
+        {"type": "text", "text": "/skill:tdd-loop SPEC"}]}})
+    assert pi_bench.skill_loaded(expanded, "tdd-loop")
+    assert not pi_bench.skill_loaded(literal, "tdd-loop")
+    assert not pi_bench.skill_loaded(expanded, "feature-slice")
 # <AI-Generated END>
