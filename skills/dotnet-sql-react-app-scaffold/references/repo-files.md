@@ -244,8 +244,8 @@ dotnet sln App.slnx add src/Api/Api.csproj tests/Api.UnitTests/Api.UnitTests.csp
 dotnet restore && dotnet build -c Release   # must exit 0 before moving on
 ```
 
-Each test project gets at least one passing test so `dotnet test` proves the wiring (structure:
-`test-scaffold`, with Shouldly/Moq in place of FluentAssertions/NSubstitute). The integration
+Each test project gets at least one passing test so `dotnet test` proves the wiring (Shouldly +
+Moq; conventions in `tdd-loop/references/green-dotnet-idioms.md`). The integration
 factory swaps SQL Server for InMemory. Adding a second provider does not remove the first, so it
 removes every registration that is generic over the context first:
 

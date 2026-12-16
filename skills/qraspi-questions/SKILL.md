@@ -94,4 +94,3 @@ See `references/questions-template.md` for the full `questions.md` structure and
 | `qraspi-research` | Next phase. Consumes the ANSWERED `questions.md` to scope the landscape map. |
 | `qraspi-architecture` | Downstream. Every ADR's decision traces back to an answer captured here. |
 | `qrspi-questions` | Brownfield sibling. Use it instead when the system already EXISTS and you are adding a feature. |
-| `spec-coach` | Use instead when you want an interactive design conversation, not a one-shot question dump. |

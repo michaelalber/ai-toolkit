@@ -177,4 +177,3 @@ Full templates (Category Transition, Mid-Review Check-In, Session Closing): [Eva
 
 ## Integration with Other Skills
 
-- **`dependency-mapper`** -- When coupling analysis reveals complex relationships, generate a concrete dependency map from the codebase to verify the intended architecture matches the implemented architecture.

@@ -34,7 +34,6 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 |-------|--------------|
 | `skill({ name: "owasp-security-review" })` | First — run the base OWASP review |
 | `skill({ name: "security-review-federal" })` | Second — apply the shared federal overlay (language-agnostic) |
-| `skill({ name: "supply-chain-audit" })` | For SR-3 supply chain compliance analysis |
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.
 

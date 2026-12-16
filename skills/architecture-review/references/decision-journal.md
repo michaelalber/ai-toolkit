@@ -170,4 +170,3 @@ Normalize it: "This is exactly what the retrospective is for." Focus on learning
 
 ## Related skills
 
-- **`dependency-mapper`** — Dependency maps reveal the consequences of architecture decisions. Use at 90/180-day reviews to see how decisions affected coupling and dependencies.

@@ -10,8 +10,7 @@ description: >
   sqlx migrate add/run/revert and sqlx prepare for the offline query cache. Use when
   creating, reviewing, applying or rolling back a migration, planning a schema change, or
   designing a zero-downtime migration. Do NOT use for initial schema design, ad-hoc SQL, a
-  project with no migration tool (Dapper or raw SQL), or a .NET Framework upgrade
-  (modernization-analyzer).
+  project with no migration tool (Dapper or raw SQL), or a .NET Framework upgrade.
 ---
 
 # Migration Manager
@@ -117,7 +116,6 @@ Full per-stack report templates are in `references/dotnet-migration-commands.md`
 ## Integration with Other Skills
 
 - **`feature-slice`** — A new slice that needs schema changes uses this skill for the migration; the migration runs before the code that depends on it.
-- **`modernization-analyzer`** — Plans the schema for a legacy replacement; this skill then runs each migration.
 - **`architecture-checklist`** — Flags missing rollbacks, raw-SQL risks and an uncommitted SQLx offline cache.
 - **`owasp-security-review`** — Reviews migrations for unsafe raw SQL, over-broad grants, and credentials or CUI in seed data.
 - **`tdd-loop`** — Drive backfill logic and data transformations test-first against a scratch database.

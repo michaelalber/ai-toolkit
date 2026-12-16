@@ -104,5 +104,3 @@ Concrete rewrite examples by language: `references/coupling-patterns.md`.
 | Skill | Relationship |
 |-------|-------------|
 | `tdd-loop` | Writes new tests test-first; this skill audits tests that already exist. Mode 2 verifies its discipline was followed. |
-| `test-scaffold` | .NET test conventions; COUPLED/FRAGILE rewrites in C# should follow its naming and mocking patterns. |
-| `automated-code-review` | Its maintainability category covers test code in a diff; use this skill for a dedicated suite audit. |

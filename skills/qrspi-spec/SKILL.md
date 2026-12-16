@@ -5,7 +5,7 @@ description: >
   QRSPI Spec phase -- a Design Brain-Dump the human redirects ("brain surgery"), followed by a
   vertically-sliced Structure Outline. Use for "/qrspi-spec <feature>", "design discussion for X",
   "structure outline for X", "spec out X from the research". Do NOT use for an open-ended design
-  chat (use spec-coach); this phase consumes research.md and produces an approved spec.md.
+  chat; this phase consumes research.md and produces an approved spec.md.
 ---
 
 # QRSPI Spec
@@ -92,4 +92,3 @@ See `references/spec-template.md` for the full `spec.md` structure and frontmatt
 | `qrspi-plan` | Next phase. Consumes the approved `spec.md`; refuses to plan without it. |
 | `owasp-security-review` | Per-change Secure-by-Design mode: expert provider for risk identification and mitigation mapping in the Structure Outline. |
 | `feature-slice` | Stack scaffolders for the vertical slices the Structure Outline defines. |
-| `spec-coach` | Use instead for an open-ended interactive design chat; `qrspi-spec` is a gated brain-dump -> outline. |

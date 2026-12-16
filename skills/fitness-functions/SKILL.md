@@ -6,7 +6,7 @@ description: >
   gatekeepers. Use for "add a fitness function", "wire an arch test as a CI gate", "enforce
   layering in CI", "fail the build when the dependency rule is violated". Per-stack tool selection
   (NetArchTest, import-linter, cargo-deny, Conftest). Do NOT use to run an existing test suite --
-  that is tdd-loop. Do NOT use to analyze coupling for insight without gating -- that is dependency-mapper.
+  that is tdd-loop.
 ---
 
 # Fitness Functions
@@ -45,8 +45,7 @@ PRE-FLIGHT
 
 SELECT
     Load references/<stack>.md and choose the tool for the rule category (layering/dependency
-    direction · coupling · dependency policy · coverage · package rules). For coupling-as-metric,
-    reference dependency-mapper (Martin Ca/Ce/I/A/D) rather than re-deriving the math.
+    direction · coupling · dependency policy · coverage · package rules).
 
 AUTHOR
     Write the check as an executable artifact in the target repo (a test, a contract, a policy
@@ -96,5 +95,4 @@ deliberate-violation proof: `dotnet.md` (NetArchTest), `python.md` (import-linte
 |-------|-------------|
 | `qraspi-architecture` | Specifies which fitness functions each ADR requires; this skill authors them. |
 | `qraspi-skeleton` | Lands these fitness functions as CI gates when the walking skeleton stands up. |
-| `dependency-mapper` | The ready-made coupling fitness function -- Martin Ca/Ce/I/A/D metrics. Reference it for coupling rules rather than re-deriving the math. |
 | `tdd-loop` | Different layer: `tdd-loop` gates *behavior* (does the code do the right thing); a fitness function gates *architecture* (is the structure still legal). Do not conflate. |

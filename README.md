@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-37-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-27-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-26-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-20-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**37 skills, 27 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**26 skills, 20 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
 Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
 and [Pi](https://pi.dev).
@@ -100,14 +100,13 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 
 ### Language families
 
-Six skills cover every language. Each one detects the stack and loads that language's
+Five skills cover every language. Each one detects the stack and loads that language's
 reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
 | `architecture-checklist` | Grade a .NET / Python / PHP / Rust / React / Vue codebase against its own style |
 | `owasp-security-review`  | OWASP Top 10 review per stack (bandit, cargo-audit, npm audit, Telerik, `unsafe`), or a per-change Secure-by-Design gate |
-| `modernization-analyzer` | Upgrade / migration plan: .NET Framework → .NET 10, Python, React, Vue, C/C++ → Rust |
 | `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, Axum, React, Vue |
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel, SQLx |
 | `api-scaffolder`         | API endpoints with OpenAPI, versioning and auth: .NET Minimal API or existing controllers, FastAPI, Laravel, Axum |
@@ -118,30 +117,19 @@ reference file (`references/<lang>.md`):
 | --------------------------- | ---------------------------------------------------------------- |
 | `security-review-federal`   | NIST 800-53 / FIPS / CUI overlay on `owasp-security-review`       |
 | `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
-| `supply-chain-audit`        | Dependency CVEs and license compliance                           |
 | `architecture-review`       | Socratic design critique; compare 2–3 patterns; ADR journal      |
-| `dependency-mapper`         | Coupling and stability metrics                                   |
-| `spec-coach`                | Interactive spec / PRD design                                    |
-| `automated-code-review`     | Review engine behind `/code-review`                              |
-| `test-scaffold`             | .NET test conventions                                            |
-| `doc-sync`                  | Find and fix stale docs                                          |
-| `environment-health`        | Diagnose Docker, services, ports                                 |
-| `research-synthesis`        | Multi-source research with citations                             |
-| `task-decomposition`        | Break goals into agent-assigned tasks                            |
 | `transcript-capture`        | Meeting transcript → requirements                                |
 | `email-capture`             | Email / SOW → requirements                                       |
 | `capture-consolidate`       | Merge captures into one bundle                                   |
-| `skill-creator`             | Create and score skills in this repo                             |
 
 ## Agents
 
-27 agents, identical in Claude Code and OpenCode format.
+20 agents, identical in Claude Code and OpenCode format.
 
-- **General:** `tdd-agent`, `code-review-agent`, `test-generation-agent`, `documentation-agent`,
-  `dependency-audit-agent`, `environment-health-agent`, `research-agent`, `context-builder-agent`,
-  `task-decomposition-agent`, `migration-orchestrator`, `spec-extractor-agent`, `pm-capture-agent`,
-  `oss-vetting-agent`, `arch-checklist-agent`, `owasp-security-agent`,
-  `modernization-agent`, `feature-slice-agent`, `migration-agent`, `api-scaffold-agent` (the last six work on any supported language)
+- **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
+  `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `arch-checklist-agent`,
+  `owasp-security-agent`, `feature-slice-agent`, `migration-agent`, `api-scaffold-agent` (the
+  last five work on any supported language)
 - **Language-specific:** `python-federal-security-agent`. Browse
   [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
@@ -158,7 +146,7 @@ reference file (`references/<lang>.md`):
 | `/security-review [path]`                                                              | OWASP review of a path                |
 | `/oss-vetting [pkg@ver]`                                                               | Vet a package; writes docs/oss-vetting/ |
 | `/arch-review [component]`                                                             | Socratic architecture challenge       |
-| `/new-feature [Name]`                                                                  | Scaffold a .NET vertical slice        |
+| `/new-feature [Name]`                                                                  | Scaffold a vertical slice (any stack) |
 | `/migrate [Name]`                                                                      | Migration with safety checks (any stack) |
 | `/research [topic]`                                                                    | Multi-source research briefing        |
 | `/context-prime`                                                                       | Session brief from git state          |
@@ -174,7 +162,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              37 skills (flat; one directory per skill)
+skills/              26 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

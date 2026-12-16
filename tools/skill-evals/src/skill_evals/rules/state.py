@@ -70,8 +70,8 @@ def sk032_state_tag_ownership(skills, ctx):
 def sk033_no_agent_tag_collision(skills, ctx):
     """An agent's tag must stay distinct from the skill it defers to.
 
-    ``code-review-agent`` and ``automated-code-review`` are the canonical example: the
-    agent keeps ``<code-review-state>`` precisely because the skill owns
+    ``code-review-agent`` and ``automated-code-review`` were the canonical example: the
+    agent kept ``<code-review-state>`` precisely because the skill owned
     ``<automated-review-state>``.
     """
     root = ctx.repo_root

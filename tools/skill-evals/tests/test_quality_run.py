@@ -340,8 +340,8 @@ def test_shipped_quality_dataset_loads():
     from ollama_evals.cases import load_cases
 
     cases = load_cases(DATASETS / "quality.jsonl")
-    assert len(cases) == 11
-    assert len({c.id for c in cases}) == 11
+    assert len(cases) == 10
+    assert len({c.id for c in cases}) == 10
 
 
 def test_every_shipped_case_names_a_real_skill():

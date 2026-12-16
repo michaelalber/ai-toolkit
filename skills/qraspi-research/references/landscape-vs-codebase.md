@@ -20,8 +20,8 @@ Pure greenfield: there is no codebase, so the codebase-oriented `research-*` sub
 apply -- there is nothing for them to Glob or Grep. Map the **problem domain and solution
 landscape** instead.
 
-- **Engine:** invoke `research-synthesis` for source-credibility scoring and cross-referencing;
-  gather with `WebSearch` / `WebFetch`.
+- **Engine:** gather with `WebSearch` / `WebFetch`; cross-reference sources and score each one's
+  credibility (primary docs > maintainers > vendors > blogs).
 - **Output:** a factual landscape -- libraries, frameworks, prior art, established patterns, and
   hard constraints -- each with a source and a credibility note.
 - **Firewall:** the danger is a *premature solution*. Catalog options; never rank or pick one.

@@ -48,7 +48,7 @@ lands an executable walking skeleton, then grows V1 on top of it. The phases:
 
 1. **Questions** — surface unknowns across the six greenfield categories (functional scope · quality
    attributes · integration · compliance · deployment · data & domain); stop for human answers.
-2. **Research** — map the solution landscape (external-domain via `research-synthesis`, or
+2. **Research** — map the solution landscape (external-domain via the web, or
    inherited-repo via the `research-*` subagents); factual, no premature recommendations.
 3. **Architecture** — lock the path-dependent decisions as **MADR ADRs with ≥ 2 alternatives**
    (align-before-lock gate), draw the **C4 Context + Container in Mermaid**, and specify the required
@@ -84,8 +84,7 @@ documentation, not new machinery.
 A discipline of writing explicit behavioral specifications for AI agents and skills *before* building
 them — defining vision, boundaries, success criteria, and failure modes upfront. This prevents "it
 kind of works" from being mistaken for "it's done." The QRSPI Spec phase and the QRASPI Architecture
-phase are this discipline applied inside the structured workflows; `spec-coach` is the interactive
-front door for designing a new skill, agent, or PRD from first principles.
+phase are this discipline applied inside the structured workflows.
 
 ---
 
@@ -96,7 +95,6 @@ front door for designing a new skill, agent, or PRD from first principles.
 | `qrspi-questions` … `qrspi-implement` | QRSPI (brownfield) | Five phase skills: Questions, Research, Spec, Plan, Implement. Artifact-gated, ticket-hidden research, vertical-slice plans, per-slice Red-Green-Refactor. |
 | `qraspi-questions` … `qraspi-implement` | QRASPI (greenfield) | Six phase skills: Questions, Research, Architecture, Skeleton, Plan, Implement (ending in the Graduate handoff). MADR ADRs, Mermaid C4, runnable walking skeleton, CI-green gate. |
 | `fitness-functions` | QRASPI primitive | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, cargo-deny, Conftest). |
-| `spec-coach` | Spec-driven | Interactive specification of a new AI skill, agent, or PRD from first principles. |
 
 ## Agents
 
@@ -107,4 +105,3 @@ front door for designing a new skill, agent, or PRD from first principles.
 | `qraspi-orchestrator` | QRASPI | No-edit orchestrator for Questions/Research/Architecture/Plan and the terminal Graduation handoff. |
 | `qraspi-builder` | QRASPI | Edit-access builder for the Skeleton (scaffold + CI-green) and Implement (per-slice RGR) phases. |
 | `research-file-locator` / `research-code-analyzer` / `research-pattern-finder` | shared | Read-only subagents spawned in parallel for codebase research; reused by both QRSPI and QRASPI. |
-| `spec-extractor-agent` | Spec-driven | Analyzes an existing codebase to produce a pre-filled draft agent spec, used before a `spec-coach` session. |

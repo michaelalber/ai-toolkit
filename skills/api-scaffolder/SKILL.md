@@ -96,5 +96,4 @@ file's Output Template section.
 - **`migration-manager`** — Sequence the schema change before shipping an endpoint that needs it.
 - **`owasp-security-review`** — Audit auth, validation, mass assignment, CORS and rate limits after scaffolding.
 - **`architecture-checklist`** — Grade handler thinness and the project's style before and after.
-- **`test-scaffold`** — .NET integration tests with `WebApplicationFactory<Program>`.
 - **`tdd-loop`** — Drive each endpoint test-first (request → 4xx/2xx) before generating the handler.

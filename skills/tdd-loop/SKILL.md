@@ -84,4 +84,3 @@ Refer to `references/state-management.md` for state field rules and examples.
 | `qrspi-implement` | Inner loop for brownfield vertical slices. |
 | `qraspi-implement` | Inner loop for greenfield vertical slices. |
 | `evaluate-tests` | Auditor that checks if the TDD loop was followed correctly. |
-| `test-scaffold` | Supplies .NET specific test conventions and structures. |

@@ -1,5 +1,35 @@
 # .NET Implementation Idioms
 
+## House Test Stack
+
+Use this unless the repo already uses something else (the repo wins).
+
+- **xUnit + Shouldly + Moq.** Not FluentAssertions, not NSubstitute.
+- **Name** `MethodName_Scenario_ExpectedResult`; one behavior per test; Arrange-Act-Assert.
+- **Mirror `src/`** in the test project (`src/Features/Orders/` → `tests/.../Features/Orders/`).
+- **Mock only external boundaries** (mediator `ISender`, HTTP, email, clock); never mock the
+  unit under test, a value object, or `DbContext`/`DbSet`.
+- **No EF Core InMemory provider.** Microsoft discourages it for testing (no transactions, no
+  raw SQL, different query behavior — learn.microsoft.com/ef/core/testing). Test queries
+  against SQL Server (WebApplicationFactory + a test database or container); use SQLite
+  in-memory only when a real database is not available.
+- Validators: FluentValidation's `TestValidate()` with `ShouldHaveValidationErrorFor`.
+
+```csharp
+[Fact]
+public async Task Handle_UnknownCustomer_ReturnsNotFound()
+{
+    var repo = new Mock<ICustomerRepository>();
+    repo.Setup(r => r.FindAsync(42, It.IsAny<CancellationToken>()))
+        .ReturnsAsync((Customer?)null);
+    var handler = new GetCustomerHandler(repo.Object);
+
+    var result = await handler.Handle(new GetCustomer(42), CancellationToken.None);
+
+    result.IsNotFound.ShouldBeTrue();
+}
+```
+
 ## Minimal Class Patterns
 
 ### Simple POCO

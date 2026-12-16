@@ -32,7 +32,7 @@ State `detected:` fields: `[framework+version | entry points | data stores]`
 
 Grade **F**: systemic (injection + secrets in code + broken access control).
 
-Companions: `architecture-checklist` (PHP) for structure/maintainability — run first for context; `supply-chain-audit` for deeper dependency/CVE and license analysis beyond `composer audit`.
+Companions: `architecture-checklist` (PHP) for structure/maintainability — run first for context.
 
 ## Core Values
 

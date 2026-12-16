@@ -97,4 +97,3 @@ See `references/research-template.md` for the full `research.md` structure and f
 |-------|-------------|
 | `qrspi-questions` | Prior phase. Its answered `questions.md` is the neutral topic source. |
 | `qrspi-spec` | Next phase. Consumes `research.md` as the factual ground for design. |
-| `research-synthesis` | For research beyond the codebase (external systems, libraries): source credibility scoring and cross-referencing. |

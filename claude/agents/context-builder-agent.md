@@ -5,7 +5,6 @@ tools: Read, Bash, Grep, Glob
 model: inherit
 skills:
   - architecture-review
-  - dependency-mapper
 ---
 
 # Context Builder Agent (Autonomous Mode)

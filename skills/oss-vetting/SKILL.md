@@ -8,7 +8,7 @@ description: >
   advisories for the exact version, maintenance, license and transitive dependencies; maps findings to
   NIST SSDF 800-218 v1.1 and SP 800-161r1. Use when asked to "vet this package", "OSS vetting",
   "is this dependency safe to add", "check this library", "SBOM check", "C-SCRM review". Do NOT use to
-  audit a project's whole dependency set (use supply-chain-audit) or to assess suitability for CUI.
+  audit a project's whole dependency set or to assess suitability for CUI.
 ---
 
 # OSS Vetting Skill
@@ -101,6 +101,4 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `supply-chain-audit` | Run to scan a project's existing dependency tree; this skill vets one new package. |
-| `dependency-mapper` | Map where the vetted package sits in the dependency graph and its blast radius. |
 | `security-review-federal` | Pairs with a federal review of the consuming system when one applies. |

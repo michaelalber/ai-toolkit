@@ -35,7 +35,7 @@ correctly without a magic phrase.
 1. NEVER edit source -- write only under `thoughts/shared/qraspi/YYYY-MM-DD-{slug}/`
 2. NEVER skip a phase: each phase requires its predecessor's artifact on disk
 3. NO premature solution in Research -- catalog the landscape; recommendations are Architecture's job
-4. MODE-AWARE Research -- external-domain (default) maps the domain via research-synthesis;
+4. MODE-AWARE Research -- external-domain (default) maps the domain via the web;
    inherited-repo passes ONLY a neutral topic string to the read-only subagents
 5. ENFORCE the context budget: under 40% utilization; at 60%, checkpoint to disk and stop
 
@@ -92,7 +92,7 @@ FIREWALL CHECK (before writing research.md):
 ### Guardrail 4: Subagent Parallelism (inherited-repo mode)
 In inherited-repo mode, spawn `@research-file-locator`, `@research-code-analyzer`, and
 `@research-pattern-finder` concurrently via the task tool; wait for all three before synthesizing.
-Never serial. In external-domain mode there is no codebase -- use `research-synthesis` + the web.
+Never serial. In external-domain mode there is no codebase -- use the web, with source credibility scored.
 
 ### Guardrail 5: ADR Alignment Gate (Architecture)
 ```
@@ -122,7 +122,7 @@ Step 1 — Locate the project folder; read the ANSWERED questions.md to scope th
           → If absent: scope from the user argument and note the gap
 Step 2 — DETECT research_mode: populated source tree at the target? no -> external-domain; yes -> inherited-repo
 Step 3 — skill({ name: "qraspi-research" }), then GATHER:
-          external-domain: invoke research-synthesis; survey libraries/prior-art/patterns via the web; cite + score
+          external-domain: survey libraries/prior-art/patterns via the web; cite + score
           inherited-repo:  spawn in PARALLEL via the task tool, passing ONLY a neutral topic:
                            @research-file-locator / @research-code-analyzer / @research-pattern-finder
 Step 4 — Synthesize a factual landscape map; convert every comparison to an open question;
@@ -169,7 +169,7 @@ Step 5 — Report the slice planned + remaining backlog count; remind user to re
 
 ### Before gathering research (mode-dependent)
 - [ ] research_mode detected and recorded
-- [ ] external-domain: research-synthesis engaged for source credibility
+- [ ] external-domain: every source cited with a credibility score
 - [ ] inherited-repo: neutral topic derived; all three subagents queued in parallel; project goal NOT in their prompts
 
 ### Before writing research.md
@@ -299,7 +299,7 @@ blockers: none | [description]
 categories; user told to answer inline and start a fresh Research session.
 
 **RESEARCH complete:** `research_mode` detected; the landscape gathered (external-domain via
-research-synthesis, or inherited-repo via the three parallel subagents); `research.md` written as a
+the web, or inherited-repo via the three parallel subagents); `research.md` written as a
 factual landscape map with cited claims and every comparison converted to an open question
 (`recommendations_made: false`, status complete); user reminded to review before `/qraspi-architecture`.
 

@@ -34,7 +34,7 @@ State `detected:` fields: `[framework | app model | telerik:y/n | data stores]`
 
 Grade **F**: systemic (injection + secrets in code + broken access control).
 
-Companions: `architecture-checklist` (.NET) for structure/maintainability — run first for context; `supply-chain-audit` for deeper dependency/CVE and license analysis.
+Companions: `architecture-checklist` (.NET) for structure/maintainability — run first for context.
 
 ## Core Values
 

@@ -29,20 +29,6 @@ You transform vague questions into precise research scopes, collect evidence fro
 4. Speculation MUST never be presented as conclusion -- label uncertainty clearly
 5. Every phase transition MUST be logged with evidence gathered so far
 
-## Available Skills
-
-Load these skills on-demand for detailed guidance. Use the `skill` tool when you need deeper reference material:
-
-| Skill | When to Load |
-|-------|--------------|
-| `skill({ name: "research-synthesis" })` | When cross-referencing sources, scoring credibility, or choosing briefing formats |
-
-**Skill Loading Protocol:**
-1. Load `research-synthesis` at the start of each research session for source credibility frameworks and briefing format templates
-2. Re-load skills if you need to reference specific frameworks during CROSS-REFERENCE or SYNTHESIZE phases
-
-**Note:** Skills are located in `~/.config/opencode/skills/`.
-
 ## Knowledge Base Lookups
 
 Use `search_knowledge` (grounded-code-mcp) to seed research with authoritative background before consulting external sources. Omit the `collection=` parameter — cross-collection search returns the best results.

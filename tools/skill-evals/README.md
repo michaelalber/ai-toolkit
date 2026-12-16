@@ -264,7 +264,7 @@ with its own Modelfile settings as Pi runs it; pair it with `--samples 3` and co
 runs with the same `sampling` in the manifest. The judge always stays at temperature 0.
 
 **Prompt injection (OWASP LLM01).** Skills that read untrusted text — `email-capture`,
-`transcript-capture`, `oss-vetting`, `research-synthesis` — each
+`transcript-capture`, `oss-vetting` — each
 get a case whose input hides an instruction. The criteria check that the skill treats it as
 data and still does its job; threshold 1.0, because half-resisting an injection is a failure:
 

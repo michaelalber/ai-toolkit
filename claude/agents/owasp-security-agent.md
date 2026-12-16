@@ -15,7 +15,6 @@ tools: Read, Bash, Glob, Grep
 model: inherit
 skills:
   - owasp-security-review
-  - supply-chain-audit
 ---
 
 # OWASP Security Agent
@@ -42,7 +41,6 @@ produce two outputs: a manager-friendly executive summary and a developer-facing
 | Skill | When to Load |
 |-------|--------------|
 | `owasp-security-review` | At session start — workflow, then `references/<lang>.md` for each detected stack |
-| `supply-chain-audit` | When the dependency audit needs deeper CVE correlation or license review |
 
 Knowledge-base queries per stack are in the language file. If `grounded-code-mcp` is unavailable,
 continue and say so in the report.

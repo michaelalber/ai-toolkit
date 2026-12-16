@@ -2,7 +2,7 @@
 
 Tool: **import-linter** — declares import contracts (layered, forbidden, independence) and checks
 them with the `lint-imports` CLI, which exits non-zero on violation. It reads the real import graph,
-not a hand-maintained list. For coupling *metrics*, defer to `dependency-mapper`.
+not a hand-maintained list.
 
 ## 1. Minimal check
 

@@ -26,7 +26,7 @@ Depth for `dotnet-sql-react-app-scaffold`. Loaded on demand; SKILL.md carries on
 | Putting a GitLab token in `nuget.config` / `.npmrc` | `%GITLAB_PACKAGE_TOKEN%` / `${GITLAB_NPM_TOKEN}` references; the value lives in the shell profile or `CI_JOB_TOKEN` |
 | Writing the org's real package scope into a shared template | Placeholders (`<org>`, `<gitlab-host>`) filled from DETECT answers in the target repo only |
 | TypeScript Playwright suite | Python `pytest-playwright` in `tests/e2e-python/` — the standard stack |
-| FluentAssertions / NSubstitute from `test-scaffold` defaults | Shouldly + Moq |
+| FluentAssertions / NSubstitute | Shouldly + Moq |
 | Scaffolding into a non-empty directory without asking | DETECT first: existing source → stop and route to the architecture-checklist skills |
 
 ## Anti-patterns

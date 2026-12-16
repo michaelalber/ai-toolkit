@@ -222,7 +222,7 @@ def scorecard(
     skills_dir: str = typer.Option(None),
     repo_root: str = typer.Option(None),
 ):
-    """Score every skill against skill-creator's 10-dimension rubric."""
+    """Score every skill against the 10-dimension rubric (rubric.md)."""
     from . import scorecard_run
     from ._ollama import EndpointError
     from .routing_run import RoutingSetupError

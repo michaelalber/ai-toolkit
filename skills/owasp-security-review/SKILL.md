@@ -129,4 +129,3 @@ secrets in code + broken access control).
 
 - **`security-review-federal`** — Federal/gov overlay (NIST 800-53, FIPS, CUI, POA&M) applied on top of this base review.
 - **`architecture-checklist`** — Companion for structure/maintainability; run first for context.
-- **`supply-chain-audit`** — Deeper dependency/CVE and license analysis beyond the stack's audit command.

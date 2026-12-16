@@ -8,7 +8,7 @@ Run the QRASPI **Research** phase for the new system: $ARGUMENTS
 
 Load the `qraspi-research` skill. Locate the project folder under `thoughts/shared/qraspi/` and read
 its **answered** `questions.md` to scope the landscape. Detect the mode: with no codebase at the
-target use **external-domain** — invoke `research-synthesis` and survey libraries, prior art,
+target use **external-domain** — survey libraries, prior art,
 patterns, and constraints with source credibility; with an existing host repo use **inherited-repo**
 — pass ONLY a neutral topic to `@research-file-locator`, `@research-code-analyzer`, and
 `@research-pattern-finder`, spawned in parallel.

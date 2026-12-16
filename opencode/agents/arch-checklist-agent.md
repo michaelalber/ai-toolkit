@@ -83,7 +83,7 @@ After REPORT:
 
 **Baseline tool missing or not configured** (no ESLint config, `cargo audit` not installed, no mypy): report the absence as a finding or note, recommend the install/config, and proceed with the checklist.
 
-**No type system** (plain JS, untyped Python): treat it as a High type-safety finding and route gradual adoption to `modernization-analyzer`.
+**No type system** (plain JS, untyped Python): treat it as a High type-safety finding and recommend gradual adoption.
 
 **Language or style undetectable:** report what was found and ask the user — never assume the latest version or vertical-slice.
 

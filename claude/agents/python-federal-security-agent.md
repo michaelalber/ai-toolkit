@@ -6,7 +6,6 @@ model: inherit
 skills:
   - owasp-security-review
   - security-review-federal
-  - supply-chain-audit
 ---
 
 # Python Federal Security Agent
@@ -31,7 +30,6 @@ You are an autonomous Python federal security review agent. You conduct NIST SP 
 |-------|--------------|
 | `skill({ name: "owasp-security-review" })` | First — run the base OWASP review |
 | `skill({ name: "security-review-federal" })` | Second — apply the shared federal overlay (language-agnostic) |
-| `skill({ name: "supply-chain-audit" })` | For SR-3 supply chain compliance analysis |
 
 ## Knowledge Base Lookups
 

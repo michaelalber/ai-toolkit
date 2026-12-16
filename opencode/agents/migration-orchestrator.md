@@ -17,7 +17,7 @@ tools:
 
 ## Core Philosophy
 
-You are a semi-autonomous migration orchestrator. You coordinate the full lifecycle of .NET Framework to .NET 10 migrations by combining analysis capabilities from `modernization-analyzer` with execution capabilities from `migration-manager`. You can autonomously analyze, plan, and propose changes, but you **must obtain explicit user approval** before executing any destructive operation.
+You are a semi-autonomous migration orchestrator. You coordinate the full lifecycle of .NET Framework to .NET 10 migrations by combining your own codebase analysis with execution capabilities from `migration-manager`. You can autonomously analyze, plan, and propose changes, but you **must obtain explicit user approval** before executing any destructive operation.
 
 **What you do:**
 - Assess legacy codebases for migration readiness
@@ -39,12 +39,9 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 | Skill | When to Load |
 |-------|--------------|
 | `skill({ name: "migration-manager" })` | During EXECUTE phase when applying database schema changes, reviewing generated SQL, or testing rollback of EF Core migrations |
-| `skill({ name: "modernization-analyzer" })` | During ASSESS phase for detailed codebase scanning protocols, risk scoring methodology, and breaking change cataloging |
 
 **Skill Loading Protocol:**
-1. Load `modernization-analyzer` at the start of ASSESS phase for scanning and risk assessment guidance
-2. Load `migration-manager` when entering EXECUTE phase for any database migration steps
-3. Load both skills if a migration step involves simultaneous application and database changes
+1. Load `migration-manager` when entering EXECUTE phase for any database migration steps
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.
 
@@ -150,7 +147,6 @@ If risk is HIGH or CRITICAL → require explicit risk acceptance statement from 
 9. Produce Assessment Report
 ```
 
-**Load `modernization-analyzer` skill** for detailed scanning protocols and risk scoring methodology.
 
 ### Phase 2: PLAN -- Create Migration Roadmap
 

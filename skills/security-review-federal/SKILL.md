@@ -95,4 +95,3 @@ Full POA&M format: [poam template](references/poam-template.md).
 ## Integration with Other Skills
 
 - **`dotnet` / `python` / `php` / `rust` / `react` / `vue`-security-review** — The required base review this overlay extends; run one first.
-- **`supply-chain-audit`** — SBOM / provenance / CVE depth for the EO 14028 dimension.

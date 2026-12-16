@@ -39,7 +39,7 @@ The `unsafe` Audit section goes after Technical Findings, before Top 3 prioritie
 
 Grade **F**: systemic (unjustified `unsafe` + injection + secrets in code).
 
-Companions: `architecture-checklist` (Rust) for structure/maintainability (also audits `unsafe` for correctness) — run first for context; `supply-chain-audit` for deeper dependency/CVE and license analysis beyond `cargo audit`.
+Companions: `architecture-checklist` (Rust) for structure/maintainability (also audits `unsafe` for correctness) — run first for context.
 
 ## Core Values
 

@@ -2,7 +2,7 @@
 
 Two complementary gates. **cargo-deny** enforces dependency *policy* (advisories, license, bans,
 sources). A **dependency-direction test** enforces *internal* crate/module boundaries by reading
-the `cargo metadata` graph. For coupling *metrics*, defer to `dependency-mapper`.
+the `cargo metadata` graph.
 
 ## 1a. Dependency policy — cargo-deny
 

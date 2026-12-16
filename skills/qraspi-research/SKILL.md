@@ -27,7 +27,7 @@ judgment into an open question for Architecture to decide.
 
 The phase runs in one of two modes, detected at pre-flight (`references/landscape-vs-codebase.md`):
 **external-domain** (default; pure greenfield) maps the problem domain and solution landscape via
-`research-synthesis` and the web; **inherited-repo** (greenfield component inside an existing repo)
+the web; **inherited-repo** (greenfield component inside an existing repo)
 maps the host repo's conventions via the read-only `research-*` subagents.
 
 **Non-Negotiable Constraints:**
@@ -35,7 +35,7 @@ maps the host repo's conventions via the read-only `research-*` subagents.
    comparative judgment into an open question for Architecture. Recommendations are A's job.
 2. NO premature solution -- the state flag `recommendations_made` MUST stay false; do not pick a
    stack, framework, or library here
-3. CITE every claim -- external-domain: source + credibility (via `research-synthesis`);
+3. CITE every claim -- external-domain: source + credibility;
    inherited-repo: `file:line`. An uncited claim is dropped.
 4. MODE-AWARE firewall -- external-domain uses source-credibility discipline; inherited-repo
    passes ONLY a neutral topic string to the read-only subagents (never the project goal)
@@ -53,7 +53,7 @@ PRE-FLIGHT
         populated source tree at the target?  no -> external-domain (default)   yes -> inherited-repo
 
 GATHER
-    external-domain:  invoke research-synthesis; survey libraries, prior art, patterns, and
+    external-domain:  survey libraries, prior art, patterns, and
                       constraints via WebSearch/WebFetch; score source credibility; facts + citations
     inherited-repo:   derive a NEUTRAL topic string; spawn in PARALLEL via the subagent tool
                       (Agent in Claude Code, task in OpenCode), passing ONLY that string:
@@ -112,5 +112,4 @@ See `references/research-template.md` for the full `research.md` structure and f
 |-------|-------------|
 | `qraspi-questions` | Prior phase. Its answered `questions.md` scopes the landscape. |
 | `qraspi-architecture` | Next phase. Consumes `research.md`; it -- not this phase -- makes the picks via ADRs. |
-| `research-synthesis` | The external-domain engine: source-credibility scoring and cross-referencing for the landscape map. |
 | `qrspi-research` | Brownfield sibling. Use it instead when the system EXISTS and you are mapping it to add a feature. |

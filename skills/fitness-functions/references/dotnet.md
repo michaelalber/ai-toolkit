@@ -1,8 +1,8 @@
 # Fitness Functions — .NET (NetArchTest)
 
 Tool: **NetArchTest.Rules** — express layer/namespace/dependency rules as xUnit tests so they run
-under `dotnet test` and fail the build like any other test. For coupling *metrics* (Ca/Ce/I/A/D),
-defer to `dependency-mapper`; NetArchTest gates *rules* (allowed/forbidden dependencies).
+under `dotnet test` and fail the build like any other test. NetArchTest gates *rules*
+(allowed/forbidden dependencies).
 
 ## 1. Minimal check
 

@@ -55,4 +55,3 @@ Pointers to authoritative guides:
 |---|---|
 | `security-review-federal` | Adds regulatory overlays (NIST/FIPS) to the design gate. |
 | `oss-vetting` | The authoritative process for the "Dependencies" section of the checklist. |
-| `supply-chain-audit` | Provides the evidence for SBOM and provenance checks. |

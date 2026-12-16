@@ -107,7 +107,6 @@ Full templates (Project Setup Checklist with packages, Endpoint Group Report wit
 |-------|-------------------|-------------|
 | **feature-slice** | Feature architecture for handlers behind endpoints | Scaffold CQRS handlers, commands, queries, and validators that endpoint groups delegate to |
 | **architecture-checklist** | Review scaffolded API projects | Run after scaffolding to verify architectural best practices |
-| **test-scaffold** | Generate API integration tests | Create test classes exercising endpoints via `WebApplicationFactory<Program>` |
 | **owasp-security-review** | Security audit of API configuration | Verify JWT configuration, authorization policies, CORS settings, and rate limiting |
 | **migration-manager** | Database setup for API data access | Use when endpoints need new entities or schema changes |
 

@@ -43,5 +43,4 @@ exit gate therefore requires `fitness_functions_specified > 0`.
   cannot state a threshold, it is an open question, not a fitness function.
 - **Trace both ways.** Every row names its ADR; every measurable ADR appears in at least one row.
 - **Hand off cleanly.** The spec is the contract. Do not author or wire the gate here -- that is
-  `fitness-functions` in the Skeleton phase. Reference `dependency-mapper` for coupling metrics
-  rather than re-deriving Martin's Ca/Ce/I/A/D.
+  `fitness-functions` in the Skeleton phase.

@@ -1,5 +1,5 @@
 ---
-description: Start the QRASPI Research phase -- map the solution LANDSCAPE for a new system (factual, no recommendations) via research-synthesis (external-domain) or the read-only subagents (inherited-repo). Use for "/qraspi-research <project>". Reads the answered questions.md and writes research.md. For an existing codebase use /qrspi-research instead.
+description: Start the QRASPI Research phase -- map the solution LANDSCAPE for a new system (factual, no recommendations) via the web (external-domain) or the read-only subagents (inherited-repo). Use for "/qraspi-research <project>". Reads the answered questions.md and writes research.md. For an existing codebase use /qrspi-research instead.
 allowed-tools: Bash(ls:*), Bash(date:*), Read
 ---
 
@@ -13,7 +13,7 @@ Run the QRASPI **Research** phase for the new system: $ARGUMENTS
 
 Use the `qraspi-orchestrator` agent (it loads the `qraspi-research` skill). Locate the project
 folder above and read its **answered** `questions.md` to scope the landscape. Detect the mode: with
-no codebase at the target use **external-domain** — invoke `research-synthesis` and survey
+no codebase at the target use **external-domain** — survey
 libraries, prior art, patterns, and constraints with source credibility; with an existing host repo
 use **inherited-repo** — pass ONLY a neutral topic to `@research-file-locator`,
 `@research-code-analyzer`, and `@research-pattern-finder`, spawned in parallel.

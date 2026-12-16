@@ -41,7 +41,7 @@ State `detected:` fields: `[framework+version | entry points | apis/storage]`
 
 Grade **F**: systemic (unsanitized raw HTML + secrets in bundle + client-only authz).
 
-Companions: `architecture-checklist` (React) for structure/maintainability — run first for context; `supply-chain-audit` for deeper dependency/CVE and license analysis beyond `npm audit` (the npm tree is the largest attack surface here).
+Companions: `architecture-checklist` (React) for structure/maintainability — run first for context.
 
 ## Core Values
 

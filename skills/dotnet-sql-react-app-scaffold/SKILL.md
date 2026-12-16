@@ -133,7 +133,6 @@ next_action: [description]
 | `api-scaffolder` | Endpoints instead, when the team's API is controller-based. |
 | `migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
 | `tdd-loop` | The inner loop for all domain logic once the skeleton is up. |
-| `test-scaffold` | .NET test structure and naming — with Shouldly instead of FluentAssertions and Moq instead of NSubstitute. |
 | `owasp-security-review` | Run after the security baseline lands to verify it. |
 | `security-review-federal` | Overlay if the project is federal/CUI (runner network and data handling change). |
 | `fitness-functions` | Wire architecture rules (e.g. layering) as gates once CI is enabled. |

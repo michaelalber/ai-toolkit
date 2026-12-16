@@ -42,7 +42,7 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (11)
+## 🟢 Green — ship as-is (8)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
@@ -50,10 +50,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 |-------|-------|-------------------|
 | api-scaffolder | 📚 | Endpoint templates for .NET (Minimal API or conform-to-existing controllers), FastAPI, Laravel and Axum; mechanical once the stack's file is loaded |
 | feature-slice | 📚 | Feature-folder scaffold for six stacks; procedural once the stack's file is loaded |
-| test-scaffold | | Naming/mock conventions; template-driven |
 | migration-manager | 📚 | Migration lifecycle with safety gates for EF Core, Alembic, Laravel and SQLx; checklist-driven once the stack's file is loaded |
-| environment-health | | Docker/service diagnostics; deterministic checks |
-| supply-chain-audit | 📚 | Tool-driven scan (cargo-audit/npm/pip); mechanical |
 | tdd-loop | | The RED-GREEN-REFACTOR discipline — exactly the guardrail a weak model needs |
 | qrspi-questions | | Surface unknowns; bounded interactive Q&A |
 | qraspi-questions | | Surface unknowns (greenfield) |
@@ -62,7 +59,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (21)
+## 🟡 Yellow — usable, author a lite variant (14)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -73,21 +70,14 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 |-------|-------|--------------|
 | architecture-review | 📚 | Socratic critique needs the model to *be* the expert; shallower challenges (decision-journal mode is an ADR fill + retro prompts) |
 | architecture-checklist | | Checklist exec per language; interpretation is judgment |
-| dependency-mapper | 📚 | Metrics are mechanical; the interpretation is judgment |
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
 | evaluate-tests | | Judges test quality against Beck criteria |
-| doc-sync | | Staleness detection + generation; judgment |
 | owasp-security-review | | Exploitability judgment (+ `unsafe` audit for Rust); tooling is mechanical; per-change mode is a bounded checklist |
 | security-review-federal | | NIST overlay on a base review; heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
-| automated-code-review | 📚 | Single-pass review engine; finding quality varies |
-| modernization-analyzer | 📚 | Assessment + plan synthesis |
 | transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |
 | email-capture | 📚 | **Large input** — full thread can saturate a 32K window |
 | capture-consolidate | 📚 | Dedup + contradiction detection across docs; judgment |
-| spec-coach | 📚 | Interactive coach — needs the model to coach well |
-| skill-creator | 📚 | Meta; must follow the 5-section template precisely |
-| research-synthesis | | Multi-source cross-referencing + credibility scoring |
 | qrspi-spec | | Design brain-dump + structure outline |
 | qrspi-plan | | Spec → executable sliced plan; judgment |
 | qraspi-plan | | Slice plan (greenfield) |
@@ -95,7 +85,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 
 ---
 
-## 🔴 Red — not for unattended local use (5)
+## 🔴 Red — not for unattended local use (4)
 
 Long autonomous loops, parallel subagent fan-out, or already-deprecated skills.
 Run these on a cloud model — or, for the implement phases, drive them **interactively
@@ -104,7 +94,6 @@ model, but the unattended loop will drift).
 
 | Skill | Flags | Why not local |
 |-------|-------|---------------|
-| task-decomposition | 🧩 | Multi-agent orchestration; PI subagent support uncertain |
 | qrspi-implement | | Slice-by-slice autonomous loop with checkpoints |
 | qraspi-implement | | Slice-by-slice autonomous loop (greenfield), then the graduation handoff |
 | qrspi-research | 🧩 | Parallel fan-out — but ships a SEQUENTIAL FALLBACK; usable on Pi at 🟡 quality |
@@ -114,7 +103,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 14 skills).** Roughly half the library cites the local
+**`grounded-code-mcp` (📚 — 8 skills).** About a third of the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -145,7 +134,7 @@ loop. The 24–32B/128K tier removes most of this risk.
 
 1. **Wire `install-pi.sh`** to deploy the shared `skills/` tree to PI's skill dir
    (it currently installs no skills). Single source of truth — no fork.
-2. **Stand up `grounded-code-mcp` locally** to keep the 14 📚 skills functional offline.
+2. **Stand up `grounded-code-mcp` locally** to keep the 8 📚 skills functional offline.
 3. **Author lite variants** in `pi/skills/` for the handful of 🟡 skills you actually
    use most — start with the security reviews and architecture checklists, since those
    are the highest-value/highest-judgment combination.
@@ -153,5 +142,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 11 · 🟡 21 · 🔴 5 = 37. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 8 · 🟡 14 · 🔴 4 = 26. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.
