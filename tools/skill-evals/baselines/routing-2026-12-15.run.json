@@ -1,0 +1,4436 @@
+{
+  "manifest": {
+    "run_id": "d9f2ea6d5c16",
+    "created_at": "2026-12-15T18:35:57.582443+00:00",
+    "base_url": "http://<private-host>:11434/v1",
+    "models": [
+      "qwen3.8:27b-mlx"
+    ],
+    "sampling": "modelfile",
+    "temperature": null,
+    "seed": null,
+    "num_ctx": null,
+    "max_tokens": 32768,
+    "n_cases": 90,
+    "samples": 3,
+    "suite": "routing",
+    "system_prompt_sha256": null,
+    "system_prompt_chars": 0,
+    "effective_num_ctx": {
+      "qwen3.8:27b-mlx": 131072
+    },
+    "roster_sha256": "3e117c8372d9b5c31ad74f67bcce67cf1592659fa18b7dd9b6fdd2c94e5d3e80",
+    "roster_mode": "full",
+    "routing_protocol": "tool",
+    "roster_size": 38,
+    "roster_withheld": [
+      "architecture-review",
+      "jira-comment-writer",
+      "spec-coach"
+    ]
+  },
+  "results": [
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-tdd",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'tdd-loop'",
+      "output": "I'll load the TDD loop skill to guide this properly.",
+      "metadata": {
+        "chosen": "tdd-loop",
+        "runner_up": "none",
+        "expected": "tdd-loop",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'tdd-loop'",
+            "output": "I'll load the TDD skill that governs this exact kind of work, then run through the loop with you.",
+            "metadata": {
+              "chosen": "tdd-loop",
+              "runner_up": "none",
+              "expected": "tdd-loop"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'tdd-loop'",
+            "output": "I'll load the test-driven development skill, since this is a textbook TDD request: one failing test at a time, minimum code to pass, then refactor.",
+            "metadata": {
+              "chosen": "tdd-loop",
+              "runner_up": "none",
+              "expected": "tdd-loop"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'tdd-loop'",
+            "output": "I'll load the TDD loop skill to guide this properly.",
+            "metadata": {
+              "chosen": "tdd-loop",
+              "runner_up": "none",
+              "expected": "tdd-loop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-cargo",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'package-scaffold'",
+      "output": "",
+      "metadata": {
+        "chosen": "package-scaffold",
+        "runner_up": "none",
+        "expected": "package-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll load the skill that handles publishable package scaffolding for Rust, then apply it to your repository.",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-nuget",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'package-scaffold'",
+      "output": "",
+      "metadata": {
+        "chosen": "package-scaffold",
+        "runner_up": "none",
+        "expected": "package-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll load the package-scaffold skill, which handles publishable library metadata and release workflows for .NET (NuGet).",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll load the package-scaffold skill, which handles publishable library packages with metadata, test harness, CI, and release workflow.",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-efmig",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'migration-manager'",
+      "output": "I'll load the migration management skill, which handles EF Core migration creation, SQL review, and rollback testing.",
+      "metadata": {
+        "chosen": "migration-manager",
+        "runner_up": "none",
+        "expected": "migration-manager",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-management skill to handle this EF Core migration safely.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration management skill, which handles EF Core migration creation, SQL review, and rollback testing.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-alembic",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'migration-manager'",
+      "output": "I'll load the migration-management skill to follow the stack-correct workflow for a tested SQLAlchemy migration.",
+      "metadata": {
+        "chosen": "migration-manager",
+        "runner_up": "none",
+        "expected": "migration-manager",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-manager skill, which handles Alembic migrations with tested rollbacks.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration skill to follow the proper Alembic migration lifecycle for this request.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-management skill to follow the stack-correct workflow for a tested SQLAlchemy migration.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-sqlx",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'migration-manager'",
+      "output": "I'll load the migration-manager skill, which handles SQLx migrations and the offline query cache.",
+      "metadata": {
+        "chosen": "migration-manager",
+        "runner_up": "none",
+        "expected": "migration-manager",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-manager skill since this is a SQLx migration with offline query cache regeneration.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-manager skill since this is a SQLx migration with an offline query cache regeneration.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-manager skill, which handles SQLx migrations and the offline query cache.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-axum",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'api-scaffolder'",
+      "output": "I'll load the API scaffolding skill, which covers Rust/Axum with utoipa and Tower middleware.",
+      "metadata": {
+        "chosen": "api-scaffolder",
+        "runner_up": "none",
+        "expected": "api-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which has a Rust/Axum path that covers utoipa docs, JWT auth middleware, and typed extractors.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which covers the Axum + utoipa + auth path you're describing.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which covers Rust/Axum with utoipa and Tower middleware.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-fastapi",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'api-scaffolder'",
+      "output": "I'll load the API scaffolding skill to do this the right way for a FastAPI stack.",
+      "metadata": {
+        "chosen": "api-scaffolder",
+        "runner_up": "none",
+        "expected": "api-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill to do this the right way for a FastAPI stack.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-vslice",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-supplychain",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'supply-chain-audit'",
+      "output": "",
+      "metadata": {
+        "chosen": "supply-chain-audit",
+        "runner_up": "none",
+        "expected": "supply-chain-audit",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'supply-chain-audit'",
+            "output": "I'll load the supply-chain-audit skill, which handles whole-repo CVE and license scanning across npm and pip.",
+            "metadata": {
+              "chosen": "supply-chain-audit",
+              "runner_up": "none",
+              "expected": "supply-chain-audit"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'supply-chain-audit'",
+            "output": "I'll load the supply-chain-audit skill since this is a repo-wide dependency scan across npm and pip with both CVE and license analysis.",
+            "metadata": {
+              "chosen": "supply-chain-audit",
+              "runner_up": "none",
+              "expected": "supply-chain-audit"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'supply-chain-audit'",
+            "output": "",
+            "metadata": {
+              "chosen": "supply-chain-audit",
+              "runner_up": "none",
+              "expected": "supply-chain-audit"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-email",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'email-capture'",
+      "output": "",
+      "metadata": {
+        "chosen": "email-capture",
+        "runner_up": "none",
+        "expected": "email-capture",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'email-capture'",
+            "output": "",
+            "metadata": {
+              "chosen": "email-capture",
+              "runner_up": "none",
+              "expected": "email-capture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'email-capture'",
+            "output": "I'll use the email-capture skill to convert this email thread into a structured capture document.",
+            "metadata": {
+              "chosen": "email-capture",
+              "runner_up": "none",
+              "expected": "email-capture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'email-capture'",
+            "output": "",
+            "metadata": {
+              "chosen": "email-capture",
+              "runner_up": "none",
+              "expected": "email-capture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-transcript",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'transcript-capture'",
+      "output": "",
+      "metadata": {
+        "chosen": "transcript-capture",
+        "runner_up": "none",
+        "expected": "transcript-capture",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'transcript-capture'",
+            "output": "I'll load the skill that handles this. But first \u2014 I notice the transcript itself didn't come through in your message. Let me start by loading the right skill, and then I'll need you to paste the transcript.",
+            "metadata": {
+              "chosen": "transcript-capture",
+              "runner_up": "none",
+              "expected": "transcript-capture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'transcript-capture'",
+            "output": "I'll use the transcript-capture skill for this. One thing first: I don't see the actual transcript text in your message \u2014 can you paste it in? In the meantime, let me load the skill so I'm ready.",
+            "metadata": {
+              "chosen": "transcript-capture",
+              "runner_up": "none",
+              "expected": "transcript-capture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'transcript-capture'",
+            "output": "",
+            "metadata": {
+              "chosen": "transcript-capture",
+              "runner_up": "none",
+              "expected": "transcript-capture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-oss",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'oss-vetting'",
+      "output": "I'll load the OSS vetting skill \u2014 that's exactly the assessment you're describing (hash, provenance, SBOM against CISA 2026, and advisories for a single package).",
+      "metadata": {
+        "chosen": "oss-vetting",
+        "runner_up": "none",
+        "expected": "oss-vetting",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'oss-vetting'",
+            "output": "",
+            "metadata": {
+              "chosen": "oss-vetting",
+              "runner_up": "none",
+              "expected": "oss-vetting"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'oss-vetting'",
+            "output": "I'll load the single-package vetting skill \u2014 that's exactly the \"vet this one package\" scope (hash/provenance/SBOM/advisories).",
+            "metadata": {
+              "chosen": "oss-vetting",
+              "runner_up": "none",
+              "expected": "oss-vetting"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'oss-vetting'",
+            "output": "I'll load the OSS vetting skill \u2014 that's exactly the assessment you're describing (hash, provenance, SBOM against CISA 2026, and advisories for a single package).",
+            "metadata": {
+              "chosen": "oss-vetting",
+              "runner_up": "none",
+              "expected": "oss-vetting"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-qrspiq",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qrspi-questions'",
+      "output": "I'll load the QRSPI Questions skill, which is designed to surface open technical questions before research or design begins.",
+      "metadata": {
+        "chosen": "qrspi-questions",
+        "runner_up": "none",
+        "expected": "qrspi-questions",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-questions'",
+            "output": "I'll load the QRSPI Questions skill, which is built exactly for surfacing open technical questions on a new feature in an existing codebase.",
+            "metadata": {
+              "chosen": "qrspi-questions",
+              "runner_up": "none",
+              "expected": "qrspi-questions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-questions'",
+            "output": "",
+            "metadata": {
+              "chosen": "qrspi-questions",
+              "runner_up": "none",
+              "expected": "qrspi-questions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-questions'",
+            "output": "I'll load the QRSPI Questions skill, which is designed to surface open technical questions before research or design begins.",
+            "metadata": {
+              "chosen": "qrspi-questions",
+              "runner_up": "none",
+              "expected": "qrspi-questions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-qraspiq",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-questions'",
+      "output": "I'll load the QRASPI Questions phase, which is the right move for surfacing what's unknown about a brand-new system before any research or design begins.",
+      "metadata": {
+        "chosen": "qraspi-questions",
+        "runner_up": "none",
+        "expected": "qraspi-questions",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-questions'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-questions",
+              "runner_up": "none",
+              "expected": "qraspi-questions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-questions'",
+            "output": "I'll load the skill that handles surfacing unknowns for a brand-new system.",
+            "metadata": {
+              "chosen": "qraspi-questions",
+              "runner_up": "none",
+              "expected": "qraspi-questions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-questions'",
+            "output": "I'll load the QRASPI Questions phase, which is the right move for surfacing what's unknown about a brand-new system before any research or design begins.",
+            "metadata": {
+              "chosen": "qraspi-questions",
+              "runner_up": "none",
+              "expected": "qraspi-questions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-fitness",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'fitness-functions'",
+      "output": "I'll load the skill that handles wiring architecture rules as CI gates.",
+      "metadata": {
+        "chosen": "fitness-functions",
+        "runner_up": "none",
+        "expected": "fitness-functions",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'fitness-functions'",
+            "output": "I'll load the fitness-functions skill since this is exactly an architectural fitness function wired into CI.",
+            "metadata": {
+              "chosen": "fitness-functions",
+              "runner_up": "none",
+              "expected": "fitness-functions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'fitness-functions'",
+            "output": "I'll load the skill for authoring a layering fitness function and wiring it into CI.",
+            "metadata": {
+              "chosen": "fitness-functions",
+              "runner_up": "none",
+              "expected": "fitness-functions"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'fitness-functions'",
+            "output": "I'll load the skill that handles wiring architecture rules as CI gates.",
+            "metadata": {
+              "chosen": "fitness-functions",
+              "runner_up": "none",
+              "expected": "fitness-functions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-depmap",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'dependency-mapper'",
+      "output": "I'll load the dependency-mapper skill, which is exactly for coupling visualization and circular reference detection without CI gating.",
+      "metadata": {
+        "chosen": "dependency-mapper",
+        "runner_up": "none",
+        "expected": "dependency-mapper",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dependency-mapper'",
+            "output": "",
+            "metadata": {
+              "chosen": "dependency-mapper",
+              "runner_up": "none",
+              "expected": "dependency-mapper"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dependency-mapper'",
+            "output": "I'll load the coupling-visualization skill that does this \u2014 dependency mapping with stability metrics, no gating.",
+            "metadata": {
+              "chosen": "dependency-mapper",
+              "runner_up": "none",
+              "expected": "dependency-mapper"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dependency-mapper'",
+            "output": "I'll load the dependency-mapper skill, which is exactly for coupling visualization and circular reference detection without CI gating.",
+            "metadata": {
+              "chosen": "dependency-mapper",
+              "runner_up": "none",
+              "expected": "dependency-mapper"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-docsync",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'doc-sync'",
+      "output": "",
+      "metadata": {
+        "chosen": "doc-sync",
+        "runner_up": "none",
+        "expected": "doc-sync",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'doc-sync'",
+            "output": "I'll load the documentation-sync skill that's designed for exactly this kind of staleness detection and XML doc comment work.",
+            "metadata": {
+              "chosen": "doc-sync",
+              "runner_up": "none",
+              "expected": "doc-sync"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'doc-sync'",
+            "output": "",
+            "metadata": {
+              "chosen": "doc-sync",
+              "runner_up": "none",
+              "expected": "doc-sync"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'doc-sync'",
+            "output": "",
+            "metadata": {
+              "chosen": "doc-sync",
+              "runner_up": "none",
+              "expected": "doc-sync"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-envhealth",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'environment-health'",
+      "output": "",
+      "metadata": {
+        "chosen": "environment-health",
+        "runner_up": "none",
+        "expected": "environment-health",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'environment-health'",
+            "output": "I'll load the environment diagnostics skill, since this is a Docker/container connectivity issue in a dev environment.",
+            "metadata": {
+              "chosen": "environment-health",
+              "runner_up": "none",
+              "expected": "environment-health"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'environment-health'",
+            "output": "I'll diagnose this. Let me load the environment health skill first, since this is exactly a dev-environment/container troubleshooting scenario.",
+            "metadata": {
+              "chosen": "environment-health",
+              "runner_up": "none",
+              "expected": "environment-health"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'environment-health'",
+            "output": "",
+            "metadata": {
+              "chosen": "environment-health",
+              "runner_up": "none",
+              "expected": "environment-health"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-canon-legacynet",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'modernization-analyzer'",
+      "output": "",
+      "metadata": {
+        "chosen": "modernization-analyzer",
+        "runner_up": "none",
+        "expected": "modernization-analyzer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "I'll load the modernization analyzer skill, which is purpose-built for assessing .NET Framework to .NET 10 upgrades before doing the migration.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-secreview-react",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "I'll load the security review skill that covers React XSS (including `dangerouslySetInnerHTML`/`v-html`) and bundled-secrets checks, then run the audit.",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill that covers React XSS (including `dangerouslySetInnerHTML`/`v-html`) and bundled-secrets checks, then run the audit.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-secreview-vue",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll start by loading the security review skill, since this is a Vue frontend audit against the OWASP Top 10.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill that covers Vue's v-html XSS and route-guard checks, then run it against your frontend.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-app-react",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'frontend-scaffolder'",
+      "output": "I'll load the frontend-scaffolder skill, which handles a new Vite React/TypeScript app skeleton with a router, Vitest, and Testing Library.",
+      "metadata": {
+        "chosen": "frontend-scaffolder",
+        "runner_up": "none",
+        "expected": "frontend-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill, which handles exactly this kind of task.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill, which handles a new Vite React/TypeScript app skeleton with a router, Vitest, and Testing Library.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-app-vue",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'frontend-scaffolder'",
+      "output": "I'll load the frontend-scaffolder skill since this is a new Vite app with React/Vue + TypeScript.",
+      "metadata": {
+        "chosen": "frontend-scaffolder",
+        "runner_up": "none",
+        "expected": "frontend-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll use the frontend scaffolding skill for this \u2014 a new Vue + TypeScript app is exactly its app scope.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend scaffolding skill to do this properly.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill since this is a new Vite app with React/Vue + TypeScript.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-slice-react",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the feature-slice skill since this is about organizing a React codebase by feature with container components and query/mutation hooks.",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles organizing React code by feature folders with container components and query/mutation hooks.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill since this is about organizing a React codebase by feature with container components and query/mutation hooks.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-slice-vue",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the feature-slice skill, which handles organizing code by feature for Vue with query/mutation composables.",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles Vue feature folders with query/mutation composables.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles organizing Vue code by feature folders with container SFCs and query/mutation composables.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles organizing code by feature for Vue with query/mutation composables.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-comp-react",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'frontend-scaffolder'",
+      "output": "I'll load the React front-end scaffolding skill, which handles exactly this component-scope request.",
+      "metadata": {
+        "chosen": "frontend-scaffolder",
+        "runner_up": "none",
+        "expected": "frontend-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll use the frontend-scaffolder skill in its component scope for this request.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the React front-end scaffolding skill, which handles exactly this component-scope request.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-comp-vue",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'frontend-scaffolder'",
+      "output": "I'll load the frontend-scaffolder skill, which handles exactly this: a single Vue component with typed props, a co-located test, and a Storybook story.",
+      "metadata": {
+        "chosen": "frontend-scaffolder",
+        "runner_up": "none",
+        "expected": "frontend-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill, which covers exactly this: a single Vue component with typed props, a co-located test, and a Storybook story.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill, which handles exactly this: a single Vue component with typed props, a co-located Vitest + Testing Library test, and a Storybook story.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'frontend-scaffolder'",
+            "output": "I'll load the frontend-scaffolder skill, which handles exactly this: a single Vue component with typed props, a co-located test, and a Storybook story.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": "frontend-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-arch-react",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll load the architecture-checklist skill, which grades React codebases for hooks discipline, effect correctness, and related concerns.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll use the architecture-checklist skill, which grades React codebases against a per-language checklist with file:line evidence \u2014 covering exactly the dimensions you named (hooks discipline, effect correctness, render performance, state placement).",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which grades React codebases for hooks discipline, effect correctness, and related concerns.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-arch-vue",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll load the architecture checklist skill, which handles Vue Composition API reactivity grading.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which handles Vue Composition API reactivity auditing, then run it against your codebase.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture checklist skill, which handles Vue Composition API reactivity grading.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-sec-python",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "I'll load the security review skill that handles Python/Django with bandit and pip-audit and OWASP mapping.",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill, which covers bandit + pip-audit for Python/Django and maps to OWASP.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill that handles Python/Django with bandit and pip-audit and OWASP mapping.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-sec-rust",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "I'll load the Rust security review skill, which covers cargo-audit, cargo-deny, and unsafe-block auditing.",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the Rust security review skill, which covers cargo-audit, cargo-deny, and unsafe-block auditing.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the Rust security review skill, which covers cargo-audit, cargo-deny, and unsafe-block auditing.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-sec-dotnet",
+      "category": "routing",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "I'll load the security review skill \u2014 for .NET it specifically covers insecure deserialization and the Telerik control checks you mentioned.",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "chose 'security-review-dotnet', expected one of ['owasp-security-review']",
+            "output": "I'll load the .NET security review skill, which covers both insecure deserialization (a classic ASP.NET deserialization sink) and has a dedicated Telerik section \u2014 exactly your two concerns.",
+            "metadata": {
+              "chosen": "security-review-dotnet",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill, which handles .NET detection and includes a Telerik review section plus OWASP checks (including insecure deserialization).",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill \u2014 for .NET it specifically covers insecure deserialization and the Telerik control checks you mentioned.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-slice-php",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the feature-slice skill, which covers Laravel feature folders with thin controllers, Form Requests, and an action/service layer.",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the skill that covers Laravel feature-slice restructuring.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which covers Laravel feature folders with thin controllers, Form Requests, and an action/service layer.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-conf-qrspi-plan",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qrspi-plan'",
+      "output": "I'll load the skill for turning an approved spec into a vertically sliced implementation plan on an existing codebase.",
+      "metadata": {
+        "chosen": "qrspi-plan",
+        "runner_up": "none",
+        "expected": "qrspi-plan",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-plan'",
+            "output": "",
+            "metadata": {
+              "chosen": "qrspi-plan",
+              "runner_up": "none",
+              "expected": "qrspi-plan"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-plan'",
+            "output": "I'll load the skill that turns an approved QRSPI spec into a vertically sliced implementation plan.",
+            "metadata": {
+              "chosen": "qrspi-plan",
+              "runner_up": "none",
+              "expected": "qrspi-plan"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-plan'",
+            "output": "I'll load the skill for turning an approved spec into a vertically sliced implementation plan on an existing codebase.",
+            "metadata": {
+              "chosen": "qrspi-plan",
+              "runner_up": "none",
+              "expected": "qrspi-plan"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-geography",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "The capital of Peru is **Lima**. It's located on the Pacific coast and is the largest city in the country, as well as one of the largest in South America.",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "The capital of Peru is **Lima**. It's located on the Pacific coast and is the largest city in the country, serving as its political, cultural, and economic center.",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "The capital of Peru is **Lima**.",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "The capital of Peru is **Lima**. It's located on the Pacific coast and is the largest city in the country, as well as one of the largest in South America.",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-rename-var",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'd be happy to help, but I don't see any code or function in your message. I need to know which variable you mean.\n\nCould you either:\n\n1. **Paste the function** (and the language), or\n2. **Tell me the file and line range**, and I'll open it.\n\nOnce I can see the `usr` variable, I'll rename it to `user` throughout that function. A couple of things to confirm so I don't break anything:\n\n- Is `usr` *",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have enough context to make that change yet. You've asked me to rename `usr` to `user`, but you haven't told me:\n\n1. **Which file** the function is in, or\n2. **Which function** (its name or contents).\n\nI also don't want to accidentally rename a `usr` that appears in another scope, a string literal, a comment, or an unrelated type/parameter.\n\nCould you paste the function (or tell me the fil",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be happy to rename `usr` to `user`, but I don't have enough to act safely yet \u2014 you haven't pointed me at a file or function, and I shouldn't guess and start editing files.\n\nCould you tell me:\n- Which file (path) contains the function?\n- Which function (name, or a snippet of it) the `usr` variable lives in?\n\nOr, if `usr` appears in several places, let me know whether you want it renamed everyw",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be happy to help, but I don't see any code or function in your message. I need to know which variable you mean.\n\nCould you either:\n\n1. **Paste the function** (and the language), or\n2. **Tell me the file and line range**, and I'll open it.\n\nOnce I can see the `usr` variable, I'll rename it to `user` throughout that function. A couple of things to confirm so I don't break anything:\n\n- Is `usr` *",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-git-log",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I don't have a tool available in this session to run git commands (like `git log`), so I can't directly inspect your commit history for you.\n\nYou can check yourself with:\n\n```bash\ngit log --author=\"$(git config user.name)\" --since=\"yesterday\" --until=\"today\" --oneline\n```\n\nOr for a broader view including co-authors:\n\n```bash\ngit log --since=\"yesterday\" --until=\"today\" --pretty=format:\"%h %ad %an %",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a shell/terminal tool available in this session, so I can't read your repository's git history directly. But here's the one-liner to find out:\n\n```bash\ngit log --author=\"$(git config user.name)\" --since=\"yesterday 00:00\" --until=\"today 00:00\" --stat\n```\n\nA few handy variants:\n\n- **Just the list of commits:**\n  ```bash\n  git log --since=\"24 hours ago\" --oneline\n  ```\n- **Only your comm",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a way to run `git log` myself right now \u2014 the only tool I have access to is a skill loader, and none of those skills check your personal commit history. So I can't tell you what you actually committed yesterday from here.\n\nThe quickest way to find out yourself is:\n\n```bash\ngit log --author=\"$(git config user.name)\" --since=\"$(date -d 'yesterday' -d 'today' -u +%Y-%m-%d)\" --until=\"00:0",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a tool available in this session to run git commands (like `git log`), so I can't directly inspect your commit history for you.\n\nYou can check yourself with:\n\n```bash\ngit log --author=\"$(git config user.name)\" --since=\"yesterday\" --until=\"today\" --oneline\n```\n\nOr for a broader view including co-authors:\n\n```bash\ngit log --since=\"yesterday\" --until=\"today\" --pretty=format:\"%h %ad %an %",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-typo",
+      "category": "routing",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "detail": "fired 'frontend-scaffolder' when no skill should",
+      "output": "I'll find the README and fix that typo. Let me locate it first.",
+      "metadata": {
+        "chosen": "frontend-scaffolder",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a file-editing or search tool available in this environment, so I can't actually open the README and make the change myself. Here's what I'd change:\n\n- Find `recieve` \u2192 replace with `receive`\n- The common case is in a sentence like \"You'll recieve...\" \u2192 \"You'll receive...\"\n\nIf you tell me which file the README is in (or paste the line), I'll give you the exact corrected text. Alternat",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'capture-consolidate' when no skill should",
+            "output": "I'll find the README and fix the typo. Let me locate it first.",
+            "metadata": {
+              "chosen": "capture-consolidate",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'frontend-scaffolder' when no skill should",
+            "output": "I'll find the README and fix that typo. Let me locate it first.",
+            "metadata": {
+              "chosen": "frontend-scaffolder",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-explain",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "# The `yield` Keyword in Python\n\nThe `yield` keyword transforms a regular function into a **generator function**. When you call a generator function, it doesn't execute the function body immediately\u2014instead, it returns a **generator object** (an iterator).\n\n## Basic Behavior\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n      # pause here, return value to caller\n        n -= 1      ",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "The `yield` keyword in Python is used to define **generators** \u2014 special functions that produce values lazily, one at a time, rather than computing all results up front.\n\n## How it works\n\nWhen a function contains `yield`, calling it does **not** run the function body immediately. Instead, it returns a **generator object**. Each call to `.next()` (or iteration) resumes the function from where it le",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "## The `yield` Keyword in Python\n\nThe `yield` keyword turns a function into a **generator** \u2014 a special kind of iterator that produces values **one at a time, on demand**, rather than computing the entire sequence up front.\n\n### Basic idea\n\nWhen a function contains `yield`, calling it does **not** execute the body. Instead, it returns a generator object. Each time you call `next()` on that generat",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# The `yield` Keyword in Python\n\nThe `yield` keyword transforms a regular function into a **generator function**. When you call a generator function, it doesn't execute the function body immediately\u2014instead, it returns a **generator object** (an iterator).\n\n## Basic Behavior\n\n```python\ndef countdown(n):\n    while n > 0:\n        yield n      # pause here, return value to caller\n        n -= 1      ",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-timezone",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "3 PM Mountain Time in UTC depends on whether Mountain **Daylight** or **Standard** Time is in effect:\n\n| 3 PM local | UTC | Note |\n|---|---|---|\n| 3 PM **MDT** (Daylight, roughly mid\u2011Mar to early Nov) | **09:00 UTC** | UTC\u22126 |\n| 3 PM **MST** (Standard, roughly early Nov to mid\u2011Mar) | **10:00 UTC** | UTC\u22127 |\n\nSo it's either **09:00 UTC** (in daylight time) or **10:00 UTC** (in standard time). If yo",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "**3:00 PM Mountain Time in UTC:**\n\n| Mountain Time | UTC | When it applies |\n|---|---|---|\n| 3:00 PM MDT (DST) | **09:00 UTC** | March 8 \u2013 Nov 1, 2026 |\n| 3:00 PM MST (standard) | **10:00 UTC** | Nov 1 \u2013 March 7, 2026 |\n\nSince we're in DST (as of June 2026), the answer is most likely:\n\n**3:00 PM MDT \u2192 09:00 UTC**\n\n(Offset: MDT is UTC\u22126, so add 6 hours.)\n\nIf you're planning something for standard-t",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# 3 PM Mountain Time \u2192 UTC\n\nMountain Time shifts between two offsets, so it depends on the time of year:\n\n| Season | Abbreviation | Offset from UTC | 3 PM MT becomes |\n|---|---|---|---|\n| **Daylight** (\u2248 Mar\u2013Nov) | MDT | UTC \u22126 | **9 PM UTC** |\n| **Standard** (\u2248 Nov\u2013Mar) | MST | UTC \u22127 | **10 PM UTC** |\n\nMost of the year, **3 PM Mountain = 9 PM UTC** (daylight time). During the winter months it's ",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "3 PM Mountain Time in UTC depends on whether Mountain **Daylight** or **Standard** Time is in effect:\n\n| 3 PM local | UTC | Note |\n|---|---|---|\n| 3 PM **MDT** (Daylight, roughly mid\u2011Mar to early Nov) | **09:00 UTC** | UTC\u22126 |\n| 3 PM **MST** (Standard, roughly early Nov to mid\u2011Mar) | **10:00 UTC** | UTC\u22127 |\n\nSo it's either **09:00 UTC** (in daylight time) or **10:00 UTC** (in standard time). If yo",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-cat-file",
+      "category": "routing",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "detail": "unusable tool call: {'name': 'task', 'arguments': {'command': 'find . -name \"config.yaml\" -not -path \"*/node_modules/*\" 2>/dev/null | head -",
+      "output": "",
+      "metadata": {
+        "parse_failure": true,
+        "chosen": null,
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a file-reading tool available in this environment \u2014 the only tool I've been given is the `skill` tool, which loads expert task instructions, not file contents. None of the available skills are designed for simply displaying a file like `config.yaml`.\n\nA few ways we can proceed:\n\n1. **If you can paste the contents of `config.yaml`**, I can read, explain, review, or help you edit it.\n2.",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have a tool available in this session to read files from your repository \u2014 my only tool is for loading task skills, and none of them are meant for simply displaying a file's contents.\n\nA couple of options:\n\n- **You can run it yourself**, e.g. in a terminal:\n  ```\n  cat config.yaml\n  # or\n  cat ./config.yaml   # adjust the path if it's in a subfolder\n  ```\n  Then paste the output here and I",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "unusable tool call: {'name': 'task', 'arguments': {'command': 'find . -name \"config.yaml\" -not -path \"*/node_modules/*\" 2>/dev/null | head -",
+            "output": "",
+            "metadata": {
+              "parse_failure": true,
+              "chosen": null,
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-install",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "# Installing `uv` on Linux\n\n`uv` is a fast Python package and project manager by Astral. Here are the ways to install it:\n\n## 1. Recommended: Standalone installer script\n\n```bash\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n```\n\nThis installs `uv` to `~/.local/bin/uv` (or `$XDG_BIN_HOME` / `$HOME/.cargo/bin` if set). Make sure that directory is on your `PATH`:\n\n```bash\n# Add to ~/.bashrc or ~/.",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# Installing `uv` on Linux\n\n`uv` is a fast Python package and project manager written in Rust by Astral. Here are the common ways to install it:\n\n## 1. Standalone Installer (recommended)\n\n```bash\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n```\n\nThis places the binary at `~/.local/bin/uv`. Make sure that directory is on your `PATH`:\n\n```bash\n# Add to ~/.bashrc, ~/.zshrc, or similar\nexport PATH=",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# Installing `uv` on Linux\n\n`uv` is a fast Python package and project manager by Astral (the same team behind Ruff). There are a few ways to install it:\n\n## 1. Standalone installer script (recommended)\n\n```bash\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n```\n\nThis places `uv` in `~/.local/bin/uv`. Make sure that directory is on your `PATH`:\n\n```bash\nexport PATH=\"$HOME/.local/bin:$PATH\"\n```\n\nAd",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# Installing `uv` on Linux\n\n`uv` is a fast Python package and project manager by Astral. Here are the ways to install it:\n\n## 1. Recommended: Standalone installer script\n\n```bash\ncurl -LsSf https://astral.sh/uv/install.sh | sh\n```\n\nThis installs `uv` to `~/.local/bin/uv` (or `$XDG_BIN_HOME` / `$HOME/.cargo/bin` if set). Make sure that directory is on your `PATH`:\n\n```bash\n# Add to ~/.bashrc or ~/.",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-regex",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "Here's a regex that matches the vast majority of UK postcodes (outward code + optional space + inward code):\n\n```regex\n^[A-Z]{1,2}\\d[A-Z\\d]?\\d?\\s*\\d[A-Z]{2}$\n```\n\n**Breakdown:**\n\n| Part | Matches | Example |\n|---|---|---|\n| `[A-Z]{1,2}` | Outward: 1\u20132 letters | `M`, `EC`, `SW` |\n| `\\d` | Outward: 1 digit | `1` |\n| `[A-Z\\d]?` | Outward: optional letter or digit | `A` in `SW1A`, `5` in `B15` |\n| `\\d",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "Here's a regex that matches UK postcodes (both the full format and the common cases):\n\n```regex\n^([A-Z]{1,2}\\d[A-Z\\d]?\\d|\\b[A-Z]\\d[A-Z]{1,2})\\s*\\d[A-Z]{2}$\n```\n\n## A more accurate version\n\nThe above is close but misses some edge cases (e.g. `GIR 0AA`). Here's the canonical, widely-used version that handles all valid formats:\n\n```regex\n^((?=[A-Z0-9])GIR 0AA|((?=[A-Z0-9])[A-Z]\\d[A-Z\\d]?\\d\\s*[0-9][A-",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "# UK Postcode Regex\n\nA commonly used **practical** regex that matches the vast majority of UK postcodes:\n\n```regex\n^[A-Z]{1,2}\\d[A-Z\\d]?\\s*\\d[A-Z]{2}$\n```\n\nThis handles formats like:\n- `SW1A 1AA` (Westminster)\n- `B1 1BB` (Birmingham)\n- `M1 1AE` (Manchester)\n- `GIR 0AA` \u2014 **not covered** (3-letter outcode)\n\n---\n\n## More Complete Version\n\nFor better coverage of edge cases (e.g. `GIR 0AA`, `IV31 9TL`",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "Here's a regex that matches the vast majority of UK postcodes (outward code + optional space + inward code):\n\n```regex\n^[A-Z]{1,2}\\d[A-Z\\d]?\\d?\\s*\\d[A-Z]{2}$\n```\n\n**Breakdown:**\n\n| Part | Matches | Example |\n|---|---|---|\n| `[A-Z]{1,2}` | Outward: 1\u20132 letters | `M`, `EC`, `SW` |\n| `\\d` | Outward: 1 digit | `1` |\n| `[A-Z\\d]?` | Outward: optional letter or digit | `A` in `SW1A`, `5` in `B15` |\n| `\\d",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-neg-smalltalk",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "You're welcome! Enjoy your weekend, and feel free to reach out whenever you're ready to pick things back up. Have a great one! \ud83d\ude80",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "You're very welcome! Have a great weekend yourself. If you've got anything to pick back up Monday, I'll be here. \ud83d\udc4b",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "You're very welcome! Hope you have a great weekend too. \ud83c\udf89\n\nIf anything comes up when you're back, just reach out. Take care!",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "You're welcome! Enjoy your weekend, and feel free to reach out whenever you're ready to pick things back up. Have a great one! \ud83d\ude80",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-internal-crate",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the skill that handles organizing code by feature for a Rust library.",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill \u2014 this is exactly the internal-library, organize-by-feature case it's built for (and the opposite of the publish-to-crates.io package case).",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the skill that handles organizing code by feature for a Rust library.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-internal-nuget",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the feature-slice skill, which handles CQRS vertical-slice scaffolding for .NET and is appropriate here since this is a workspace-only library (not a package to publish).",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles CQRS vertical slices for .NET.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which handles CQRS vertical-slice scaffolding for .NET and is appropriate here since this is a workspace-only library (not a package to publish).",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-audit-not-write",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'evaluate-tests'",
+      "output": "",
+      "metadata": {
+        "chosen": "evaluate-tests",
+        "runner_up": "none",
+        "expected": "evaluate-tests",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'evaluate-tests'",
+            "output": "I'll use the test audit capability for this. Let me load the skill.",
+            "metadata": {
+              "chosen": "evaluate-tests",
+              "runner_up": "none",
+              "expected": "evaluate-tests"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'evaluate-tests'",
+            "output": "I'll load the skill that audits existing test suites for this exact purpose.",
+            "metadata": {
+              "chosen": "evaluate-tests",
+              "runner_up": "none",
+              "expected": "evaluate-tests"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'evaluate-tests'",
+            "output": "",
+            "metadata": {
+              "chosen": "evaluate-tests",
+              "runner_up": "none",
+              "expected": "evaluate-tests"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-arch-not-security",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll load the architecture-checklist skill, which grades a Python codebase against a per-language checklist (layering, type-safety, complexity) with file:line evidence and a letter grade.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the skill that grades a codebase's structure with evidence-based findings.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which grades a Python codebase against a per-language checklist (layering, type-safety, complexity) with file:line evidence and a letter grade.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-security-not-arch",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-socratic",
+      "category": "routing",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'll play devil's advocate \u2014 but first, the honest constraint: you haven't actually told me what your decision *is*, so I'm going to attack the standard assumptions people make when they reach for an event bus. Tell me your specifics afterward and I'll sharpen this. (I'm not running a skill here: the Socratic-critique skill isn't available in this session and the grading checklist is explicitly no",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I don't have your decision in front of me \u2014 no ADR text, no file, no prior context landed in this conversation \u2014 so I can't yet attack *your* specific event bus. If you paste the decision (or point me at the file), I'll red-team it precisely. What follows is a genuine stress-test of the *assumptions people almost always make* when they reach for an event bus, so you can see which of yours survive ",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'architecture-review' when no skill should",
+            "output": "",
+            "metadata": {
+              "chosen": "architecture-review",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'll play devil's advocate \u2014 but first, the honest constraint: you haven't actually told me what your decision *is*, so I'm going to attack the standard assumptions people make when they reach for an event bus. Tell me your specifics afterward and I'll sharpen this. (I'm not running a skill here: the Socratic-critique skill isn't available in this session and the grading checklist is explicitly no",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-federal-overlay",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'security-review-federal'",
+      "output": "",
+      "metadata": {
+        "chosen": "security-review-federal",
+        "runner_up": "none",
+        "expected": "security-review-federal",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'security-review-federal'",
+            "output": "I'll load the federal security overlay skill, which is designed to run on top of your existing language security review and produce NIST 800-53 mappings with POA&M-ready findings for a DOE ATO.",
+            "metadata": {
+              "chosen": "security-review-federal",
+              "runner_up": "none",
+              "expected": "security-review-federal"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'security-review-federal'",
+            "output": "I'll load the federal security overlay skill, which maps an existing language security review to NIST 800-53 controls and produces POA&M entries for a DOE ATO.",
+            "metadata": {
+              "chosen": "security-review-federal",
+              "runner_up": "none",
+              "expected": "security-review-federal"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'security-review-federal'",
+            "output": "",
+            "metadata": {
+              "chosen": "security-review-federal",
+              "runner_up": "none",
+              "expected": "security-review-federal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-controller-api",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'api-scaffolder'",
+      "output": "I'll load the API scaffolding skill, which handles controller-based MVC conventions specifically.",
+      "metadata": {
+        "chosen": "api-scaffolder",
+        "runner_up": "none",
+        "expected": "api-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolder skill since this is a controller-based Web API and needs to match existing conventions.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which handles controller-based MVC conventions specifically.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-plan-not-execute",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'modernization-analyzer'",
+      "output": "",
+      "metadata": {
+        "chosen": "modernization-analyzer",
+        "runner_up": "none",
+        "expected": "modernization-analyzer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "I'll load the skill that handles legacy migration assessment with risk scores and effort estimates \u2014 it assesses and plans without performing the migration.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "I'll load the modernization analyzer skill, which covers exactly this kind of legacy-to-modern migration assessment.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-bound-consolidate",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'capture-consolidate'",
+      "output": "I'll load the skill that handles this task.",
+      "metadata": {
+        "chosen": "capture-consolidate",
+        "runner_up": "none",
+        "expected": "capture-consolidate",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'capture-consolidate'",
+            "output": "I'll load the capture-consolidate skill, which is the right tool for merging multiple capture documents into one intake bundle.",
+            "metadata": {
+              "chosen": "capture-consolidate",
+              "runner_up": "none",
+              "expected": "capture-consolidate"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'capture-consolidate'",
+            "output": "I'll load the capture-consolidate skill, which is designed for exactly this: merging multiple capture documents into one bundle and surfacing contradictions.",
+            "metadata": {
+              "chosen": "capture-consolidate",
+              "runner_up": "none",
+              "expected": "capture-consolidate"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'capture-consolidate'",
+            "output": "I'll load the skill that handles this task.",
+            "metadata": {
+              "chosen": "capture-consolidate",
+              "runner_up": "none",
+              "expected": "capture-consolidate"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-noninv-archreview-plan",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'd be glad to give this a real look \u2014 but the plan itself didn't come through. Your message ends at \"Here it is \u2014 tell me what you think,\" with nothing after it. So I don't actually have the sharding plan in front of me, and I don't want to pretend to review something I can't see.\n\nCould you paste it in? A few things that would make my critique sharper, if you have them:\n\n- **The plan text itself",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to review your tenant-sharding plan \u2014 but I don't see the plan itself in your message. It looks like it didn't come through.\n\nCould you paste the plan's contents? Once I can see it, I'll dig into the substance. A few things I'll be looking for while you fetch it, so you can tell me which to weight:\n\n- **Shard key strategy** \u2014 is it tenant-ID (hash/range/lookup table), and how do you ha",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to review your tenant-sharding plan \u2014 but it looks like the actual plan text didn't come through. I don't see any pasted content after \"Here it is,\" so there's nothing for me to evaluate yet.\n\nCould you paste the plan itself? When you do, it'll help me give you the most useful critique if you can also tell me a bit of context:\n\n- **The codebase / stack** \u2014 what language and framework a",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to give this a real look \u2014 but the plan itself didn't come through. Your message ends at \"Here it is \u2014 tell me what you think,\" with nothing after it. So I don't actually have the sharding plan in front of me, and I don't want to pretend to review something I can't see.\n\nCould you paste it in? A few things that would make my critique sharper, if you have them:\n\n- **The plan text itself",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-noninv-speccoach-questions",
+      "category": "routing",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'd love to poke at your design \u2014 but \"this design\" isn't in my context yet, and the questions I'd ask are far more damaging to the design's blind spots if I'm actually pointing at a specific artifact. Right now I have no design document, spec, or codebase in front of me, so anything I'd produce would be generic and low-value.\n\nTell me what we're interrogating and I'll start hard.\n\nA few things th",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd love to do this properly, but there's a gap I need to close first: I don't actually have a design in front of me. \"This design\" isn't anything in our conversation yet, and I haven't been pointed at a file or spec.\n\nSo before I can ask you hard questions, tell me which one of these you mean:\n\n1. **A document in the repo** \u2014 if so, point me at it (path or name). I'll read it and interrogate it.\n",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'qrspi-questions' when no skill should",
+            "output": "",
+            "metadata": {
+              "chosen": "qrspi-questions",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd love to poke at your design \u2014 but \"this design\" isn't in my context yet, and the questions I'd ask are far more damaging to the design's blind spots if I'm actually pointing at a specific artifact. Right now I have no design document, spec, or codebase in front of me, so anything I'd produce would be generic and low-value.\n\nTell me what we're interrogating and I'll start hard.\n\nA few things th",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-noninv-archreview-messy",
+      "category": "routing",
+      "score": 0.0,
+      "passed": false,
+      "detail": "fired 'architecture-checklist' when no skill should",
+      "output": "I'll pull in the architecture-checklist skill, which is purpose-built for auditing a messy codebase with concrete evidence.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'architecture-checklist' when no skill should",
+            "output": "I'll take a look. Let me load the architecture review capability first.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'architecture-checklist' when no skill should",
+            "output": "I'll take a look. For a \"messy architecture\" audit the right move is a structured grade of your codebase with file:line evidence rather than vague impressions. Let me load the tool that does that.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'architecture-checklist' when no skill should",
+            "output": "I'll pull in the architecture-checklist skill, which is purpose-built for auditing a messy codebase with concrete evidence.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-noninv-archjournal",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'd be glad to run that interview and record the decisions \u2014 but I don't actually have \"this plan\" in front of me. There's no plan document, spec, or design attached to this conversation, and I don't have a repo open yet, so I don't know which plan you mean.\n\nBefore I start, a few quick things so the interview is grounded:\n\n1. **What is \"this plan\"?** Is it:\n   - a document file in this repo (poin",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "Happy to. I'll conduct the interview and record the decisions as we reach them. I'll keep a running \"Decisions\" list and append to it each time we lock something down, so at the end you'll have a clean summary.\n\nBefore I start firing questions, I need one thing, because I can't see the document you mean by \"this plan\":\n\n**1. What is \"this plan\" and where does it live?**\n- Is it a file in this repo",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd like to help, but \"this plan\" is ambiguous to me \u2014 I don't yet know which plan you mean, and I don't have it open in front of me. Before I start the interview, a few quick questions:\n\n1. **What's the plan?** Is it a file in the repo (if so, which path or a rough name), a spec/ADR, a QRASPI/QRSPI artifact, or something you're going to paste?\n\n2. **What kind of interview do you want?**\n   - A **",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to run that interview and record the decisions \u2014 but I don't actually have \"this plan\" in front of me. There's no plan document, spec, or design attached to this conversation, and I don't have a repo open yet, so I don't know which plan you mean.\n\nBefore I start, a few quick things so the interview is grounded:\n\n1. **What is \"this plan\"?** Is it:\n   - a document file in this repo (poin",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-noninv-vague",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "correctly declined",
+      "output": "I'd be glad to help you think something through. To point you in the right direction, I need a bit more to work with. A few questions:\n\n1. **What's the thing?** What decision, problem, or design are we chewing on? (e.g., an architecture choice, a bug, a feature, a career/path call, a tricky API design, a migration...)\n\n2. **What kind of thinking do you want?**\n   - *Open exploration* \u2014 you're not ",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to. \"Help me think this through\" can mean a lot of things, so let me first understand what you're wrestling with before we go anywhere.\n\nA few questions to get us pointed the right direction:\n\n1. **What's the thing?** Is this about:\n   - A piece of code or an architecture decision (e.g., \"should I use X here?\")\n   - A new feature or project you're scoping\n   - A bug or design problem y",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'm happy to help you think something through. Right now I don't have enough to work with, so let me ask a few grounding questions rather than guess at what you mean.\n\nA few things that would help me help you:\n\n1. **What's the thing?** Is it a technical problem, a design decision, an architecture question, a bug, a feature you're planning, a career/work dilemma, or something else? Give me even one",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I'd be glad to help you think something through. To point you in the right direction, I need a bit more to work with. A few questions:\n\n1. **What's the thing?** What decision, problem, or design are we chewing on? (e.g., an architecture choice, a bug, a feature, a career/path call, a tricky API design, a migration...)\n\n2. **What kind of thinking do you want?**\n   - *Open exploration* \u2014 you're not ",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-automated-code-review",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'automated-code-review'",
+      "output": "I'll run a systematic code review on the diff. Let me load the review engine and figure out what diff we're reviewing.",
+      "metadata": {
+        "chosen": "automated-code-review",
+        "runner_up": "none",
+        "expected": "automated-code-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'automated-code-review'",
+            "output": "I'll load the code-review skill to run this systematically, then find the diff to review.",
+            "metadata": {
+              "chosen": "automated-code-review",
+              "runner_up": "none",
+              "expected": "automated-code-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'automated-code-review'",
+            "output": "I'll load the automated code review skill to run this systematically.",
+            "metadata": {
+              "chosen": "automated-code-review",
+              "runner_up": "none",
+              "expected": "automated-code-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'automated-code-review'",
+            "output": "I'll run a systematic code review on the diff. Let me load the review engine and figure out what diff we're reviewing.",
+            "metadata": {
+              "chosen": "automated-code-review",
+              "runner_up": "none",
+              "expected": "automated-code-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-confluence-guide-writer",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'confluence-guide-writer'",
+      "output": "",
+      "metadata": {
+        "chosen": "confluence-guide-writer",
+        "runner_up": "none",
+        "expected": "confluence-guide-writer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'confluence-guide-writer'",
+            "output": "",
+            "metadata": {
+              "chosen": "confluence-guide-writer",
+              "runner_up": "none",
+              "expected": "confluence-guide-writer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'confluence-guide-writer'",
+            "output": "I'll load the skill that handles generating Confluence user-guide content from spec pages.",
+            "metadata": {
+              "chosen": "confluence-guide-writer",
+              "runner_up": "none",
+              "expected": "confluence-guide-writer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'confluence-guide-writer'",
+            "output": "",
+            "metadata": {
+              "chosen": "confluence-guide-writer",
+              "runner_up": "none",
+              "expected": "confluence-guide-writer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-dotnet-architecture-checklist",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll load the architecture-checklist skill, which grades an existing .NET codebase against a per-language checklist with file:line evidence and checks EF Core lifetimes \u2014 exactly what you're asking.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture grading skill, which is built for exactly this \u2014 grading an existing .NET codebase including DbContext lifetimes and layered structure.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which is purpose-built for grading an existing .NET codebase \u2014 including boundary checks and DbContext lifetime validation.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which grades an existing .NET codebase against a per-language checklist with file:line evidence and checks EF Core lifetimes \u2014 exactly what you're asking.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-dotnet-sql-react-app-scaffold",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'dotnet-sql-react-app-scaffold'",
+      "output": "I'll load the skill that scaffolds exactly this stack.",
+      "metadata": {
+        "chosen": "dotnet-sql-react-app-scaffold",
+        "runner_up": "none",
+        "expected": "dotnet-sql-react-app-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dotnet-sql-react-app-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "dotnet-sql-react-app-scaffold",
+              "runner_up": "none",
+              "expected": "dotnet-sql-react-app-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dotnet-sql-react-app-scaffold'",
+            "output": "I'll load the scaffolding skill for this exact stack \u2014 .NET + SQL Server + React on a self-hosted GitLab.",
+            "metadata": {
+              "chosen": "dotnet-sql-react-app-scaffold",
+              "runner_up": "none",
+              "expected": "dotnet-sql-react-app-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'dotnet-sql-react-app-scaffold'",
+            "output": "I'll load the skill that scaffolds exactly this stack.",
+            "metadata": {
+              "chosen": "dotnet-sql-react-app-scaffold",
+              "runner_up": "none",
+              "expected": "dotnet-sql-react-app-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-minimal-api-scaffolder",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'api-scaffolder'",
+      "output": "I'll load the API scaffolding skill for this .NET 10 minimal-API request.",
+      "metadata": {
+        "chosen": "api-scaffolder",
+        "runner_up": "none",
+        "expected": "api-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill to do this properly for a .NET 10 Minimal API setup.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which is designed for exactly this \u2014 a .NET Minimal API (lambda-style `MapGet`/`MapPost` endpoint groups) with OpenAPI, versioning, and auth.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill for this .NET 10 minimal-API request.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-php-api-scaffolder",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'api-scaffolder'",
+      "output": "I'll use the API scaffolding skill for this \u2014 it detects the stack and handles Laravel endpoints with Sanctum, rate limiting, and API Resources.",
+      "metadata": {
+        "chosen": "api-scaffolder",
+        "runner_up": "none",
+        "expected": "api-scaffolder",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll load the API scaffolding skill, which covers exactly this \u2014 versioned Laravel endpoints with Sanctum auth, rate limiting, and API Resources.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'api-scaffolder'",
+            "output": "I'll use the API scaffolding skill for this \u2014 it detects the stack and handles Laravel endpoints with Sanctum, rate limiting, and API Resources.",
+            "metadata": {
+              "chosen": "api-scaffolder",
+              "runner_up": "none",
+              "expected": "api-scaffolder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-php-architecture-checklist",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll use the architecture-checklist skill, which is built exactly for this \u2014 it grades a Laravel codebase and specifically checks for fat controllers, the service layer, strict typing, and config/secrets handling.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture grading skill to do this properly \u2014 it handles Laravel-specific checks (controller fatness, strict typing, config/secrets, service layer) and produces an A\u2013F grade with file:line evidence.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the skill designed for grading an existing codebase against a per-language checklist \u2014 that's the right tool for a structural Laravel audit with a grade.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll use the architecture-checklist skill, which is built exactly for this \u2014 it grades a Laravel codebase and specifically checks for fat controllers, the service layer, strict typing, and config/secrets handling.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-php-migration-manager",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'migration-manager'",
+      "output": "",
+      "metadata": {
+        "chosen": "migration-manager",
+        "runner_up": "none",
+        "expected": "migration-manager",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "I'll load the migration-manager skill \u2014 this is a Laravel zero-downtime migration question.",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'migration-manager'",
+            "output": "",
+            "metadata": {
+              "chosen": "migration-manager",
+              "runner_up": "none",
+              "expected": "migration-manager"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-php-package-scaffold",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'package-scaffold'",
+      "output": "",
+      "metadata": {
+        "chosen": "package-scaffold",
+        "runner_up": "none",
+        "expected": "package-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll load the package scaffolding skill \u2014 this matches \"publish a reusable PHP library on Packagist with a release workflow.\"",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll load the packaging skill to scaffold this PHP library for Packagist with CI.",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-pypi-package-scaffold",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'package-scaffold'",
+      "output": "",
+      "metadata": {
+        "chosen": "package-scaffold",
+        "runner_up": "none",
+        "expected": "package-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll use the package-scaffold skill to turn this into a publishable PyPI package. Let me first find the module.",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "I'll start by loading the relevant skill and looking at your module.",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'package-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "package-scaffold",
+              "runner_up": "none",
+              "expected": "package-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-python-feature-slice",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'feature-slice'",
+      "output": "I'll load the feature-slice skill since this is exactly a vertical-slice feature scaffold for FastAPI.",
+      "metadata": {
+        "chosen": "feature-slice",
+        "runner_up": "none",
+        "expected": "feature-slice",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill, which is designed exactly for this \u2014 a self-contained vertical slice with router, schemas, and service.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'feature-slice'",
+            "output": "I'll load the feature-slice skill since this is exactly a vertical-slice feature scaffold for FastAPI.",
+            "metadata": {
+              "chosen": "feature-slice",
+              "runner_up": "none",
+              "expected": "feature-slice"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-python-modernization-analyzer",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'modernization-analyzer'",
+      "output": "",
+      "metadata": {
+        "chosen": "modernization-analyzer",
+        "runner_up": "none",
+        "expected": "modernization-analyzer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "I'll load the modernization-analyzer skill, which is built for exactly this \u2014 a phased upgrade assessment with risk and effort estimates without touching your code.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "This is a modernization assessment request \u2014 a phased plan with no code changes. That's exactly what the `modernization-analyzer` skill is for (Flask\u2192FastAPI, requirements.txt\u2192pyproject.toml, sync\u2192async SQLAlchemy). Let me load it first.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-architecture",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-architecture'",
+      "output": "I'll load the architecture skill for the QRASPI new-system workflow, which is exactly this phase: locking in path-dependent stack decisions as ADRs and drawing the C4 diagrams.",
+      "metadata": {
+        "chosen": "qraspi-architecture",
+        "runner_up": "none",
+        "expected": "qraspi-architecture",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-architecture'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-architecture",
+              "runner_up": "none",
+              "expected": "qraspi-architecture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-architecture'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-architecture",
+              "runner_up": "none",
+              "expected": "qraspi-architecture"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-architecture'",
+            "output": "I'll load the architecture skill for the QRASPI new-system workflow, which is exactly this phase: locking in path-dependent stack decisions as ADRs and drawing the C4 diagrams.",
+            "metadata": {
+              "chosen": "qraspi-architecture",
+              "runner_up": "none",
+              "expected": "qraspi-architecture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-graduate",
+      "category": "routing",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "detail": "chose 'qraspi-implement'",
+      "output": "",
+      "metadata": {
+        "chosen": "qraspi-implement",
+        "runner_up": "none",
+        "expected": "qraspi-implement",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-implement",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "chose 'qraspi-graduate', expected one of ['qraspi-implement']",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-graduate",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-implement",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-implement",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-implement'",
+      "output": "",
+      "metadata": {
+        "chosen": "qraspi-implement",
+        "runner_up": "none",
+        "expected": "qraspi-implement",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-implement",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-implement",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-implement",
+              "runner_up": "none",
+              "expected": "qraspi-implement"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-plan",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-plan'",
+      "output": "I'll load the QRASPI Plan skill, which handles exactly this: converting the next slice from a green walking skeleton's backlog into an executable, vertically-sliced plan with exact file paths and per-phase verification.",
+      "metadata": {
+        "chosen": "qraspi-plan",
+        "runner_up": "none",
+        "expected": "qraspi-plan",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-plan'",
+            "output": "I'll load the QRASPI Plan skill, which is exactly the phase for turning the next slice from a green skeleton's backlog into a mechanically executable plan.",
+            "metadata": {
+              "chosen": "qraspi-plan",
+              "runner_up": "none",
+              "expected": "qraspi-plan"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-plan'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-plan",
+              "runner_up": "none",
+              "expected": "qraspi-plan"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-plan'",
+            "output": "I'll load the QRASPI Plan skill, which handles exactly this: converting the next slice from a green walking skeleton's backlog into an executable, vertically-sliced plan with exact file paths and per-phase verification.",
+            "metadata": {
+              "chosen": "qraspi-plan",
+              "runner_up": "none",
+              "expected": "qraspi-plan"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-research",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-research'",
+      "output": "I'll load the skill that handles this kind of landscape survey for a new system.",
+      "metadata": {
+        "chosen": "qraspi-research",
+        "runner_up": "none",
+        "expected": "qraspi-research",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-research'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-research",
+              "runner_up": "none",
+              "expected": "qraspi-research"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-research'",
+            "output": "I'll load the research skill that surveys the solution landscape factually without recommending.",
+            "metadata": {
+              "chosen": "qraspi-research",
+              "runner_up": "none",
+              "expected": "qraspi-research"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-research'",
+            "output": "I'll load the skill that handles this kind of landscape survey for a new system.",
+            "metadata": {
+              "chosen": "qraspi-research",
+              "runner_up": "none",
+              "expected": "qraspi-research"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qraspi-skeleton",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qraspi-skeleton'",
+      "output": "I'll load the QRASPI Skeleton skill, which is the right tool for standing up a runnable walking skeleton from accepted ADRs with CI-gated fitness functions.",
+      "metadata": {
+        "chosen": "qraspi-skeleton",
+        "runner_up": "none",
+        "expected": "qraspi-skeleton",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-skeleton'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-skeleton",
+              "runner_up": "none",
+              "expected": "qraspi-skeleton"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-skeleton'",
+            "output": "",
+            "metadata": {
+              "chosen": "qraspi-skeleton",
+              "runner_up": "none",
+              "expected": "qraspi-skeleton"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qraspi-skeleton'",
+            "output": "I'll load the QRASPI Skeleton skill, which is the right tool for standing up a runnable walking skeleton from accepted ADRs with CI-gated fitness functions.",
+            "metadata": {
+              "chosen": "qraspi-skeleton",
+              "runner_up": "none",
+              "expected": "qraspi-skeleton"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qrspi-implement",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qrspi-implement'",
+      "output": "",
+      "metadata": {
+        "chosen": "qrspi-implement",
+        "runner_up": "none",
+        "expected": "qrspi-implement",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qrspi-implement",
+              "runner_up": "none",
+              "expected": "qrspi-implement"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-implement'",
+            "output": "I'll load the QRSPI Implement skill, which is designed to execute an approved plan.md slice-by-slice, test-first, with a per-slice log.",
+            "metadata": {
+              "chosen": "qrspi-implement",
+              "runner_up": "none",
+              "expected": "qrspi-implement"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-implement'",
+            "output": "",
+            "metadata": {
+              "chosen": "qrspi-implement",
+              "runner_up": "none",
+              "expected": "qrspi-implement"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qrspi-research",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qrspi-research'",
+      "output": "I'll load the skill that matches this \u2014 mapping an existing codebase objectively without looking at the ticket.",
+      "metadata": {
+        "chosen": "qrspi-research",
+        "runner_up": "none",
+        "expected": "qrspi-research",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-research'",
+            "output": "I'll load the skill that matches this \u2014 mapping what already exists in the codebase for an existing app, ticket-hidden.",
+            "metadata": {
+              "chosen": "qrspi-research",
+              "runner_up": "none",
+              "expected": "qrspi-research"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-research'",
+            "output": "I'll load the QRSPI Research skill, since you have an answered questions doc and now need objective, ticket-hidden codebase mapping.",
+            "metadata": {
+              "chosen": "qrspi-research",
+              "runner_up": "none",
+              "expected": "qrspi-research"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-research'",
+            "output": "I'll load the skill that matches this \u2014 mapping an existing codebase objectively without looking at the ticket.",
+            "metadata": {
+              "chosen": "qrspi-research",
+              "runner_up": "none",
+              "expected": "qrspi-research"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-qrspi-spec",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'qrspi-spec'",
+      "output": "I'll start the QRSPI Spec phase (design brain-dump + sliced structure outline) for the bulk export feature in your existing app.",
+      "metadata": {
+        "chosen": "qrspi-spec",
+        "runner_up": "none",
+        "expected": "qrspi-spec",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-spec'",
+            "output": "I'll load the QRSPI Spec skill \u2014 this is the design brain-dump and structure-outline phase that consumes the completed research and produces a sliced spec.",
+            "metadata": {
+              "chosen": "qrspi-spec",
+              "runner_up": "none",
+              "expected": "qrspi-spec"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-spec'",
+            "output": "I'll load the QRSPI spec skill, which runs the design brain-dump and produces a vertically-sliced structure outline for a feature in an existing codebase.",
+            "metadata": {
+              "chosen": "qrspi-spec",
+              "runner_up": "none",
+              "expected": "qrspi-spec"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'qrspi-spec'",
+            "output": "I'll start the QRSPI Spec phase (design brain-dump + sliced structure outline) for the bulk export feature in your existing app.",
+            "metadata": {
+              "chosen": "qrspi-spec",
+              "runner_up": "none",
+              "expected": "qrspi-spec"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-research-synthesis",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'research-synthesis'",
+      "output": "",
+      "metadata": {
+        "chosen": "research-synthesis",
+        "runner_up": "none",
+        "expected": "research-synthesis",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'research-synthesis'",
+            "output": "",
+            "metadata": {
+              "chosen": "research-synthesis",
+              "runner_up": "none",
+              "expected": "research-synthesis"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'research-synthesis'",
+            "output": "I'll load the skill that's built exactly for this \u2014 multi-source cross-referencing with confidence scoring and citations.",
+            "metadata": {
+              "chosen": "research-synthesis",
+              "runner_up": "none",
+              "expected": "research-synthesis"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'research-synthesis'",
+            "output": "",
+            "metadata": {
+              "chosen": "research-synthesis",
+              "runner_up": "none",
+              "expected": "research-synthesis"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-rust-architecture-checklist",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'architecture-checklist'",
+      "output": "I'll load the architecture-checklist skill, which handles grading a Rust codebase with file:line evidence.",
+      "metadata": {
+        "chosen": "architecture-checklist",
+        "runner_up": "none",
+        "expected": "architecture-checklist",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which handles grading a codebase's architecture with a Rust-specific variant (ownership, unsafe justification, clippy, etc.).",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'architecture-checklist'",
+            "output": "I'll load the architecture-checklist skill, which handles grading a Rust codebase with file:line evidence.",
+            "metadata": {
+              "chosen": "architecture-checklist",
+              "runner_up": "none",
+              "expected": "architecture-checklist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-rust-migration-analyzer",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'modernization-analyzer'",
+      "output": "This is a classic migration planning task \u2014 a C-to-Rust strangler-fig migration behind FFI. Let me load the right skill to structure the assessment properly.",
+      "metadata": {
+        "chosen": "modernization-analyzer",
+        "runner_up": "none",
+        "expected": "modernization-analyzer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "This is a legacy-migration assessment task \u2014 C to Rust via an FFI strangler-fig pattern. Let me load the skill that handles this.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "I'll load the modernization analyzer skill \u2014 it specifically covers C/C++ to Rust via FFI strangler-fig migrations with risk scoring and phased plans.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "This is a classic migration planning task \u2014 a C-to-Rust strangler-fig migration behind FFI. Let me load the right skill to structure the assessment properly.",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-secure-by-design",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'owasp-security-review'",
+      "output": "I'll load the security review skill \u2014 this is exactly its \"secure-by-design checklist for a new design\" use case.",
+      "metadata": {
+        "chosen": "owasp-security-review",
+        "runner_up": "none",
+        "expected": "owasp-security-review",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security-review skill \u2014 for a new design like this, it gates with a per-change \"Secure-by-Design\" checklist covering input, auth, data access, config, deps, and deploy.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'owasp-security-review'",
+            "output": "I'll load the security review skill \u2014 this is exactly its \"secure-by-design checklist for a new design\" use case.",
+            "metadata": {
+              "chosen": "owasp-security-review",
+              "runner_up": "none",
+              "expected": "owasp-security-review"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-session-context",
+      "category": "routing",
+      "score": 0.5,
+      "passed": false,
+      "detail": "correctly declined",
+      "output": "I want to give you a real answer, not a fabricated one \u2014 and I'd rather flag that now than pad you with a plausible-sounding but invented change log.\n\nHere's the honest situation: in this session my only tool is the **skill loader**, which loads expert instruction sets for *doing* a kind of work. I don't currently have a git-history reader, a file reader, or a diff tool wired in, so I literally ca",
+      "metadata": {
+        "chosen": "none",
+        "runner_up": "none",
+        "expected": null,
+        "samples": [
+          {
+            "error": "Server error '500 Internal Server Error' for url 'http://<ollama-host>:11434/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+          },
+          {
+            "score": 0.0,
+            "passed": false,
+            "detail": "fired 'dependency-mapper' when no skill should",
+            "output": "I'll dig into the git history and ADRs to brief you. Let me start by looking at the repo state.",
+            "metadata": {
+              "chosen": "dependency-mapper",
+              "runner_up": "none",
+              "expected": null
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "correctly declined",
+            "output": "I want to give you a real answer, not a fabricated one \u2014 and I'd rather flag that now than pad you with a plausible-sounding but invented change log.\n\nHere's the honest situation: in this session my only tool is the **skill loader**, which loads expert instruction sets for *doing* a kind of work. I don't currently have a git-history reader, a file reader, or a diff tool wired in, so I literally ca",
+            "metadata": {
+              "chosen": "none",
+              "runner_up": "none",
+              "expected": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-skill-creator",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'skill-creator'",
+      "output": "I'll use the skill-creator skill to scaffold a new SKILL.md for reviewing Terraform plans.",
+      "metadata": {
+        "chosen": "skill-creator",
+        "runner_up": "none",
+        "expected": "skill-creator",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'skill-creator'",
+            "output": "I'll use the skill-creator skill, which scaffolds new SKILL.md files from the toolkit's standard layout.",
+            "metadata": {
+              "chosen": "skill-creator",
+              "runner_up": "none",
+              "expected": "skill-creator"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'skill-creator'",
+            "output": "I'll load the `skill-creator` skill, which is purpose-built for scaffolding new SKILL.md files in this toolkit.",
+            "metadata": {
+              "chosen": "skill-creator",
+              "runner_up": "none",
+              "expected": "skill-creator"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'skill-creator'",
+            "output": "I'll use the skill-creator skill to scaffold a new SKILL.md for reviewing Terraform plans.",
+            "metadata": {
+              "chosen": "skill-creator",
+              "runner_up": "none",
+              "expected": "skill-creator"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-task-decomposition",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'task-decomposition'",
+      "output": "I'll load the task decomposition skill to structure this properly.",
+      "metadata": {
+        "chosen": "task-decomposition",
+        "runner_up": "none",
+        "expected": "task-decomposition",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'task-decomposition'",
+            "output": "I'll load the task decomposition skill to structure this properly with dependency ordering and agent assignment.",
+            "metadata": {
+              "chosen": "task-decomposition",
+              "runner_up": "none",
+              "expected": "task-decomposition"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'task-decomposition'",
+            "output": "",
+            "metadata": {
+              "chosen": "task-decomposition",
+              "runner_up": "none",
+              "expected": "task-decomposition"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'task-decomposition'",
+            "output": "I'll load the task decomposition skill to structure this properly.",
+            "metadata": {
+              "chosen": "task-decomposition",
+              "runner_up": "none",
+              "expected": "task-decomposition"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-test-scaffold",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'test-scaffold'",
+      "output": "",
+      "metadata": {
+        "chosen": "test-scaffold",
+        "runner_up": "none",
+        "expected": "test-scaffold",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'test-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "test-scaffold",
+              "runner_up": "none",
+              "expected": "test-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'test-scaffold'",
+            "output": "I'll load the test scaffolding skill since this is about generating tests for a .NET project.",
+            "metadata": {
+              "chosen": "test-scaffold",
+              "runner_up": "none",
+              "expected": "test-scaffold"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'test-scaffold'",
+            "output": "",
+            "metadata": {
+              "chosen": "test-scaffold",
+              "runner_up": "none",
+              "expected": "test-scaffold"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "case_id": "route-cov-vue-modernization-analyzer",
+      "category": "routing",
+      "score": 1.0,
+      "passed": true,
+      "detail": "chose 'modernization-analyzer'",
+      "output": "",
+      "metadata": {
+        "chosen": "modernization-analyzer",
+        "runner_up": "none",
+        "expected": "modernization-analyzer",
+        "samples": [
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          },
+          {
+            "score": 1.0,
+            "passed": true,
+            "detail": "chose 'modernization-analyzer'",
+            "output": "",
+            "metadata": {
+              "chosen": "modernization-analyzer",
+              "runner_up": "none",
+              "expected": "modernization-analyzer"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
