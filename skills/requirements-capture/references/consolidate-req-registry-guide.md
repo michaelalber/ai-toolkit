@@ -19,7 +19,7 @@ The REQ registry (`captures/req-registry.md`) is the authoritative record of all
 ```markdown
 # REQ Registry — [Project / Client]
 
-> Per-project requirement ID registry. Updated after each capture-consolidate session.
+> Per-project requirement ID registry. Updated after each requirements-capture consolidate mode session.
 > Never delete entries — retire them to the Retired section.
 > Last REQ assigned: REQ-[NNN]
 > Last updated: [date]

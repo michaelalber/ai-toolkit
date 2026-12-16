@@ -34,7 +34,7 @@ Load this when enforcing process discipline or when a run hits an exception cond
 
 ## Error Recovery
 
-**No capture documents found**: Alert the PM — "No DRAFT-NNN items found in [location]. Run `transcript-capture` or `email-capture` first, then re-run consolidation." If the PM provides an alternate location, search there.
+**No capture documents found**: Alert the PM — "No DRAFT-NNN items found in [location]. Run transcript mode (`references/transcript.md`) or email mode (`references/email.md`) first, then re-run consolidation." If the PM provides an alternate location, search there.
 
 **REQ registry corrupted or has gaps**: Alert the PM, show the suspected conflict (duplicate IDs, gap in sequence), and propose a resolution. Wait for PM instruction before repairing.
 

@@ -72,4 +72,4 @@ Default output path: `captures/[YYYY-MM-DD]-[meeting-slug].md`
 
 Explain the 4-phase process (intake → filter → review → output), state that nothing is
 silently dropped, ask for transcript location, meeting purpose, and project. Emit the initial
-`<transcript-capture-state>` block with `phase: intake`.
+`<requirements-capture-state>` block with `phase: intake`.

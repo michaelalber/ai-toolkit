@@ -1,10 +1,6 @@
----
-name: email-capture
-audience: team
-description: Converts email threads, SOWs, change requests, and pasted documents into structured capture documents for spec-driven development. Extracts requirements, decisions, commitments, and open questions with source attribution to sender and message date. Use when given an email thread, SOW, change request, or pasted document that needs to be converted into structured requirements with per-message source attribution. Do NOT use for meeting transcripts — use transcript-capture — or to merge several captures — use capture-consolidate.
----
+# Email Capture — requirements-capture
 
-# Email Capture
+Load this for the email mode of `requirements-capture`. Moved from the former `email-capture` skill.
 
 > "The difference between a requirement and a preference is whether anyone will know
 > if you ship without it."
@@ -28,14 +24,14 @@ This skill reads email threads and documents methodically — parsing by sender 
 2. **Every item is attributed** — sender and message date on each requirement, decision, commitment, and open question
 3. **Contradictions are surfaced, not resolved** — flag the earlier and later statements for the PM
 4. **No requirements from ambiguous phrasing** — unclear wording becomes an open question, not a requirement
-5. **IDs are provisional** — `DRAFT-NNN` only; canonical numbering belongs to `capture-consolidate`
+5. **IDs are provisional** — `DRAFT-NNN` only; canonical numbering belongs to consolidate mode (`references/consolidate.md`)
 6. **No Confluence push without explicit PM instruction**
 
-The seven domain principles (chronology, sender authority, attachments-first-class, contradictions-surfaced-not-resolved, commitments-as-requirements, provisional IDs, logged trimming), the knowledge-base lookups, the AI discipline rules, anti-patterns, and error-recovery procedures live in `references/capture-discipline.md`.
+The seven domain principles (chronology, sender authority, attachments-first-class, contradictions-surfaced-not-resolved, commitments-as-requirements, provisional IDs, logged trimming), the knowledge-base lookups, the AI discipline rules, anti-patterns, and error-recovery procedures live in `references/email-capture-discipline.md`.
 
 ## Workflow
 
-The INTAKE → PARSE → EXTRACT → OUTPUT loop. Every phase template (intake, parse log, extraction guide + log, capture document, session opening) is in `references/email-capture-templates.md`. Parsing depth — thread structure, authority map, document types, contradiction patterns, boilerplate, attachment handling — is in `references/thread-parsing.md`.
+The INTAKE → PARSE → EXTRACT → OUTPUT loop. Every phase template (intake, parse log, extraction guide + log, capture document, session opening) is in `references/email-capture-templates.md`. Parsing depth — thread structure, authority map, document types, contradiction patterns, boilerplate, attachment handling — is in `references/email-thread-parsing.md`.
 
 ### Phase 1: INTAKE — Gather PM Context
 
@@ -58,7 +54,7 @@ Treat a single document (SOW, change request, spec) as one high-authority block.
 
 ### Phase 3: EXTRACT — Requirements, Decisions, Commitments, Open Questions
 
-1. Call `search_knowledge("requirements extraction stakeholder communication written")` to calibrate (KB lookups: `references/capture-discipline.md`)
+1. Call `search_knowledge("requirements extraction stakeholder communication written")` to calibrate (KB lookups: `references/email-capture-discipline.md`)
 2. Work through the thread chronologically, extracting signal by message using the Extraction Signal Guide
 3. Assign provisional `DRAFT-NNN` IDs to each item
 4. Mark the most recent position on each topic; tag earlier ones `[SUPERSEDED by DRAFT-NNN]` — keep for audit, never delete
@@ -76,7 +72,7 @@ Default output path: `captures/[YYYY-MM-DD]-[thread-slug].md`
 ## State Block
 
 ```
-<email-capture-state>
+<requirements-capture-state>
 phase: intake | parse | extract | output
 project: [project or client name]
 thread: [thread description and date range]
@@ -91,7 +87,7 @@ attachments_missing: [list or "none"]
 output_path: [file path, or "pending"]
 last_action: [what was just done]
 next_action: [what should happen next]
-</email-capture-state>
+</requirements-capture-state>
 ```
 
 ## Output Template
@@ -100,11 +96,11 @@ next_action: [what should happen next]
 
 Sections: Participants (Name / Role / authority level) | Summary (2–3 sentences) | Key Decisions (statement + Source: sender, date) | Requirements Extracted (DRAFT-NNN + statement + source, with `[SUPERSEDED by DRAFT-NNN]` or `⚠ [UNCERTAIN]` tags) | Commitments (DRAFT-NNN + statement + source) | Open Questions (question + source + status: Unanswered / Answered in msg N) | Contradictions Flagged (table: Item / Earlier Position / Later Position / Source-Earlier / Source-Later / PM Resolution) | Action Items (owner + due date) | Missing Attachments (filename + who referenced it) | Thread Trim Log (table: Excluded / Reason).
 
-**Session Opening:** Explain the 4-phase process (intake → parse → extract → output). State that nothing is silently excluded. Ask: where is the thread/document, what project does it feed into, and who has decision authority. Emit initial `<email-capture-state>` with `phase: intake`.
+**Session Opening:** Explain the 4-phase process (intake → parse → extract → output). State that nothing is silently excluded. Ask: where is the thread/document, what project does it feed into, and who has decision authority. Emit initial `<requirements-capture-state>` with `phase: intake`.
 
 Full capture-document template and all phase templates: `references/email-capture-templates.md`.
 
 ## Integration with Other Skills
 
-- **`transcript-capture`** — Use when the intake source is a meeting transcript rather than an email or document. Both skills produce the same `DRAFT-NNN` capture format. Use `capture-consolidate` to merge outputs.
-- **`capture-consolidate`** — Run after one or more capture sessions to assign canonical `REQ-XXX` IDs, deduplicate overlapping requirements, and surface contradictions.
+- **transcript mode (`references/transcript.md`)** — Use when the intake source is a meeting transcript rather than an email or document. Both skills produce the same `DRAFT-NNN` capture format. Use consolidate mode (`references/consolidate.md`) to merge outputs.
+- **consolidate mode (`references/consolidate.md`)** — Run after one or more capture sessions to assign canonical `REQ-XXX` IDs, deduplicate overlapping requirements, and surface contradictions.

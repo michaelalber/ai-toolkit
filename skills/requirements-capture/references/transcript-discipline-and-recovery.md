@@ -1,6 +1,6 @@
 # Discipline, Principles, Anti-Patterns, and Error Recovery
 
-The depth behind transcript-capture: the full domain-principle set, the non-negotiable
+The depth behind requirements-capture transcript mode: the full domain-principle set, the non-negotiable
 AI discipline rules, the anti-pattern catalog, and error-recovery procedures.
 
 ## Domain Principles
@@ -11,7 +11,7 @@ AI discipline rules, the anti-pattern catalog, and error-recovery procedures.
 | 2 | **Per-block review, no bulk accept** | Each candidate block is presented individually. The PM cannot approve a batch. This prevents a single "looks good" from passing irrelevant content. |
 | 3 | **Transparent rejection** | Every block the skill scores as low-relevance is shown with its score and reason. The PM can override any rejection. Nothing is silently discarded. |
 | 4 | **Source attribution on every item** | Every extracted requirement, decision, and open question carries speaker label and timestamp (or line range if timestamps are unavailable). |
-| 5 | **Provisional IDs, not canonical REQs** | This skill assigns `DRAFT-NNN` IDs. Canonical `REQ-XXX` project numbering is assigned during `capture-consolidate`. |
+| 5 | **Provisional IDs, not canonical REQs** | This skill assigns `DRAFT-NNN` IDs. Canonical `REQ-XXX` project numbering is assigned during consolidate mode (`references/consolidate.md`). |
 | 6 | **Flag uncertainty explicitly** | Ambiguous phrasing ("we should probably..." "I think we need...") is extracted with a `[UNCERTAIN]` tag and presented to the PM with the ambiguity noted. |
 | 7 | **No requirement synthesis** | The skill extracts what was said. It does not combine two vague statements into a clean requirement. Synthesis is the spec generation phase. |
 
@@ -25,7 +25,7 @@ AI discipline rules, the anti-pattern catalog, and error-recovery procedures.
 
 **Source Attribution Is Non-Negotiable:** Every extracted item carries its source. Missing speaker labels become `[Unknown Speaker]`. Missing timestamps become `[Line NNN–NNN]`. Never omit attribution.
 
-**Provisional IDs Only:** This skill assigns `DRAFT-NNN` IDs. The `capture-consolidate` skill assigns canonical `REQ-XXX` numbers. Mixing the two creates numbering conflicts.
+**Provisional IDs Only:** This skill assigns `DRAFT-NNN` IDs. The consolidate mode (`references/consolidate.md`) skill assigns canonical `REQ-XXX` numbers. Mixing the two creates numbering conflicts.
 
 ## Anti-Patterns
 

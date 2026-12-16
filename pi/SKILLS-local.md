@@ -58,7 +58,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (12)
+## 🟡 Yellow — usable, author a lite variant (10)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -72,9 +72,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | evaluate-tests | | Judges test quality against Beck criteria |
 | owasp-security-review | | Exploitability judgment; tooling is mechanical; per-change mode is a bounded checklist; federal mode is a NIST overlay with a heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
-| transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |
-| email-capture | 📚 | **Large input** — full thread can saturate a 32K window |
-| capture-consolidate | 📚 | Dedup + contradiction detection across docs; judgment |
+| requirements-capture | 📚 | **Large input** — a full transcript or thread can saturate a 32K window; consolidate mode is dedup + contradiction detection across docs (judgment) |
 | qrspi-spec | | Design brain-dump + structure outline |
 | qrspi-plan | | Spec → executable sliced plan; judgment |
 | qraspi-plan | | Slice plan (greenfield) |
@@ -100,7 +98,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 7 skills).** About a third of the library cites the local
+**`grounded-code-mcp` (📚 — 5 skills).** About a third of the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -121,7 +119,7 @@ drive phase-to-phase automatically; on Pi the human drives, which is the QRSPI d
 anyway. See the Pi capability boundary in the root `AGENTS.md`.
 
 **Context window.** On the 32K tier, watch the large-input 🟡 skills
-(`transcript-capture`, `email-capture`) and any skill that loads multiple long
+(`requirements-capture`) and any skill that loads multiple long
 `references/` files mid-task — both can saturate the window and trip PI's compaction
 loop. The 24–32B/128K tier removes most of this risk.
 
@@ -139,5 +137,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 7 · 🟡 12 · 🔴 4 = 23. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 7 · 🟡 10 · 🔴 4 = 21. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

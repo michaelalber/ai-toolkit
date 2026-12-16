@@ -1,10 +1,6 @@
----
-name: capture-consolidate
-audience: team
-description: Merges multiple capture documents from transcript-capture and email-capture into a unified intake bundle. Assigns canonical per-project REQ-XXX IDs, deduplicates overlapping requirements, surfaces cross-document contradictions for PM resolution, and produces a final capture bundle ready for spec generation. Use when two or more capture documents from transcript-capture or email-capture need to be merged into a single intake bundle for spec generation. Do NOT use on a single capture document or raw input — use transcript-capture or email-capture first.
----
+# Capture Consolidate — requirements-capture
 
-# Capture Consolidate
+Load this for the consolidate mode of `requirements-capture`. Moved from the former `capture-consolidate` skill.
 
 > "The requirements you want are in five different documents.
 > The requirements you need are the ones that appear in all five and don't contradict."
@@ -106,14 +102,14 @@ Produce two files:
 
 If Confluence output is requested: ask for target space and parent page before publishing. Default to local files.
 
-AI discipline rules (propose-don't-execute, contradictions block progress, provenance travels with every REQ, semantic similarity is a proposal, never recycle IDs), the full anti-pattern catalog, and error-recovery procedures (no documents found, corrupted registry, >100-item sets, post-consolidation splits) live in `references/discipline-and-recovery.md`.
+AI discipline rules (propose-don't-execute, contradictions block progress, provenance travels with every REQ, semantic similarity is a proposal, never recycle IDs), the full anti-pattern catalog, and error-recovery procedures (no documents found, corrupted registry, >100-item sets, post-consolidation splits) live in `references/consolidate-discipline-and-recovery.md`.
 
-**Load on demand — `references/operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase).
+**Load on demand — `references/consolidate-operating-guide.md`:** Domain Principles, Knowledge Base Lookups (run them before the first phase).
 
 ## State Block
 
 ```
-<capture-consolidate-state>
+<requirements-capture-state>
 phase: load | deduplicate | resolve | renumber | output
 project: [project name]
 capture_docs: [list of filenames]
@@ -131,7 +127,7 @@ output_path_consolidated: [path or pending]
 output_path_registry: [path or pending]
 last_action: [what was just done]
 next_action: [what should happen next]
-</capture-consolidate-state>
+</requirements-capture-state>
 ```
 
 ## Output Template
@@ -144,11 +140,11 @@ next_action: [what should happen next]
 
 **REQ registry tables:** Active Requirements `| REQ ID | Statement (short) | Source Documents | Assigned Date | Status |` and Retired Requirements `| REQ/DRAFT ID | Statement | Reason Retired | Superseded By | Retired Date |`
 
-**Session opening:** Explain the 5-phase process, ask PM for project name and capture document location, emit initial `<capture-consolidate-state>` block with `phase: load`.
+**Session opening:** Explain the 5-phase process, ask PM for project name and capture document location, emit initial `<requirements-capture-state>` block with `phase: load`.
 
-Full REQ registry handling (Active/Retired tables, ID assignment across sessions): `references/req-registry-guide.md`
+Full REQ registry handling (Active/Retired tables, ID assignment across sessions): `references/consolidate-req-registry-guide.md`
 
 ## Integration with Other Skills
 
-- **`transcript-capture`** — Produces `DRAFT-NNN` capture documents from meeting transcripts. This skill is the downstream consumer.
-- **`email-capture`** — Produces `DRAFT-NNN` capture documents from email threads and documents. This skill is the downstream consumer.
+- **transcript mode (`references/transcript.md`)** — Produces `DRAFT-NNN` capture documents from meeting transcripts. This skill is the downstream consumer.
+- **email mode (`references/email.md`)** — Produces `DRAFT-NNN` capture documents from email threads and documents. This skill is the downstream consumer.

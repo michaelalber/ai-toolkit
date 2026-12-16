@@ -1,4 +1,4 @@
-# capture-consolidate — operating guide
+# requirements-capture consolidate mode — operating guide
 
 Depth relocated from SKILL.md; load it when the Workflow points here.
 
@@ -12,7 +12,7 @@ Depth relocated from SKILL.md; load it when the Workflow points here.
 | 4 | **Source provenance is preserved** | The consolidated REQ records all source documents and their DRAFT IDs. Traceability runs from REQ-XXX back to the original capture session. |
 | 5 | **Contradictions block consolidation** | If two documents give contradictory positions on the same topic, the skill flags the contradiction and pauses until the PM resolves it. No REQ ID is assigned to an unresolved conflict. |
 | 6 | **Nothing is deleted** | Superseded, merged, or rejected DRAFT items move to the Retired section of the registry. Never deleted — they are part of the audit trail. |
-| 7 | **Incremental consolidation is supported** | A project may run `capture-consolidate` after each capture session. The skill reads the existing `req-registry.md` and continues from the last REQ number. |
+| 7 | **Incremental consolidation is supported** | A project may run consolidate mode (`references/consolidate.md`) after each capture session. The skill reads the existing `req-registry.md` and continues from the last REQ number. |
 
 ## Knowledge Base Lookups
 

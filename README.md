@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-23-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-21-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-18-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**23 skills, 18 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**21 skills, 18 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -115,9 +115,7 @@ reference file (`references/<lang>.md`):
 | Skill                       | Purpose                                                          |
 | --------------------------- | ---------------------------------------------------------------- |
 | `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
-| `transcript-capture`        | Meeting transcript → requirements                                |
-| `email-capture`             | Email / SOW → requirements                                       |
-| `capture-consolidate`       | Merge captures into one bundle                                   |
+| `requirements-capture`      | Meeting transcript or email / SOW → requirements; merge captures into one bundle |
 
 ## Agents
 
@@ -157,7 +155,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              23 skills (flat; one directory per skill)
+skills/              21 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

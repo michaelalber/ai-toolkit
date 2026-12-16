@@ -14,7 +14,7 @@ error-recovery procedures that govern the capture loop.
 | 3 | **Attachments are first-class** | SOWs, change requests, and spec documents referenced in the thread may contain the most formally stated requirements. The PM must provide their text explicitly. |
 | 4 | **Contradictions are surfaced, not resolved** | When message 5 says "X" and message 12 says "not X," both are flagged. The PM resolves which is current. |
 | 5 | **Commitments are requirements** | "We can have that done by March" is a schedule requirement. "We'll include the audit log" is a feature commitment. Both are extracted. |
-| 6 | **Provisional IDs, not canonical REQs** | This skill assigns `DRAFT-NNN` IDs. Canonical `REQ-XXX` project numbering is assigned during `capture-consolidate`. |
+| 6 | **Provisional IDs, not canonical REQs** | This skill assigns `DRAFT-NNN` IDs. Canonical `REQ-XXX` project numbering is assigned during consolidate mode (`references/consolidate.md`). |
 | 7 | **Thread trimming is logged** | Boilerplate (signatures, disclaimers, forwarding headers) is excluded. All exclusions are logged. |
 
 ---
@@ -65,6 +65,6 @@ Call at the start of EXTRACT. Do not repeat for the same session. Cite KB source
 
 **Thread Contains Multiple Topics or Projects:** Alert the PM: "This thread covers multiple topics: [list]. Should I capture all topics, or only [in-scope topics from intake]?" Capture only in-scope topics unless PM instructs otherwise. Note excluded topics in the trim log.
 
-**SOW or Change Request Is Very Long (>20 pages):** Report the document length. Propose a section-by-section approach and wait for PM instruction on where to start. Produce a capture document per section, then consolidate with `capture-consolidate`.
+**SOW or Change Request Is Very Long (>20 pages):** Report the document length. Propose a section-by-section approach and wait for PM instruction on where to start. Produce a capture document per section, then consolidate with consolidate mode (`references/consolidate.md`).
 
 **Output File Conflicts:** Alert the PM that a capture file already exists at the path. Offer options: overwrite, append, or save as `-v2`. Wait for PM instruction. Do not overwrite without explicit approval.

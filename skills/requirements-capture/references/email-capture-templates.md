@@ -101,4 +101,4 @@ Default output path: `captures/[YYYY-MM-DD]-[thread-slug].md`
 
 Explain the 4-phase process (intake → parse → extract → output). State that nothing is
 silently excluded. Ask: where is the thread/document, what project does it feed into, and
-who has decision authority. Emit the initial `<email-capture-state>` with `phase: intake`.
+who has decision authority. Emit the initial `<requirements-capture-state>` with `phase: intake`.
