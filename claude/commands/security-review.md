@@ -4,6 +4,6 @@ allowed-tools: Read, Glob, Grep
 ---
 
 Use the `owasp-security-review` skill; its DETECT step picks the stack (dotnet / python / php / react) and loads that language's reference.
-For federal / gov / DOE / NIST / FIPS / CUI / national-laboratory contexts, run the shared `security-review-federal` overlay after the base review.
+For federal / gov / DOE / NIST / FIPS / CUI / national-laboratory contexts, run the skill's federal mode (`references/federal.md`) after the base review.
 Scope: $ARGUMENTS (defaults to full project if empty).
 Output a manager-friendly summary with: critical findings, medium findings, recommendation table.

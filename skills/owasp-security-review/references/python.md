@@ -69,4 +69,4 @@ Full per-category checklist + grounding query map: [owasp python checklist](pyth
 - **Detect the framework first.** Django escapes templates and ships CSRF; FastAPI validates via Pydantic — confirm these are used, not bypassed, before flagging.
 - **Severity reflects exploitability + impact**, not how unusual the pattern looks.
 - **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
-- **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.
+- **Federal/gov context → federal mode.** If NIST/FIPS/CUI/DOE applies, run federal mode (`references/federal.md`) after this base review.

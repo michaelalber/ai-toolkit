@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-24-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-19-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-23-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-18-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**24 skills, 19 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**23 skills, 18 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -106,7 +106,7 @@ reference file (`references/<lang>.md`):
 | Skill                    | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
 | `design`                 | Grade a .NET / Python / PHP / React codebase against its own style; Socratic critique; compare 2–3 patterns; ADR journal; DDD domain model |
-| `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), or a per-change Secure-by-Design gate |
+| `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), a per-change Secure-by-Design gate, or a federal mode (NIST 800-53 / FIPS 140-3 / CUI / POA&M) |
 | `feature-slice`          | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
 
@@ -114,7 +114,6 @@ reference file (`references/<lang>.md`):
 
 | Skill                       | Purpose                                                          |
 | --------------------------- | ---------------------------------------------------------------- |
-| `security-review-federal`   | NIST 800-53 / FIPS / CUI overlay on `owasp-security-review`       |
 | `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
 | `transcript-capture`        | Meeting transcript → requirements                                |
 | `email-capture`             | Email / SOW → requirements                                       |
@@ -122,14 +121,12 @@ reference file (`references/<lang>.md`):
 
 ## Agents
 
-19 agents, identical in Claude Code and OpenCode format.
+18 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
   `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `design-review-agent`,
   `owasp-security-agent`, `feature-slice-agent`, `migration-agent` (the
-  last four work on any supported language)
-- **Language-specific:** `python-federal-security-agent`. Browse
-  [`claude/agents/`](claude/agents/).
+  last four work on any supported language). Browse [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
   `qrspi-implement`, `qraspi-orchestrator`, `qraspi-builder`, and the read-only `research-file-locator`,
   `research-code-analyzer`, `research-pattern-finder`.
@@ -160,7 +157,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              24 skills (flat; one directory per skill)
+skills/              23 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

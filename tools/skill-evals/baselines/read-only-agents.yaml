@@ -22,7 +22,6 @@ agents:
   # The per-language security/arch/modernization agents were merged into the three below on
   # 2026-12-14.
   owasp-security-agent: security review report
-  python-federal-security-agent: federal security review report
   design-review-agent: architecture grade report (design grade mode)
   # Read-and-report roles that currently hold Edit/Write — baselined in known-defects.yaml
   # pending the owner's decision (2026-11-13).

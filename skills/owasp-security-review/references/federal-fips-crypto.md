@@ -1,12 +1,16 @@
-# FIPS 140-2/3 Cryptographic Requirements
+# FIPS 140-3 Cryptographic Requirements
 
-Federal Information Processing Standard (FIPS) 140-2/3 compliant cryptography requirements for .NET applications in federal environments.
+Federal Information Processing Standard (FIPS) 140-3 compliant cryptography requirements for .NET applications in federal environments.
 
 ---
 
 ## Overview
 
-Federal systems processing CUI, PII, or other sensitive data must use FIPS 140-2/3 validated cryptographic modules.
+Federal systems processing CUI, PII, or other sensitive data must use cryptographic modules with an active CMVP
+validation. New validations are FIPS 140-3; FIPS 140-2 certificates moved to the CMVP historical list in
+September 2026, so a module validated only under 140-2 is acceptable for existing systems only where the
+authorizing official allows it — check the certificate status on the CMVP site, do not assume it.
+<!-- VERIFY: CMVP 140-2 historical-list date and current agency policy on historical modules -->
 
 ### Windows FIPS Mode
 

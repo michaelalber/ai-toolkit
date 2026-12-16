@@ -2,17 +2,16 @@
 name: owasp-security-review
 audience: team
 description: >
-  OWASP Top 10 (2025) security review for .NET, Python, PHP and React code. Detects the stack
-  and entry points, loads that language's threat checklist, gathers evidence with the stack's
-  tools (dotnet list package --vulnerable and the Telerik section for .NET; bandit and
-  pip-audit for FastAPI/Django/Flask; composer audit and Psalm taint for Laravel; npm audit
-  plus raw-HTML XSS, bundled secrets and token-storage checks for React), and emits a
+  OWASP Top 10 (2025) security review for .NET, Python, PHP and React code. Detects the stack,
+  loads its threat checklist, gathers evidence with the stack's tools (dotnet list package
+  --vulnerable and Telerik checks; bandit and pip-audit; composer audit and Psalm taint; npm
+  audit plus raw-HTML XSS, bundled-secret and token-storage checks), and emits a
   manager-friendly executive summary plus graded findings. Use when asked for a security
-  review, a vulnerability audit, an OWASP check, "check this for vulnerabilities", or a
-  bandit/npm audit review.
-  Also gates a single PR or new design with the per-change Secure-by-Design checklist (input,
-  auth, data access, config, deps, deploy). Not for architecture grading (design)
-  or federal controls on their own (security-review-federal runs after this).
+  review, vulnerability audit, OWASP check or bandit/npm audit review. Also gates a single PR or
+  new design with a per-change Secure-by-Design checklist, and adds a federal mode for
+  DOE/DOD/national-lab systems: NIST SP 800-53 control mapping, FIPS 140-3 crypto, CUI handling,
+  EO 14028 supply chain, DOE O 205.1B, and POA&M-ready findings with FIPS 199 impact levels.
+  Not for architecture grading (design).
 ---
 
 # OWASP Security Review
@@ -31,7 +30,7 @@ is the threat surface, the evidence tools and the false-positive traps, and thos
 2. **Detect the stack first** — Frameworks ship safe defaults (template escaping, CSRF, ORM binding); confirm they are used, not bypassed, before flagging
 3. **Severity reflects exploitability + impact**, not how unusual the pattern looks
 4. **Architecture, not here** — Structural/maintainability issues belong to `design` (grade mode) — note and route
-5. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
+5. **Federal/gov context → federal mode** — If NIST/FIPS/CUI/DOE applies, run federal mode after the base review; it never replaces it
 
 **Eight core values:** validate at boundaries · parameterized queries only · secrets out of code ·
 authn/authz at every boundary · least privilege & safe defaults · protect data in transit & at
@@ -83,12 +82,27 @@ and its own state block; the checklist is
 [references/change-review-checklist.md](references/change-review-checklist.md) and the principles
 [references/secure-by-design.md](references/secure-by-design.md).
 
+### Federal mode
+
+For federal systems (DOE, DOD, national lab, FISMA/ATO, CUI), run the base review first, then
+`CONFIRM BASE → MAP → ASSESS → REPORT`: map every finding to a NIST SP 800-53 control, assign a
+FIPS 199 impact level, assess FIPS 140-3 crypto (a validated module, not just a strong algorithm),
+CUI handling, EO 14028 supply chain and DOE O 205.1B, and emit every finding as a POA&M entry.
+Load [references/federal.md](references/federal.md) for the dimensions and the per-language FIPS
+table; depth is in [references/federal-nist-800-53-mapping.md](references/federal-nist-800-53-mapping.md),
+[references/federal-fips-crypto.md](references/federal-fips-crypto.md),
+[references/federal-cui-handling.md](references/federal-cui-handling.md),
+[references/federal-doe-cybersecurity.md](references/federal-doe-cybersecurity.md),
+[references/federal-poam-template.md](references/federal-poam-template.md) and
+[references/federal-executive-templates.md](references/federal-executive-templates.md).
+
 ## State Block
 
 ```
 <security-review-state>
 language: dotnet | python | php | react
-mode: DETECT | SCAN | EXEC-SUMMARY | FINDINGS | COMPLETE
+mode: DETECT | SCAN | EXEC-SUMMARY | FINDINGS | FEDERAL | COMPLETE
+federal: true | false
 detected: [fields listed in the language file]
 owasp_covered: [A01..A10 progress]
 findings: [critical:N high:N medium:N low:N]
@@ -125,5 +139,4 @@ secrets in code + broken access control).
 
 ## Integration with Other Skills
 
-- **`security-review-federal`** — Federal/gov overlay (NIST 800-53, FIPS, CUI, POA&M) applied on top of this base review.
 - **`design` (grade mode)** — Companion for structure/maintainability; run first for context.

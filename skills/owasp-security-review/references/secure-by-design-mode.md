@@ -53,5 +53,5 @@ Pointers to authoritative guides:
 
 | Skill | Relationship |
 |---|---|
-| `security-review-federal` | Adds regulatory overlays (NIST/FIPS) to the design gate. |
+| Federal mode (`references/federal.md`) | Adds regulatory overlays (NIST/FIPS) to the design gate. |
 | `oss-vetting` | The authoritative process for the "Dependencies" section of the checklist. |

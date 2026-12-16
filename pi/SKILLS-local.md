@@ -58,7 +58,7 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (13)
+## 🟡 Yellow — usable, author a lite variant (12)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -70,8 +70,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | design | 📚 | Grade mode is checklist exec per language (interpretation is judgment); critique needs the model to *be* the expert; decisions mode is an ADR fill + retro prompts; domain mode is an interview into tables |
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
 | evaluate-tests | | Judges test quality against Beck criteria |
-| owasp-security-review | | Exploitability judgment; tooling is mechanical; per-change mode is a bounded checklist |
-| security-review-federal | | NIST overlay on a base review; heavy reference load |
+| owasp-security-review | | Exploitability judgment; tooling is mechanical; per-change mode is a bounded checklist; federal mode is a NIST overlay with a heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |
 | email-capture | 📚 | **Large input** — full thread can saturate a 32K window |
@@ -140,5 +139,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 7 · 🟡 13 · 🔴 4 = 24. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 7 · 🟡 12 · 🔴 4 = 23. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

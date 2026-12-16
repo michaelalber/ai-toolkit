@@ -1,6 +1,6 @@
 # POA&M Entry Template — Federal Security Overlay
 
-Reference for the `security-review-federal` skill. Use during the REPORT phase to format findings as Plan of Action and Milestones entries for ATO package submission.
+Reference for the `owasp-security-review federal mode` skill. Use during the REPORT phase to format findings as Plan of Action and Milestones entries for ATO package submission.
 
 ---
 

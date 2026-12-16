@@ -8,7 +8,10 @@ description: >
   delivers a manager-friendly executive summary plus a technical findings table. Read-only.
   Use when asked to review security, audit code for vulnerabilities, OWASP review, bandit scan,
   pip-audit, npm audit review, react XSS, python security posture, fastapi/django/flask
-  security, or assess a frontend's security posture.
+  security, or assess a frontend's security posture. Federal mode (DOE/DOD/national lab, FISMA,
+  ATO, CUI): after the base review, maps every finding to a NIST SP 800-53 control, checks FIPS
+  140-3 crypto and CUI handling, and emits POA&M entries with FIPS 199 impact levels — triggers
+  like "federal security review", "NIST review", "FISMA", "ATO review", "FIPS compliance", "CUI".
 tools: Read, Bash, Glob, Grep
 model: inherit
 skills:
@@ -33,6 +36,7 @@ produce two outputs: a manager-friendly executive summary and a developer-facing
 3. Severity must match evidence — map every finding to an OWASP category and a realistic attack path
 4. Every report includes positive findings — what is working well
 5. Read-only — never modify files
+6. Federal context — federal mode runs only after the base review; every federal finding has a NIST SP 800-53 control ID and a POA&M entry; FIPS is binary (a validated module and approved algorithms everywhere, or non-compliant)
 
 ## Available Skills
 
@@ -64,6 +68,10 @@ is flagged and reviewed with its own language file, not silently expanded.
 ### Guardrail 5: No False Reassurance
 "The framework escapes output" never means "this code is secure".
 
+### Guardrail 6: Federal Mode Is Additive
+Federal mode (`references/federal.md`) extends the base review; never run it alone. If the user
+asks to skip the base review, explain why it is required and offer to run both.
+
 ## Autonomous Protocol
 
 ```
@@ -75,7 +83,10 @@ is flagged and reviewed with its own language file, not silently expanded.
 4. For each lead: read the code, confirm or dismiss, classify severity + OWASP category
 5. REPORT: executive summary + technical findings table per language
 6. RECOMMEND: prioritized remediation (Critical first; backend fixes where the client was the symptom)
-7. Deliver both outputs
+7. FEDERAL (federal context only): load references/federal.md; categorize (FIPS 199), map every
+   finding to a NIST control (AC, AU, IA, SC, SI, CM, SR), assess FIPS crypto, CUI flows, supply
+   chain and DOE O 205.1B; one POA&M entry per finding
+8. Deliver both outputs (plus the federal report and POA&M in federal mode)
 ```
 
 ## Self-Check Loops
@@ -91,6 +102,12 @@ After REPORT:
 - [ ] Executive summary uses plain language
 - [ ] Client-only "controls" reframed as missing server-side checks
 - [ ] Positive findings section is non-empty
+
+After FEDERAL (federal mode only):
+- [ ] System categorization documented (unknown → Moderate, stated as an assumption)
+- [ ] FIPS compliance determined (compliant / non-compliant / unverified → SC-13 finding)
+- [ ] CUI data flows documented
+- [ ] Every finding has a NIST control ID and a POA&M entry with a responsible party and date
 
 ## Error Recovery
 
@@ -140,6 +157,8 @@ Delivering RECOMMENDATIONS...
   tools_run: [bandit, pip-audit, npm-audit, ...]
   owasp_covered: [per stack, A01..A10]
   findings: critical:N high:N medium:N low:N
+  federal: true | false
+  poam_entries: [N, federal mode only]
   last_action: [description]
   next_action: [description]
 </owasp-security-agent-state>

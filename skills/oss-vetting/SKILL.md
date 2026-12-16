@@ -101,4 +101,4 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `security-review-federal` | Pairs with a federal review of the consuming system when one applies. |
+| `owasp-security-review` (federal mode) | Pairs with a federal review of the consuming system when one applies. |

@@ -80,4 +80,4 @@ Full per-category checklist + grounding query map: [owasp react checklist](react
 - **Client guards are UX, not security.** A hidden admin route is never a control; the finding is the *missing server-side check*, not the visible button.
 - **Severity reflects exploitability + impact**, not how unusual the pattern looks. XSS that reads a `localStorage` token is Critical; a missing `rel="noopener"` is Low/Medium.
 - **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
-- **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.
+- **Federal/gov context → federal mode.** If NIST/FIPS/CUI/DOE applies, run federal mode (`references/federal.md`) after this base review.

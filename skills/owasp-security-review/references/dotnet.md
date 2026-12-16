@@ -71,4 +71,4 @@ Full per-category checklist: [dotnet security checklist](dotnet-security-checkli
 - **Detect the framework first.** WebForms (ViewState, `LosFormatter`) and modern ASP.NET Core have different threat surfaces; .NET Framework 4.x is also an EOL-risk finding.
 - **Always run the Telerik section when Telerik is detected.** Unpatched RadAsyncUpload is a remote code execution risk.
 - **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
-- **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.
+- **Federal/gov context → federal mode.** If NIST/FIPS/CUI/DOE applies, run federal mode (`references/federal.md`) after this base review.
