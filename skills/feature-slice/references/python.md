@@ -74,7 +74,7 @@ next_action: [description]
 
 | Skill | Relationship |
 |-------|-------------|
-| `api-scaffolder` | Endpoint-level scaffolding (OpenAPI metadata, security, rate limiting). Use together for full endpoint quality within a feature. |
+| Endpoint scope (`references/python-endpoint.md`) | Endpoint-level scaffolding (OpenAPI metadata, security, rate limiting). Use together for full endpoint quality within a feature. |
 | `migration-manager` | When a feature needs schema changes, use it for the migration lifecycle. |
 | `owasp-security-review` | After scaffolding, verify the feature's authentication, authorization, and input validation. |
 | `architecture-checklist` | Quality gate — run after several features to verify isolation and coupling metrics. |

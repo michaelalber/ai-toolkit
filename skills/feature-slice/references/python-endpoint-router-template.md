@@ -1,6 +1,6 @@
 # Router Template — FastAPI Scaffolder
 
-Reference for the `api-scaffolder` skill (Python / FastAPI). Complete FastAPI router scaffold with OpenAPI metadata, Pydantic v2 models, authentication, and error handling.
+Reference for the `feature-slice` endpoint scope (Python / FastAPI). Complete FastAPI router scaffold with OpenAPI metadata, Pydantic v2 models, authentication, and error handling.
 
 ---
 

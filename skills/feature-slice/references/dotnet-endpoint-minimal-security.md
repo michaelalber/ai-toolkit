@@ -1,6 +1,6 @@
 # Security Patterns Reference
 
-> Extracted from the .NET Minimal API entry file (`dotnet-minimal.md`) for detailed authorization, rate limiting, and CORS configuration patterns.
+> Extracted from the .NET Minimal API entry file (`dotnet-endpoint-minimal.md`) for detailed authorization, rate limiting, and CORS configuration patterns.
 
 ## Authorization
 

@@ -1,4 +1,4 @@
-# api-scaffolder (.NET Minimal API) — operating guide
+# feature-slice endpoint scope (.NET Minimal API) — operating guide
 
 Depth relocated from SKILL.md; load it when the Workflow points here.
 

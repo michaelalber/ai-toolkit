@@ -110,4 +110,4 @@ Grading: **A** 0 crit/0 high/≤3 med · **B** 0 crit/≤2 high · **C** 0 crit,
 - **`architecture-review`** — When the grade is D/F, escalate to the Socratic critic: this checklist finds _what_ is wrong; `architecture-review` builds _why_.
 - **`owasp-security-review`** — Companion for the security dimension.
 - **`tdd-loop`** — Methodology for adding tests the checklist flags as missing, and for driving any refactor.
-- **Language companions** — correct-pattern references (`feature-slice`, `api-scaffolder`, `migration-manager`) are named in each `references/<lang>.md`.
+- **Language companions** — correct-pattern references (`feature-slice`, `migration-manager`) are named in each `references/<lang>.md`.

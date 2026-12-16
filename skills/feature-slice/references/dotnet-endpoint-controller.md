@@ -1,6 +1,6 @@
-# .NET controller API — API scaffolder
+# .NET controller API — feature-slice endpoint scope
 
-Load this when DETECT finds an existing ASP.NET Core API built on `[ApiController]`/`ControllerBase`. It conforms to that codebase's conventions and never converts it. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [convention detection](dotnet-controller-convention-detection.md) · [controller patterns](dotnet-controller-controller-patterns.md) · [security and testing](dotnet-controller-security-and-testing.md) · [principles and pitfalls](dotnet-controller-principles-and-pitfalls.md).
+Load this when DETECT finds an existing ASP.NET Core API built on `[ApiController]`/`ControllerBase`. It conforms to that codebase's conventions and never converts it. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [convention detection](dotnet-endpoint-controller-convention-detection.md) · [controller patterns](dotnet-endpoint-controller-patterns.md) · [security and testing](dotnet-endpoint-controller-security-and-testing.md) · [principles and pitfalls](dotnet-endpoint-controller-principles-and-pitfalls.md).
 
 > "When in Rome, do as the Romans do."
 > — Ambrose of Milan
@@ -26,7 +26,7 @@ controllers a reviewer cannot distinguish from hand-written team code.
 
 The full 10-row Domain Principles Table, Knowledge Base lookups, AI Discipline Rules,
 Anti-Patterns Table, and Error-Recovery procedures live in
-`references/dotnet-controller-principles-and-pitfalls.md`.
+`references/dotnet-endpoint-controller-principles-and-pitfalls.md`.
 
 ## Workflow
 
@@ -35,7 +35,7 @@ gates everything else — its output is the convention profile every later phase
 
 ### Phase 1: DETECT (mandatory)
 
-Inventory the existing conventions. See `references/dotnet-controller-convention-detection.md` for the grep commands.
+Inventory the existing conventions. See `references/dotnet-endpoint-controller-convention-detection.md` for the grep commands.
 
 - [ ] Target framework(s) — `grep <TargetFramework>` across `.csproj`
 - [ ] Base controller — does an `ApiControllerBase` / `BaseApiController` exist? What does it provide?
@@ -76,7 +76,7 @@ Generate controller + DTOs + (validators or annotations) matching the profile.
 ## State Block
 
 ```
-<api-scaffolder-state>
+<feature-slice-state>
 mode: DETECT | SCAFFOLD | SECURE | DOCUMENT
 target_framework: net8.0
 base_controller: ApiControllerBase   # or "ControllerBase (none found)"
@@ -88,7 +88,7 @@ auth_default: class-level [Authorize]
 controllers_created: [UsersController]
 last_action: Detected conventions; emitted profile for confirmation
 next_action: Scaffold UsersController matching service-layer + DataAnnotations
-</api-scaffolder-state>
+</feature-slice-state>
 ```
 
 ## Output Template
@@ -115,23 +115,23 @@ Route: /api/v{n}/[resource] | Base: [base] | Auth: [Required/Anonymous]
 ```
 
 Full controller, DTO, validator, ProblemDetails, and testing templates:
-`references/dotnet-controller-controller-patterns.md`. Convention detection commands:
-`references/dotnet-controller-convention-detection.md`. Auth/CORS/rate-limit/integration-test patterns:
-`references/dotnet-controller-security-and-testing.md`.
+`references/dotnet-endpoint-controller-patterns.md`. Convention detection commands:
+`references/dotnet-endpoint-controller-convention-detection.md`. Auth/CORS/rate-limit/integration-test patterns:
+`references/dotnet-endpoint-controller-security-and-testing.md`.
 
 ## Integration with Other Skills
 
 | Skill | Integration Point | When to Use |
 |-------|-------------------|-------------|
 | **architecture-checklist** | Review the controller/N-tier project before and after scaffolding | Confirms the detected style and grades against it |
-| **Minimal API entry** (`references/dotnet-minimal.md`) | Sibling for the Minimal API paradigm | When the project is (or should be) Minimal API, not controllers |
-| **feature-slice** | Alternative for teams that have chosen CQRS/vertical slice | Only when the team uses that architecture — not for layered projects |
+| **Minimal API entry** (`references/dotnet-endpoint-minimal.md`) | Sibling for the Minimal API paradigm | When the project is (or should be) Minimal API, not controllers |
+| **Feature scope** (`references/dotnet.md`) | Alternative for teams that have chosen CQRS/vertical slice | Only when the team uses that architecture — not for layered projects |
 | **owasp-security-review** | Security audit of the new endpoints | Verify auth, validation, CORS, and no entity leakage |
 | **migration-manager** | Schema changes behind new endpoints | When new actions require entities or migrations |
-| **feature-slice** | Front-end consumer of these endpoints | Generate the typed React data layer that calls the new controller |
+| **React feature scope** (`references/react.md`) | Front-end consumer of these endpoints | Generate the typed React data layer that calls the new controller |
 
-References: `references/dotnet-controller-principles-and-pitfalls.md` (principles, KB lookups, discipline,
-anti-patterns, error recovery) | `references/dotnet-controller-convention-detection.md` (detection grep
-commands + decision rules) | `references/dotnet-controller-controller-patterns.md` (controller, DTO,
+References: `references/dotnet-endpoint-controller-principles-and-pitfalls.md` (principles, KB lookups, discipline,
+anti-patterns, error recovery) | `references/dotnet-endpoint-controller-convention-detection.md` (detection grep
+commands + decision rules) | `references/dotnet-endpoint-controller-patterns.md` (controller, DTO,
 validator, ProblemDetails templates for service-layer and mediator variants) |
-`references/dotnet-controller-security-and-testing.md` (authorization, CORS, rate limiting, integration tests).
+`references/dotnet-endpoint-controller-security-and-testing.md` (authorization, CORS, rate limiting, integration tests).

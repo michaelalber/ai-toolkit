@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-26-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-20-blue)](#agents)
+[![Skills](https://img.shields.io/badge/skills-25-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-19-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**26 skills, 20 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**25 skills, 19 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -107,9 +107,8 @@ reference file (`references/<lang>.md`):
 | ------------------------ | ----------------------------------------------------------------------- |
 | `architecture-checklist` | Grade a .NET / Python / PHP / React codebase against its own style |
 | `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), or a per-change Secure-by-Design gate |
-| `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, React |
+| `feature-slice`          | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
-| `api-scaffolder`         | API endpoints with OpenAPI, versioning and auth: .NET Minimal API or existing controllers, FastAPI, Laravel |
 
 ### Security, judgment, and support
 
@@ -124,12 +123,12 @@ reference file (`references/<lang>.md`):
 
 ## Agents
 
-20 agents, identical in Claude Code and OpenCode format.
+19 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
   `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `arch-checklist-agent`,
-  `owasp-security-agent`, `feature-slice-agent`, `migration-agent`, `api-scaffold-agent` (the
-  last five work on any supported language)
+  `owasp-security-agent`, `feature-slice-agent`, `migration-agent` (the
+  last four work on any supported language)
 - **Language-specific:** `python-federal-security-agent`. Browse
   [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
@@ -162,7 +161,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              26 skills (flat; one directory per skill)
+skills/              25 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

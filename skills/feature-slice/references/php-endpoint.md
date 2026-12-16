@@ -1,6 +1,6 @@
-# PHP / Laravel — API scaffolder
+# PHP / Laravel — feature-slice endpoint scope
 
-Load this when DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [route template](php-route-template.md) · [security patterns](php-security-patterns.md) · [API conventions](php-api-conventions.md).
+Load this when DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [route template](php-endpoint-route-template.md) · [security patterns](php-endpoint-security-patterns.md) · [API conventions](php-endpoint-conventions.md).
 
 > "A good API is easy to use correctly and hard to use incorrectly."
 > -- Joshua Bloch
@@ -29,7 +29,7 @@ shape with the correct HTTP status — `422` for validation, `401`/`403` for aut
 6. **OpenAPI annotations** kept next to the controller action they describe
 
 The full domain-principle set, knowledge-base lookups, AI discipline rules, anti-patterns, and
-error-recovery procedures live in `references/php-api-conventions.md`.
+error-recovery procedures live in `references/php-endpoint-conventions.md`.
 
 ## Workflow
 
@@ -50,8 +50,8 @@ the file). Record version, whether Sanctum is present, existing limiters, and th
 
 ### Phase 2: SCAFFOLD
 
-See `references/php-route-template.md` for full controller, request, resource, and route content, and
-`references/php-security-patterns.md` for auth, throttle, CORS, and the error envelope.
+See `references/php-endpoint-route-template.md` for full controller, request, resource, and route content, and
+`references/php-endpoint-security-patterns.md` for auth, throttle, CORS, and the error envelope.
 
 ```
 app/Http/Controllers/Api/V1/<Name>Controller.php   # OpenAPI annotations + thin actions
@@ -88,7 +88,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
 ## State Block
 
 ```xml
-<api-scaffolder-state>
+<feature-slice-state>
   phase: DETECT | SCAFFOLD | SECURE | VERIFY | COMPLETE
   endpoint: [resource name]
   laravel_version: [detected]
@@ -100,7 +100,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
   request_created: true | false
   tests_scaffolded: true | false
   last_action: [description]
-</api-scaffolder-state>
+</feature-slice-state>
 ```
 
 ## Output Template
@@ -137,7 +137,7 @@ curl -s localhost:8000/api/health          # {"status":"ok"}
 
 | Skill | Relationship |
 |-------|-------------|
-| `feature-slice` | Provides the feature folder + service layer the controller delegates to. Use together for a full slice with production endpoints. |
+| Feature scope (`references/php.md`) | Provides the feature folder + service layer the controller delegates to. Use together for a full slice with production endpoints. |
 | `owasp-security-review` | Audit the new endpoints for OWASP API risks (authz, mass assignment, rate limits) after scaffolding. |
 | `migration-manager` | When an endpoint needs new tables/columns, manage the migration lifecycle. |
 | `tdd-loop` | Drive each endpoint test-first (request → 422/401/200) before generating the action. |

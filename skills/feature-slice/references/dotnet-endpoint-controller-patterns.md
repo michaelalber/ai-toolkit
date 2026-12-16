@@ -1,7 +1,7 @@
 # Controller Patterns Reference
 
 > Templates for controller-based ASP.NET Core Web API endpoints. Pick the variant that
-> matches the detected convention profile (see `dotnet-controller-convention-detection.md`). These are
+> matches the detected convention profile (see `dotnet-endpoint-controller-convention-detection.md`). These are
 > shapes to conform to, not a structure to impose — adapt naming, routing, and the
 > response shape to the existing project.
 

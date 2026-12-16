@@ -58,8 +58,8 @@ SCAFFOLD    Create the repo layout and root files (references/repo-files.md):
 
 API+WEB     src/Api: ASP.NET Core Web API via feature-slice (FreeMediator +
             FluentValidation + Mapster); Serilog from configuration; `/health` mapped; CORS
-            origins from `Cors:AllowedOrigins`. Use api-scaffolder for the
-            endpoints if the team's API is controller-based. src/web: a Vite + strict TS
+            origins from `Cors:AllowedOrigins`. Use feature-slice's
+            controller endpoint scope if the team's API is controller-based. src/web: a Vite + strict TS
             app (Vitest, RTL, ESLint), then add React Aria, TanStack Table, RTK Query, Tailwind v4 and the design-system
             packages (repo-files.md → "Web packages"). Wire web → API via VITE_API_BASE_URL.
 
@@ -130,7 +130,6 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | Scaffolds `src/Api` features (FreeMediator + FluentValidation + Mapster) — the default. |
-| `api-scaffolder` | Endpoints instead, when the team's API is controller-based. |
 | `migration-manager` | Creates and reviews the EF Core + SQL Server migrations for the DB phase. |
 | `tdd-loop` | The inner loop for all domain logic once the skeleton is up. |
 | `owasp-security-review` | Run after the security baseline lands to verify it. |

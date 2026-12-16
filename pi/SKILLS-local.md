@@ -42,14 +42,13 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (8)
+## 🟢 Green — ship as-is (7)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
 | Skill | Flags | Why it fits local |
 |-------|-------|-------------------|
-| api-scaffolder | 📚 | Endpoint templates for .NET (Minimal API or conform-to-existing controllers), FastAPI and Laravel; mechanical once the stack's file is loaded |
-| feature-slice | 📚 | Feature-folder scaffold for six stacks; procedural once the stack's file is loaded |
+| feature-slice | 📚 | Feature-folder or single-endpoint scaffold for .NET (incl. Minimal API or conform-to-existing controllers), FastAPI, Laravel and React; procedural once the stack's file is loaded |
 | migration-manager | 📚 | Migration lifecycle with safety gates for EF Core, Alembic and Laravel; checklist-driven once the stack's file is loaded |
 | tdd-loop | | The RED-GREEN-REFACTOR discipline — exactly the guardrail a weak model needs |
 | qrspi-questions | | Surface unknowns; bounded interactive Q&A |
@@ -103,7 +102,7 @@ model, but the unattended loop will drift).
 
 ## Cross-cutting notes
 
-**`grounded-code-mcp` (📚 — 8 skills).** About a third of the library cites the local
+**`grounded-code-mcp` (📚 — 7 skills).** About a third of the library cites the local
 RAG server for authoritative grounding. It is itself a local server, so running it
 on the Mac Mini keeps these skills fully functional offline. Without it, 📚 skills
 silently fall back to the 32B model's training data — acceptable for scaffolders,
@@ -142,5 +141,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 8 · 🟡 14 · 🔴 4 = 26. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 7 · 🟡 14 · 🔴 4 = 25. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

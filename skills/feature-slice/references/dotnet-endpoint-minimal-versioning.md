@@ -1,6 +1,6 @@
 # API Versioning Strategies Reference
 
-> Extracted from the .NET Minimal API entry file (`dotnet-minimal.md`) for detailed versioning patterns, configuration, and deprecation strategies.
+> Extracted from the .NET Minimal API entry file (`dotnet-endpoint-minimal.md`) for detailed versioning patterns, configuration, and deprecation strategies.
 
 ## Versioning Configuration in Program.cs
 

@@ -84,7 +84,7 @@ must proceed — generate against the style used by the most recently modified c
 labeling the choice explicitly.
 
 **Project is Minimal-API based, not controllers:** Stop and switch to
-the Minimal API entry file (`references/dotnet-minimal.md`). Do not bolt controllers onto a Minimal API project without an
+the Minimal API entry file (`references/dotnet-endpoint-minimal.md`). Do not bolt controllers onto a Minimal API project without an
 explicit decision to run both paradigms.
 
 **Custom response envelope (`ApiResponse<T>`) detected:** Match it exactly — return the

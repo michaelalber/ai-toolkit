@@ -1,6 +1,6 @@
 # Security Patterns — FastAPI Scaffolder
 
-Reference for the `api-scaffolder` skill (Python / FastAPI). JWT authentication, API key auth, OAuth2, role-based access, and CORS configuration patterns.
+Reference for the `feature-slice` endpoint scope (Python / FastAPI). JWT authentication, API key auth, OAuth2, role-based access, and CORS configuration patterns.
 
 ---
 
