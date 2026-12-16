@@ -118,6 +118,6 @@ folder diagrams are in each entry file (and `references/<lang>-output-templates.
 ## Integration with Other Skills
 
 - **`tdd-loop`** — Drive each handler, service, hook or endpoint test-first.
-- **`architecture-checklist`** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
+- **`design` (grade mode)** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
 - **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic or Laravel).

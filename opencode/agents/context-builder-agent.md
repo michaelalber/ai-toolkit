@@ -39,10 +39,10 @@ Load these skills on-demand for detailed guidance. Use the `skill` tool when you
 
 | Skill | When to Load |
 |-------|--------------|
-| `skill({ name: "architecture-review" })` | Decision-journal mode, when context analysis reveals architecture decisions that should be recorded as ADRs |
+| `skill({ name: "design" })` | Decisions mode, when context analysis reveals architecture decisions that should be recorded as ADRs |
 
 **Skill Loading Protocol:**
-1. Load `architecture-review` (decision-journal mode) if context analysis surfaces undocumented architecture decisions worth recording
+1. Load `design` (decisions mode) if context analysis surfaces undocumented architecture decisions worth recording
 
 **Note:** Skills are located in `~/.config/opencode/skills/`.
 

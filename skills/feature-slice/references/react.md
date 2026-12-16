@@ -134,5 +134,5 @@ feature-folder diagram. Both full templates live in `references/react-output-tem
 | Skill | Relationship |
 |-------|-------------|
 | `owasp-security-review` | After scaffolding, audit the slice's boundary validation, link/URL handling, and token usage against OWASP. |
-| `architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation, hooks discipline, and coupling. |
+| `design` (grade mode) | Architecture quality gate. Run after several slices to verify isolation, hooks discipline, and coupling. |
 | `tdd-loop` | Drive each hook and component test-first (RED → GREEN → REFACTOR) rather than scaffolding code ahead of tests. |

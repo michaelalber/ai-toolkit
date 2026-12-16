@@ -11,7 +11,7 @@ description: >
   review, a vulnerability audit, an OWASP check, "check this for vulnerabilities", or a
   bandit/npm audit review.
   Also gates a single PR or new design with the per-change Secure-by-Design checklist (input,
-  auth, data access, config, deps, deploy). Not for architecture grading (architecture-checklist)
+  auth, data access, config, deps, deploy). Not for architecture grading (design)
   or federal controls on their own (security-review-federal runs after this).
 ---
 
@@ -30,7 +30,7 @@ is the threat surface, the evidence tools and the false-positive traps, and thos
 1. **Evidence or it is not a finding** — Run the stack's tools; cite `file:line` and the OWASP category
 2. **Detect the stack first** — Frameworks ship safe defaults (template escaping, CSRF, ORM binding); confirm they are used, not bypassed, before flagging
 3. **Severity reflects exploitability + impact**, not how unusual the pattern looks
-4. **Architecture, not here** — Structural/maintainability issues belong to `architecture-checklist` — note and route
+4. **Architecture, not here** — Structural/maintainability issues belong to `design` (grade mode) — note and route
 5. **Federal/gov context → escalate** — If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review
 
 **Eight core values:** validate at boundaries · parameterized queries only · secrets out of code ·
@@ -126,4 +126,4 @@ secrets in code + broken access control).
 ## Integration with Other Skills
 
 - **`security-review-federal`** — Federal/gov overlay (NIST 800-53, FIPS, CUI, POA&M) applied on top of this base review.
-- **`architecture-checklist`** — Companion for structure/maintainability; run first for context.
+- **`design` (grade mode)** — Companion for structure/maintainability; run first for context.

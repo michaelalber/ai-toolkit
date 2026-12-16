@@ -32,7 +32,7 @@ State `detected:` fields: `[framework+version | entry points | data stores]`
 
 Grade **F**: systemic (injection + secrets in code + broken access control).
 
-Companions: `architecture-checklist` (PHP) for structure/maintainability — run first for context.
+Companions: `design` grade mode (PHP) for structure/maintainability — run first for context.
 
 ## Core Values
 
@@ -68,5 +68,5 @@ Full per-category checklist + grounding query map: [owasp php checklist](php-owa
 - **Evidence or it is not a finding.** Run the tools; cite `file:line` and the OWASP category. No speculative findings.
 - **Detect the framework first.** Laravel ships CSRF, hashing, and Blade escaping — confirm they are used, not bypassed, before flagging.
 - **Severity reflects exploitability + impact**, not how unusual the pattern looks.
-- **Architecture, not here.** Structural/maintainability issues belong to `architecture-checklist` — note and route.
+- **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
 - **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.

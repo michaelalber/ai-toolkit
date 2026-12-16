@@ -1,11 +1,7 @@
----
-name: architecture-review
-audience: professional
-description: Devil's advocate architecture critic -- challenges designs via Socratic questioning against SOLID, coupling, failure modes, scalability, and operational complexity. Use when the user explicitly asks to run a structured architecture review, critique, or stress-test of a described system, or to compare 2-3 design patterns for one concrete design decision (pattern-tradeoff mode, which challenges golden-hammer defaults), or to record an architecture decision as an ADR and review past ones at 30/90/180 days (decision-journal mode). Do NOT use to grade a codebase against a checklist (use architecture-checklist).
-disable-model-invocation: true
----
+# Critique mode — design
 
-# Architecture Review (Devil's Advocate Coach)
+Load this when the user asks for a Socratic critique or stress-test of a described
+system (the `design` skill's critique mode). Moved verbatim from the former `architecture-review` skill.
 
 > "The purpose of architecture is to support the life of the building -- not to serve the ego of the architect."
 > -- Christopher Alexander
@@ -109,27 +105,6 @@ Walk through each vulnerability. For each, the architect decides: Address, Accep
 
 **Load on demand — `references/operating-guide.md`:** AI Discipline Rules, Stack-Specific Guidance.
 
-### Pattern-tradeoff mode
-
-When the user brings ONE design decision (Strategy vs switch, Repository or not, events vs callbacks)
-rather than a whole system, run the pattern-tradeoff CACR loop instead: the user proposes first, you
-present 2–3 alternatives (always including the simplest) with an explicit cost column, and the user
-decides and says why. Load [references/pattern-tradeoffs.md](references/pattern-tradeoffs.md) for its
-workflow, its own pattern-coach state block and templates; deeper material is in
-[references/pattern-catalog.md](references/pattern-catalog.md) and
-[references/tradeoff-matrices.md](references/tradeoff-matrices.md).
-
-### Decision-journal mode
-
-When the user wants to RECORD a decision (an ADR in `docs/adr/NNNN-*.md`) or REVIEW past ones, run
-the journal instead: at least two genuine alternatives, context with dates and numbers, consequences
-as checkable predictions, and 30 / 90 / 180-day review dates; overdue reviews are raised at session
-start. A review answers "would you make it again?" against what is known now. Load
-[references/decision-journal.md](references/decision-journal.md) for its workflow, its own
-journal state block and the ADR template; deeper material is in
-[references/adr-templates.md](references/adr-templates.md) and
-[references/retrospective-prompts.md](references/retrospective-prompts.md).
-
 ## State Block
 
 ```
@@ -174,6 +149,3 @@ next_action: Awaiting architecture description from architect
 ```
 
 Full templates (Category Transition, Mid-Review Check-In, Session Closing): [Evaluation Frameworks](references/evaluation-frameworks.md).
-
-## Integration with Other Skills
-

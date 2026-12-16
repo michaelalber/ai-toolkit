@@ -1,6 +1,6 @@
 # Domain Principles, Knowledge Lookups, Anti-Patterns, and Recovery
 
-Depth for `architecture-review`. SKILL.md carries the CACR loop and the discipline rules; this
+Depth for `design` critique mode. `references/critique.md` carries the CACR loop and the discipline rules; this
 file carries the principle catalog, the knowledge-base lookup map, the anti-pattern table, a
 worked state-block example, and the recovery playbook for difficult review dynamics.
 

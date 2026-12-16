@@ -1,19 +1,7 @@
----
-name: architecture-checklist
-audience: team
-description: >
-  Grades an existing .NET, Python, PHP or React codebase against a per-language checklist with
-  file:line evidence and an A–F grade. Detects language, version, framework and architecture
-  style first, then checks boundaries, error handling, config/secrets and tests plus the stack's
-  own discipline: .NET controller/handler discipline, EF Core lifetimes and
-  layered-vs-vertical-slice coherence; Python mypy/ruff type and complexity checks; Laravel
-  service layer and strict typing; React hooks discipline and effect correctness. Use when asked
-  to review, audit or grade a .NET/Python/PHP/React codebase's architecture. Not for Socratic
-  critique (architecture-review), security audits (owasp-security-review), or new test-first
-  code (tdd-loop).
----
+# Grade mode — design
 
-# Architecture Checklist
+Load this when the user asks to review, audit or grade an existing .NET, Python, PHP or
+React codebase (the `design` skill's grade mode). Moved verbatim from the former `architecture-checklist` skill.
 
 > "A checklist cannot fly a plane, but a pilot cannot fly safely without one."
 > — Atul Gawande
@@ -107,7 +95,7 @@ Grading: **A** 0 crit/0 high/≤3 med · **B** 0 crit/≤2 high · **C** 0 crit,
 
 ## Integration with Other Skills
 
-- **`architecture-review`** — When the grade is D/F, escalate to the Socratic critic: this checklist finds _what_ is wrong; `architecture-review` builds _why_.
+- **Critique mode** (`references/critique.md`) — When the grade is D/F, escalate to the Socratic critic: this checklist finds _what_ is wrong; critique builds _why_.
 - **`owasp-security-review`** — Companion for the security dimension.
 - **`tdd-loop`** — Methodology for adding tests the checklist flags as missing, and for driving any refactor.
 - **Language companions** — correct-pattern references (`feature-slice`, `migration-manager`) are named in each `references/<lang>.md`.

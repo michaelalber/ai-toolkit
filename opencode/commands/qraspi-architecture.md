@@ -25,4 +25,4 @@ Write `architecture.md` (`status: complete`, indexing the accepted ADRs), then t
 before `/qraspi-skeleton`.
 
 This is for a NEW system. To review or critique an existing system's architecture, use
-`architecture-review`; to design a feature in an existing codebase, use `/qrspi-spec`.
+`design` (critique mode); to design a feature in an existing codebase, use `/qrspi-spec`.

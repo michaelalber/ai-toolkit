@@ -34,7 +34,7 @@ State `detected:` fields: `[framework | app model | telerik:y/n | data stores]`
 
 Grade **F**: systemic (injection + secrets in code + broken access control).
 
-Companions: `architecture-checklist` (.NET) for structure/maintainability — run first for context.
+Companions: `design` grade mode (.NET) for structure/maintainability — run first for context.
 
 ## Core Values
 
@@ -70,5 +70,5 @@ Full per-category checklist: [dotnet security checklist](dotnet-security-checkli
 - **Evidence or it is not a finding.** Run the vulnerable-package scan; cite `file:line` and the OWASP category. No speculative findings.
 - **Detect the framework first.** WebForms (ViewState, `LosFormatter`) and modern ASP.NET Core have different threat surfaces; .NET Framework 4.x is also an EOL-risk finding.
 - **Always run the Telerik section when Telerik is detected.** Unpatched RadAsyncUpload is a remote code execution risk.
-- **Architecture, not here.** Structural/maintainability issues belong to `architecture-checklist` — note and route.
+- **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
 - **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.

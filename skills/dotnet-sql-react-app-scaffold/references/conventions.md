@@ -27,7 +27,7 @@ Depth for `dotnet-sql-react-app-scaffold`. Loaded on demand; SKILL.md carries on
 | Writing the org's real package scope into a shared template | Placeholders (`<org>`, `<gitlab-host>`) filled from DETECT answers in the target repo only |
 | TypeScript Playwright suite | Python `pytest-playwright` in `tests/e2e-python/` — the standard stack |
 | FluentAssertions / NSubstitute | Shouldly + Moq |
-| Scaffolding into a non-empty directory without asking | DETECT first: existing source → stop and route to the architecture-checklist skills |
+| Scaffolding into a non-empty directory without asking | DETECT first: existing source → stop and route to the `design` skill (grade mode) |
 
 ## Anti-patterns
 
@@ -56,7 +56,7 @@ Depth for `dotnet-sql-react-app-scaffold`. Loaded on demand; SKILL.md carries on
 | E2E: API never reaches `/health` | Local SQL Server down or migrations not applied; connection string missing from User Secrets; `--no-launch-profile` + `ASPNETCORE_ENVIRONMENT=Development` |
 | E2E: page loads but API calls fail | Web built without `VITE_API_BASE_URL=http://127.0.0.1:5000`, or CORS origin `http://127.0.0.1:4173` not allowed |
 | `dotnet format --verify-no-changes` fails | `.editorconfig` not at repo root or not `root = true`; run `dotnet format` and commit |
-| Existing non-empty directory | STOP; confirm intent; route existing repos to the architecture-checklist skills |
+| Existing non-empty directory | STOP; confirm intent; route existing repos to the `design` skill (grade mode) |
 
 ## Setup report template
 

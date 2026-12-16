@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-25-blue)](#skills)
+[![Skills](https://img.shields.io/badge/skills-24-blue)](#skills)
 [![Agents](https://img.shields.io/badge/agents-19-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**25 skills, 19 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**24 skills, 19 agents, and 22 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -105,7 +105,7 @@ reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
-| `architecture-checklist` | Grade a .NET / Python / PHP / React codebase against its own style |
+| `design`                 | Grade a .NET / Python / PHP / React codebase against its own style; Socratic critique; compare 2–3 patterns; ADR journal; DDD domain model |
 | `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), or a per-change Secure-by-Design gate |
 | `feature-slice`          | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
 | `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
@@ -116,7 +116,6 @@ reference file (`references/<lang>.md`):
 | --------------------------- | ---------------------------------------------------------------- |
 | `security-review-federal`   | NIST 800-53 / FIPS / CUI overlay on `owasp-security-review`       |
 | `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
-| `architecture-review`       | Socratic design critique; compare 2–3 patterns; ADR journal      |
 | `transcript-capture`        | Meeting transcript → requirements                                |
 | `email-capture`             | Email / SOW → requirements                                       |
 | `capture-consolidate`       | Merge captures into one bundle                                   |
@@ -126,7 +125,7 @@ reference file (`references/<lang>.md`):
 19 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
-  `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `arch-checklist-agent`,
+  `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `design-review-agent`,
   `owasp-security-agent`, `feature-slice-agent`, `migration-agent` (the
   last four work on any supported language)
 - **Language-specific:** `python-federal-security-agent`. Browse
@@ -161,7 +160,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              25 skills (flat; one directory per skill)
+skills/              24 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

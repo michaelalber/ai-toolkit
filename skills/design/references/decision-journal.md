@@ -1,6 +1,6 @@
 # Decision-journal mode
 
-Loaded by `architecture-review` when the user wants to record an architecture decision as an ADR,
+Loaded by `design` (decisions mode) when the user wants to record an architecture decision as an ADR,
 or review past decisions at 30/90/180 days. Formerly the `architecture-journal` skill (merged
 2026-12-14); content moved verbatim. ADRs go to the target repo's `docs/adr/NNNN-*.md`. Deeper
 material: `references/adr-templates.md`, `references/retrospective-prompts.md`.

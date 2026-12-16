@@ -114,6 +114,6 @@ Full per-stack report templates are in `references/dotnet-migration-commands.md`
 ## Integration with Other Skills
 
 - **`feature-slice`** — A new slice or endpoint that needs schema changes uses this skill for the migration; the migration runs before the code that depends on it.
-- **`architecture-checklist`** — Flags missing rollbacks and raw-SQL risks.
+- **`design` (grade mode)** — Flags missing rollbacks and raw-SQL risks.
 - **`owasp-security-review`** — Reviews migrations for unsafe raw SQL, over-broad grants, and credentials or CUI in seed data.
 - **`tdd-loop`** — Drive backfill logic and data transformations test-first against a scratch database.

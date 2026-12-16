@@ -77,5 +77,5 @@ next_action: [description]
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | When a feature needs schema changes, use this skill for the migration lifecycle. |
-| `architecture-checklist` | May identify schema design issues before migrations are generated. |
+| `design` (grade mode) | May identify schema design issues before migrations are generated. |
 | `owasp-security-review` | Migration files may carry sensitive defaults/seed data — review for CUI and credentials. |

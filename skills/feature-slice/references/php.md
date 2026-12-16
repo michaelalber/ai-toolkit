@@ -152,5 +152,5 @@ oversized controller) live in `references/php-discipline-and-recovery.md`.
 | Endpoint scope (`references/php-endpoint.md`) | Endpoint-level quality (Sanctum auth, throttle, versioning, OpenAPI). Use together when a new slice needs production-grade endpoints. |
 | `migration-manager` | When a slice needs schema changes, manage the Laravel migration lifecycle and rollback safety. |
 | `owasp-security-review` | After scaffolding, audit the slice's validation, authorization, and query safety against OWASP. |
-| `architecture-checklist` | Architecture quality gate. Run after several slices to verify isolation and coupling. |
+| `design` (grade mode) | Architecture quality gate. Run after several slices to verify isolation and coupling. |
 | `tdd-loop` | Drive each service method test-first (RED → GREEN → REFACTOR) rather than scaffolding code ahead of tests. |

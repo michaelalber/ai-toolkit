@@ -1,5 +1,5 @@
 ---
-description: Start the QRASPI Architecture phase -- lock the path-dependent decisions for a new system as MADR ADRs with alternatives, draw the C4 Context + Container in Mermaid, and specify the required fitness functions. Use for "/qraspi-architecture <project>". Reads research.md and writes docs/adr/NNNN-*.md + architecture.md. To review an EXISTING system's architecture use architecture-review; to design a feature in an existing codebase use /qrspi-spec.
+description: Start the QRASPI Architecture phase -- lock the path-dependent decisions for a new system as MADR ADRs with alternatives, draw the C4 Context + Container in Mermaid, and specify the required fitness functions. Use for "/qraspi-architecture <project>". Reads research.md and writes docs/adr/NNNN-*.md + architecture.md. To review an EXISTING system's architecture use design; to design a feature in an existing codebase use /qrspi-spec.
 allowed-tools: Bash(ls:*), Bash(date:*), Read
 ---
 
@@ -30,4 +30,4 @@ Write `architecture.md` (`status: complete`, indexing the accepted ADRs), then t
 before `/qraspi-skeleton`.
 
 This is for a NEW system. To review or critique an existing system's architecture, use
-`architecture-review`; to design a feature in an existing codebase, use `/qrspi-spec`.
+`design` (critique mode); to design a feature in an existing codebase, use `/qrspi-spec`.

@@ -104,7 +104,7 @@ Two reports drive the lifecycle gates; full markdown templates are in `reference
 | Skill | Relationship |
 |-------|-------------|
 | `feature-slice` | A new slice that needs schema changes uses this skill for the migration lifecycle. |
-| `architecture-checklist` | The checklist flags missing `down()` and direct-SQL risks this skill prevents. |
+| `design` (grade mode) | The checklist flags missing `down()` and direct-SQL risks this skill prevents. |
 | `owasp-security-review` | Reviews migrations for unsafe raw SQL and over-broad grants. |
 | `feature-slice` (endpoint scope) | When an endpoint needs new tables/columns, sequence the migration before shipping the route. |
 | `tdd-loop` | Backfill logic and data transformations are driven test-first against a scratch database. |

@@ -106,7 +106,7 @@ Full templates (Project Setup Checklist with packages, Endpoint Group Report wit
 | Skill | Integration Point | When to Use |
 |-------|-------------------|-------------|
 | **Feature scope** (`references/dotnet.md`) | Feature architecture for handlers behind endpoints | Scaffold CQRS handlers, commands, queries, and validators that endpoint groups delegate to |
-| **architecture-checklist** | Review scaffolded API projects | Run after scaffolding to verify architectural best practices |
+| **design** (grade mode) | Review scaffolded API projects | Run after scaffolding to verify architectural best practices |
 | **owasp-security-review** | Security audit of API configuration | Verify JWT configuration, authorization policies, CORS settings, and rate limiting |
 | **migration-manager** | Database setup for API data access | Use when endpoints need new entities or schema changes |
 

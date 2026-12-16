@@ -123,7 +123,7 @@ Full controller, DTO, validator, ProblemDetails, and testing templates:
 
 | Skill | Integration Point | When to Use |
 |-------|-------------------|-------------|
-| **architecture-checklist** | Review the controller/N-tier project before and after scaffolding | Confirms the detected style and grades against it |
+| **design** (grade mode) | Review the controller/N-tier project before and after scaffolding | Confirms the detected style and grades against it |
 | **Minimal API entry** (`references/dotnet-endpoint-minimal.md`) | Sibling for the Minimal API paradigm | When the project is (or should be) Minimal API, not controllers |
 | **Feature scope** (`references/dotnet.md`) | Alternative for teams that have chosen CQRS/vertical slice | Only when the team uses that architecture — not for layered projects |
 | **owasp-security-review** | Security audit of the new endpoints | Verify auth, validation, CORS, and no entity leakage |

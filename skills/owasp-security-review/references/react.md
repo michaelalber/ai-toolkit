@@ -41,7 +41,7 @@ State `detected:` fields: `[framework+version | entry points | apis/storage]`
 
 Grade **F**: systemic (unsanitized raw HTML + secrets in bundle + client-only authz).
 
-Companions: `architecture-checklist` (React) for structure/maintainability — run first for context.
+Companions: `design` grade mode (React) for structure/maintainability — run first for context.
 
 ## Core Values
 
@@ -79,5 +79,5 @@ Full per-category checklist + grounding query map: [owasp react checklist](react
 - **Detect the framework first.** React escapes JSX by default and Next.js adds headers/CSP options — confirm the safe defaults are used, not bypassed, before flagging.
 - **Client guards are UX, not security.** A hidden admin route is never a control; the finding is the *missing server-side check*, not the visible button.
 - **Severity reflects exploitability + impact**, not how unusual the pattern looks. XSS that reads a `localStorage` token is Critical; a missing `rel="noopener"` is Low/Medium.
-- **Architecture, not here.** Structural/maintainability issues belong to `architecture-checklist` — note and route.
+- **Architecture, not here.** Structural/maintainability issues belong to `design` (grade mode) — note and route.
 - **Federal/gov context → escalate.** If NIST/FIPS/CUI/DOE applies, run `security-review-federal` after this base review.
