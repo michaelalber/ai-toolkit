@@ -65,8 +65,7 @@ GATE  (land the fitness functions)
 
 VERIFY  (the exit gate -- a real command, not a claim)
     Run the scaffolded project's CI / test suite via Bash. Require exit 0 (build + unit + lint +
-    fitness gates all green). HARDWARE archetype: CI-green covers build+unit+lint+fitness; the
-    device-deploy step is a DOCUMENTED MANUAL gate, not auto-run. ci_green is the captured result.
+    fitness gates all green). ci_green is the captured result.
     If non-zero -> fix and re-run; never report COMPLETE with ci_green: false.
 
 WRITE
@@ -91,12 +90,11 @@ told to review before `/qraspi-plan`.
 phase: PRE-FLIGHT | SCAFFOLD | GATE | VERIFY | WRITE | REPORT | COMPLETE
 project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
 architecture_present: true | false      # MUST be true to proceed
-archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | edge-ai-device | eval-harness | generic
+archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | eval-harness | generic
 walking_slice: [the one end-to-end slice scaffolded]
 fitness_gates_wired: [count]            # every spec'd fitness fn wired as a CI gate
 ci_command: [the exact CI/test command run]
 ci_green: true | false                  # MUST be true to COMPLETE -- a captured command result
-hardware_manual_gate: none | [documented device-deploy step]
 slice_backlog: [count]                  # slices enumerated for /qraspi-plan
 context_budget: under-40 | approaching-60 | checkpoint-now
 status: in_progress | complete
@@ -108,7 +106,7 @@ status: in_progress | complete
 See `references/skeleton-template.md` for the `skeleton.md` structure (what the skeleton instantiates,
 CI status, landed gates, slice backlog) and the recipe-not-rigid-repo principle, and
 `references/archetypes/<archetype>.md` for the per-archetype repo+CI recipe: `python-mcp-server.md`,
-`dotnet-blazor-vertical-slice.md`, `python-fastapi-service.md`, `edge-ai-device.md`, `eval-harness.md`.
+`dotnet-blazor-vertical-slice.md`, `python-fastapi-service.md`, `eval-harness.md`.
 
 ## Integration with Other Skills
 

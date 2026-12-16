@@ -28,4 +28,4 @@ The questioning patterns in this skill are technology-agnostic. Consult the refe
 - [Evaluation Frameworks](references/evaluation-frameworks.md) -- SOLID diagnostics, ATAM, FMEA, scalability analysis, operational complexity assessment, STRIDE threat modeling
 - [Questioning Patterns](references/questioning-patterns.md) -- Complete question catalog organized by category, with sequencing guidance and handling defensive responses
 
-For technology-specific concerns: feature slices (any stack) → `feature-slice`; .NET/C# → `migration-manager`; any stack → `architecture-checklist`; Rust → `api-scaffolder`; Event-driven → focus on message ordering, exactly-once delivery, dead letter queues, and poison messages.
+For technology-specific concerns: feature slices (any stack) → `feature-slice`; .NET/C# → `migration-manager`; any stack → `architecture-checklist`; Event-driven → focus on message ordering, exactly-once delivery, dead letter queues, and poison messages.

@@ -1,5 +1,5 @@
 ---
-description: Autonomous feature slice scaffolding agent for .NET, Python, PHP, Rust, React and Vue. Detects the stack, then creates a self-contained vertical slice in its conventions — .NET CQRS handlers with FreeMediator pipeline behaviors, FastAPI routers with Pydantic v2 and read/write services, Laravel thin controllers with Form Requests, services and API Resources, Axum routers with service traits in AppState, React or Vue feature folders with query/mutation hooks or composables and a typed data layer — registers it, and verifies build, lint, tests and feature isolation. Use when adding a feature, creating a slice, scaffolding a service layer, or organizing code by feature. Triggers on phrases like "scaffold feature", "new feature slice", "vertical slice", "feature folder", "add dotnet feature", "scaffold python feature", "create laravel slice", "rust feature module", "scaffold react feature", "scaffold vue feature", "feature architecture", "service layer".
+description: Autonomous feature slice scaffolding agent for .NET, Python, PHP and React. Detects the stack, then creates a self-contained vertical slice in its conventions — .NET CQRS handlers with FreeMediator pipeline behaviors, FastAPI routers with Pydantic v2 and read/write services, Laravel thin controllers with Form Requests, services and API Resources, React feature folders with query/mutation hooks and a typed data layer — registers it, and verifies build, lint, tests and feature isolation. Use when adding a feature, creating a slice, scaffolding a service layer, or organizing code by feature. Triggers on phrases like "scaffold feature", "new feature slice", "vertical slice", "feature folder", "add dotnet feature", "scaffold python feature", "create laravel slice", "scaffold react feature", "feature architecture", "service layer".
 mode: subagent
 tools:
   read: true
@@ -47,7 +47,7 @@ For production-grade endpoints or components inside the slice, the stack's compa
 Identify the stack, then read `references/<lang>.md` before scaffolding. Run its knowledge-base lookups before the first phase. Mixed repo: use the stack the user named, or ask.
 
 ### Guardrail 2: Read Before Writing
-Read the entry point, existing feature folders and wiring (router registration, DI, `AppState`, routes) before creating or modifying files. Match existing naming.
+Read the entry point, existing feature folders and wiring (router registration, DI, routes) before creating or modifying files. Match existing naming.
 
 ### Guardrail 3: Isolation Check
 After SCAFFOLD, run the language file's cross-feature import check. It must print nothing.
@@ -61,7 +61,7 @@ Wire the slice in and confirm it resolves (route list, `/docs`, build, router), 
 1. skill({ name: "feature-slice" })
 2. DETECT: stack → load references/<lang>.md → version, layout, entry point, wiring; .NET N-tier → stop and route
 3. SCAFFOLD: create the feature folder and files the language file lists, including tests
-4. REGISTER: route / DI / AppState / pipeline / provider wiring
+4. REGISTER: route / DI / pipeline / provider wiring
 5. VERIFY: build or type check, lint, slice tests, cross-feature import check
 6. Report: files created, wiring done, verify output
 ```
@@ -110,7 +110,7 @@ Running DETECT... SCAFFOLD... REGISTER... VERIFY...
 ```xml
 <feature-slice-agent-state>
   phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
-  language: dotnet | python | php | rust | react | vue
+  language: dotnet | python | php | react
   feature_name: [name]
   language_file_loaded: true | false
   files_created: 0

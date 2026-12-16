@@ -1,6 +1,6 @@
 ---
 name: migration-agent
-description: Autonomous database migration lifecycle agent for .NET (EF Core), Python (SQLAlchemy + Alembic), PHP (Laravel) and Rust (SQLx). Detects the stack, then plans, creates, reviews the SQL, tests the rollback, applies and verifies — dotnet ef migrations script --idempotent and Down(); alembic upgrade --sql and downgrade; a tested Laravel down(), expand-contract and batched backfills; sqlx migrate run/revert and sqlx prepare for the offline cache. Stops for confirmation on any data-loss risk and never wipes a shared database. Use when creating, reviewing, applying or rolling back a migration, or planning a zero-downtime schema change. Triggers on phrases like "create migration", "apply migration", "database migration", "schema change", "ef migration", "alembic migration", "alembic upgrade", "laravel migration", "migrate rollback", "sqlx migration", "sqlx prepare", "zero downtime migration".
+description: Autonomous database migration lifecycle agent for .NET (EF Core), Python (SQLAlchemy + Alembic), PHP (Laravel). Detects the stack, then plans, creates, reviews the SQL, tests the rollback, applies and verifies — dotnet ef migrations script --idempotent and Down(); alembic upgrade --sql and downgrade; a tested Laravel down(), expand-contract and batched backfills. Stops for confirmation on any data-loss risk and never wipes a shared database. Use when creating, reviewing, applying or rolling back a migration, or planning a zero-downtime schema change. Triggers on phrases like "create migration", "apply migration", "database migration", "schema change", "ef migration", "alembic migration", "alembic upgrade", "laravel migration", "migrate rollback", "zero downtime migration".
 tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
@@ -46,7 +46,7 @@ Produce the Migration Review (operations, risk, rollback) before any apply comma
 Apply → roll back → verify prior state → re-apply on dev/scratch only. Show the output.
 
 ### Guardrail 4: Stack-Specific Finish
-Run the language file's VERIFY steps — for SQLx that includes `sqlx prepare` and `SQLX_OFFLINE=true cargo build`; for Laravel, batched backfills reconciled.
+Run the language file's VERIFY steps — for Laravel, batched backfills reconciled.
 
 ## Autonomous Protocol
 
@@ -110,7 +110,7 @@ Running DETECT... PLAN... CREATE... REVIEW... TEST ROLLBACK... APPLY... VERIFY..
 ```xml
 <migration-agent-state>
   phase: DETECT | PLAN | CREATE | REVIEW | TEST_ROLLBACK | APPLY | VERIFY | COMPLETE
-  language: dotnet | python | php | rust
+  language: dotnet | python | php
   migration_name: [name]
   language_file_loaded: true | false
   data_loss_risk: none | low | medium | high | critical

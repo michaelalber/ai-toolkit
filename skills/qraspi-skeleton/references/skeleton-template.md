@@ -64,7 +64,6 @@ ci_green: true
 ## CI status
 - Command run: `<exact CI/test command>`  ->  exit 0 (green)
 - Build · unit · lint · fitness gates: all green
-- Hardware manual gate (if any): <documented device-deploy step, not auto-run>
 
 ## Fitness gates landed
 | Gate | Enforces ADR | CI step |

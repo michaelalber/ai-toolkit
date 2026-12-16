@@ -94,7 +94,7 @@ phase are this discipline applied inside the structured workflows.
 |---|---|---|
 | `qrspi-questions` … `qrspi-implement` | QRSPI (brownfield) | Five phase skills: Questions, Research, Spec, Plan, Implement. Artifact-gated, ticket-hidden research, vertical-slice plans, per-slice Red-Green-Refactor. |
 | `qraspi-questions` … `qraspi-implement` | QRASPI (greenfield) | Six phase skills: Questions, Research, Architecture, Skeleton, Plan, Implement (ending in the Graduate handoff). MADR ADRs, Mermaid C4, runnable walking skeleton, CI-green gate. |
-| `fitness-functions` | QRASPI primitive | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, cargo-deny, Conftest). |
+| `fitness-functions` | QRASPI primitive | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, Conftest). |
 
 ## Agents
 

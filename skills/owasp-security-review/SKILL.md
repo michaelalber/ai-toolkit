@@ -2,14 +2,14 @@
 name: owasp-security-review
 audience: team
 description: >
-  OWASP Top 10 (2025) security review for .NET, Python, PHP, Rust, React and Vue code. Detects
-  the stack and entry points, loads that language's threat checklist, gathers evidence with the
-  stack's tools (dotnet list package --vulnerable and the Telerik section for .NET; bandit and
-  pip-audit for FastAPI/Django/Flask; composer audit and Psalm taint for Laravel; cargo-audit,
-  cargo-deny and an unsafe-block audit for Rust; npm audit plus raw-HTML/v-html XSS, bundled
-  secrets and token-storage checks for React and Vue), and emits a manager-friendly executive
-  summary plus graded findings. Use when asked for a security review, a vulnerability audit,
-  an OWASP check, "check this for vulnerabilities", or a bandit/cargo audit/npm audit review.
+  OWASP Top 10 (2025) security review for .NET, Python, PHP and React code. Detects the stack
+  and entry points, loads that language's threat checklist, gathers evidence with the stack's
+  tools (dotnet list package --vulnerable and the Telerik section for .NET; bandit and
+  pip-audit for FastAPI/Django/Flask; composer audit and Psalm taint for Laravel; npm audit
+  plus raw-HTML XSS, bundled secrets and token-storage checks for React), and emits a
+  manager-friendly executive summary plus graded findings. Use when asked for a security
+  review, a vulnerability audit, an OWASP check, "check this for vulnerabilities", or a
+  bandit/npm audit review.
   Also gates a single PR or new design with the per-change Secure-by-Design checklist (input,
   auth, data access, config, deps, deploy). Not for architecture grading (architecture-checklist)
   or federal controls on their own (security-review-federal runs after this).
@@ -36,7 +36,7 @@ is the threat surface, the evidence tools and the false-positive traps, and thos
 **Eight core values:** validate at boundaries · parameterized queries only · secrets out of code ·
 authn/authz at every boundary · least privilege & safe defaults · protect data in transit & at
 rest · dependencies pinned & audited · evidence-based, graded findings. Each language file has
-the "what it means" table; React and Vue swap three values for front-end ones (no raw HTML from
+the "what it means" table; React swaps three values for front-end ones (no raw HTML from
 untrusted data · secrets out of the bundle · authz is server-enforced).
 
 ## Workflow
@@ -64,9 +64,7 @@ FINDINGS      Technical table: severity · location · OWASP · finding · remed
 | .NET | `*.csproj`, `*.sln`, `packages.config` | `references/dotnet.md` | `references/dotnet-security-checklist.md`, `references/dotnet-owasp-top-10.md`, `references/dotnet-telerik-security.md`, `references/dotnet-executive-summary.md` |
 | Python | `pyproject.toml`, `requirements*.txt`, `setup.py` | `references/python.md` | `references/python-owasp-checklist.md`, `references/python-executive-summary.md` |
 | PHP | `composer.json` | `references/php.md` | `references/php-owasp-checklist.md`, `references/php-executive-summary.md` |
-| Rust | `Cargo.toml` | `references/rust.md` | `references/rust-owasp-checklist.md`, `references/rust-unsafe-audit-guide.md` |
 | React | `package.json` with `react` | `references/react.md` | `references/react-owasp-checklist.md`, `references/react-executive-summary.md` |
-| Vue | `package.json` with `vue` | `references/vue.md` | `references/vue-owasp-checklist.md`, `references/vue-executive-summary.md` |
 
 Each entry file holds the language's constraints, DETECT/SCAN commands, `detected:` fields,
 report header, grade-F definition, Core Values table, Threat Checklist and AI Discipline Rules.
@@ -89,7 +87,7 @@ and its own state block; the checklist is
 
 ```
 <security-review-state>
-language: dotnet | python | php | rust | react | vue
+language: dotnet | python | php | react
 mode: DETECT | SCAN | EXEC-SUMMARY | FINDINGS | COMPLETE
 detected: [fields listed in the language file]
 owasp_covered: [A01..A10 progress]
@@ -102,7 +100,7 @@ next_action: [what should happen next]
 ## Output Template
 
 The language file gives the report header line (framework / app model / runtime fields) and any
-extra section, such as Rust's `unsafe` Audit table. The executive summary template is the
+extra section. The executive summary template is the
 language's `*-executive-summary.md` where one exists.
 
 ```markdown

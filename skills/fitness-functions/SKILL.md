@@ -5,7 +5,7 @@ description: >
   Author architectural fitness functions and wire them into a target project's CI as
   gatekeepers. Use for "add a fitness function", "wire an arch test as a CI gate", "enforce
   layering in CI", "fail the build when the dependency rule is violated". Per-stack tool selection
-  (NetArchTest, import-linter, cargo-deny, Conftest). Do NOT use to run an existing test suite --
+  (NetArchTest, import-linter, Conftest). Do NOT use to run an existing test suite --
   that is tdd-loop.
 ---
 
@@ -39,7 +39,7 @@ stacks -- a check wired into CI as a gatekeeper -- but the tool is per-stack.
 
 ```
 PRE-FLIGHT
-    [ ] Identify the target stack (dotnet|python|rust|policy) from architecture.md/the ADRs, or ASK
+    [ ] Identify the target stack (dotnet|python|policy) from architecture.md/the ADRs, or ASK
     [ ] Locate the CI workflow file (.github/workflows/*, .gitlab-ci.yml, etc.)
     [ ] Identify the ADR or quality attribute each fitness function will enforce
 
@@ -72,7 +72,7 @@ traces to a named ADR or quality attribute.
 ```
 <fitness-functions-state>
 phase: PRE-FLIGHT | SELECT | AUTHOR | WIRE | VERIFY | REPORT | COMPLETE
-target_stack: dotnet | python | rust | policy
+target_stack: dotnet | python | policy
 ci_workflow: [path to the CI file the gate is wired into]
 fitness_functions: [count]
 gates_on: [ADR ids / quality attributes enforced]
@@ -86,8 +86,8 @@ status: in_progress | complete
 ## Output Template
 
 See `references/<stack>.md` for the per-stack tool, a minimal check, the CI-wiring snippet, and the
-deliberate-violation proof: `dotnet.md` (NetArchTest), `python.md` (import-linter), `rust.md`
-(cargo-deny + dependency-direction test), `policy.md` (Conftest/OPA Rego).
+deliberate-violation proof: `dotnet.md` (NetArchTest), `python.md` (import-linter),
+`policy.md` (Conftest/OPA Rego).
 
 ## Integration with Other Skills
 

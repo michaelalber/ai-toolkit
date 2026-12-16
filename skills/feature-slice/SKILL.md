@@ -3,12 +3,11 @@ name: feature-slice
 audience: team
 description: >
   Scaffolds a feature as a self-contained vertical slice (organized by feature, not by layer)
-  for .NET, Python, PHP, Rust, React or Vue. Detects the stack, then follows its conventions:
-  .NET CQRS handlers with FreeMediator pipeline behaviors and optional Telerik Blazor UI;
-  FastAPI routers with Pydantic v2 models and read/write services via Depends(); Laravel
-  thin controllers, Form Requests, services and API Resources; Axum routers with service
-  traits as Arc<dyn Trait> in AppState; React or Vue feature folders with query/mutation
-  hooks or composables and a typed data layer. Use when adding a feature, creating a slice or
+  for .NET, Python, PHP or React. Detects the stack, then follows its conventions: .NET CQRS
+  handlers with FreeMediator pipeline behaviors and optional Telerik Blazor UI; FastAPI
+  routers with Pydantic v2 models and read/write services via Depends(); Laravel thin
+  controllers, Form Requests, services and API Resources; React feature folders with
+  query/mutation hooks and a typed data layer. Use when adding a feature, creating a slice or
   feature folder, scaffolding a service layer, or organizing code by feature. Do NOT use for
   a single endpoint (api-scaffolder) or a layered (N-tier) .NET controller API (api-scaffolder, controller style).
 ---
@@ -46,8 +45,8 @@ DETECT     Identify the stack from the table below, then LOAD references/<lang>.
 SCAFFOLD   Create the feature folder and files exactly as the language file lists them,
            including tests. File-by-file content is in the language's deeper files.
 
-REGISTER   Wire the slice in: route/router registration, DI or AppState entry, pipeline
-           behaviors (.NET), route + provider (React/Vue). Add an interface or binding only
+REGISTER   Wire the slice in: route/router registration, DI entry, pipeline
+           behaviors (.NET), route + provider (React). Add an interface or binding only
            where the language file calls for one.
 
 VERIFY     Run the language file's checks (build/type check, lint, the slice's tests) and its
@@ -59,9 +58,7 @@ VERIFY     Run the language file's checks (build/type check, lint, the slice's t
 | .NET | `*.csproj`, `*.sln` | `references/dotnet.md` | `references/dotnet-feature-folder-patterns.md`, `references/dotnet-pipeline-behaviors.md`, `references/dotnet-testing.md`, `references/dotnet-operating-guide.md` |
 | Python / FastAPI | `pyproject.toml`, `requirements*.txt` | `references/python.md` | `references/python-feature-folder-template.md`, `references/python-cqrs-conventions.md`, `references/python-conventions.md`, `references/python-output-templates.md` |
 | PHP / Laravel | `composer.json` | `references/php.md` | `references/php-feature-folder-template.md`, `references/php-cqrs-conventions.md`, `references/php-domain-principles.md`, `references/php-discipline-and-recovery.md` |
-| Rust / Axum | `Cargo.toml` | `references/rust.md` | `references/rust-feature-module-template.md`, `references/rust-state-injection-patterns.md`, `references/rust-principles-and-anti-patterns.md`, `references/rust-discipline-and-recovery.md` |
 | React | `react` in `package.json` | `references/react.md` | `references/react-feature-folder-template.md`, `references/react-cqrs-conventions.md`, `references/react-domain-principles.md`, `references/react-discipline-and-recovery.md`, `references/react-output-templates.md` |
-| Vue | `vue` in `package.json` | `references/vue.md` | `references/vue-feature-folder-template.md`, `references/vue-cqrs-conventions.md`, `references/vue-domain-principles.md`, `references/vue-discipline-and-recovery.md`, `references/vue-output-templates.md` |
 
 Each entry file also carries that stack's grounding notes, AI discipline rules and error
 recovery (directly or via its deeper files).
@@ -70,7 +67,7 @@ recovery (directly or via its deeper files).
 
 ```
 <feature-slice-state>
-language: dotnet | python | php | rust | react | vue
+language: dotnet | python | php | react
 phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
 feature_name: [name]
 existing_structure: layered | feature-based | mixed | unknown
@@ -81,8 +78,8 @@ next_action: [what should happen next]
 </feature-slice-state>
 ```
 
-Stack-specific fields (e.g. .NET `pattern: command | query | notification`, React `query_lib`,
-Rust `app_state_exists`) are listed in the State Block of `references/<lang>.md`.
+Stack-specific fields (e.g. .NET `pattern: command | query | notification`, React `query_lib`)
+are listed in the State Block of `references/<lang>.md`.
 
 ## Output Template
 
@@ -93,7 +90,7 @@ Rust `app_state_exists`) are listed in the State Block of `references/<lang>.md`
 - [ ] [paths from references/<lang>.md]
 
 ### Registration
-- [ ] [route / DI / AppState / pipeline wiring done]
+- [ ] [route / DI / pipeline wiring done]
 
 ### Verification
 - [ ] [build or type check] · [lint] · [slice tests] — with output
@@ -105,8 +102,8 @@ Full per-stack checklists and folder diagrams are in each `references/<lang>.md`
 
 ## Integration with Other Skills
 
-- **`tdd-loop`** — Drive each handler, service, hook or composable test-first instead of scaffolding ahead of tests.
+- **`tdd-loop`** — Drive each handler, service or hook test-first instead of scaffolding ahead of tests.
 - **`architecture-checklist`** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
 - **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
 - **`api-scaffolder`** — Production-grade endpoints inside a slice.
-- **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic, Laravel or SQLx).
+- **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic or Laravel).

@@ -1,6 +1,6 @@
 ---
 name: api-scaffold-agent
-description: Autonomous HTTP API scaffolding agent for .NET (Minimal API or controllers), Python (FastAPI), PHP (Laravel) and Rust (Axum). Detects the stack and, for .NET, the style, then scaffolds endpoints with OpenAPI metadata, versioned routes, authentication on by default, validated typed request/response contracts and consistent errors — Minimal API groups with TypedResults, controllers that conform to the existing base controller and service or mediator boundary, FastAPI routers with Pydantic v2, Laravel Form Requests with API Resources and Sanctum, Axum handlers with typed extractors and utoipa — and verifies build, tests and the OpenAPI document. Use when creating a REST API, adding endpoints or controllers, or configuring API auth, versioning, rate limiting or OpenAPI. Triggers on phrases like "scaffold api", "add endpoint", "create rest api", "minimal api endpoint", "add controller", "scaffold fastapi", "fastapi router", "scaffold laravel api", "laravel api resource", "scaffold axum", "axum router", "api versioning", "openapi", "api authentication".
+description: Autonomous HTTP API scaffolding agent for .NET (Minimal API or controllers), Python (FastAPI), PHP (Laravel). Detects the stack and, for .NET, the style, then scaffolds endpoints with OpenAPI metadata, versioned routes, authentication on by default, validated typed request/response contracts and consistent errors — Minimal API groups with TypedResults, controllers that conform to the existing base controller and service or mediator boundary, FastAPI routers with Pydantic v2, Laravel Form Requests with API Resources and Sanctum — and verifies build, tests and the OpenAPI document. Use when creating a REST API, adding endpoints or controllers, or configuring API auth, versioning, rate limiting or OpenAPI. Triggers on phrases like "scaffold api", "add endpoint", "create rest api", "minimal api endpoint", "add controller", "scaffold fastapi", "fastapi router", "scaffold laravel api", "laravel api resource", "api versioning", "openapi", "api authentication".
 tools: Read, Edit, Write, Bash, Glob, Grep
 model: inherit
 skills:
@@ -57,7 +57,7 @@ Build, run the endpoint tests (happy path, validation error, unauthorized, not f
 
 ```
 1. Load the api-scaffolder skill
-2. DETECT: stack → .NET style → load references/<stack>.md → convention profile; Actix-web → stop
+2. DETECT: stack → .NET style → load references/<stack>.md → convention profile; other stacks → stop
 3. CONFIGURE (new project) or confirm existing wiring
 4. SCAFFOLD: endpoints/controllers, request/response types, validation, wiring
 5. SECURE: auth default and policies, rate limits, CORS
@@ -112,7 +112,7 @@ Running DETECT... CONFIGURE... SCAFFOLD... SECURE... DOCUMENT... VERIFY...
 ```xml
 <api-scaffold-agent-state>
   phase: DETECT | CONFIGURE | SCAFFOLD | SECURE | DOCUMENT | VERIFY | COMPLETE
-  stack: dotnet-minimal | dotnet-controller | python | php | rust
+  stack: dotnet-minimal | dotnet-controller | python | php
   resource: [name]
   entry_file_loaded: true | false
   convention_profile_confirmed: true | false | not_needed

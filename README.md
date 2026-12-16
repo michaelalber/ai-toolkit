@@ -7,9 +7,9 @@
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
 **26 skills, 20 agents, and 22 slash commands for AI-assisted software development** — TDD,
-structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP,
-Rust, React, and Vue. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/),
-and [Pi](https://pi.dev).
+structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
+and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
+[Pi](https://pi.dev).
 
 > Edge AI, ML, robotics, and industrial automation skills live in the companion
 > [edge-ai-robotics-automation-toolkit](../edge-ai-robotics-automation-toolkit).
@@ -105,11 +105,11 @@ reference file (`references/<lang>.md`):
 
 | Skill                    | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
-| `architecture-checklist` | Grade a .NET / Python / PHP / Rust / React / Vue codebase against its own style |
-| `owasp-security-review`  | OWASP Top 10 review per stack (bandit, cargo-audit, npm audit, Telerik, `unsafe`), or a per-change Secure-by-Design gate |
-| `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, Axum, React, Vue |
-| `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel, SQLx |
-| `api-scaffolder`         | API endpoints with OpenAPI, versioning and auth: .NET Minimal API or existing controllers, FastAPI, Laravel, Axum |
+| `architecture-checklist` | Grade a .NET / Python / PHP / React codebase against its own style |
+| `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), or a per-change Secure-by-Design gate |
+| `feature-slice`          | Scaffold a feature as a vertical slice: .NET CQRS, FastAPI, Laravel, React |
+| `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
+| `api-scaffolder`         | API endpoints with OpenAPI, versioning and auth: .NET Minimal API or existing controllers, FastAPI, Laravel |
 
 ### Security, judgment, and support
 

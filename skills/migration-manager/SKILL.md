@@ -3,11 +3,10 @@ name: migration-manager
 audience: team
 description: >
   Runs the database migration lifecycle with safety gates for .NET (EF Core), Python
-  (SQLAlchemy + Alembic), PHP (Laravel) and Rust (SQLx). Detects the stack, then plans,
-  creates, reviews the SQL, tests the rollback and applies: dotnet ef migrations
-  add/script --idempotent and Down(); alembic revision --autogenerate, upgrade --sql and
-  downgrade; artisan make:migration, a tested down(), expand-contract and batched backfills;
-  sqlx migrate add/run/revert and sqlx prepare for the offline query cache. Use when
+  (SQLAlchemy + Alembic) and PHP (Laravel). Detects the stack, then plans, creates, reviews
+  the SQL, tests the rollback and applies: dotnet ef migrations add/script --idempotent and
+  Down(); alembic revision --autogenerate, upgrade --sql and downgrade; artisan
+  make:migration, a tested down(), expand-contract and batched backfills. Use when
   creating, reviewing, applying or rolling back a migration, planning a schema change, or
   designing a zero-downtime migration. Do NOT use for initial schema design, ad-hoc SQL, a
   project with no migration tool (Dapper or raw SQL), or a .NET Framework upgrade.
@@ -40,7 +39,7 @@ Shared skeleton: `DETECT → PLAN → CREATE → REVIEW → TEST ROLLBACK → AP
 ```
 DETECT         Identify the stack from the table below, then LOAD references/<lang>.md. Record
                tool version, database engine and current state (EF: migrations list; Alembic:
-               current/history/check; Laravel: migrate:status; SQLx: migrate info). Mixed repo:
+               current/history/check; Laravel: migrate:status). Mixed repo:
                use the stack the user named, or ask. Run the language file's KB lookups.
 
 PLAN           Classify data-loss and locking risk with the language's dangerous-operations or
@@ -59,8 +58,8 @@ TEST ROLLBACK  Dev/scratch database only: apply → roll back → verify → app
 APPLY          Dev: the stack's apply command. Staging/production: an idempotent script, bundle
                or reviewed `--step` run, never ad hoc.
 
-VERIFY         Confirm applied state, run the build and tests. SQLx: sqlx prepare and
-               SQLX_OFFLINE=true cargo build, commit .sqlx/. Laravel: reconcile batched backfills.
+VERIFY         Confirm applied state, run the build and tests. Laravel: reconcile batched
+               backfills.
 ```
 
 | Stack | Detection signal | Entry file | Deeper files |
@@ -68,7 +67,6 @@ VERIFY         Confirm applied state, run the build and tests. SQLx: sqlx prepar
 | .NET / EF Core | `*.csproj` with `Microsoft.EntityFrameworkCore`, a `DbContext`, `Migrations/` | `references/dotnet.md` | `references/dotnet-data-loss-matrix.md`, `references/dotnet-migration-commands.md`, `references/dotnet-operating-guide.md` |
 | Python / Alembic | `alembic.ini`, `alembic/versions/` | `references/python.md` | `references/python-conventions.md`, `references/python-dangerous-operations.md`, `references/python-migration-safety-checklist.md`, `references/python-output-templates.md` |
 | PHP / Laravel | `composer.json` with `laravel/framework`, `database/migrations/` | `references/php.md` | `references/php-dangerous-operations.md`, `references/php-discipline-and-recovery.md`, `references/php-domain-principles-and-anti-patterns.md`, `references/php-migration-safety-checklist.md`, `references/php-output-templates.md` |
-| Rust / SQLx | `Cargo.toml` with `sqlx`, `migrations/*.sql` | `references/rust.md` | `references/rust-conventions.md`, `references/rust-dangerous-operations.md`, `references/rust-migration-safety-checklist.md`, `references/rust-output-templates.md` |
 
 Each entry file also carries that stack's knowledge-base lookups, AI discipline rules and error
 recovery (directly or via its deeper files).
@@ -77,7 +75,7 @@ recovery (directly or via its deeper files).
 
 ```
 <migration-manager-state>
-language: dotnet | python | php | rust
+language: dotnet | python | php
 phase: DETECT | PLAN | CREATE | REVIEW | TEST_ROLLBACK | APPLY | VERIFY | COMPLETE
 migration_name: [descriptive name]
 database: postgresql | sqlserver | mysql | sqlite | unknown
@@ -92,8 +90,8 @@ next_action: [what should happen next]
 </migration-manager-state>
 ```
 
-Stack-specific fields (e.g. Alembic `current_revision`, Laravel `operation_class`, SQLx
-`cache_regenerated`) are listed in the State Block of `references/<lang>.md`.
+Stack-specific fields (e.g. Alembic `current_revision`, Laravel `operation_class`) are listed
+in the State Block of `references/<lang>.md`.
 
 ## Output Template
 
@@ -111,12 +109,12 @@ Stack-specific fields (e.g. Alembic `current_revision`, Laravel `operation_class
 ```
 
 Full per-stack report templates are in `references/dotnet-migration-commands.md` and
-`references/<lang>-output-templates.md` (Python, PHP, Rust).
+`references/<lang>-output-templates.md` (Python, PHP).
 
 ## Integration with Other Skills
 
 - **`feature-slice`** — A new slice that needs schema changes uses this skill for the migration; the migration runs before the code that depends on it.
-- **`architecture-checklist`** — Flags missing rollbacks, raw-SQL risks and an uncommitted SQLx offline cache.
+- **`architecture-checklist`** — Flags missing rollbacks and raw-SQL risks.
 - **`owasp-security-review`** — Reviews migrations for unsafe raw SQL, over-broad grants, and credentials or CUI in seed data.
 - **`tdd-loop`** — Drive backfill logic and data transformations test-first against a scratch database.
 - **`api-scaffolder`** — Sequence the migration before shipping an endpoint that needs it.

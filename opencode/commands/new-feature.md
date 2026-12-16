@@ -1,11 +1,11 @@
 ---
-description: Scaffold a new feature as a vertical slice in the project's stack (.NET, FastAPI, Laravel, Axum, React or Vue). Usage: /new-feature <FeatureName>
+description: Scaffold a new feature as a vertical slice in the project's stack (.NET, FastAPI, Laravel or React). Usage: /new-feature <FeatureName>
 agent: build
 subtask: false
 ---
 
 <project_structure>
-!`find . -maxdepth 3 \( -name "*.csproj" -o -name pyproject.toml -o -name composer.json -o -name Cargo.toml -o -name package.json \) -not -path "*/node_modules/*" | head -10`
+!`find . -maxdepth 3 \( -name "*.csproj" -o -name pyproject.toml -o -name composer.json -o -name package.json \) -not -path "*/node_modules/*" | head -10`
 !`ls -la src/ 2>/dev/null || ls -la`
 </project_structure>
 

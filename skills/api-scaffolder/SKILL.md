@@ -2,16 +2,16 @@
 name: api-scaffolder
 audience: team
 description: >
-  Scaffolds production-grade HTTP API endpoints for .NET, Python (FastAPI), PHP (Laravel) or
-  Rust (Axum), with OpenAPI documentation, versioned routes, authentication on by default,
-  validated typed contracts and consistent errors. Detects the stack and, for .NET, the style:
-  Minimal API endpoint groups with TypedResults and FluentValidation, or controllers
+  Scaffolds production-grade HTTP API endpoints for .NET, Python (FastAPI) or PHP (Laravel),
+  with OpenAPI documentation, versioned routes, authentication on by default, validated typed
+  contracts and consistent errors. Detects the stack and, for .NET, the style: Minimal API
+  endpoint groups with TypedResults and FluentValidation, or controllers
   ([ApiController]/ControllerBase) that conform to the existing base controller, validation,
   service or mediator boundary and response envelope. FastAPI routers with Pydantic v2 and
-  Depends auth; Laravel Form Requests, API Resources, Sanctum and throttle; Axum handlers
-  with typed extractors, utoipa and Tower middleware. Use when creating a REST API, adding
-  endpoints or controllers, or configuring API auth, versioning, rate limiting or OpenAPI. Do
-  NOT use to organize a whole feature (feature-slice) or for an Actix-web codebase.
+  Depends auth; Laravel Form Requests, API Resources, Sanctum and throttle. Use when creating
+  a REST API, adding endpoints or controllers, or configuring API auth, versioning, rate
+  limiting or OpenAPI. Do NOT use to organize a whole feature (feature-slice) or for another
+  stack.
 ---
 
 # API Scaffolder
@@ -42,7 +42,7 @@ Shared skeleton: `DETECT → CONFIGURE → SCAFFOLD → SECURE → DOCUMENT → 
 ```
 DETECT     Identify the stack (table below). .NET: controllers ([ApiController]) → controller
            entry; MapGet/MapGroup or a new project → Minimal API entry. LOAD the entry file,
-           run its KB lookups, record the convention profile. Actix-web → stop.
+           run its KB lookups, record the convention profile. Other stacks → stop.
 CONFIGURE  New project only: versioning, auth, OpenAPI, rate limiting, CORS, health checks.
            Existing project: confirm what is already wired; add nothing twice.
 SCAFFOLD   Endpoints/controllers, request and response types, validation, wiring — in the
@@ -58,7 +58,6 @@ VERIFY     Build, tests (happy path + 400/422 + 401 + 404), route list, OpenAPI 
 | .NET controllers | `*.csproj` + `[ApiController]` / `ControllerBase` | `references/dotnet-controller.md` | `references/dotnet-controller-convention-detection.md`, `references/dotnet-controller-controller-patterns.md`, `references/dotnet-controller-security-and-testing.md`, `references/dotnet-controller-principles-and-pitfalls.md` |
 | Python / FastAPI | `fastapi` in `pyproject.toml` / `requirements*.txt` | `references/python.md` | `references/python-router-template.md`, `references/python-security-patterns.md`, `references/python-conventions.md`, `references/python-output-templates.md` |
 | PHP / Laravel | `laravel/framework` in `composer.json` | `references/php.md` | `references/php-route-template.md`, `references/php-security-patterns.md`, `references/php-api-conventions.md` |
-| Rust / Axum | `axum` in `Cargo.toml` | `references/rust.md` | `references/rust-router-template.md`, `references/rust-middleware-patterns.md`, `references/rust-conventions.md` |
 
 Each entry file carries that stack's knowledge-base lookups, principles, AI discipline rules,
 anti-patterns and error recovery (directly or via its conventions/operating-guide file).
@@ -67,7 +66,7 @@ anti-patterns and error recovery (directly or via its conventions/operating-guid
 
 ```
 <api-scaffolder-state>
-stack: dotnet-minimal | dotnet-controller | python | php | rust
+stack: dotnet-minimal | dotnet-controller | python | php
 phase: DETECT | CONFIGURE | SCAFFOLD | SECURE | DOCUMENT | VERIFY | COMPLETE
 project: new | existing
 resource: [endpoint group / controller / router name]
@@ -81,7 +80,7 @@ next_action: [what should happen next]
 ```
 
 Stack-specific fields (e.g. controller `base_controller`, `data_boundary`; Laravel
-`openapi_tool`; Axum `utoipa_configured`) are listed in the State Block of the entry file.
+`openapi_tool`) are listed in the State Block of the entry file.
 
 ## Output Template
 

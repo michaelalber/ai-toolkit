@@ -23,7 +23,7 @@ exit gate therefore requires `fitness_functions_specified > 0`.
 |---|-------------------|----------------------|----------------------|-----------|
 | FF-1 | Layer direction | UI never imports persistence directly | NetArchTest / import-linter | 0002 |
 | FF-2 | Test coverage (business logic) | >= 80% line coverage | coverage gate in CI | 0003 |
-| FF-3 | Dependency policy | no GPL transitive deps | cargo-deny / Conftest | 0004 |
+| FF-3 | Dependency policy | no GPL transitive deps | Conftest | 0004 |
 | FF-4 | API latency (p95) | < 200ms on the skeleton's one slice | k6 smoke gate | 0005 |
 ```
 

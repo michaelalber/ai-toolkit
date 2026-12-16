@@ -87,8 +87,6 @@ GREEN CHECK:
               Exit 0? → ci_green: true. Else fix and re-run. NEVER COMPLETE with ci_green: false.
   IMPLEMENT — each phase: run build + tests + the skeleton's fitness gates. All green? → phase done.
               A tripped fitness gate is RED — fix the change, never disable the gate.
-HARDWARE archetype (SKELETON): CI-green covers host-runnable gates; device-deploy is a DOCUMENTED
-MANUAL gate, not auto-run.
 ```
 
 ### Guardrail 3: No Invention
@@ -159,7 +157,7 @@ Step 5 — Report graduation.md path; tell the user QRASPI is complete for this 
 - [ ] one vertical slice walks every layer the ADRs name; the archetype recipe was ADAPTED, not copied
 - [ ] every specified fitness function is wired into CI as a merge-blocking gate
 - [ ] the CI/test suite RAN and exited 0 (ci_green: true) — output captured, not claimed
-- [ ] skeleton.md written with a non-empty slice backlog (hardware: device-deploy documented as manual)
+- [ ] skeleton.md written with a non-empty slice backlog
 
 ### IMPLEMENT — before each phase / before COMPLETE
 - [ ] skeleton.md ci_green: true and plan-{slice}.md status: approved; baseline ran green
@@ -247,7 +245,7 @@ mode: SKELETON | IMPLEMENT | GRADUATE | IDLE
 project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
 input_present: true | false             # architecture.md (SKELETON) | plan-{slice}.md (IMPLEMENT)
 input_gated: true | false               # accepted ADRs (SKELETON) | plan approved + skeleton ci_green (IMPLEMENT)
-archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | edge-ai-device | eval-harness | generic | n/a
+archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | eval-harness | generic | n/a
 slice_name: [walking slice (SKELETON) | backlog slice (IMPLEMENT)]
 fitness_gates: [count wired (SKELETON) | green: true|false (IMPLEMENT)]
 ci_green: true | false | n/a            # SKELETON exit gate
@@ -265,7 +263,7 @@ mode: SKELETON | IMPLEMENT | GRADUATE | IDLE
 project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
 input_present: true | false             # architecture.md (SKELETON) | plan-{slice}.md (IMPLEMENT) — MUST be true
 input_gated: true | false               # accepted ADRs (SKELETON) | plan approved + skeleton ci_green (IMPLEMENT) — MUST be true
-archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | edge-ai-device | eval-harness | generic | n/a
+archetype: python-mcp-server | dotnet-blazor-vertical-slice | python-fastapi-service | eval-harness | generic | n/a
 slice_name: [walking slice (SKELETON) | backlog slice (IMPLEMENT)]
 fitness_gates_wired: [count]            # SKELETON — every spec'd fitness fn wired as a CI gate
 fitness_gates_green: true | false | n/a # IMPLEMENT — MUST stay true (part of GREEN)

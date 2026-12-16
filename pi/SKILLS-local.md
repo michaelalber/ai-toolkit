@@ -48,9 +48,9 @@ These get *more* reliable on a weak model because the skill carries the procedur
 
 | Skill | Flags | Why it fits local |
 |-------|-------|-------------------|
-| api-scaffolder | 📚 | Endpoint templates for .NET (Minimal API or conform-to-existing controllers), FastAPI, Laravel and Axum; mechanical once the stack's file is loaded |
+| api-scaffolder | 📚 | Endpoint templates for .NET (Minimal API or conform-to-existing controllers), FastAPI and Laravel; mechanical once the stack's file is loaded |
 | feature-slice | 📚 | Feature-folder scaffold for six stacks; procedural once the stack's file is loaded |
-| migration-manager | 📚 | Migration lifecycle with safety gates for EF Core, Alembic, Laravel and SQLx; checklist-driven once the stack's file is loaded |
+| migration-manager | 📚 | Migration lifecycle with safety gates for EF Core, Alembic and Laravel; checklist-driven once the stack's file is loaded |
 | tdd-loop | | The RED-GREEN-REFACTOR discipline — exactly the guardrail a weak model needs |
 | qrspi-questions | | Surface unknowns; bounded interactive Q&A |
 | qraspi-questions | | Surface unknowns (greenfield) |
@@ -72,7 +72,7 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | architecture-checklist | | Checklist exec per language; interpretation is judgment |
 | fitness-functions | | Authoring arch tests + CI wiring; multi-file |
 | evaluate-tests | | Judges test quality against Beck criteria |
-| owasp-security-review | | Exploitability judgment (+ `unsafe` audit for Rust); tooling is mechanical; per-change mode is a bounded checklist |
+| owasp-security-review | | Exploitability judgment; tooling is mechanical; per-change mode is a bounded checklist |
 | security-review-federal | | NIST overlay on a base review; heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | transcript-capture | 📚 | **Large input** — full transcript can saturate a 32K window |

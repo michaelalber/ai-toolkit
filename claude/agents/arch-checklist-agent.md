@@ -1,6 +1,6 @@
 ---
 name: arch-checklist-agent
-description: Autonomous architecture review agent for .NET, Python, PHP, Rust, React and Vue codebases. Detects the language, version, framework and architecture style, runs the language's baseline gates (dotnet build/analyzers, ruff + mypy, phpstan, cargo clippy, eslint + tsc / vue-tsc), then walks the per-language checklist — layered-vs-vertical-slice coherence and EF Core lifetimes, Python boundaries and types, Laravel service layer, Rust ownership and unsafe justification, React hooks discipline, Vue Composition API reactivity — producing an A–F graded report with file:line evidence. Use when asked to review a project, audit code quality, check for anti-patterns, evaluate a codebase, or grade its architecture. Triggers on phrases like "review dotnet project", "review python project", "review php project", "review rust project", "review react project", "review vue project", "architecture checklist", "audit react code", "audit rust code", "evaluate this codebase", "clippy review", "rust ownership review", "check hooks", "check reactivity", "grade this architecture".
+description: Autonomous architecture review agent for .NET, Python, PHP and React codebases. Detects the language, version, framework and architecture style, runs the language's baseline gates (dotnet build/analyzers, ruff + mypy, phpstan, eslint + tsc), then walks the per-language checklist — layered-vs-vertical-slice coherence and EF Core lifetimes, Python boundaries and types, Laravel service layer, React hooks discipline — producing an A–F graded report with file:line evidence. Use when asked to review a project, audit code quality, check for anti-patterns, evaluate a codebase, or grade its architecture. Triggers on phrases like "review dotnet project", "review python project", "review php project", "review react project", "architecture checklist", "audit react code", "evaluate this codebase", "check hooks", "grade this architecture".
 tools: Read, Bash, Glob, Grep
 model: inherit
 skills:
@@ -43,7 +43,7 @@ Never modify files. Produce a report; the human applies fixes.
 Identify the language(s), then read `references/<lang>.md` before any checklist item. Mixed repos get one pass per language. If the version or style is unclear, ask.
 
 ### Guardrail 3: Baseline Gates First
-Run the gates named in the language file (e.g. `cargo clippy -- -D warnings`, `eslint . --max-warnings 0` + `tsc --noEmit`, `ruff check .` + `mypy`, `phpstan analyse`). Report failures first, then continue with the checklist — do not stop silently.
+Run the gates named in the language file (e.g. `eslint . --max-warnings 0` + `tsc --noEmit`, `ruff check .` + `mypy`, `phpstan analyse`). Report failures first, then continue with the checklist — do not stop silently.
 
 ### Guardrail 4: Read Before Reporting
 A grep match is a lead. Read the code before recording a finding.
@@ -78,7 +78,7 @@ After REPORT:
 
 ## Error Recovery
 
-**Baseline tool missing or not configured** (no ESLint config, `cargo audit` not installed, no mypy): report the absence as a finding or note, recommend the install/config, and proceed with the checklist.
+**Baseline tool missing or not configured** (no ESLint config, no mypy): report the absence as a finding or note, recommend the install/config, and proceed with the checklist.
 
 **No type system** (plain JS, untyped Python): treat it as a High type-safety finding and recommend gradual adoption.
 
@@ -118,7 +118,7 @@ Version: [x]   Framework: [x]   Style: [x]   Tests: [yes/no]
 ```xml
 <arch-checklist-agent-state>
   phase: DETECT | SCAN | REPORT | RECOMMEND | COMPLETE
-  languages: [dotnet | python | php | rust | react | vue]
+  languages: [dotnet | python | php | react]
   language_files_loaded: [list]
   version: [detected per language]
   style: [detected, e.g. layered-controllers | vertical-slice-cqrs | n/a]

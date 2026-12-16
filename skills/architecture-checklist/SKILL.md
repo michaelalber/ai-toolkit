@@ -2,14 +2,13 @@
 name: architecture-checklist
 audience: team
 description: >
-  Grades an existing .NET, Python, PHP, Rust, React or Vue codebase against a per-language
-  checklist with file:line evidence and an A–F grade. Detects language, version, framework and
-  architecture style first, then checks boundaries, error handling, config/secrets and tests plus
-  the stack's own discipline: .NET controller/handler discipline, EF Core lifetimes and
+  Grades an existing .NET, Python, PHP or React codebase against a per-language checklist with
+  file:line evidence and an A–F grade. Detects language, version, framework and architecture
+  style first, then checks boundaries, error handling, config/secrets and tests plus the stack's
+  own discipline: .NET controller/handler discipline, EF Core lifetimes and
   layered-vs-vertical-slice coherence; Python mypy/ruff type and complexity checks; Laravel
-  service layer and strict typing; Rust clippy, ownership and unsafe justification; React hooks
-  discipline and effect correctness; Vue Composition API reactivity. Use when asked to review,
-  audit or grade a .NET/Python/PHP/Rust/React/Vue codebase's architecture. Not for Socratic
+  service layer and strict typing; React hooks discipline and effect correctness. Use when asked
+  to review, audit or grade a .NET/Python/PHP/React codebase's architecture. Not for Socratic
   critique (architecture-review), security audits (owasp-security-review), or new test-first
   code (tdd-loop).
 ---
@@ -61,9 +60,7 @@ RECOMMEND  Prioritize: critical → quick wins → modernization. Version-gate e
 | .NET / Blazor | `*.csproj`, `*.sln` | `references/dotnet.md` | `references/dotnet-layered-ntier.md`, `references/dotnet-cqrs-patterns.md`, `references/dotnet-framework-detection.md`, `references/dotnet-red-flags.md`, `references/dotnet-review-checklist.md` |
 | Python | `pyproject.toml`, `setup.py`, `requirements*.txt` | `references/python.md` | `references/python-ruff-config.md`, `references/python-mypy-config.md`, `references/python-review-checklist.md` |
 | PHP / Laravel | `composer.json` | `references/php.md` | `references/php-conventions.md`, `references/php-review-checklist.md` |
-| Rust | `Cargo.toml` | `references/rust.md` | `references/rust-clippy-configuration.md`, `references/rust-review-checklist.md` |
 | React | `react` in `package.json` | `references/react.md` | `references/react-eslint-configuration.md`, `references/react-review-checklist.md` |
-| Vue | `vue` in `package.json` | `references/vue.md` | `references/vue-eslint-configuration.md`, `references/vue-review-checklist.md` |
 
 Each entry file also carries that language's AI Discipline Rules and grounding notes.
 
@@ -71,7 +68,7 @@ Each entry file also carries that language's AI Discipline Rules and grounding n
 
 ```
 <arch-checklist-state>
-language: dotnet | python | php | rust | react | vue
+language: dotnet | python | php | react
 mode: DETECT | SCAN | REPORT | RECOMMEND | COMPLETE
 detected: [version | framework | structure | tests:yes/no — fields per references/<lang>.md]
 issues_found: [critical:N high:N medium:N low:N]
@@ -84,8 +81,8 @@ next_action: [what should happen next]
 
 ## Output Template
 
-Shared report skeleton. The header line, section names, any extra audit table (Rust `unsafe`,
-React hooks/effects, Vue reactivity/watchers) and the **F** examples come from `references/<lang>.md`.
+Shared report skeleton. The header line, section names, any extra audit table (React
+hooks/effects) and the **F** examples come from `references/<lang>.md`.
 
 ```markdown
 ## Architecture Checklist: [project] ([Language])
