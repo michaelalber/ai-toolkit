@@ -1,5 +1,13 @@
 # .NET / EF Core — migration manager
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Templates
+- Integration with Other Skills
+
 Load this after DETECT finds a `*.csproj` with `Microsoft.EntityFrameworkCore` and a `DbContext`. It holds this stack's constraints, steps, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [data loss matrix](dotnet-data-loss-matrix.md) · [migration commands](dotnet-migration-commands.md) · [operating guide](dotnet-operating-guide.md).
 
 > "Data is a precious thing and will last longer than the systems themselves."

@@ -2,17 +2,14 @@
 name: qraspi-plan
 audience: team
 description: >
-  QRASPI Plan phase — converts the next slice from the skeleton backlog into a mechanically
-  executable, vertically-sliced plan-{slice}.md with exact file paths and per-phase
-  verification, grown on the green walking skeleton. Use for '/qraspi-plan <project>', 'plan the
-  first slice of new X', 'plan the next increment on the skeleton'. Consumes skeleton.md and
-  REFUSES horizontal-layer plans. Not for a feature in an EXISTING codebase (qrspi-plan) or the
-  deprecated RPI workflow.
+  QRASPI Plan phase for a NEW system: turns the next slice from the skeleton backlog into a
+  mechanically executable plan-{slice}.md with exact file paths, a test-first step and a
+  verification command that keeps the fitness gates green; refuses horizontal-layer plans. Use
+  for "/qraspi-plan <project>", "plan the first slice of new X" or "plan the next increment on
+  the skeleton".
 ---
 
 # QRASPI Plan
-
-> "A plan precise enough to execute mechanically is the goal." -- adapted from Eisenhower
 
 ## Core Philosophy
 
@@ -33,7 +30,7 @@ models, then all services, then all UI) is rejected before it is written.
    snippets only, never full implementations. "The service layer" is not a path.
 5. ARCHITECTURE-RESPECTING -- honor the accepted ADRs and fitness gates; a plan whose verification
    would fail a gate is invalid. Do NOT re-open the ADRs -- that is /qraspi-architecture
-6. BATCHED DETAIL AND CONTEXT BUDGET -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements. Keep context utilization under 40%; at 60%, write `plan-{slice}.md` with progress and tell the user to start a fresh session.
+6. BATCHED DETAIL -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements.
 
 ## Workflow
 
@@ -64,37 +61,7 @@ REPORT
 exact paths, a test-first step, a verification command that keeps the fitness gates green, and a
 rollback; a "What we're NOT doing" list is present; `status: ready-for-review`.
 
-## State Block
-
-```
-<qraspi-plan-state>
-phase: PRE-FLIGHT | RE-SLICE-GATE | WRITE | REPORT | COMPLETE
-project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-skeleton_ci_green: true | false       # MUST be true to proceed
-slice_name: [the backlog slice being planned]
-slice_from_backlog: true | false      # MUST be true -- no invented scope
-phases_planned: [count]
-vertical_check: pass | re-slice-needed   # MUST be pass before WRITE
-fitness_gates_respected: true | false    # verification keeps the skeleton's gates green
-rollback_documented: true | false
-backlog_remaining: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: draft | ready-for-review | approved
-</qraspi-plan-state>
-```
-
 ## Output Template
 
 See `references/plan-slice-template.md` for the full `plan-{slice}.md` structure, per-phase shape
 (paths, RED/GREEN steps, verification, rollback), and the horizontal-vs-vertical worked example. Load on demand for AI discipline and error recovery.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-skeleton` | Prior phase. Its `skeleton.md` backlog is the source of the slice; its fitness gates constrain the plan's verification. |
-| `qraspi-implement` | Next phase. Consumes the approved `plan-{slice}.md`; refuses to run without `status: approved`. |
-| `qraspi-architecture` | The accepted ADRs the plan must respect, not re-open -- a design change routes back there. |
-| `tdd-loop` | The inner loop Implement runs per phase; Plan's test-first steps map onto RED-GREEN-REFACTOR. |
-| `feature-slice` | Stack scaffolders for the slice. |
-| `qrspi-plan` | Brownfield sibling: same horizontal-refusal gate, on an existing codebase's single `plan.md`. |

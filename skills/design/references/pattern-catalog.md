@@ -1,5 +1,12 @@
 # Pattern Catalog
 
+## Contents
+
+- Creational Patterns
+- Structural Patterns
+- Behavioral Patterns
+- Architectural Patterns
+
 Quick-reference catalog for pattern tradeoff analysis. Each entry identifies the primary force the pattern resolves, the primary cost it introduces, common confusions, and conditions where the pattern should NOT be used.
 
 This is not a pattern tutorial. It assumes you know what these patterns do. Its purpose is to support pattern SELECTION judgment.

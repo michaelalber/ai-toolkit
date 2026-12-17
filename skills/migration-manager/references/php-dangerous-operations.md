@@ -1,5 +1,14 @@
 # Dangerous Migration Operations & Expand-Contract
 
+## Contents
+
+- Risk classification
+- Forbidden against shared/production databases
+- Expand-contract (parallel change)
+- Adding an index without a long lock
+- Dropping a table safely
+- Irreversibility disclosure
+
 Operations that destroy data or lock live tables, and the safe sequences that replace them.
 
 ## Risk classification

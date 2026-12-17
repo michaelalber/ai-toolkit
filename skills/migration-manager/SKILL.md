@@ -2,20 +2,13 @@
 name: migration-manager
 audience: team
 description: >
-  Runs the database migration lifecycle with safety gates for .NET (EF Core), Python
-  (SQLAlchemy + Alembic) and PHP (Laravel). Detects the stack, then plans, creates, reviews
-  the SQL, tests the rollback and applies: dotnet ef migrations add/script --idempotent and
-  Down(); alembic revision --autogenerate, upgrade --sql and downgrade; artisan
-  make:migration, a tested down(), expand-contract and batched backfills. Use when
-  creating, reviewing, applying or rolling back a migration, planning a schema change, or
-  designing a zero-downtime migration. Do NOT use for initial schema design, ad-hoc SQL, a
-  project with no migration tool (Dapper or raw SQL), or a .NET Framework upgrade.
+  Runs the database migration lifecycle with safety gates for .NET (EF Core), Python (Alembic)
+  and PHP (Laravel): plan, create, review the SQL, test the rollback, apply and verify; stops on
+  data-loss risk and plans expand-contract for zero-downtime changes. Use when creating,
+  reviewing, applying or rolling back a migration, or planning a schema change.
 ---
 
 # Migration Manager
-
-> "Data is a precious thing and will last longer than the systems themselves."
-> -- Tim Berners-Lee
 
 ## Core Philosophy
 
@@ -69,7 +62,7 @@ VERIFY         Confirm applied state, run the build and tests. Laravel: reconcil
 | PHP / Laravel | `composer.json` with `laravel/framework`, `database/migrations/` | `references/php.md` | `references/php-dangerous-operations.md`, `references/php-discipline-and-recovery.md`, `references/php-domain-principles-and-anti-patterns.md`, `references/php-migration-safety-checklist.md`, `references/php-output-templates.md` |
 
 Each entry file also carries that stack's knowledge-base lookups, AI discipline rules and error
-recovery (directly or via its deeper files).
+recovery (directly or via its deeper files). If grounded-code-mcp is unavailable, continue and say so.
 
 ## State Block
 
@@ -78,15 +71,8 @@ recovery (directly or via its deeper files).
 language: dotnet | python | php
 phase: DETECT | PLAN | CREATE | REVIEW | TEST_ROLLBACK | APPLY | VERIFY | COMPLETE
 migration_name: [descriptive name]
-database: postgresql | sqlserver | mysql | sqlite | unknown
 data_loss_risk: none | low | medium | high | critical
-expand_contract_required: true | false
-sql_reviewed: true | false
-rollback_tested: true | false
-applied: true | false
-verify: [check:pass|fail|not-run, ...]
-last_action: [what was just done]
-next_action: [what should happen next]
+gates: sql_reviewed=yes|no rollback_tested=yes|no applied=yes|no
 </migration-manager-state>
 ```
 
@@ -110,10 +96,3 @@ in the State Block of `references/<lang>.md`.
 
 Full per-stack report templates are in `references/dotnet-migration-commands.md` and
 `references/<lang>-output-templates.md` (Python, PHP).
-
-## Integration with Other Skills
-
-- **`feature-slice`** — A new slice or endpoint that needs schema changes uses this skill for the migration; the migration runs before the code that depends on it.
-- **`design` (grade mode)** — Flags missing rollbacks and raw-SQL risks.
-- **`owasp-security-review`** — Reviews migrations for unsafe raw SQL, over-broad grants, and credentials or CUI in seed data.
-- **`tdd-loop`** — Drive backfill logic and data transformations test-first against a scratch database.

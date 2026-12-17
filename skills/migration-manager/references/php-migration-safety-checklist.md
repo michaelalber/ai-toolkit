@@ -1,5 +1,15 @@
 # Laravel Migration Safety Checklist
 
+## Contents
+
+- Anatomy of a safe migration
+- Pre-apply checklist
+- Column operation matrix
+- Reversible `down()` ordering
+- Batched backfill (separate migration)
+- Environment guards
+- Rollback test loop
+
 Column-by-column and operation-by-operation guidance. Use during the REVIEW phase. All migrations begin
 with `declare(strict_types=1);`.
 

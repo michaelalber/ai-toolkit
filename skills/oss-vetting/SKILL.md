@@ -2,18 +2,14 @@
 name: oss-vetting
 audience: team
 description: >
-  Vets one open-source or third-party package (NuGet, npm, PyPI, other) and writes an evidence-based
-  Approve / Approve with conditions / Reject report to docs/oss-vetting/<package>@<version>.md.
-  Checks artifact hash and provenance, OpenSSF Scorecard, SBOM against CISA 2026 minimum elements,
-  advisories for the exact version, maintenance, license and transitive dependencies; maps findings to
-  NIST SSDF 800-218 v1.1 and SP 800-161r1. Use when asked to "vet this package", "OSS vetting",
-  "is this dependency safe to add", "check this library", "SBOM check", "C-SCRM review". Do NOT use to
-  audit a project's whole dependency set or to assess suitability for CUI.
+  Vets one open-source package (NuGet, npm, PyPI or other) and writes an Approve / Approve with
+  conditions / Reject report to docs/oss-vetting/<package>@<version>.md from evidence: hash and
+  provenance, OpenSSF Scorecard, SBOM, advisories, maintenance, license and transitive
+  dependencies, mapped to NIST SSDF and SP 800-161. Use when asked to vet a package, check
+  whether a dependency is safe to add, or review its SBOM.
 ---
 
 # OSS Vetting Skill
-
-> "A dependency is code you did not write and will be blamed for. Vet it before you adopt it."
 
 ## Core Philosophy
 
@@ -76,16 +72,10 @@ briefings), `references/examples/approve.md`, `references/examples/approve-with-
 ```
 <oss-vetting-state>
 phase: DETECT | COLLECT | ASSESS | REPORT | COMPLETE
-package: [name@version]
-ecosystem: nuget | npm | pypi | other
-environment: [free text]
-marking: [text] | none
+package: [name@version] ([ecosystem])
 evidence_status: identity=_ scorecard=_ sbom=_ vulns=_ maint_license=_ transitive=_ (OK|Concern|Disqualifying|N/A)
 disqualifiers: [D-ids hit] | none
-escalations: [count] | none
-fetches_used: [n]/8
 verdict: approve | approve-with-conditions | reject | policy-owner-approval | pending
-next_action: [description]
 </oss-vetting-state>
 ```
 
@@ -96,9 +86,3 @@ next_action: [description]
   conditions, the fixed CUI line, evidence sections, sources with retrieval dates.
 - **License tier** — `references/license-matrix.md`.
 - **Worked examples** — `references/examples/approve.md`, `approve-with-conditions.md`, `reject.md` (labelled "EXAMPLE — not an approval").
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `owasp-security-review` (federal mode) | Pairs with a federal review of the consuming system when one applies. |

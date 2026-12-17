@@ -1,5 +1,15 @@
 # PHP Implementation Idioms
 
+## Contents
+
+- Minimal Class Patterns
+- Test Framework Patterns
+- Running Tests
+- Exception Handling
+- Mocking Patterns
+- Common Minimal Implementations
+- What NOT to Add
+
 ## Minimal Class Patterns
 
 ### Simple Class

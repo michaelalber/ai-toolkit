@@ -1,5 +1,17 @@
 # Feature folder template — file by file
 
+## Contents
+
+- `data/schema.ts` — boundary types
+- `data/api.ts` — the only I/O in the slice
+- `hooks/useOrdersQuery.ts` — read (query hook)
+- `hooks/useCreateOrder.ts` — write (mutation hook, invalidates cache)
+- `components/OrderListView.tsx` — presentational (pure)
+- `components/OrderList.tsx` — container (wires hook → view)
+- `index.ts` — barrel (public surface)
+- `OrderList.test.tsx` — RTL test (co-located)
+- Naming rules
+
 Reference content for a React feature slice. Replace `Order`/`order`/`orders` with the feature name.
 TypeScript `strict` assumed throughout. These are skeletons — drive the real implementation test-first.
 

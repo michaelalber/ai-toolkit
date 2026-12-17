@@ -1,5 +1,14 @@
 # State Management Reference
 
+## Contents
+
+- State Block Specification
+- State Transitions
+- State Recovery
+- Multi-Feature Sessions
+- State in Pair Programming
+- Common State Errors
+
 ## State Block Specification
 
 The state block persists TDD context across conversation turns.

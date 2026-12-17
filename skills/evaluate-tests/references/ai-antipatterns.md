@@ -1,5 +1,13 @@
 # AI Anti-Patterns Reference
 
+## Contents
+
+- Overview
+- AI-Specific Anti-Patterns
+- AI-Assisted TDD Guardrails
+- Detection Checklist
+- Remediation Strategies
+
 ## Overview
 
 AI code assistants can generate TDD-violating patterns that look correct but undermine test-driven development. This reference catalogs patterns specific to AI-generated code.

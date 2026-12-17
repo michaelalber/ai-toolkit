@@ -2,17 +2,13 @@
 name: qraspi-questions
 audience: team
 description: >
-  QRASPI Questions phase -- surface what is unknown about a NEW system before any research,
-  architecture, or skeleton begins. Use for "/qraspi-questions <project>", "new project from
-  scratch", "greenfield X", "questions for a brand-new system". Do NOT use for QRSPI (an EXISTING
-  codebase / adding a feature) -- that routes to qrspi-questions. Do NOT use for the deprecated RPI
-  workflow.
+  QRASPI Questions phase for a NEW system (greenfield): writes the blocking unknowns across
+  scope, quality attributes, integration, compliance, deployment, domain and security to
+  questions.md, then stops for the human. Use for "/qraspi-questions <project>", "new project
+  from scratch", "greenfield X" or "questions for a brand-new system".
 ---
 
 # QRASPI Questions
-
-> "If you do not know how to ask the right question, you discover nothing."
-> -- W. Edwards Deming
 
 ## Core Philosophy
 
@@ -31,8 +27,6 @@ unknown or blocking to ensure a proportional start.
    actually unanswered or block the architecture phase
 3. STOP after writing `questions.md` -- the human answers inline before Research begins
 4. One project folder per project -- every QRASPI artifact co-locates there
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `questions.md` with progress and
-   tell the user to start a fresh session.
 
 ## Workflow
 
@@ -67,30 +61,6 @@ STOP
 categories assessed for missing/blocking information with blocking items flagged; user told to answer inline and
 start a fresh Research session.
 
-## State Block
-
-```
-<qraspi-questions-state>
-phase: PRE-FLIGHT | SURFACE | WRITE | STOP | COMPLETE
-project_slug: [kebab-slug]
-project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-areas_covered: [functional | quality-attributes | integration | compliance | deployment | domain]
-                # all six MUST be present before WRITE
-question_count: [count]
-blocking_count: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: awaiting-answers | complete
-</qraspi-questions-state>
-```
-
 ## Output Template
 
 See `references/questions-template.md` for the full `questions.md` structure and frontmatter.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-research` | Next phase. Consumes the ANSWERED `questions.md` to scope the landscape map. |
-| `qraspi-architecture` | Downstream. Every ADR's decision traces back to an answer captured here. |
-| `qrspi-questions` | Brownfield sibling. Use it instead when the system already EXISTS and you are adding a feature. |

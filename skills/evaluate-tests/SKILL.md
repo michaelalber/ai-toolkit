@@ -2,20 +2,13 @@
 name: evaluate-tests
 audience: team
 description: >
-  Audits existing tests in two modes: (1) test-file quality — grades tests against Beck's
-  behavioral and structure-insensitive criteria, flagging implementation-coupled, fragile, and
-  theater tests with a prioritized rewrite list; (2) TDD compliance — analyzes git history for
-  test-first discipline, producing a 0-25 scorecard with AI anti-pattern findings. Use when
-  auditing inherited suites, checking AI-generated tests before merge, prepping for safe
-  refactoring, or verifying TDD was followed. Not for writing new tests (tdd-loop), or when there are
-  no tests yet.
+  Audits existing tests in two modes: test quality (classifies each test as behavioral, coupled,
+  fragile or theater, with a rewrite list) and TDD compliance (a 0–25 scorecard from git
+  history, with AI anti-patterns). Use when auditing an inherited or AI-generated suite, before
+  a refactor, or to check that TDD was followed.
 ---
 
 # Evaluate Tests
-
-> "If tests break when you rename a private method, your tests are describing the solution,
-> not the problem."
-> — Adapted from Kent Beck
 
 ## Core Philosophy
 
@@ -83,12 +76,8 @@ Concrete rewrite examples by language: `references/coupling-patterns.md`.
 <evaluate-tests-state>
   mode: 1-quality | 2-compliance | both
   scope: [file, directory, or repo/branch + date range]
-  tests_evaluated: [count]
   classes: PASS=[n] COUPLED=[n] FRAGILE=[n] THEATER=[n]
-  commits_analyzed: [count | n/a]
   compliance_score: [X/25 | n/a]
-  anti_patterns: [list | none]
-  last_action: [what was just done]
   next_action: [what should happen next]
 </evaluate-tests-state>
 ```
@@ -98,9 +87,3 @@ Concrete rewrite examples by language: `references/coupling-patterns.md`.
 - Mode 1 Test Evaluation report (summary, prioritized rewrite list, horizontal-slice signals) and the Mode 2 TDD Compliance Scorecard (+ commit-order table): `references/output-templates.md`
 - Scoring methodology for the scorecard: `references/compliance-scoring.md`
 - AI-specific anti-pattern catalog with examples: `references/ai-antipatterns.md`
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `tdd-loop` | Writes new tests test-first; this skill audits tests that already exist. Mode 2 verifies its discipline was followed. |

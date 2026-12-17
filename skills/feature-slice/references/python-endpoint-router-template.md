@@ -1,5 +1,11 @@
 # Router Template — FastAPI Scaffolder
 
+## Contents
+
+- Complete Router Template
+- Health Check Template
+- Exception Handler Template
+
 Reference for the `feature-slice` endpoint scope (Python / FastAPI). Complete FastAPI router scaffold with OpenAPI metadata, Pydantic v2 models, authentication, and error handling.
 
 ---

@@ -1,5 +1,12 @@
 # Executive Summary Templates — Python Security Review
 
+## Contents
+
+- Template 1: Full Executive Summary
+- Template 2: Technical Findings Table
+- Template 3: Dependency Vulnerability Summary
+- Plain-Language Translations for Common Findings
+
 Reference for the `owasp-security-review` skill (Python). Use during Phase 3 (REPORT) to produce manager-friendly output that bridges technical findings and business impact.
 
 ---

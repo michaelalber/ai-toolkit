@@ -1,5 +1,13 @@
 # Behavioral Examples
 
+## Contents
+
+- Python
+- C# (.NET)
+- TypeScript
+- PHP
+- The Mental Test
+
 Concrete before/after examples of tests that violate behavioral or structure-insensitive
 properties, and their correct rewrites.
 

@@ -1,5 +1,14 @@
 # Retrospective Prompts Reference
 
+## Contents
+
+- 30-Day Review Questions (Early Signals)
+- 90-Day Review Questions (Medium-Term Effects)
+- 180-Day Review Questions (Long-Term Consequences)
+- Cross-Decision Pattern Analysis Prompts
+- Learning Extraction Prompts
+- Common Retrospective Failures and How to Avoid Them
+
 ## 30-Day Review Questions (Early Signals)
 
 The 30-day review catches implementation friction and early surprises. It should take 10-15 minutes. Do not overthink it -- the goal is to check whether reality matches predictions while memory is still fresh.

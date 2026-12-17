@@ -1,5 +1,12 @@
 # Phase Transitions Reference
 
+## Contents
+
+- Detailed Transition Logic
+- Transition Verification Protocol
+- Edge Cases
+- Phase Duration Guidelines
+
 ## Detailed Transition Logic
 
 ### RED → GREEN Transition

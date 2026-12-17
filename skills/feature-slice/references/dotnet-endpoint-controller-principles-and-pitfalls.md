@@ -1,5 +1,13 @@
 # Principles, Knowledge Lookups, Discipline & Recovery
 
+## Contents
+
+- Domain Principles Table
+- Knowledge Base Lookups
+- AI Discipline Rules
+- Anti-Patterns Table
+- Error Recovery
+
 > Depth for the Controller API Scaffolder. SKILL.md carries the lean intent; this file
 > carries the full principle set, knowledge-base queries, discipline rules, anti-patterns,
 > and error-recovery procedures.

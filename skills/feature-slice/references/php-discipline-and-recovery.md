@@ -1,5 +1,11 @@
 # AI Discipline Rules, Anti-Patterns & Error Recovery
 
+## Contents
+
+- AI Discipline Rules
+- Anti-Patterns Table
+- Error Recovery
+
 ## AI Discipline Rules
 
 ### CRITICAL: No Business Logic in Controllers

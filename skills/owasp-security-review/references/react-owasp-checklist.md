@@ -1,5 +1,20 @@
 # OWASP Top 10 (2025) — React / front-end checklist
 
+## Contents
+
+- A01 — Broken Access Control (Critical)
+- A02 — Cryptographic Failures (High)
+- A03 — Injection / XSS (Critical)
+- A04 — Insecure Design (High)
+- A05 — Security Misconfiguration (High)
+- A06 — Vulnerable & Outdated Components (High)
+- A07 — Authentication / Session Failures (High)
+- A08 — Software & Data Integrity Failures (High)
+- A09 — Logging & Monitoring Failures (Medium)
+- A10 — SSRF / Open Redirect (High)
+- Framework notes
+- Knowledge Base Lookups
+
 Per-category detail behind the SKILL threat table. Each row is a grep/read target, the exploit, and the
 fix. JSX escapes by default — most React XSS comes from the handful of escape hatches below.
 

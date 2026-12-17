@@ -1,5 +1,11 @@
 # `plan-{slice}.md` Template
 
+## Contents
+
+- Authoring rules
+- The vertical-not-horizontal gate (worked example)
+- QRASPI Plan — Operating Guide
+
 The Plan phase writes one of these per backlog slice to the project folder
 `thoughts/shared/qraspi/YYYY-MM-DD-{slug}/plan-{slice}.md`. It converts **one slice from the
 skeleton's backlog** (`skeleton.md`) into a mechanically executable plan. Greenfield grows

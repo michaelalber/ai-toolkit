@@ -1,5 +1,13 @@
 # Grade mode — design
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this when the user asks to review, audit or grade an existing .NET, Python, PHP or
 React codebase (the `design` skill's grade mode). Moved verbatim from the former `architecture-checklist` skill.
 

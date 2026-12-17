@@ -1,5 +1,13 @@
 # Migration Safety Checklist — Alembic
 
+## Contents
+
+- Pre-Apply Checklist
+- Post-Apply Verification
+- Rollback Decision Tree
+- Emergency Rollback Commands
+- Data Migration Safety
+
 Reference for the `migration-manager` skill (Python / Alembic). Use before applying any migration to staging or production.
 
 ---

@@ -1,5 +1,13 @@
 # CI Template (`.gitlab-ci.template.yml`) + Enabling CI
 
+## Contents
+
+- Template
+- Enabling CI (a separate, approved step — not part of the scaffold)
+- CI/CD variables (Settings → CI/CD → Variables)
+- Runner images
+- E2E database
+
 The scaffold writes the pipeline as **`.gitlab-ci.template.yml`**. GitLab only runs
 `.gitlab-ci.yml`, so nothing executes until a human enables it (see "Enabling CI"). Until then
 the repo, README and setup report say "CI: template, not enabled" — never "pipeline green" or

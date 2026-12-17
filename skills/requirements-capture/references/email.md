@@ -1,5 +1,13 @@
 # Email Capture — requirements-capture
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this for the email mode of `requirements-capture`. Moved from the former `email-capture` skill.
 
 > "The difference between a requirement and a preference is whether anyone will know

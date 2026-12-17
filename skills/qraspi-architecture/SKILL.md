@@ -2,18 +2,13 @@
 name: qraspi-architecture
 audience: team
 description: >
-  QRASPI Architecture phase — locks the path-dependent decisions for a NEW system as MADR ADRs
-  (with alternatives), draws the C4 Context + Container in Mermaid, and specifies required
-  fitness functions. Use for '/qraspi-architecture <project>', 'write the ADRs for new X', 'what
-  architecture for new X', 'lock the stack decisions for X'. Not for critiquing an EXISTING
-  system (design critique mode), retrospective ADR journaling (design decisions mode), a feature
-  in an existing codebase (qrspi-spec), or the deprecated RPI workflow.
+  QRASPI Architecture phase for a NEW system: locks the path-dependent decisions as MADR ADRs
+  with at least two alternatives, agreed with the human, draws the C4 Context and Container in
+  Mermaid, and specifies fitness functions. Use for "/qraspi-architecture <project>", "write the
+  ADRs for new X" or "lock the stack decisions for X".
 ---
 
 # QRASPI Architecture
-
-> "Architecture represents the significant decisions, where significance is measured by cost of change."
-> -- Adapted from Grady Booch
 
 ## Core Philosophy
 
@@ -39,8 +34,6 @@ containers and code will use -- sized to the domain, a few rows for a simple one
 4. FITNESS FUNCTIONS REQUIRED -- every accepted ADR naming a measurable quality attribute gets
    >= 1 specified fitness function; `fitness_functions_specified` MUST be > 0 (authoring delegates
    to the `fitness-functions` primitive, which lands them as CI gates in Skeleton)
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `architecture.md` with progress and
-   tell the user to start a fresh session.
 
 ## Workflow
 
@@ -86,40 +79,9 @@ REPORT
 `adrs_aligned: true`; C4 Context + Container drawn in Mermaid; `architecture.md` written and indexes
 the accepted ADRs; `fitness_functions_specified > 0`; user told to review before `/qraspi-skeleton`.
 
-## State Block
-
-```
-<qraspi-architecture-state>
-phase: PRE-FLIGHT | DRAFT | ALIGN-LOOP | FITNESS-SPEC | WRITE | REPORT | COMPLETE
-project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-adr_dir: [target]/docs/adr/
-research_present: true | false          # MUST be true to proceed
-domain_language: [term count]           # MUST be > 0 before ALIGN; bounded contexts named
-adrs_drafted: [count]
-adrs_min_alternatives_met: true | false # every ADR has >= 2 Considered Options
-adrs_aligned: true | false              # MUST be true before any ADR is set accepted
-c4_levels: [Context, Container]
-fitness_functions_specified: [count]    # MUST be > 0 to COMPLETE
-alignment_revisions: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: in_progress | complete
-</qraspi-architecture-state>
-```
-
 ## Output Template
 
 See `references/adr-template.md` for the MADR ADR structure (Considered Options required),
 `references/c4-conventions.md` for the Mermaid `C4Context`/`C4Container` conventions and the
 `architecture.md` summary shape, and `references/fitness-spec.md` for the fitness-function spec table
 that hands off to the `fitness-functions` primitive.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-research` | Prior phase. Its `research.md` "Options on the table" are the alternatives input for the ADRs. |
-| `qraspi-skeleton` | Next phase. Consumes `architecture.md` + the accepted ADRs; lands the specified fitness functions as CI gates. |
-| `owasp-security-review` | Per-change Secure-by-Design mode: expert provider for risk identification and mitigation mapping in the Fitness Spec. |
-| `fitness-functions` | Authors the fitness functions this phase specifies (it owns the per-stack tooling); Skeleton wires them as CI gates. |
-| `design` | Its decisions mode is the reusable ADR + retrospective workflow; this phase uses a MADR variant (`references/adr-template.md`) for the greenfield decision lock. |
-| `qrspi-spec` | Brownfield sibling's design gate. Architecture is the greenfield analog -- ADRs-with-alternatives instead of a design brain-dump. |

@@ -1,5 +1,13 @@
 # Security & Testing Reference
 
+## Contents
+
+- Authorization
+- CORS
+- Rate limiting
+- Integration tests (WebApplicationFactory)
+- Security checklist for a new controller
+
 > Authorization, CORS, rate limiting, and integration-test patterns for controller-based
 > Web APIs. Inherit existing middleware configuration — these templates are for matching
 > what the project already does, not for adding a second, competing configuration.

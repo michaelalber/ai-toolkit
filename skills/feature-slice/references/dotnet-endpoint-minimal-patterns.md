@@ -1,5 +1,16 @@
 # Endpoint Patterns Reference
 
+## Contents
+
+- Project Setup
+- Program.cs Setup
+- Basic Endpoint Group
+- Request Models
+- Validators
+- OpenAPI Rich Documentation
+- Standard Response Types
+- Error Handling
+
 > Extracted from the .NET Minimal API entry file (`dotnet-endpoint-minimal.md`) for detailed endpoint group templates, request models, validators, and OpenAPI documentation patterns.
 
 ## Project Setup

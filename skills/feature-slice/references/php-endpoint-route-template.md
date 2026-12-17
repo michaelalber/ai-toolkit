@@ -1,5 +1,15 @@
 # Laravel API Endpoint Template
 
+## Contents
+
+- `app/Http/Resources/V1/UserResource.php`
+- `app/Http/Requests/Api/V1/StoreUserRequest.php`
+- `app/Http/Controllers/Api/V1/UserController.php`
+- `app/Http/Controllers/Api/HealthController.php`
+- `routes/api.php`
+- `tests/Feature/Api/V1/UserEndpointTest.php` (Pest)
+- Scribe alternative
+
 Full content for a versioned, documented, secured endpoint. Replace `User`/`user`/`users`. All files
 begin with `declare(strict_types=1);`. OpenAPI annotations use `darkaonline/l5-swagger` (swagger-php
 attributes); `knuckleswtf/scribe` is an annotation-light alternative noted at the bottom.

@@ -1,5 +1,13 @@
 # PHP / Laravel — feature slice
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this after DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [cqrs conventions](php-cqrs-conventions.md) · [discipline and recovery](php-discipline-and-recovery.md) · [domain principles](php-domain-principles.md) · [feature folder template](php-feature-folder-template.md).
 
 > "The best code is code that never has to be written."

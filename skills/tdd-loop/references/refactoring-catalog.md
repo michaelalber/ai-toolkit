@@ -1,5 +1,14 @@
 # Refactoring Catalog
 
+## Contents
+
+- Composing Methods
+- Moving Features
+- Organizing Data
+- Simplifying Conditionals
+- Simplifying Method Calls
+- Dealing with Generalization
+
 ## Composing Methods
 
 ### Extract Method/Function

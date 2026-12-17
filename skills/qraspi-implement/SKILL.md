@@ -2,18 +2,14 @@
 name: qraspi-implement
 audience: team
 description: >
-  QRASPI Implement phase — grows the green walking skeleton ONE approved slice at a time with
-  strict Red-Green-Refactor per phase, keeping fitness gates green, and writes a per-slice proof
-  log; once every backlog slice is built, graduates the system to QRSPI (graduation.md). Use for
-  '/qraspi-implement <project>', 'build the approved plan-{slice} with RGR', '/qraspi-graduate
-  <project>', 'V1 is done, hand off to QRSPI'. Requires plan-{slice}.md status: approved and a
-  green skeleton. Not for a feature in an EXISTING codebase (qrspi-implement), the deprecated RPI
-  workflow, or a bare TDD cycle with no plan (tdd-loop).
+  QRASPI Implement phase for a NEW system: builds an approved plan-{slice}.md on the green
+  skeleton with Red-Green-Refactor per phase, keeping the fitness gates green and logging proof;
+  when every backlog slice is built, graduates the system to QRSPI (graduation.md). Use for
+  "/qraspi-implement <project>", "/qraspi-graduate <project>" or "V1 is done, hand off to
+  QRSPI".
 ---
 
 # QRASPI Implement
-
-> "Amateurs practice until they get it right; professionals until they can't get it wrong."
 
 ## Core Philosophy
 
@@ -26,7 +22,7 @@ resumption point. You stop the instant the plan does not cover something.
 
 **Non-Negotiable Constraints:**
 1. APPROVED-GATED, SKELETON GREEN FIRST -- never start without `plan-{slice}.md` status: approved; never implement from memory. Pre-flight requires `skeleton.md` `ci_green: true` AND a green baseline run (tests + fitness gates); a red baseline is a STOP, not yours to fix
-2. ONE SLICE, PHASES IN ORDER, ONE SESSION -- execute the phases inside `plan-{slice}.md` in order; never reorder, parallelize, or skip; other backlog slices are out of scope for this run. CONTEXT BUDGET: keep utilization under 40%. At 60% (or end of the slice), checkpoint to the slice log and tell the user to start a fresh session
+2. ONE SLICE, PHASES IN ORDER, ONE SESSION -- execute the phases inside `plan-{slice}.md` in order; never reorder, parallelize, or skip; other backlog slices are out of scope for this run. At the end of each slice, checkpoint to the slice log and tell the user to start a fresh session
 3. RGR-SECURE LOOP -- RED (test fails) -> GREEN (minimal code, build+test+fitness gates pass) -> SECURE-BY-DESIGN GATE (verify mitigations) -> REFACTOR (stays green); a tripped gate is fixed, never disabled
 4. RECORD THE PROOF -- write RED and GREEN command output to `implementation-log-{slice}.md`
 5. NO UNAPPROVED CHANGES -- discoveries are expected; design changes require an explicit amendment (see Workflow step 6, REVIEW & LEARN). HARNESS FEEDBACK: recurring failures (lint/test/CI/gates) are triaged; propose harness or project-instruction changes to the human; do not autonomously modify global config
@@ -52,7 +48,7 @@ PHASE LOOP  (one phase = one vertical increment inside the slice; inner loop del
                 - No discovery -> Next approved phase.
                 - Detail discovery -> Amend plan-{slice} steps -> Resume.
                 - Design discovery -> Proposed superseding ADR -> Human Alignment -> Update architecture/gates -> Resume.
-    7. CHECKPOINT — suggest a commit; if context > 40% or the slice is done, hand off a fresh session.
+    7. CHECKPOINT — suggest a commit; at the end of each slice, hand off a fresh session.
 
 CLOSEOUT  (once all backlog slices are built)
     Record accepted outcomes and residual risks; promote durable decisions to ADRs;
@@ -65,36 +61,6 @@ REPORT
 
 **Exit criteria:** every phase in `plan-{slice}.md` executed with RED + GREEN proof logged; build/tests AND fitness gates GREEN; the user knows the next slice or that the system can graduate.
 
-## State Block
-
-```
-<qraspi-implement-state>
-phase: PRE-FLIGHT | RED | GREEN | REFACTOR | RECORD | CHECKPOINT | COMPLETE
-project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-skeleton_ci_green: true | false      # MUST be true to proceed
-plan_present: true | false           # plan-{slice}.md -- MUST be true to proceed
-plan_approved: true | false          # MUST be true to proceed
-baseline_green: true | false         # tests + fitness gates -- MUST be true before any change
-slice_name: [the slice being built]
-current_phase: [NN]
-phases_total: [count]
-phases_complete: [count]
-fitness_gates_green: true | false    # MUST stay true -- it is part of GREEN
-last_verification: red | green | pending   # RED step expects red; GREEN/REFACTOR expect green
-context_budget: under-40 | approaching-60 | checkpoint-now
-</qraspi-implement-state>
-```
-
 ## Output Template
 
 See `references/implementation-log-template.md` for the per-slice `implementation-log-{slice}.md` structure -- the per-phase RED/GREEN proof, gate result, files changed, and resume note. Load on demand for AI discipline and error recovery.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-plan` | Prior phase. Its approved `plan-{slice}.md` is the contract this phase executes. |
-| `qraspi-skeleton` | Supplies the green skeleton this phase grows on and the live fitness gates GREEN must keep passing. |
-| `tdd-loop` | The inner loop each phase runs -- the test-first mechanics this skill enforces per phase. |
-| `feature-slice` | Stack scaffolders for the slice's phases. |
-| `qrspi-implement` | Brownfield sibling: same per-slice RGR, on an existing codebase's `plan.md`. |

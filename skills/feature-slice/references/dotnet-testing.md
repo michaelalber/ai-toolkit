@@ -1,5 +1,17 @@
 # Vertical Slice Testing Patterns
 
+## Contents
+
+- Overview
+- Test Project Structure
+- Unit Testing Handlers
+- Testing Validators
+- Integration Testing With WebApplicationFactory
+- Testing Pipeline Behaviors
+- Test Helpers and Utilities
+- Test Execution Patterns
+- Test Design Rules
+
 ## Overview
 
 Testing vertical slices follows the same isolation principle as the architecture itself: each feature's tests are self-contained and independent. Tests are organized to mirror the feature folder structure, making it easy to find, run, and maintain tests for any given feature.

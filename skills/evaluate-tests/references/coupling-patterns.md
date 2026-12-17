@@ -1,5 +1,12 @@
 # Coupling Patterns
 
+## Contents
+
+- Python (pytest)
+- C# (.NET / xUnit + NSubstitute)
+- TypeScript (Jest / Vitest)
+- Detection Heuristics
+
 Language-specific examples of implementation-coupled tests and their behavioral rewrites.
 Canonical source for the evaluate-tests skill.
 

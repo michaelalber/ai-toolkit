@@ -1,5 +1,14 @@
 # ADR Templates Reference
 
+## Contents
+
+- Standard ADR Template
+- Lightweight ADR Template
+- ADR Status Lifecycle
+- Naming Conventions and Numbering
+- Example ADRs
+- Organizing ADRs in a Project
+
 ## Standard ADR Template
 
 The standard template is for significant decisions that affect system architecture, cross multiple components, or are difficult to reverse.

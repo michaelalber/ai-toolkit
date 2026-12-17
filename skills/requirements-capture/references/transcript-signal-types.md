@@ -1,5 +1,12 @@
 # Signal Types Reference — Transcript Capture
 
+## Contents
+
+- The Four Signal Types
+- Uncertainty Spectrum
+- Speaker Authority Heuristics
+- Transcript Noise Taxonomy
+
 A reference for identifying and classifying signal types in meeting transcripts. Use during the FILTER phase to score and categorize blocks.
 
 ---

@@ -1,5 +1,13 @@
 # .NET controller API — feature-slice endpoint scope
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this when DETECT finds an existing ASP.NET Core API built on `[ApiController]`/`ControllerBase`. It conforms to that codebase's conventions and never converts it. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [convention detection](dotnet-endpoint-controller-convention-detection.md) · [controller patterns](dotnet-endpoint-controller-patterns.md) · [security and testing](dotnet-endpoint-controller-security-and-testing.md) · [principles and pitfalls](dotnet-endpoint-controller-principles-and-pitfalls.md).
 
 > "When in Rome, do as the Romans do."

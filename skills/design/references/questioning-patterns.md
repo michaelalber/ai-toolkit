@@ -1,5 +1,16 @@
 # Questioning Patterns Reference
 
+## Contents
+
+- How to Use This Catalog
+- Assumption-Surfacing Questions
+- Coupling-Revealing Questions
+- Failure Mode Questions
+- Scalability Boundary Questions
+- Operational Readiness Questions
+- How to Sequence Questions for Maximum Insight
+- How to Handle Defensive Responses
+
 This document catalogs the questions used during architecture reviews, organized by category. Each question is designed to reveal a specific class of architectural vulnerability. The questions are ordered from broad to specific within each category.
 
 ## How to Use This Catalog

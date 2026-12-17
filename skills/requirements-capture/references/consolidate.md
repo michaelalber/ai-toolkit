@@ -1,5 +1,13 @@
 # Capture Consolidate — requirements-capture
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this for the consolidate mode of `requirements-capture`. Moved from the former `capture-consolidate` skill.
 
 > "The requirements you want are in five different documents.

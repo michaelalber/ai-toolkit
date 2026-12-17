@@ -1,5 +1,21 @@
 # Repo Files — Standard Stack, Root Config, Tests, E2E
 
+## Contents
+
+- Standard stack
+- Repo layout
+- `Directory.Build.props`
+- `.editorconfig`
+- `global.json`
+- `.nvmrc` + package manager pin
+- Private registries (consume only)
+- `.gitignore` (additions beyond the SDK defaults)
+- `.env.example` (web)
+- API packages
+- Web packages
+- Solution and test projects
+- E2E suite (`tests/e2e-python/`)
+
 Full contents for what the scaffold creates. Pin versions to the current stable at scaffold time;
 never leave a placeholder version in a committed file. `<org>`, `<Org>`, `<gitlab-host>` and the
 ids are placeholders — fill them in from the answers collected in DETECT.

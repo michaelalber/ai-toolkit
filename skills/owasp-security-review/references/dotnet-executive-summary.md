@@ -1,5 +1,15 @@
 # Executive Summary Templates
 
+## Contents
+
+- Overall Posture Statements
+- Risk Rating Explanations
+- OWASP Category Explanations
+- Finding Explanations by Type
+- Remediation Timeline Language
+- Positive Finding Templates
+- Closing Recommendations
+
 Manager-friendly language for security review reports.
 
 ---

@@ -1,5 +1,18 @@
 # Federal Executive Summary Templates
 
+## Contents
+
+- Overall Posture Statements
+- Impact Level Explanations
+- Finding Priority Explanations
+- NIST Control Finding Templates
+- Risk Communication Templates
+- Positive Finding Templates
+- Remediation Timeline Language
+- POA&M Entry Template
+- Closing Recommendations
+- Acronym Reference
+
 Manager-friendly language for federal security review reports. Tailored for DOE/NNSA leadership, program managers, and federal stakeholders.
 
 ---

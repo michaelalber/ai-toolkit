@@ -1,5 +1,13 @@
 # Dangerous DDL Operations — Alembic Migration Manager
 
+## Contents
+
+- Risk Levels
+- PostgreSQL
+- MySQL / MariaDB
+- SQLite
+- Zero-Downtime Patterns
+
 Reference for the `migration-manager` skill (Python / Alembic). Catalog of DDL operations that carry elevated risk, organized by database engine.
 
 ---

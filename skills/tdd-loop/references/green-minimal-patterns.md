@@ -1,5 +1,14 @@
 # Minimal Implementation Patterns
 
+## Contents
+
+- The YAGNI Principle
+- Pattern Catalog
+- Decision Matrix
+- Anti-Patterns to Avoid
+- When Obvious Implementation is Safe
+- When to Fake It First
+
 ## The YAGNI Principle
 
 "You Aren't Gonna Need It" — Don't implement features until tests require them.

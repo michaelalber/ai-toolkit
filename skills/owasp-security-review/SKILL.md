@@ -2,22 +2,14 @@
 name: owasp-security-review
 audience: team
 description: >
-  OWASP Top 10 (2025) security review for .NET, Python, PHP and React code. Detects the stack,
-  loads its threat checklist, gathers evidence with the stack's tools (dotnet list package
-  --vulnerable and Telerik checks; bandit and pip-audit; composer audit and Psalm taint; npm
-  audit plus raw-HTML XSS, bundled-secret and token-storage checks), and emits a
-  manager-friendly executive summary plus graded findings. Use when asked for a security
-  review, vulnerability audit, OWASP check or bandit/npm audit review. Also gates a single PR or
-  new design with a per-change Secure-by-Design checklist, and adds a federal mode for
-  DOE/DOD/national-lab systems: NIST SP 800-53 control mapping, FIPS 140-3 crypto, CUI handling,
-  EO 14028 supply chain, DOE O 205.1B, and POA&M-ready findings with FIPS 199 impact levels.
-  Not for architecture grading (design).
+  OWASP Top 10 (2025) security review for .NET, Python, PHP and React: detects the stack, runs
+  its audit tools, confirms each lead in the code, and reports a manager-friendly summary plus
+  graded findings. Also gates a single PR or new design (per-change Secure-by-Design mode) and
+  has a federal mode (NIST SP 800-53, FIPS 140-3, CUI, POA&M). Use when asked for a security
+  review, vulnerability audit, OWASP check, or a federal, FISMA or ATO review.
 ---
 
 # OWASP Security Review
-
-> "Security is not a product, but a process."
-> — Bruce Schneier
 
 ## Core Philosophy
 
@@ -67,6 +59,7 @@ FINDINGS      Technical table: severity · location · OWASP · finding · remed
 
 Each entry file holds the language's constraints, DETECT/SCAN commands, `detected:` fields,
 report header, grade-F definition, Core Values table, Threat Checklist and AI Discipline Rules.
+Its knowledge-base lookups are in the checklist files. If grounded-code-mcp is unavailable, continue and say so.
 A stack outside the table: say so, apply the shared workflow with the OWASP categories directly,
 and mark the review as lower confidence.
 
@@ -103,11 +96,8 @@ table; depth is in [references/federal-nist-800-53-mapping.md](references/federa
 language: dotnet | python | php | react
 mode: DETECT | SCAN | EXEC-SUMMARY | FINDINGS | FEDERAL | COMPLETE
 federal: true | false
-detected: [fields listed in the language file]
 owasp_covered: [A01..A10 progress]
 findings: [critical:N high:N medium:N low:N]
-last_action: [what was just done]
-next_action: [what should happen next]
 </security-review-state>
 ```
 
@@ -136,7 +126,3 @@ Findings: Critical [N] · High [N] · Medium [N] · Low [N]
 Risk grade: **A** no critical/high · **B** no critical, ≤2 high · **C** no critical, multiple high ·
 **D** 1+ critical · **F** systemic — the combination is defined per language (e.g. injection +
 secrets in code + broken access control).
-
-## Integration with Other Skills
-
-- **`design` (grade mode)** — Companion for structure/maintainability; run first for context.

@@ -1,5 +1,14 @@
 # Evaluation Frameworks Reference
 
+## Contents
+
+- SOLID as Diagnostic Lenses
+- ATAM: Architecture Tradeoff Analysis Method (Simplified)
+- FMEA for Software: Failure Mode and Effects Analysis
+- Scalability Analysis Framework
+- Operational Complexity Assessment
+- Security Threat Modeling: STRIDE
+
 This document provides the diagnostic frameworks used during architecture reviews. Each framework is a lens -- a structured way of looking at an architecture to reveal specific categories of problems. No single framework is complete. Used together, they provide comprehensive coverage.
 
 ## SOLID as Diagnostic Lenses

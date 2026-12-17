@@ -1,5 +1,22 @@
 # .NET Security Checklist
 
+## Contents
+
+- Authentication & Identity
+- Data Protection
+- Input Validation
+- Security Headers & HTTPS
+- .NET Framework Specific
+- API Security
+- Dependency Injection & Scoping
+- Telerik UI Components (Critical)
+- jQuery/JavaScript XSS Prevention
+- SQL Server Stored Procedures
+- Blazor-Specific
+- Logging Security
+- Quick Scan Script
+- Severity Quick Reference
+
 Framework-specific security checks for .NET and .NET Framework applications.
 
 ---

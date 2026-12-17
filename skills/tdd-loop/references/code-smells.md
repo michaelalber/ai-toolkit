@@ -1,5 +1,11 @@
 # Code Smells Reference
 
+## Contents
+
+- What Are Code Smells?
+- Smell Categories
+- Smell Detection Checklist
+
 ## What Are Code Smells?
 
 Code smells are surface indications that usually correspond to deeper problems in the system. They're not bugs — the code works — but they suggest the design could be improved.

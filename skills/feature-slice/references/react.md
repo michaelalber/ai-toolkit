@@ -1,5 +1,13 @@
 # React / TypeScript — feature slice
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this after DETECT finds `react` in `package.json`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [cqrs conventions](react-cqrs-conventions.md) · [discipline and recovery](react-discipline-and-recovery.md) · [domain principles](react-domain-principles.md) · [feature folder template](react-feature-folder-template.md) · [output templates](react-output-templates.md).
 
 > "The best code is code that never has to be written."

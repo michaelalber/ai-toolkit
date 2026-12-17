@@ -2,16 +2,13 @@
 name: qrspi-research
 audience: team
 description: >
-  QRSPI Research phase -- objective, ticket-hidden codebase mapping via parallel read-only
-  subagents. Use for "/qrspi-research <feature>", "qrspi research X", "ticket-hidden research",
-  "map what exists for X before designing". Reads the answered questions.md and writes research.md.
-  Do NOT use before qrspi-questions has produced an answered questions.md, or for a new greenfield system — use qraspi-research.
+  QRSPI Research phase: maps what an EXISTING codebase contains for a feature, ticket-hidden,
+  through three parallel read-only subagents, and writes research.md with file:line citations.
+  Needs an answered questions.md. Use for "/qrspi-research <feature>", "ticket-hidden research"
+  or "map what exists for X before designing".
 ---
 
 # QRSPI Research
-
-> "Research is what I'm doing when I don't know what I'm doing."
-> -- Adapted from Wernher von Braun
 
 ## Core Philosophy
 
@@ -29,7 +26,6 @@ topic string, and synthesizes one objective artifact.
    OpenCode); never serially. On a harness with
    NO subagent support (Pi), run the SEQUENTIAL FALLBACK below instead -- never skip the phase
 4. CITE every claim -- if you cannot cite a file, drop the claim
-5. CONTEXT BUDGET: under 40%. At 60%, write `research.md` with progress; tell the user to start fresh.
 
 ## Workflow
 
@@ -71,29 +67,6 @@ REPORT
 **Exit criteria:** `research.md` written objective-only; all three subagent outputs incorporated;
 every claim cites a file; open questions surfaced; user told to review before `/qrspi-spec` (FULL) or `/qrspi-plan` (LIGHT).
 
-## State Block
-
-```
-<qrspi-research-state>
-phase: PRE-FLIGHT | DELEGATE | SYNTHESIZE | WRITE | REPORT | COMPLETE
-feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-neutral_topic: [ticket-free topic string]
-ticket_loaded: false        # MUST remain false -- the firewall
-subagents_spawned: 0 | 1 | 2 | 3
-subagents_complete: 0 | 1 | 2 | 3
-open_questions: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: in_progress | complete
-</qrspi-research-state>
-```
-
 ## Output Template
 
 See `references/research-template.md` for the full `research.md` structure and frontmatter.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qrspi-questions` | Prior phase. Its answered `questions.md` is the neutral topic source. |
-| `qrspi-spec` | Next phase. Consumes `research.md` as the factual ground for design. |

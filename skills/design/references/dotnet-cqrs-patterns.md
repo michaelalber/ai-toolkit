@@ -1,5 +1,13 @@
 # CQRS Patterns: FreeMediator + Mapster
 
+## Contents
+
+- FreeMediator vs MediatR
+- FreeMediator Checks
+- Mapster Checks
+- Vertical Slice Validation
+- Quick Structural Check
+
 ## FreeMediator vs MediatR
 
 **FreeMediator is the preferred CQRS library** for .NET projects:

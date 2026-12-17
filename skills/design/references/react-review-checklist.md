@@ -1,5 +1,18 @@
 # React review checklist — section by section
 
+## Contents
+
+- 1. Hooks rules (Critical)
+- 2. Effect correctness (High)
+- 3. Component cohesion (Medium)
+- 4. State placement (High)
+- 5. Render performance (Medium)
+- 6. Type safety (High)
+- 7. Accessibility (High)
+- 8. Boundary & dependency hygiene (Medium)
+- Version gates
+- Knowledge Base Lookups
+
 Full expansion of the 8 checklist items. Each row is a concrete thing to grep/read for, the severity,
 and the version note that gates the recommendation.
 

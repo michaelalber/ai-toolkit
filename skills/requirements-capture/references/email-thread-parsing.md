@@ -1,5 +1,14 @@
 # Thread Parsing Reference — Email Capture
 
+## Contents
+
+- Email Thread Structure
+- Message Authority Map
+- Document Type Reference
+- Contradiction Detection Patterns
+- Boilerplate Exclusion Reference
+- Attachment Handling
+
 A reference for parsing email threads, SOWs, change requests, and document attachments. Use during the PARSE and EXTRACT phases.
 
 ---

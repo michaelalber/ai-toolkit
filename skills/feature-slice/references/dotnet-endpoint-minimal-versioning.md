@@ -1,5 +1,16 @@
 # API Versioning Strategies Reference
 
+## Contents
+
+- Versioning Configuration in Program.cs
+- URL Versioning (Recommended Default)
+- Header Versioning
+- Query String Versioning
+- Combined Versioning
+- Deprecating Versions
+- Version-Specific Endpoint Groups
+- Version Negotiation Decision Tree
+
 > Extracted from the .NET Minimal API entry file (`dotnet-endpoint-minimal.md`) for detailed versioning patterns, configuration, and deprecation strategies.
 
 ## Versioning Configuration in Program.cs

@@ -5,6 +5,12 @@
 
 # OSS Vetting Report: `left-pad@1.3.0`
 
+## Contents
+
+- Verdict
+- Evidence
+- Sources
+
 | Field | Value |
 |---|---|
 | **Package** | `left-pad` `1.3.0` |

@@ -2,18 +2,13 @@
 name: qraspi-research
 audience: team
 description: >
-  QRASPI Research phase -- map the solution LANDSCAPE for a new system, factual only, no
-  recommendations. Use for "/qraspi-research <project>", "research the solution landscape for new
-  X", "what libraries / prior art exist for X", "survey the options before architecting X". Mode
-  switch: external-domain (no codebase) or inherited-repo. Do NOT use for QRSPI (an EXISTING
-  codebase / adding a feature) -- that routes to qrspi-research. Do NOT use for the deprecated RPI
-  workflow.
+  QRASPI Research phase for a NEW system: maps the solution landscape (libraries, prior art,
+  patterns, constraints) from the web, or an inherited repo's conventions, into research.md as
+  cited facts with no recommendations. Use for "/qraspi-research <project>", "research the
+  solution landscape for X" or "what libraries or prior art exist for X".
 ---
 
 # QRASPI Research
-
-> "The map is not the territory."
-> -- Alfred Korzybski
 
 ## Core Philosophy
 
@@ -33,14 +28,12 @@ maps the host repo's conventions via the read-only `research-*` subagents.
 **Non-Negotiable Constraints:**
 1. LANDSCAPE, not evaluation -- catalog what EXISTS in the solution space; convert every
    comparative judgment into an open question for Architecture. Recommendations are A's job.
-2. NO premature solution -- the state flag `recommendations_made` MUST stay false; do not pick a
+2. NO premature solution -- make no recommendations (`recommendations_made: false`); do not pick a
    stack, framework, or library here
 3. CITE every claim -- external-domain: source + credibility;
    inherited-repo: `file:line`. An uncited claim is dropped.
 4. MODE-AWARE firewall -- external-domain uses source-credibility discipline; inherited-repo
    passes ONLY a neutral topic string to the read-only subagents (never the project goal)
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `research.md` with progress and
-   tell the user to start a fresh session.
 
 ## Workflow
 
@@ -84,32 +77,7 @@ REPORT
 cited; every comparative judgment converted to an open question; `recommendations_made: false`;
 user told to review before `/qraspi-architecture`.
 
-## State Block
-
-```
-<qraspi-research-state>
-phase: PRE-FLIGHT | GATHER | SYNTHESIZE | WRITE | REPORT | COMPLETE
-project_folder: thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-research_mode: external-domain | inherited-repo
-recommendations_made: false   # MUST remain false -- the no-premature-solution firewall
-neutral_topic: [ticket-free topic string | n/a for external-domain]
-subagents_spawned: 0 | 1 | 2 | 3   # inherited-repo only
-subagents_complete: 0 | 1 | 2 | 3  # inherited-repo only
-open_questions: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: in_progress | complete
-</qraspi-research-state>
-```
-
 ## Output Template
 
 See `references/research-template.md` for the full `research.md` structure and frontmatter, and
 `references/landscape-vs-codebase.md` for mode detection and the per-mode evidence rules.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-questions` | Prior phase. Its answered `questions.md` scopes the landscape. |
-| `qraspi-architecture` | Next phase. Consumes `research.md`; it -- not this phase -- makes the picks via ADRs. |
-| `qrspi-research` | Brownfield sibling. Use it instead when the system EXISTS and you are mapping it to add a feature. |

@@ -1,5 +1,17 @@
 # Convention Detection Reference
 
+## Contents
+
+- 1. Target framework(s)
+- 2. Base controller
+- 3. Data / service boundary
+- 4. Validation approach
+- 5. Response shape
+- 6. Routing & versioning
+- 7. Authorization default
+- 8. DI registration & layout
+- Convention profile (emit before SCAFFOLD)
+
 > The DETECT phase is mandatory. These commands inventory an existing controller-based
 > codebase so generated controllers match it. Run them from the solution root, read the
 > hits, and emit the convention profile before scaffolding anything.

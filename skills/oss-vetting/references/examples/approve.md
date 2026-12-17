@@ -7,6 +7,12 @@
 
 # OSS Vetting Report: `sigstore@5.0.1`
 
+## Contents
+
+- Verdict
+- Evidence
+- Sources
+
 | Field | Value |
 |---|---|
 | **Package** | `sigstore` `5.0.1` |

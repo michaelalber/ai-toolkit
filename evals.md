@@ -31,7 +31,7 @@ A passing eval would survive scrutiny from a developer seeing the skill for the 
   - [ ] SKILL.md ≤ 200 lines; no inline principle/anti-pattern/error-recovery tables (depth lives in `references/`)
   - [ ] Core Philosophy includes a numbered Non-Negotiable Constraints list (3–6)
   - [ ] Long report/code templates are named by a `references/...` pointer, not inlined
-  - [ ] Frontmatter has `name` and `description` with at least 2 trigger phrases and a "Do NOT use when..." clause
+  - [ ] Frontmatter has `name` and `description` with at least 2 trigger phrases, and a "Do NOT use when..." clause where an L2 run shows a collision
   - [ ] A state block, if present, has a tag no other skill or agent uses (outside a declared family)
   - [ ] Every file in `references/` (optional) is named by a pointer in SKILL.md; reference content is what the model gets wrong without it, not generic background
   - [ ] No placeholder text remaining (`TODO`, `[fill in]`, `[e.g., ...]`)

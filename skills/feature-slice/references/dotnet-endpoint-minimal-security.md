@@ -1,5 +1,14 @@
 # Security Patterns Reference
 
+## Contents
+
+- Authorization
+- Claims-Based Authorization
+- Rate Limiting
+- CORS Configuration
+- Health Checks
+- JWT Bearer Configuration
+
 > Extracted from the .NET Minimal API entry file (`dotnet-endpoint-minimal.md`) for detailed authorization, rate limiting, and CORS configuration patterns.
 
 ## Authorization

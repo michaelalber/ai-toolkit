@@ -1,5 +1,12 @@
 # `plan.md` Template
 
+## Contents
+
+- Authoring rules
+- The vertical-not-horizontal gate (worked example)
+- Light-route compact design section
+- QRSPI Plan Operating Guide
+
 The Plan phase writes this to the feature folder
 `thoughts/shared/qrspi/YYYY-MM-DD-{feature-slug}/plan.md`. It converts the approved `spec.md`
 (Design Brain-Dump + Structure Outline) into a mechanically executable plan. The phases come

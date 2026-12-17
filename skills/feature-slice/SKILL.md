@@ -2,17 +2,11 @@
 name: feature-slice
 audience: team
 description: >
-  Scaffolds a feature as a self-contained vertical slice, or a single production-grade API
-  endpoint (a slice of one), for .NET, Python (FastAPI), PHP (Laravel) or React. Detects the
-  stack and scope, then follows its conventions: .NET CQRS handlers with FreeMediator pipeline
-  behaviors, Minimal API endpoint groups with TypedResults, or controllers
-  ([ApiController]/ControllerBase) that conform to the existing codebase; FastAPI routers with
-  Pydantic v2 and read/write services; Laravel thin controllers, Form Requests, services, API
-  Resources and Sanctum; React feature folders with query/mutation hooks. Endpoints get OpenAPI
-  metadata, versioned routes, auth on by default and consistent errors. Use when adding a
-  feature, slice, feature folder, service layer, REST endpoint or controller, or configuring API
-  auth, versioning, rate limiting or OpenAPI. Not for a new full-stack repo
-  (dotnet-sql-react-app-scaffold).
+  Scaffolds a feature as a self-contained vertical slice, or a single API endpoint (a slice of
+  one), for .NET (CQRS + FreeMediator, Minimal API or existing controllers), Python (FastAPI),
+  PHP (Laravel) or React. Detects the stack and conforms to its conventions; endpoints get
+  validation, auth, OpenAPI and versioned routes by default. Use when adding a feature, slice,
+  endpoint, controller or service layer, or configuring API auth, versioning or OpenAPI.
 ---
 
 # Feature Slice
@@ -74,7 +68,7 @@ Deeper files, loaded when the entry file points at them:
 - React: `references/react-feature-folder-template.md`, `references/react-cqrs-conventions.md`, `references/react-domain-principles.md`, `references/react-discipline-and-recovery.md`, `references/react-output-templates.md`
 
 Each entry file also carries that stack's grounding notes, AI discipline rules and error
-recovery (directly or via its deeper files).
+recovery (directly or via its deeper files). If grounded-code-mcp is unavailable, continue and say so.
 
 ## State Block
 
@@ -83,11 +77,8 @@ recovery (directly or via its deeper files).
 language: dotnet | python | php | react
 scope: feature | endpoint
 phase: DETECT | SCAFFOLD | REGISTER | VERIFY | COMPLETE
-feature_name: [name]
 existing_structure: layered | feature-based | mixed | unknown
-files_created: [list]
 verify: [check:pass|fail|not-run, ...]
-next_action: [what should happen next]
 </feature-slice-state>
 ```
 
@@ -114,10 +105,3 @@ Stack- and scope-specific fields (e.g. .NET `pattern`, controller `base_controll
 The .NET controller style emits its Convention Profile first. Full per-stack checklists and
 folder diagrams are in each entry file (and `references/<lang>-output-templates.md` /
 `references/<lang>-endpoint-output-templates.md` where present).
-
-## Integration with Other Skills
-
-- **`tdd-loop`** — Drive each handler, service, hook or endpoint test-first.
-- **`design` (grade mode)** — Quality gate after several slices: isolation, coupling and the stack's own discipline.
-- **`owasp-security-review`** — Audit a new slice's validation, authorization and data access.
-- **`migration-manager`** — When a slice needs a schema change (EF Core, Alembic or Laravel).

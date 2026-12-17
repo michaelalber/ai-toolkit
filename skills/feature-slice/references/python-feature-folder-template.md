@@ -1,5 +1,15 @@
 # Feature Folder Template — Python Feature Slice
 
+## Contents
+
+- `features/<name>/__init__.py`
+- `features/<name>/models.py`
+- `features/<name>/service.py`
+- `features/<name>/dependencies.py`
+- `features/<name>/router.py`
+- `tests/features/<name>/test_router.py`
+- `tests/features/<name>/test_service.py`
+
 Reference for the `feature-slice` skill. Complete file-by-file content for scaffolding a new feature.
 
 Replace `<name>` with the feature name (e.g., `orders`, `users`, `payments`).

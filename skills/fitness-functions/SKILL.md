@@ -2,18 +2,13 @@
 name: fitness-functions
 audience: team
 description: >
-  Author architectural fitness functions and wire them into a target project's CI as
-  gatekeepers. Use for "add a fitness function", "wire an arch test as a CI gate", "enforce
-  layering in CI", "fail the build when the dependency rule is violated". Per-stack tool selection
-  (NetArchTest, import-linter, Conftest). Do NOT use to run an existing test suite --
-  that is tdd-loop.
+  Authors architectural fitness functions (NetArchTest, import-linter, Conftest) and wires them
+  into a project's CI as merge-blocking gates, proven to fail on a deliberate violation. Use for
+  "add a fitness function", "enforce layering in CI" or "fail the build when the dependency rule
+  is violated".
 ---
 
 # Fitness Functions
-
-> "An architectural fitness function provides an objective integrity assessment of some
-> architectural characteristic(s)."
-> -- Neal Ford, Rebecca Parsons & Patrick Kua, *Building Evolutionary Architectures*
 
 ## Core Philosophy
 
@@ -32,8 +27,6 @@ stacks -- a check wired into CI as a gatekeeper -- but the tool is per-stack.
    declare it done; an untested gate is assumed broken
 4. PER-STACK tool, uniform mechanism -- load `references/<stack>.md`; never hardcode a stack's
    tooling into the gate-wiring logic
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write progress to the target's
-   `architecture.md` fitness section and tell the user to start a fresh session.
 
 ## Workflow
 
@@ -73,13 +66,9 @@ traces to a named ADR or quality attribute.
 <fitness-functions-state>
 phase: PRE-FLIGHT | SELECT | AUTHOR | WIRE | VERIFY | REPORT | COMPLETE
 target_stack: dotnet | python | policy
-ci_workflow: [path to the CI file the gate is wired into]
-fitness_functions: [count]
 gates_on: [ADR ids / quality attributes enforced]
 wired_as_ci_gate: true | false        # MUST be true to COMPLETE
 verified_fails_on_violation: true | false   # MUST be true to COMPLETE
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: in_progress | complete
 </fitness-functions-state>
 ```
 
@@ -88,11 +77,3 @@ status: in_progress | complete
 See `references/<stack>.md` for the per-stack tool, a minimal check, the CI-wiring snippet, and the
 deliberate-violation proof: `dotnet.md` (NetArchTest), `python.md` (import-linter),
 `policy.md` (Conftest/OPA Rego).
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qraspi-architecture` | Specifies which fitness functions each ADR requires; this skill authors them. |
-| `qraspi-skeleton` | Lands these fitness functions as CI gates when the walking skeleton stands up. |
-| `tdd-loop` | Different layer: `tdd-loop` gates *behavior* (does the code do the right thing); a fitness function gates *architecture* (is the structure still legal). Do not conflate. |

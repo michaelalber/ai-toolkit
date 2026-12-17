@@ -1,5 +1,13 @@
 # PHP / Laravel — feature-slice endpoint scope
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this when DETECT finds `composer.json` with `laravel/framework`. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [route template](php-endpoint-route-template.md) · [security patterns](php-endpoint-security-patterns.md) · [API conventions](php-endpoint-conventions.md).
 
 > "A good API is easy to use correctly and hard to use incorrectly."

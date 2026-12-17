@@ -1,5 +1,14 @@
 # License Compatibility Matrix
 
+## Contents
+
+- Tier 1 — Generally Acceptable
+- Tier 2 — Requires Review
+- Tier 3 — Likely Incompatible with Proprietary Deliverables
+- Special Cases
+- Attribution Requirements
+- Patent Considerations
+
 For use in OSS vetting assessments. Covers proprietary/closed-source deliverables. Consult legal for novel situations.
 
 **How tiers map to report statuses:** Tier 1 → OK. Tier 2 → Concern with a documented condition. Tier 3 → Concern, and Disqualifying (D5) only when the project license was supplied and is incompatible. No license stated → Disqualifying (D5).

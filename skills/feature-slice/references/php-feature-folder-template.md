@@ -1,5 +1,17 @@
 # Feature Folder Template (Laravel)
 
+## Contents
+
+- `app/Features/Orders/Dtos/CreateOrderDto.php`
+- `app/Features/Orders/Requests/StoreOrderRequest.php`
+- `app/Features/Orders/Services/OrderWriteService.php`
+- `app/Features/Orders/Services/OrderReadService.php`
+- `app/Features/Orders/Resources/OrderResource.php`
+- `app/Features/Orders/Controllers/OrderController.php`
+- `routes/features/orders.php`
+- `tests/Feature/Orders/CreateOrderTest.php` (Pest)
+- Version notes
+
 File-by-file content for a single feature slice. Replace `Order`/`order`/`orders` with the
 feature name. All files begin with `declare(strict_types=1);`. Targets Laravel 8+; for 5.5/6.x
 see the version notes at the bottom.

@@ -1,5 +1,16 @@
 # Red Flags Quick Reference
 
+## Contents
+
+- Critical (Fix Immediately)
+- High (Address Soon)
+- Medium (Technical Debt)
+- Telerik-Specific
+- Security
+- Project Structure
+- CQRS / FreeMediator / Mapster
+- Shared Kernel
+
 Fast pattern matching for common anti-patterns. Use `grep` or IDE search.
 
 ## Critical (Fix Immediately)

@@ -1,5 +1,18 @@
 # EF Core Migration Commands Reference
 
+## Contents
+
+- CLI Commands (dotnet ef)
+- Migration Management
+- Database Operations
+- Script Generation
+- Migration Bundles
+- Package Manager Console (PMC) Commands
+- Environment-Specific Commands
+- Common Workflows
+- Troubleshooting
+- Safety Flags and Options
+
 > Complete reference for Entity Framework Core migration CLI and Package Manager Console commands.
 
 ## CLI Commands (dotnet ef)

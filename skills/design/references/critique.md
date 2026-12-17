@@ -1,5 +1,12 @@
 # Critique mode — design
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+
 Load this when the user asks for a Socratic critique or stress-test of a described
 system (the `design` skill's critique mode). Moved verbatim from the former `architecture-review` skill.
 

@@ -1,5 +1,16 @@
 # REQ Registry Guide — Capture Consolidate
 
+## Contents
+
+- Purpose of the REQ Registry
+- Registry Structure
+- ID Assignment Rules
+- Source Provenance Tracking
+- Retirement Reasons
+- Splitting a Previously Merged REQ
+- Deferred Conflicts
+- Registry Integrity Checks
+
 A reference for managing the `req-registry.md` file across consolidation sessions. Use during the RENUMBER and OUTPUT phases.
 
 ---

@@ -2,16 +2,12 @@
 name: design
 audience: team
 description: >
-  Architecture and domain design in five modes. Grade: scores an existing .NET, Python, PHP or
-  React codebase against its own architecture style (layered vs vertical-slice detected first)
-  with file:line evidence and an A–F grade. Critique: Socratic devil's-advocate stress-test of a
-  described system (coupling, failure modes, scalability, operations). Patterns: compares 2–3
-  options for one design decision, always including the simplest. Decisions: records an
-  architecture decision as an ADR and reviews past ones at 30/90/180 days. Domain: DDD modeling —
-  ubiquitous language, bounded contexts, aggregates and invariants, context map. Use when asked
-  to review, audit or grade a codebase's architecture, critique or stress-test a design, compare
-  patterns, write an ADR, or model a domain. Not for security audits (owasp-security-review) or
-  the QRASPI architecture phase for a new system (qraspi-architecture).
+  Architecture and domain design in five modes: grade an existing .NET, Python, PHP or React
+  codebase against its own style (A–F, file:line evidence); critique a design or plan
+  Socratically; compare patterns for one decision; record and revisit decisions as ADRs; model a
+  domain with DDD (language, bounded contexts, aggregates). Use when asked to review, grade,
+  critique or stress-test a design, compare options, write down decisions, or model a domain.
+  Not for catching up on recent repo changes (/context-prime).
 ---
 
 # Design
@@ -51,6 +47,8 @@ Deeper files, loaded when a mode file points at them:
 - Patterns: `references/pattern-catalog.md`, `references/tradeoff-matrices.md`
 - Decisions: `references/adr-templates.md`, `references/retrospective-prompts.md`
 
+Mode and language files name knowledge-base lookups. If grounded-code-mcp is unavailable, continue and say so.
+
 ## Output Template
 
 Each mode's report or session template is in its mode file: the graded report and the A–F
@@ -58,10 +56,3 @@ rubric in `references/grade.md`, the vulnerability report and tradeoff acceptanc
 `references/critique.md` (full templates in `references/evaluation-frameworks.md`), the
 comparison matrix in `references/pattern-tradeoffs.md`, the ADR template in
 `references/decision-journal.md`, and the domain tables in `references/domain-model.md`.
-
-## Integration with Other Skills
-
-- **`owasp-security-review`** — Companion for the security dimension.
-- **`tdd-loop`** — Add the tests grade flags as missing, and drive any refactor.
-- **`feature-slice`**, **`migration-manager`** — Correct-pattern references named in each grade `references/<lang>.md`.
-- **`fitness-functions`** — Turn an accepted decision's measurable quality attribute into a CI gate.

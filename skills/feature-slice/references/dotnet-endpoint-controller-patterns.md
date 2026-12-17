@@ -1,5 +1,12 @@
 # Controller Patterns Reference
 
+## Contents
+
+- Variant A — Service layer + DataAnnotations (most common N-tier)
+- Variant B — Mediator boundary + FluentValidation
+- Variant C — Custom response envelope
+- Error handling — ProblemDetails (global, not per-action)
+
 > Templates for controller-based ASP.NET Core Web API endpoints. Pick the variant that
 > matches the detected convention profile (see `dotnet-endpoint-controller-convention-detection.md`). These are
 > shapes to conform to, not a structure to impose — adapt naming, routing, and the

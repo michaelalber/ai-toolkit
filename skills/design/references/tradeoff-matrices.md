@@ -1,5 +1,12 @@
 # Tradeoff Matrices
 
+## Contents
+
+- Tradeoff Dimensions (COMPARE phase)
+- Tradeoff Dimensions Defined
+- Example Comparison Matrices
+- Building Your Own Matrix
+
 Structured comparison matrices for common pattern selection decisions. Use these as templates for your own tradeoff analysis.
 
 ---

@@ -2,17 +2,13 @@
 name: qrspi-plan
 audience: team
 description: >
-  QRSPI Plan phase -- converts an approved spec.md (Full mode) or a design-and-plan (Light mode)
-  into a mechanically executable, vertically sliced plan.md with exact file paths and
-  per-phase verification. Use for "/qrspi-plan <feature>", "qrspi plan X", "turn the spec
-  into an implementation plan". Not for planning without a design; this phase consumes
-  spec.md (Full) or performs the combined design/plan (Light) and REFUSES horizontal-layer plans.
+  QRSPI Plan phase: turns an approved spec.md (Full route), or a compact design (Light route),
+  into a mechanically executable plan.md of vertical slices with exact file paths, a test-first
+  step and a verification command per phase; refuses horizontal-layer plans. Use for
+  "/qrspi-plan <feature>" or "turn the spec into an implementation plan".
 ---
 
 # QRSPI Plan
-
-> "A plan precise enough to execute mechanically is the goal. If the implementer has to invent anything, the plan failed."
-> -- Adapted from Dwight D. Eisenhower
 
 ## Core Philosophy
 
@@ -32,7 +28,6 @@ slices.
 4. TESTS FIRST, EVERY PHASE VERIFIABLE -- any phase adding behavior opens with a failing-test step (RED)
    before the code step; each phase carries an automated command (build / test / lint) and a rollback
 5. BATCHED DETAIL -- detail only the next one slice (default) or up to three (requested); leave later slices as outcome statements
-6. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `plan.md` with progress and tell the user to start a fresh session.
 
 ## Workflow
 
@@ -66,35 +61,8 @@ REPORT
 step, an automated verification command, and a rollback; a "What we're NOT doing" list is present;
 `status: ready-for-review`; user told to review/approve before `/qrspi-implement`.
 
-## State Block
-
-```
-<qrspi-plan-state>
-phase: PRE-FLIGHT | RE-SLICE-GATE | WRITE | REPORT | COMPLETE
-route: light | full
-feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-spec_present: true | false          # MUST be true for FULL route
-spec_approved: true | false         # MUST be true for FULL route
-phases_planned: [count]
-vertical_check: pass | re-slice-needed   # MUST be pass before WRITE
-tests_first_phases: [count]
-rollback_documented: true | false
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: draft | ready-for-review | approved
-</qrspi-plan-state>
-```
-
 ## Output Template
 
 See `references/plan-template.md` for the full `plan.md` structure, frontmatter, per-phase shape
 (exact paths, RED/GREEN test steps, verification commands, rollback), and the horizontal-vs-vertical
 worked example. Load on demand for AI discipline and error recovery.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qrspi-spec` | Prior phase. Its approved `spec.md` (vertical slices + signatures) is the contract this phase makes mechanical. |
-| `qrspi-implement` | Next phase. Consumes the approved `plan.md`; refuses to execute without `status: approved`. |
-| `tdd-loop` | The inner loop the Implement phase runs per phase; Plan's test-first steps map onto RED-GREEN-REFACTOR. |
-| `feature-slice` | Stack scaffolders for the vertical slices each phase implements. |

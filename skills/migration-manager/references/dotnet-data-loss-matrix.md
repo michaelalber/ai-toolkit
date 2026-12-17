@@ -1,5 +1,14 @@
 # Data Loss Risk Matrix for EF Core Migrations
 
+## Contents
+
+- Risk Categories
+- Common Operations Matrix
+- Detection Patterns in Generated SQL
+- Mitigation Strategies
+- Decision Tree: Proceed vs Stop
+- Quick Reference: SQL Patterns to Watch For
+
 > Reference guide for detecting, categorizing, and mitigating data loss risks in Entity Framework Core migrations.
 
 ## Risk Categories

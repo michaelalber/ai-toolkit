@@ -1,5 +1,14 @@
 # Telerik UI Security Reference
 
+## Contents
+
+- Important: Different Telerik Product Lines
+- Part 1: Telerik UI for Blazor (.NET 10+)
+- Part 2: Telerik UI for ASP.NET MVC (.NET Framework 4.8)
+- Part 3: Telerik UI for ASP.NET AJAX (WebForms)
+- Search Commands
+- References
+
 Comprehensive security guidance for Telerik UI components in .NET applications.
 
 ---

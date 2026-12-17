@@ -1,5 +1,16 @@
 # Feature Folder Patterns
 
+## Contents
+
+- Folder Structure Overview
+- Command Pattern
+- Query Pattern
+- Paginated Query Pattern
+- Notification Pattern
+- FreeMediator Registration
+- Correct vs Incorrect Folder Structures
+- Void Command Pattern
+
 ## Folder Structure Overview
 
 Every vertical slice feature lives in its own folder under `Features/`. Features are grouped by domain area, then by specific operation.

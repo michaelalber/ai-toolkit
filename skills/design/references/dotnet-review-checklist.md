@@ -1,5 +1,23 @@
 # Architecture Review Checklist
 
+## Contents
+
+- 0. Framework & Dependencies Pre-Check
+- 1. Solution Structure & Patterns
+- 1a. CQRS with FreeMediator (if applicable)
+- 1b. Mapster (if applicable)
+- 2. Blazor Hosting & Reliability
+- 3. State Management
+- 4. Data Access
+- 5. Security
+- 6. API Design
+- 7. Observability
+- 8. Dependency Injection
+- 9. Testability
+- 10. Performance
+- 11. Telerik UI for Blazor
+- Knowledge Base Lookups
+
 ## 0. Framework & Dependencies Pre-Check
 
 ### Target Framework

@@ -1,5 +1,17 @@
 # FreeMediator Pipeline Behaviors
 
+## Contents
+
+- Overview
+- Behavior Registration
+- Validation Behavior
+- Logging Behavior
+- Transaction Behavior
+- Caching Behavior
+- Complete Registration
+- Testing Pipeline Behaviors in Isolation
+- Behavior Design Rules
+
 ## Overview
 
 Pipeline behaviors in FreeMediator intercept every request before (and after) it reaches the handler. They implement the decorator pattern: each behavior wraps the next behavior or the handler itself, forming a pipeline. Cross-cutting concerns like validation, logging, transactions, and caching are implemented as behaviors rather than being duplicated in every handler.

@@ -2,16 +2,13 @@
 name: qrspi-spec
 audience: team
 description: >
-  QRSPI Spec phase -- a Design Brain-Dump the human redirects ("brain surgery"), followed by a
-  vertically-sliced Structure Outline. Use for "/qrspi-spec <feature>", "design discussion for X",
-  "structure outline for X", "spec out X from the research". Do NOT use for an open-ended design
-  chat; this phase consumes research.md and produces an approved spec.md.
+  QRSPI Spec phase: turns research.md into an agreed design, a Design Brain-Dump the human
+  redirects and then a vertically sliced Structure Outline with one acceptance test per slice,
+  written to spec.md. Use for "/qrspi-spec <feature>", "design discussion for X", "structure
+  outline for X" or "spec out X from the research".
 ---
 
 # QRSPI Spec
-
-> "Plans are worthless, but planning is everything."
-> -- Adapted from Dwight D. Eisenhower
 
 ## Core Philosophy
 
@@ -29,8 +26,6 @@ the source workflow's stages 3 (Design Discussion) and 4 (Structure Outline); se
 3. VERTICAL SLICES -- the Structure Outline slices work mock-API -> front-end -> database with a
    checkpoint per slice; never organize by horizontal layer
 4. SIGNATURES, NOT IMPLEMENTATIONS -- the outline is a "C header file": types and signatures, no bodies
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `spec.md` with progress and tell the
-   user to start a fresh session.
 
 ## Workflow
 
@@ -64,31 +59,7 @@ REPORT
 constraints) plus a vertically-sliced Structure Outline with one acceptance test per slice;
 `status: ready-for-review`; `design_approved: true`; user told to review before `/qrspi-plan`.
 
-## State Block
-
-```
-<qrspi-spec-state>
-phase: PRE-FLIGHT | BRAIN-DUMP | STOP-LOOP | STRUCTURE-OUTLINE | REPORT | COMPLETE
-feature_folder: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
-research_present: true | false      # MUST be true to proceed
-design_approved: true | false       # MUST be true before the Structure Outline
-brain_dump_revisions: [count]
-slices_outlined: [count]
-context_budget: under-40 | approaching-60 | checkpoint-now
-status: draft | ready-for-review | approved
-</qrspi-spec-state>
-```
-
 ## Output Template
 
 See `references/spec-template.md` for the full `spec.md` structure and frontmatter, and
 `references/stage-mapping.md` for the 8-stage source -> 5-phase QRSPI mapping.
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qrspi-research` | Prior phase. Its objective `research.md` is the factual ground for the Brain-Dump. |
-| `qrspi-plan` | Next phase. Consumes the approved `spec.md`; refuses to plan without it. |
-| `owasp-security-review` | Per-change Secure-by-Design mode: expert provider for risk identification and mitigation mapping in the Structure Outline. |
-| `feature-slice` | Stack scaffolders for the vertical slices the Structure Outline defines. |

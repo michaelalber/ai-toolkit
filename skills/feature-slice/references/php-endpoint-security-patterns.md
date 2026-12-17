@@ -1,5 +1,15 @@
 # API Security Patterns (Laravel)
 
+## Contents
+
+- Sanctum token authentication
+- Rate limiting
+- CORS
+- Consistent error envelope
+- Mass-assignment protection
+- Security headers (optional middleware)
+- Checklist
+
 Auth, rate limiting, CORS, and a consistent error envelope. Aligned with OWASP API Security Top 10.
 
 ## Sanctum token authentication

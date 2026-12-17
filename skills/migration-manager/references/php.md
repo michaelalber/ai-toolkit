@@ -1,5 +1,13 @@
 # PHP / Laravel — migration manager
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this after DETECT finds `composer.json` with `laravel/framework` and a `database/migrations/` directory. It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [dangerous operations](php-dangerous-operations.md) · [discipline and recovery](php-discipline-and-recovery.md) · [principles and anti-patterns](php-domain-principles-and-anti-patterns.md) · [safety checklist](php-migration-safety-checklist.md) · [output templates](php-output-templates.md).
 
 > "A migration you cannot roll back is a deployment you cannot reverse."

@@ -2,15 +2,11 @@
 name: requirements-capture
 audience: team
 description: >
-  Converts raw stakeholder input into structured, source-attributed requirements for
-  spec-driven development, with the PM deciding at every step. Three modes: transcript
-  (Zoom/Slack/Teams transcripts or AI meeting summaries, reviewed block by block to drop small
-  talk), email (email threads, SOWs, change requests and pasted documents, read in chronological
-  order with sender attribution and contradictions flagged), and consolidate (merges two or more
-  capture documents into one bundle with canonical REQ-XXX IDs, deduplication and cross-document
-  contradictions for the PM). Use when given a transcript, meeting notes, an email thread, SOW
-  or change request to turn into requirements, or several capture documents to merge before
-  spec generation. Not for writing the spec itself (qrspi-spec).
+  Turns raw stakeholder input into source-attributed requirements, with the PM deciding every
+  item. Modes: transcript (meeting transcripts and AI summaries), email (threads, SOWs, change
+  requests) and consolidate (merges capture documents into one bundle with REQ-XXX IDs). Use
+  when given a transcript, meeting notes, an email thread, SOW or change request to turn into
+  requirements, or capture documents to merge.
 ---
 
 # Requirements Capture
@@ -41,15 +37,12 @@ Pick the mode from the input, LOAD its file, then follow that file's phases.
 | Consolidate | two or more capture documents in `captures/` | `references/consolidate.md` | LOAD → DEDUPLICATE → RESOLVE → RENUMBER → OUTPUT | unified bundle + `req-registry.md` with `REQ-XXX` |
 
 One raw input → its capture mode. Several capture documents → consolidate. A single capture
-document needs no consolidation; raw input goes through a capture mode first.
+document needs no consolidation; raw input goes through a capture mode first. The consolidated
+bundle feeds `qrspi-questions` (a feature) or `qraspi-questions` (a new system).
 
 Deeper files, loaded when a mode file points at them:
 - Transcript: `references/transcript-capture-templates.md`, `references/transcript-signal-types.md`, `references/transcript-discipline-and-recovery.md`
 - Email: `references/email-capture-templates.md`, `references/email-thread-parsing.md`, `references/email-capture-discipline.md`
 - Consolidate: `references/consolidate-req-registry-guide.md`, `references/consolidate-operating-guide.md`, `references/consolidate-discipline-and-recovery.md`
 
-Each mode file carries its own state block and output template.
-
-## Integration with Other Skills
-
-- **`qrspi-questions`** / **`qraspi-questions`** — The consolidated bundle feeds the Questions phase of a feature or a new system.
+Each mode file carries its own state block, output template and knowledge-base lookups. If grounded-code-mcp is unavailable, continue and say so.

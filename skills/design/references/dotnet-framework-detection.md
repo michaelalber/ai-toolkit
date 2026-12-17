@@ -1,5 +1,14 @@
 # .NET Framework Detection & Upgrade Assessment
 
+## Contents
+
+- Quick Framework Detection
+- Project Style Detection
+- Framework Compatibility Issues
+- Upgrade Complexity Assessment
+- Framework-Specific Concerns
+- Recommended Actions by Framework
+
 ## Quick Framework Detection
 
 ```bash

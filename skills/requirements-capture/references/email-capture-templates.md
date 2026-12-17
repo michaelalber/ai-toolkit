@@ -1,5 +1,13 @@
 # Email Capture — Templates
 
+## Contents
+
+- INTAKE — Intake Template
+- PARSE — Parse Summary Log
+- EXTRACT — Extraction Signal Guide
+- OUTPUT — Capture Document Template
+- Session Opening
+
 All phase templates and the capture document structure. Loaded just-in-time during the
 INTAKE → PARSE → EXTRACT → OUTPUT loop.
 

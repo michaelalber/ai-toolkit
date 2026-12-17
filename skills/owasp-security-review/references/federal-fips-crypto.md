@@ -1,5 +1,16 @@
 # FIPS 140-3 Cryptographic Requirements
 
+## Contents
+
+- Overview
+- Approved vs Non-Approved Algorithms
+- .NET Implementation Patterns
+- TLS Configuration
+- Search Patterns for Non-Compliance
+- Common Findings
+- FIPS Compliance Checklist
+- References
+
 Federal Information Processing Standard (FIPS) 140-3 compliant cryptography requirements for .NET applications in federal environments.
 
 ---

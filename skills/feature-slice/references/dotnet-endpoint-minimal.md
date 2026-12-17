@@ -1,5 +1,13 @@
 # .NET Minimal API — feature-slice endpoint scope
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block Format
+- Output Templates
+- Integration with Other Skills
+
 Load this when DETECT finds an ASP.NET Core project that maps endpoints with `MapGet`/`MapGroup` (or a new API project). It holds this stack's constraints, phases, state fields and templates; the shared workflow is in `SKILL.md`. Deeper files, on demand: [endpoint patterns](dotnet-endpoint-minimal-patterns.md) · [versioning strategies](dotnet-endpoint-minimal-versioning.md) · [security patterns](dotnet-endpoint-minimal-security.md) · [operating guide](dotnet-endpoint-minimal-operating-guide.md).
 
 > "Minimal APIs are ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core."

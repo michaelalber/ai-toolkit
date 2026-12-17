@@ -1,5 +1,15 @@
 # Security Patterns — FastAPI Scaffolder
 
+## Contents
+
+- JWT Bearer Token Authentication
+- API Key Authentication
+- OAuth2 Password Flow (for user login endpoint)
+- Rate Limiting with slowapi
+- CORS Configuration
+- Settings with pydantic-settings
+- Router Registration in main.py
+
 Reference for the `feature-slice` endpoint scope (Python / FastAPI). JWT authentication, API key auth, OAuth2, role-based access, and CORS configuration patterns.
 
 ---

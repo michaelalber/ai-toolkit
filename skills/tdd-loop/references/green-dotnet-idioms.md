@@ -1,5 +1,17 @@
 # .NET Implementation Idioms
 
+## Contents
+
+- House Test Stack
+- Minimal Class Patterns
+- Test Framework Patterns
+- Running Tests
+- Exception Handling
+- Async Patterns
+- Dependency Injection
+- Common Minimal Implementations
+- What NOT to Add
+
 ## House Test Stack
 
 Use this unless the repo already uses something else (the repo wins).

@@ -25,8 +25,6 @@ documentation, not new machinery**.
 3. NO NEW MACHINERY -- the seam is documentation only. Write one artifact, hand off, stop
 4. EXPLICIT HANDOFF -- `graduation.md` ends with the QRSPI bootstrap instruction (run /qrspi-questions
    in this repo); after it, QRASPI is complete for this system
-5. CONTEXT BUDGET: keep utilization under 40%. At 60%, write `graduation.md` with progress and tell
-   the user to start a fresh session.
 
 ## Workflow
 

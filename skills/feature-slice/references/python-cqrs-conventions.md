@@ -1,5 +1,16 @@
 # CQRS Conventions — Python Feature Slice
 
+## Contents
+
+- Overview
+- Naming Conventions
+- When to Use Separate Read/Write Services vs. One Service
+- Single Service Pattern (Simple Features)
+- Split Service Pattern (Complex Features)
+- Async Patterns
+- Dependency Injection for Split Services
+- Testing CQRS Services
+
 Reference for the `feature-slice` skill. Structural CQRS naming and separation conventions for Python without a mediator library.
 
 ---

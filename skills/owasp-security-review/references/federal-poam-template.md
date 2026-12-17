@@ -1,5 +1,12 @@
 # POA&M Entry Template — Federal Security Overlay
 
+## Contents
+
+- POA&M Entry Format
+- Scheduled Completion Date Guidelines
+- Example POA&M Entries
+- Risk Acceptance Template
+
 Reference for the `owasp-security-review federal mode` skill. Use during the REPORT phase to format findings as Plan of Action and Milestones entries for ATO package submission.
 
 ---

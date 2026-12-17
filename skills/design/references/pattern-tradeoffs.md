@@ -1,5 +1,16 @@
 # Pattern-tradeoff mode
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Templates
+- Domain Principles Table
+- AI Discipline Rules
+- Anti-Patterns in Pattern Selection
+- Error Recovery
+
 Loaded by `design` (patterns mode) when the user brings one design decision and wants 2–3 patterns
 compared, not a whole-system review. Formerly the `pattern-tradeoff-analyzer` skill (merged
 2026-12-14); content moved verbatim. Deeper material: `references/pattern-catalog.md`,

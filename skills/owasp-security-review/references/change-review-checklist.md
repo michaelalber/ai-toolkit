@@ -1,5 +1,16 @@
 # Secure by Design — Change Review Checklist
 
+## Contents
+
+- A. Root cause and class elimination
+- B. Code-level controls
+- C. Secure-by-default behavior
+- D. Logging and alerting
+- E. Dependencies and supply chain
+- F. Pipeline
+- G. OWASP 2025 areas the CISA source doesn't cover (addition)
+- H. Stack notes (addition — not from the CISA source)
+
 > A companion to `secure-by-design.md`. Run it against every change that touches input handling, data access, auth, configuration, error handling, logging, dependencies or deployment.
 > The OWASP mapping uses the **OWASP Top 10:2025** categories (listed below). Sections A–F come from the CISA guidance. **Sections G and H are additions**, not from the CISA source.
 

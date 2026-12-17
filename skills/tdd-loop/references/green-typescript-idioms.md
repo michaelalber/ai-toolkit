@@ -1,5 +1,17 @@
 # TypeScript Implementation Idioms
 
+## Contents
+
+- Minimal Class Patterns
+- Test Framework Patterns
+- Running Tests
+- Exception Handling
+- Async Patterns
+- Mocking Patterns
+- Type Patterns
+- Common Minimal Implementations
+- What NOT to Add
+
 ## Minimal Class Patterns
 
 ### Simple Class

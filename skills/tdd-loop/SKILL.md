@@ -2,16 +2,13 @@
 name: tdd-loop
 audience: team
 description: >
-  The canonical RED-GREEN-REFACTOR inner loop. Enforces behavioral, structure-insensitive tests
-  and prohibits horizontal slicing. Use when writing any new code test-first, managing TDD phase
-  transitions, or as the inner loop for qrspi-implement, qraspi-implement, or any other
-  implementation skill. Do NOT use to audit existing test suites — use evaluate-tests instead.
+  The canonical RED-GREEN-REFACTOR inner loop: one failing behavioral test, the minimum code to
+  pass it, then refactor, with no horizontal slicing. Use when writing new code test-first,
+  managing TDD phase transitions, or as the inner loop for qrspi-implement, qraspi-implement or
+  any implementation skill.
 ---
 
 # TDD (Red-Green-Refactor)
-
-> "Write tests that are sensitive to behavior changes, insensitive to structure changes."
-> — Kent Beck
 
 ## Core Philosophy
 TDD is the engine of high-confidence development. It replaces guesswork with a mathematical proof of correctness: a test that fails, followed by the minimum possible code to make it pass. By cycling through RED-GREEN-REFACTOR, we ensure every line of code is required, every behavior is verified, and the design remains lean.
@@ -44,7 +41,7 @@ REFACTOR
 
 **Exit criteria:** The current behavioral target is GREEN, the code is refactored for lean-design, and the state is ready for the next RED test.
 
-**Load on demand:** `references/operating-guide.md` (the two critical test properties, the horizontal-slicing failure mode — never accumulate unimplemented tests — and the per-cycle self-check). Run the knowledge-base queries in `references/operating-guide.md` before the first phase.
+**Load on demand:** `references/operating-guide.md` (the two critical test properties, the horizontal-slicing failure mode — never accumulate unimplemented tests — and the per-cycle self-check).
 
 ## State Block
 
@@ -76,11 +73,3 @@ Refer to `references/state-management.md` for state field rules and examples.
 - `references/refactoring-catalog.md`
 - `references/phase-transitions.md`
 - `references/state-management.md`
-
-## Integration with Other Skills
-
-| Skill | Relationship |
-|-------|-------------|
-| `qrspi-implement` | Inner loop for brownfield vertical slices. |
-| `qraspi-implement` | Inner loop for greenfield vertical slices. |
-| `evaluate-tests` | Auditor that checks if the TDD loop was followed correctly. |

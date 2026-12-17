@@ -1,5 +1,18 @@
 # Decision-journal mode
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Templates
+- Domain Principles
+- Knowledge Base Lookups
+- AI Discipline Rules
+- Anti-Patterns
+- Error Recovery
+- Related skills
+
 Loaded by `design` (decisions mode) when the user wants to record an architecture decision as an ADR,
 or review past decisions at 30/90/180 days. Formerly the `architecture-journal` skill (merged
 2026-12-14); content moved verbatim. ADRs go to the target repo's `docs/adr/NNNN-*.md`. Deeper

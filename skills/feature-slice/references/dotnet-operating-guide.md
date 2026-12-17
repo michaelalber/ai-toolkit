@@ -1,5 +1,14 @@
 # .NET feature slice — operating guide
 
+## Contents
+
+- Domain Principles Table
+- Knowledge Base Lookups
+- AI Discipline Rules
+- Telerik Blazor UI Generation (Conditional)
+- Anti-Patterns Table
+- Error Recovery
+
 Depth relocated from SKILL.md; load it when the Workflow points here.
 
 ## Domain Principles Table

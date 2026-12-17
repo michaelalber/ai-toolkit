@@ -1,5 +1,18 @@
 # CUI Handling in .NET Applications
 
+## Contents
+
+- What is CUI?
+- NIST SP 800-171 Requirements
+- CUI Data Model
+- CUI Marking in UI
+- Export/Download Controls
+- Print Controls
+- Email Controls
+- Search Patterns
+- CUI Compliance Checklist
+- References
+
 Guidance for handling Controlled Unclassified Information (CUI) in .NET applications per 32 CFR Part 2002 and NIST SP 800-171.
 
 ---

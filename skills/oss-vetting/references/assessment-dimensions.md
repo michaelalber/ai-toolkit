@@ -1,5 +1,16 @@
 # Evidence, Statuses, Disqualifiers and Mappings
 
+## Contents
+
+- Status values
+- Evidence sections
+- Disqualifying findings (any one forces Reject)
+- Escalate (never auto-Reject)
+- Open-weight AI models
+- Conditions
+- Mappings (only where clean; practice/control level)
+- C4 framing
+
 Operational depth for the `oss-vetting` skill. Loaded during COLLECT and ASSESS. Fetch URLs and JSON
 paths are in `registry-endpoints.md`.
 

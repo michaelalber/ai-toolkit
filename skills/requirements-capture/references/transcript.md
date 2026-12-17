@@ -1,5 +1,13 @@
 # Transcript Capture — requirements-capture
 
+## Contents
+
+- Core Philosophy
+- Workflow
+- State Block
+- Output Template
+- Integration with Other Skills
+
 Load this for the transcript mode of `requirements-capture`. Moved from the former `transcript-capture` skill.
 
 > "Information is not knowledge. The map is not the territory.
