@@ -24,7 +24,9 @@ DETECT     Framework (Vite/CRA/Next + React version), entry points (routes, form
 
 SCAN       Walk the React Threat Checklist below, one OWASP category at a time. Gather evidence:
              npm audit --omit=dev                       # known CVEs in the dependency tree
-             npx eslint . --plugin security             # eslint-plugin-security + jsx-a11y
+             npx eslint .                               # project config; --plugin alone enables no rules
+             # Check eslint.config.* turns on eslint-plugin-security and jsx-a11y (their recommended
+             # configs). If not, record it as a finding; do not treat a clean run as evidence.
              grep -rn "dangerously" src/                 # raw-HTML escape hatch usage
              grep -rn "localStorage\|sessionStorage" src/ # token storage
              grep -rn "VITE_\|NEXT_PUBLIC_\|process.env" src/ # secrets exposed to the bundle
