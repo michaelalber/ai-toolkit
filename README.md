@@ -7,8 +7,8 @@
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
 **16 skills, 10 agents, and 16 slash commands for AI-assisted software development** — TDD,
-structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
-and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
+a structured feature workflow, and design, security, scaffolding and migration skills for .NET,
+Python, PHP and React, each measured by an eval harness. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
 
 > Edge AI, ML, robotics, and industrial automation skills live in the companion
@@ -22,6 +22,23 @@ I kept writing the same guidance for AI coding assistants: how to run a real TDD
 for OWASP, how to scaffold a vertical slice. This toolkit encodes that guidance as reusable,
 opinionated prompts so the assistant reasons the way I'd want a senior engineer to — with discipline,
 domain knowledge, and explicit tradeoffs.
+
+## How the skills are tested
+
+A skill stays only if it beats no skill on a measured task. [`tools/skill-evals`](tools/skill-evals/README.md)
+is the harness that measures it:
+
+- **L1 lint** (no model) checks every skill's structure, pointers and frontmatter; it gates commits.
+- **L2 routing** asks a model which skill fits each of 59 prompts, including prompts where no skill
+  should fire.
+- **L3 output** runs a skill as the system prompt, with a no-skill control, and judges the reply
+  against that skill's own rules.
+
+The roster was cut from 41 skills to 16 and re-measured after every merge. On a local 27B model
+(3 samples per prompt), L2 routing picks the right skill first in **53 of 58** scoreable prompts
+(0.91), and has it in its top two every time
+([`baselines/routing-2026-12-17.run.json`](tools/skill-evals/baselines/routing-2026-12-17.run.json)). See
+[`pi/SKILLS-local.md`](pi/SKILLS-local.md) for what that means per skill on local models.
 
 ## How it works
 
@@ -78,7 +95,10 @@ Running mostly on local models? See [`docs/LOCAL-FIRST-WORKFLOW.md`](docs/LOCAL-
 
 One line per skill; the `SKILL.md` frontmatter says exactly when each one triggers.
 
-### Workflows
+Skills that cover several stacks (.NET, Python, PHP, React) detect the stack and load that
+language's reference file (`references/<lang>.md`).
+
+### Workflow
 
 | Skill                 | Purpose                                         |
 | --------------------- | ----------------------------------------------- |
@@ -90,27 +110,34 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 | `qrspi-skeleton`      | 4/6, new system only: walking skeleton, CI green |
 | `qrspi-plan`          | 5/6: vertically sliced plan                     |
 | `qrspi-implement`     | 6/6: execute the plan slice by slice; a new system then graduates |
-| `fitness-functions`   | Architecture rules as CI gates                  |
-| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
 
-### Language families
-
-Five skills cover every language. Each one detects the stack and loads that language's
-reference file (`references/<lang>.md`):
+### Design & Security
 
 | Skill                    | Purpose                                                                 |
 | ------------------------ | ----------------------------------------------------------------------- |
-| `design`                 | Grade a .NET / Python / PHP / React codebase against its own style; Socratic critique; compare 2–3 patterns; ADR journal; DDD domain model |
-| `owasp-security-review`  | OWASP Top 10 review per stack (bandit, npm audit, Telerik), a per-change Secure-by-Design gate, or a federal mode (NIST 800-53 / FIPS 140-3 / CUI / POA&M) |
-| `feature-slice`          | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
-| `migration-manager`      | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
+| `design`                 | Grade a codebase against its own style; Socratic critique; compare 2–3 patterns; ADR journal; DDD domain model |
+| `fitness-functions`      | Architecture rules as merge-blocking CI gates                           |
+| `owasp-security-review`  | OWASP Top 10 review per stack, a per-change Secure-by-Design gate, or a federal mode (NIST 800-53 / FIPS 140-3 / CUI / POA&M) |
+| `oss-vetting`            | Vet one package: integrity, SBOM, advisories, license                   |
 
-### Security, judgment, and support
+### Build
 
-| Skill                       | Purpose                                                          |
-| --------------------------- | ---------------------------------------------------------------- |
-| `oss-vetting`               | Package vetting: integrity, SBOM, advisories, license    |
-| `requirements-capture`      | Meeting transcript or email / SOW → requirements; merge captures into one bundle |
+| Skill                           | Purpose                                                          |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `feature-slice`                 | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
+| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
+
+### Data
+
+| Skill               | Purpose                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `migration-manager` | Migration lifecycle with SQL review and a tested rollback: EF Core, Alembic, Laravel |
+
+### PM
+
+| Skill                  | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `requirements-capture` | Meeting transcript or email / SOW → requirements; merge captures into one bundle |
 
 ## Agents
 
