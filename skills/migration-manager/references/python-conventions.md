@@ -14,7 +14,7 @@ rules, anti-patterns, and recovery. Per-operation locking/data-loss detail is in
 | 4 | **Zero-Downtime Awareness** | Some DDL locks tables; large-table ops need zero-downtime strategies. | Check `python-dangerous-operations.md` for lock behavior by database |
 | 5 | **Migration Ordering** | Alembic maintains a linear revision chain; branching breaks `upgrade head`. | Verify `alembic history` shows a linear chain before applying |
 | 6 | **SQL Review Mandatory** | Autogenerate isn't always correct — it misses some changes and emits wrong SQL. | Run `alembic upgrade head --sql` and review before every apply |
-| 7 | **Schema Validation** | `alembic check` reveals model/database drift. | Run `alembic check` before `revision --autogenerate` |
+| 7 | **Schema Validation** | `alembic check` reveals model/database drift; it exits non-zero whenever autogenerate would emit operations, so after a model edit it fails by design. | Before generate: only the intended operations listed. After apply: clean |
 | 8 | **Environment Parity** | SQLite behaves differently from PostgreSQL for many DDL ops. | Never test only on SQLite if production is PostgreSQL |
 | 9 | **Seed Data Management** | Data migrations belong in separate files from schema migrations. | One migration for schema, a separate one for backfill |
 | 10 | **Migration Naming** | Names describe the change, not the date. | `alembic revision -m "add_user_email_index"` — descriptive, lowercase, underscores |
@@ -34,7 +34,7 @@ rules, anti-patterns, and recovery. Per-operation locking/data-loss detail is in
 # PLAN
 alembic current                    # current revision
 alembic history --verbose          # revision chain
-alembic check                      # model/database drift (must be clean before autogenerate)
+alembic check                      # drift; after a model edit it FAILS, listing your intended ops — anything else is drift
 
 # GENERATE
 alembic revision --autogenerate -m "descriptive_name"   # or: alembic revision -m "..." (manual/data)
@@ -51,6 +51,7 @@ alembic upgrade head
 
 # APPLY
 alembic upgrade head && alembic current
+alembic check                      # must now be clean
 # rollback if needed: alembic downgrade -1
 ```
 
@@ -63,8 +64,9 @@ changes (`String(50)`→`String(100)`); index changes on custom-named columns; s
   then `alembic upgrade head --sql`, then apply — never `upgrade head` straight after generate.
 - **Test rollback before staging.** Always `alembic upgrade head` then `alembic downgrade -1` on a
   dev database before applying to staging. An untested `downgrade()` is not a rollback plan.
-- **`alembic check` before autogenerate.** If `check` reports drift, investigate first — the models
-  and database may be out of sync for a reason (manual migration, hotfix, prior failed migration).
+- **`alembic check` before autogenerate.** After your model edit it fails by design; read the list.
+  Any operation you did not intend is drift — investigate first (manual migration, hotfix, prior
+  failed migration). After apply, `check` must be clean.
 
 ## Anti-Patterns
 
@@ -87,7 +89,7 @@ changes (`String(50)`→`String(100)`); index changes on custom-named columns; s
 1. `alembic history` for the chain; `alembic current` for the DB's revision
 2. Compare the schema to the models manually; identify the drift source (hotfix, failed migration, model change without migration)
 3. Intentional drift → create a migration formalizing it. Unintentional → decide which is correct and align
-4. Never `revision --autogenerate` until `check` is clean
+4. Never `revision --autogenerate` until `check` lists only your intended operations
 
 **Migration fails mid-execution** (DB in unknown state):
 1. `alembic current`; inspect the schema manually to see what applied

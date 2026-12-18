@@ -29,7 +29,8 @@ recovery live in `references/python-conventions.md`.
 ```
 PLAN          Identify the model change; assess data-loss risk; identify zero-downtime needs; plan
               the downgrade; decide one migration or several (schema vs. data backfill).
-              Run: alembic current · alembic history · alembic check (must be clean).
+              Run: alembic current · alembic history · alembic check. Clean before the model edit;
+              after it, check must list only the intended operations (it exits non-zero by design).
 
 GENERATE      alembic revision --autogenerate -m "descriptive_name"  (or empty for manual/data).
               STOP and review the generated file — autogenerate misses views/triggers, equivalent
@@ -41,10 +42,12 @@ REVIEW SQL    alembic upgrade head --sql  AND  alembic downgrade -1 --sql. Verif
 TEST ROLLBACK On dev only: upgrade head → verify → downgrade -1 → verify returns to prior state →
               upgrade head again. (Checklists: python-migration-safety-checklist.md.)
 
-APPLY         alembic upgrade head → alembic current to confirm. Roll back with downgrade -1 if needed.
+APPLY         alembic upgrade head → alembic current to confirm → alembic check clean. Roll back with
+              downgrade -1 if needed.
 ```
 
-**Exit criteria:** `alembic check` clean before generate; generated file and upgrade/downgrade SQL
+**Exit criteria:** `alembic check` reports no unexplained drift before generate and is clean after
+apply; generated file and upgrade/downgrade SQL
 reviewed; rollback tested on dev; applied and confirmed via `alembic current`; the revision chain
 remains linear.
 
