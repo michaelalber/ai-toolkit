@@ -3,7 +3,7 @@
 ## Contents
 
 - Applicable Directives
-- DOE Order 205.1B Key Requirements
+- DOE Order 205.1D Key Requirements
 - DOE Site-Specific Requirements
 - Security Assessment Requirements
 - Development and Deployment Requirements
@@ -19,15 +19,17 @@ Security requirements specific to Department of Energy environments and other DO
 
 | Directive | Title | Relevance |
 |-----------|-------|-----------|
-| DOE Order 205.1B | Department of Energy Cyber Security Program | Primary cybersecurity policy |
-| DOE Order 206.1 | Department of Energy Privacy Program | PII handling |
-| DOE Order 206.2 | Identity, Credential, and Access Management | ICAM requirements |
-| DOE Order 471.6 | Information Security | Classification and CUI |
-| NNSA NAP 70.4 | Information Security | NNSA-specific requirements |
+| DOE Order 205.1D | Department of Energy Cyber Security Program | Primary cybersecurity policy |
+| DOE Order 206.1A | Department of Energy Privacy Program | PII handling |
+| DOE Order 206.2 | Identity, Credential, and Access Management | ICAM requirements (confirm the current change number) |
+| DOE Order 471.6 | Information Security | Classified information |
+| DOE Order 471.7 | Controlled Unclassified Information | CUI (replaced OUO in 2022) |
+
+Revisions as of 2026-12: confirm on the DOE Directives site before citing. <!-- VERIFY: whether DOE O 470.7 (2026-07-23) cancels 471.6/471.7 for some facilities -->
 
 ---
 
-## DOE Order 205.1B Key Requirements
+## DOE Order 205.1D Key Requirements
 
 ### System Categorization
 
@@ -43,40 +45,32 @@ DOE systems are categorized based on potential impact:
 
 ### Required Security Controls
 
-DOE 205.1B incorporates NIST SP 800-53 controls with DOE-specific parameters:
+DOE O 205.1D implements the NIST RMF (SP 800-37) and SP 800-53 controls. It does not set lockout counts,
+idle timeouts or audit retention: those are organization-defined parameters in the site's SSP. Values marked
+"site-defined" below are common examples, not DOE requirements; take the real value from the SSP.
 
 #### Authentication Requirements
 
 ```csharp
-// DOE requires stronger authentication for Moderate/High systems
-
-// Minimum password requirements (DOE exceeds NIST minimums)
+// DOE O 205.1D: phishing-resistant MFA (PIV or equivalent at AAL3) for all network users and any cloud
+// service; no SMS, voice, OTP or push. Once that MFA is mandatory, no special-character or rotation rules.
 services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
-    options.Password.RequiredLength = 15;  // DOE: 15+ for Moderate/High
-    options.Password.RequiredUniqueChars = 8;
+    options.Password.RequiredLength = 15;  // NIST SP 800-63B-4: 15+ when the password is the only factor
+    // No composition rules (800-63B-4); screen against a breached-password blocklist instead
 
-    // Lockout: More restrictive than baseline
-    options.Lockout.MaxFailedAccessAttempts = 3;  // DOE: 3 attempts
-    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
+    options.Lockout.MaxFailedAccessAttempts = 3;  // site-defined (AC-7); 800-63B-4 caps it at 100
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);  // site-defined
 });
-
-// MFA required for:
-// - All privileged access
-// - Remote access
-// - Access to High-impact systems
-// - Access to CUI/UCNI
 ```
 
 #### Session Management
 
 ```csharp
-// DOE session timeout requirements
+// Idle timeout is site-defined (AC-11/AC-12). DOE O 205.1D: remote connections log off after 12 hours.
 services.ConfigureApplicationCookie(options =>
 {
-    // DOE Moderate: 15 minutes inactivity
-    // DOE High: 10 minutes inactivity (or less)
-    options.ExpireTimeSpan = TimeSpan.FromMinutes(15);
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(15);  // site-defined example
     options.SlidingExpiration = true;
 
     // Concurrent session control
@@ -89,10 +83,10 @@ services.ConfigureApplicationCookie(options =>
 
 #### Audit Requirements
 
-DOE requires comprehensive audit logging beyond standard NIST requirements:
+The site defines the auditable events (AU-2) in its SSP; this is a typical set:
 
 ```csharp
-// Required audit events for DOE systems
+// Typical audit events for DOE systems
 public interface IDoeAuditService
 {
     // Authentication events
@@ -116,7 +110,7 @@ public interface IDoeAuditService
     void LogMalwareDetection(string location, string signature);
 }
 
-// Audit record retention: Minimum 3 years (DOE 205.1B)
+// Audit record retention: organization-defined (NIST AU-11); DOE O 205.1D sets no period, so confirm with the site cyber office
 ```
 
 ---
@@ -305,16 +299,10 @@ public class IncidentService
 {
     public async Task ReportIncident(SecurityIncident incident)
     {
-        // Categorize per DOE incident categories
+        // DOE O 205.1D: report to iJC3 per iJC3 procedures and OMB/CISA federal reporting requirements.
+        // Take categories and deadlines from current iJC3 guidance; do not hard-code the old CAT 1-4 table.
         incident.Category = CategorizeIncident(incident);
-
-        // Determine reporting timeline
         var reportingDeadline = GetReportingDeadline(incident.Category);
-
-        // CAT 1 (Root compromise, APT): 1 hour
-        // CAT 2 (Denial of service, unauthorized access): 2 hours
-        // CAT 3 (Malicious code, improper usage): 1 day
-        // CAT 4 (Investigation): 1 week
 
         _logger.LogCritical(
             "SECURITY_INCIDENT Category={Category} Deadline={Deadline} Description={Desc}",
@@ -340,7 +328,7 @@ DOE requires secure SDLC practices:
 | Development | Secure coding | OWASP guidelines |
 | Testing | Security testing | SAST/DAST scans |
 | Deployment | Hardened configs | CIS benchmarks |
-| Operations | Vulnerability management | Patch within 30 days (critical) |
+| Operations | Vulnerability management | KEV catalog deadlines (BOD 22-01, named in DOE O 205.1D); others per site policy |
 
 ### Configuration Management
 
@@ -363,8 +351,8 @@ public class Startup
 // Security settings must be in approved configuration management
 public class SecuritySettings
 {
-    public int SessionTimeoutMinutes { get; init; } = 15;  // Immutable in production
-    public int MaxLoginAttempts { get; init; } = 3;
+    public int SessionTimeoutMinutes { get; init; } = 15;  // site-defined; immutable in production
+    public int MaxLoginAttempts { get; init; } = 3;        // site-defined
     public bool RequireMfa { get; init; } = true;
 }
 ```
@@ -413,11 +401,10 @@ grep -rn "SelfApproval\|SeparationOfDuties\|Approve.*Own" --include="*.cs"
 ## Compliance Checklist
 
 ### Authentication (IA)
-- [ ] Passwords 15+ characters
-- [ ] Account lockout after 3 failures
-- [ ] MFA for privileged access
-- [ ] MFA for remote access
-- [ ] Session timeout 15 min (Moderate) or 10 min (High)
+- [ ] Phishing-resistant MFA (PIV/AAL3) for network users and cloud access; no SMS/OTP/push
+- [ ] Passwords 15+ characters where a password is the only factor; no composition rules
+- [ ] Lockout threshold and idle timeout match the SSP's values
+- [ ] Remote connections logged off after 12 hours
 
 ### Access Control (AC)
 - [ ] Role-based access control implemented
@@ -430,7 +417,7 @@ grep -rn "SelfApproval\|SeparationOfDuties\|Approve.*Own" --include="*.cs"
 - [ ] All authorization decisions logged
 - [ ] CUI/UCNI access logged
 - [ ] Privileged operations logged
-- [ ] Audit records retained 3+ years
+- [ ] Audit records retained for the SSP's AU-11 period
 
 ### Data Protection (SC)
 - [ ] TLS 1.2+ for all transmission
@@ -448,8 +435,9 @@ grep -rn "SelfApproval\|SeparationOfDuties\|Approve.*Own" --include="*.cs"
 
 ## References
 
-- DOE Order 205.1B: https://www.directives.doe.gov/directives-documents/200-series/0205.1-BOrder-b
-- DOE Order 206.1: https://www.directives.doe.gov/directives-documents/200-series/0206.1-BOrder
+- DOE Order 205.1D (approved 2024-04-30; cancels 205.1C Chg 1, which replaced 205.1B): https://www.energy.gov/sites/default/files/2024-05/205.1D.pdf
+- DOE Order 206.1A (approved 2024-01-19): https://www.directives.doe.gov/news/new-doe-o-206.1a
+- DOE Order 471.7 (CUI, 2022): https://www.directives.doe.gov/news/new-doe-o-471-7-controlled-unclassified-information
 - NIST SP 800-53 Rev 5: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
 - NIST SP 800-137: https://csrc.nist.gov/publications/detail/sp/800-137/final
 - CUI Registry: https://www.archives.gov/cui

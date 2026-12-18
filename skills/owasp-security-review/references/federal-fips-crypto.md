@@ -18,10 +18,10 @@ Federal Information Processing Standard (FIPS) 140-3 compliant cryptography requ
 ## Overview
 
 Federal systems processing CUI, PII, or other sensitive data must use cryptographic modules with an active CMVP
-validation. New validations are FIPS 140-3; FIPS 140-2 certificates moved to the CMVP historical list in
-September 2026, so a module validated only under 140-2 is acceptable for existing systems only where the
-authorizing official allows it — check the certificate status on the CMVP site, do not assume it.
-<!-- VERIFY: CMVP 140-2 historical-list date and current agency policy on historical modules -->
+validation. New validations are FIPS 140-3; all FIPS 140-2 certificates moved to the CMVP Historical List on
+September 22, 2026 (NIST CMVP FIPS 140-3 transition page), so a module validated only under 140-2 is acceptable
+for existing systems only where the authorizing official allows it — check the certificate status on the CMVP
+site, do not assume it.
 
 ### Windows FIPS Mode
 
@@ -61,7 +61,7 @@ using var md5 = MD5.Create();  // FIPS violation
 | Algorithm | FIPS Status | Key Sizes | .NET Class |
 |-----------|-------------|-----------|------------|
 | AES | Approved | 128, 192, 256 | Aes.Create() |
-| 3DES (TDEA) | **Deprecated** | 168 | TripleDES.Create() |
+| 3DES (TDEA) | **Disallowed** for encryption after 2023; decryption legacy use only (SP 800-131A r2) | 168 | TripleDES.Create() |
 | DES | **NOT Approved** | 56 | DES.Create() |
 | RC4 | **NOT Approved** | Variable | N/A |
 | Blowfish | **NOT Approved** | Variable | N/A |
@@ -90,7 +90,7 @@ using var des = DES.Create();  // FIPS violation
 | RSA | Approved | 2048 bits | RSA.Create() |
 | ECDSA | Approved | P-256, P-384, P-521 | ECDsa.Create() |
 | ECDH | Approved | P-256, P-384, P-521 | ECDiffieHellman.Create() |
-| DSA | Approved | 2048 bits | DSA.Create() |
+| DSA | **NOT Approved** for signing (FIPS 186-5); verify pre-existing signatures only | - | DSA.Create() |
 | RSA < 2048 | **NOT Approved** | - | - |
 
 ```csharp
@@ -108,21 +108,21 @@ using var rsa = RSA.Create(1024);  // Too small
 
 | Algorithm | FIPS Status | .NET Class |
 |-----------|-------------|------------|
-| PBKDF2 (HMAC-SHA256) | Approved | Rfc2898DeriveBytes |
+| PBKDF2 (HMAC-SHA256) | Approved (SP 800-132) | Rfc2898DeriveBytes.Pbkdf2() |
 | HKDF | Approved | HKDF.DeriveKey() (.NET 5+) |
-| Argon2 | Not FIPS-validated | Third-party |
-| bcrypt | Not FIPS-validated | Third-party |
+| Argon2 | Not FIPS-approved | Third-party |
+| bcrypt | Not FIPS-approved | Third-party |
 
 ```csharp
-// FIPS-COMPLIANT: PBKDF2 with SHA-256
-using var pbkdf2 = new Rfc2898DeriveBytes(
+// FIPS-COMPLIANT: PBKDF2 with SHA-256 (one-shot; the constructors are obsolete in .NET 10, SYSLIB0060)
+var key = Rfc2898DeriveBytes.Pbkdf2(
     password,
     salt,
     iterations: 600000,  // OWASP 2023 recommendation
-    HashAlgorithmName.SHA256);
-var key = pbkdf2.GetBytes(32);
+    HashAlgorithmName.SHA256,
+    outputLength: 32);
 
-// Note: While Argon2 is recommended by OWASP, it's not FIPS-validated
+// Note: While Argon2 is recommended by OWASP, it's not FIPS-approved
 // For federal systems, use PBKDF2 with high iteration count
 ```
 
@@ -278,17 +278,9 @@ public class FipsPasswordHasher : IPasswordHasher<ApplicationUser>
 
     public string HashPassword(ApplicationUser user, string password)
     {
-        using var rng = RandomNumberGenerator.Create();
-        var salt = new byte[SaltSize];
-        rng.GetBytes(salt);
-
-        using var pbkdf2 = new Rfc2898DeriveBytes(
-            password,
-            salt,
-            Iterations,
-            HashAlgorithmName.SHA256);
-
-        var hash = pbkdf2.GetBytes(HashSize);
+        var salt = RandomNumberGenerator.GetBytes(SaltSize);
+        var hash = Rfc2898DeriveBytes.Pbkdf2(
+            password, salt, Iterations, HashAlgorithmName.SHA256, HashSize);
 
         // Format: iterations.salt.hash (all base64)
         return $"{Iterations}.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(hash)}";
@@ -307,13 +299,8 @@ public class FipsPasswordHasher : IPasswordHasher<ApplicationUser>
         var salt = Convert.FromBase64String(parts[1]);
         var storedHash = Convert.FromBase64String(parts[2]);
 
-        using var pbkdf2 = new Rfc2898DeriveBytes(
-            providedPassword,
-            salt,
-            iterations,
-            HashAlgorithmName.SHA256);
-
-        var computedHash = pbkdf2.GetBytes(HashSize);
+        var computedHash = Rfc2898DeriveBytes.Pbkdf2(
+            providedPassword, salt, iterations, HashAlgorithmName.SHA256, HashSize);
 
         if (CryptographicOperations.FixedTimeEquals(storedHash, computedHash))
         {
@@ -458,7 +445,7 @@ grep -rn "private.*key.*=.*\"\|secret.*=.*\"" --include="*.cs"
 | Finding | Issue | Remediation |
 |---------|-------|-------------|
 | MD5 for password hashing | Non-FIPS, easily cracked | Use PBKDF2-SHA256 |
-| DES/3DES encryption | Deprecated, weak | Use AES-256 |
+| DES/3DES encryption | Disallowed (3DES encryption after 2023) | Use AES-256 |
 | RSA < 2048 | Key too small | Use RSA-2048+ or ECDSA |
 | System.Random for tokens | Predictable | Use RandomNumberGenerator |
 | Hardcoded encryption keys | Key exposure | Use Key Vault or HSM |

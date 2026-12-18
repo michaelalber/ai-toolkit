@@ -59,7 +59,7 @@ Each finding from the federal security review must be formatted as a POA&M entry
 | Medium | 180 days from detection |
 | Low | 365 days from detection (or next major release) |
 
-These are maximum timelines. Agency-specific requirements (DOE Order 205.1B, CMMC, FedRAMP) may impose stricter deadlines.
+These are maximum timelines. Agency-specific requirements (DOE Order 205.1D, CMMC, FedRAMP) may impose stricter deadlines.
 
 ---
 
@@ -93,7 +93,7 @@ These are maximum timelines. Agency-specific requirements (DOE Order 205.1B, CMM
 
 | Milestone | Description | Target Date | Status |
 |-----------|-------------|-------------|--------|
-| M1 | Replace hashlib.md5 with passlib argon2 in auth/utils.py | 2024-01-22 | Open |
+| M1 | Replace hashlib.md5 with hashlib.pbkdf2_hmac (SHA-256) in auth/utils.py | 2024-01-22 | Open |
 | M2 | Add migration to re-hash existing passwords on next login | 2024-01-29 | Open |
 | M3 | Run bandit to confirm B303 finding resolved | 2024-02-05 | Open |
 | M4 | Deploy to production; verify no MD5 usage remains | 2024-02-14 | Open |

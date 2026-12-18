@@ -88,7 +88,7 @@ asks to skip the base review, explain why it is required and offer to run both.
 6. RECOMMEND: prioritized remediation (Critical first; backend fixes where the client was the symptom)
 7. FEDERAL (federal context only): load references/federal.md; categorize (FIPS 199), map every
    finding to a NIST control (AC, AU, IA, SC, SI, CM, SR), assess FIPS crypto, CUI flows, supply
-   chain and DOE O 205.1B; one POA&M entry per finding
+   chain and DOE O 205.1D; one POA&M entry per finding
 8. Deliver both outputs (plus the federal report and POA&M in federal mode)
 ```
 

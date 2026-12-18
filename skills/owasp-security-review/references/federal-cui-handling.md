@@ -23,24 +23,32 @@ Guidance for handling Controlled Unclassified Information (CUI) in .NET applicat
 
 ### Common CUI Categories in DOE/NNSA
 
-| Category | Marking | Examples |
-|----------|---------|----------|
-| Privacy | CUI//SP-PRVCY | PII, personnel records |
-| Proprietary | CUI//SP-PROPIN | Trade secrets, business data |
-| Export Controlled | CUI//SP-EXPT | ITAR/EAR controlled |
-| Critical Infrastructure | CUI//SP-PCII | Infrastructure protection |
-| Nuclear (UCNI) | CUI//SP-UCNI | Unclassified nuclear info |
-| Patent | CUI//SP-PATENT | Invention disclosures |
-| Official Use Only | CUI//SP-OUO | Internal government info |
+Most categories are **Specified or Basic depending on the authority** that makes the information CUI. A
+Specified authority gets the `SP-` banner; a Basic one gets the plain `CUI` banner (the category marking,
+without `SP-`, is optional). Check the authority on the category's NARA CUI Registry page.
+
+| Registry category | Specified banner | Basic banner | Examples |
+|-------------------|------------------|--------------|----------|
+| General Privacy | CUI//SP-PRVCY | CUI (or CUI//PRVCY) | PII, personnel records |
+| General Proprietary Business Information | CUI//SP-PROPIN | CUI (or CUI//PROPIN) | Trade secrets, business data |
+| Export Controlled | CUI//SP-EXPT | CUI (or CUI//EXPT) | ITAR/EAR controlled |
+| Protected Critical Infrastructure Information | CUI//SP-PCII | — (Specified only) | Infrastructure protection |
+| Unclassified Controlled Nuclear Information – Energy | CUI//SP-UCNI | CUI (or CUI//UCNI) | Unclassified nuclear info |
+| Inventions | — (Basic only) | CUI (or CUI//INVENT) | Invention disclosures (also Patent Applications `APP`, Secrecy Orders `PSEC`, both Basic) |
+| Official Use Only (legacy) | No CUI marking: DOE rescinded OUO with DOE O 471.7 (2022); re-mark under the matching CUI category | | Internal government info |
 
 ### CUI Marking Examples
 
 ```
-CUI//SP-PRVCY                    - Privacy information
-CUI//SP-UCNI                     - Nuclear information
-CUI//NOFORN                      - Not releasable to foreign nationals
-CUI//SP-PRVCY//SP-PROPIN         - Multiple categories
+CUI//SP-PRVCY                    - Privacy information, Specified authority
+CUI//SP-UCNI                     - Nuclear information, Specified authority
+CUI                              - Any Basic category
+CUI//NOFORN                      - Limited dissemination control NOFORN (portion marking NF)
+CUI//SP-EXPT/SP-PRVCY            - Multiple categories
 ```
+<!-- VERIFY: multi-category separator ("/" between categories) and CUI//NOFORN banner form against the CUI Marking Handbook; the Registry pages show neither -->
+
+Source: NARA CUI Registry category pages and Limited Dissemination Controls (archives.gov/cui/registry), checked 2026-12-18.
 
 ---
 
@@ -123,7 +131,7 @@ public class CuiAuditService : ICuiAuditService
             auditRecord.Outcome);
     }
 
-    // 3.3.1: Retain for minimum 3 years
+    // Retention period is organization-defined (800-53 AU-11, per the NARA schedule); 3 years is an example
     public async Task ArchiveOldRecords()
     {
         var cutoffDate = DateTime.UtcNow.AddYears(-3);
@@ -601,7 +609,7 @@ grep -rn "CuiAudit\|LogCui\|AuditLog" --include="*.cs"
 - [ ] All CUI exports logged
 - [ ] All CUI prints logged
 - [ ] All CUI emails logged
-- [ ] Audit logs retained 3+ years
+- [ ] Audit logs retained for the organization-defined period (AU-11)
 - [ ] Audit logs protected from modification
 
 ### Data Protection

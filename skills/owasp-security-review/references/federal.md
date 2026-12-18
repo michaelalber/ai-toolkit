@@ -38,7 +38,7 @@ REPORT         Emit the POA&M (references/federal-poam-template.md) + federal ex
 | **FIPS 140-3 crypto** | Only modules with an active CMVP validation (140-3; 140-2 certificates are historical) and approved algorithms for security functions (per-language table below); no MD5/SHA1/DES; approved RNG | SC-13 |
 | **CUI handling** | CUI not in logs, dev/test data, or error output; encrypted in transit (TLS 1.2+) and at rest; access-controlled (references/federal-cui-handling.md) | MP · SC · AC |
 | **EO 14028 supply chain** | SBOM produced; dependencies provenance-checked; signed artifacts | SR · SA |
-| **DOE Order 205.1B** | DOE cybersecurity program requirements where applicable (confirm the current revision with the site's cyber office) <!-- VERIFY: whether DOE O 205.1B has been superseded --> (references/federal-doe-cybersecurity.md) | PM |
+| **DOE Order 205.1D** | DOE cybersecurity program requirements where applicable (205.1D, approved 2024-04-30, cancels 205.1C Chg 1, which replaced 205.1B; confirm the current revision with the site's cyber office) (references/federal-doe-cybersecurity.md) | PM |
 
 ### FIPS 140-3 crypto — per-language approved usage
 
@@ -47,7 +47,7 @@ they run on a FIPS-validated module (OS/OpenSSL provider in FIPS mode). Check th
 
 | Language | Use (with a validated module underneath) | Not FIPS-approved — avoid for security functions |
 |----------|----------------------|------------------------------|
-| **.NET** | `System.Security.Cryptography` over CNG (Windows) or OpenSSL (Linux) in FIPS mode; `Aes`, `SHA256+`, `Rfc2898DeriveBytes` (SHA-256) for passwords, `RandomNumberGenerator` | `MD5`, `SHA1`, `DES`, `TripleDES`, third-party Argon2/bcrypt |
+| **.NET** | `System.Security.Cryptography` over CNG (Windows) or OpenSSL (Linux) in FIPS mode; `Aes`, `SHA256+`, `Rfc2898DeriveBytes.Pbkdf2` (SHA-256) for passwords, `RandomNumberGenerator` | `MD5`, `SHA1`, `DES`, `TripleDES` (encryption), `DSA` (signing), third-party Argon2/bcrypt |
 | **Python** | `cryptography` on a FIPS-mode OpenSSL; `hashlib` SHA-256+; `hashlib.pbkdf2_hmac` (SHA-256) for passwords; `secrets`/`os.urandom` | `hashlib.md5/sha1` for security, `random` for tokens, bcrypt/Argon2 (not FIPS-approved) |
 | **PHP** | `openssl_*` with AES-GCM on a FIPS-mode OpenSSL; `hash_pbkdf2('sha256', …)` for passwords; `random_bytes` | `sodium_*` (libsodium is not FIPS-validated), `password_hash` with Argon2id or bcrypt (not FIPS-approved), `md5`, `sha1`, `mcrypt`, `mt_rand`/`uniqid` |
 | **React (TS)** | Do crypto **server-side** behind FIPS-validated TLS; `crypto.getRandomValues` / Web Crypto only for non-secret nonces; tokens in httpOnly cookies | any client-side encryption/hashing as a security control, `Math.random` for tokens, secrets shipped in the bundle (`VITE_`/`NEXT_PUBLIC_`) |
@@ -61,7 +61,7 @@ Federal executive templates: [federal executive templates](references/federal-ex
 ```markdown
 ## Federal Security Review — [System]
 **Base review**: [owasp-security-review, stack, date] · **Categorization (FIPS 199)**: [Low/Moderate/High]
-**Frameworks**: NIST SP 800-53 Rev 5 · FIPS 140-3 · EO 14028 · DOE 205.1B
+**Frameworks**: NIST SP 800-53 Rev 5 · FIPS 140-3 · EO 14028 · DOE 205.1D
 
 ### Executive Summary
 [Posture vs ATO. The most serious compliance gap in plain language. Recommendation.]

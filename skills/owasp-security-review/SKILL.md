@@ -80,7 +80,7 @@ and its own state block; the checklist is
 For federal systems (DOE, DOD, national lab, FISMA/ATO, CUI), run the base review first, then
 `CONFIRM BASE → MAP → ASSESS → REPORT`: map every finding to a NIST SP 800-53 control, assign a
 FIPS 199 impact level, assess FIPS 140-3 crypto (a validated module, not just a strong algorithm),
-CUI handling, EO 14028 supply chain and DOE O 205.1B, and emit every finding as a POA&M entry.
+CUI handling, EO 14028 supply chain and DOE O 205.1D, and emit every finding as a POA&M entry.
 Load [references/federal.md](references/federal.md) for the dimensions and the per-language FIPS
 table; depth is in [references/federal-nist-800-53-mapping.md](references/federal-nist-800-53-mapping.md),
 [references/federal-fips-crypto.md](references/federal-fips-crypto.md),
