@@ -2,11 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Skills](https://img.shields.io/badge/skills-16-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-16-blue)](#agents)
+[![Agents](https://img.shields.io/badge/agents-10-blue)](#agents)
 [![Commands](https://img.shields.io/badge/commands-16-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**16 skills, 16 agents, and 16 slash commands for AI-assisted software development** — TDD,
+**16 skills, 10 agents, and 16 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -114,12 +114,11 @@ reference file (`references/<lang>.md`):
 
 ## Agents
 
-16 agents, identical in Claude Code and OpenCode format.
+10 agents, identical in Claude Code and OpenCode format.
 
-- **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
-  `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `design-review-agent`,
-  `owasp-security-agent`, `feature-slice-agent`, `migration-agent` (the
-  last four work on any supported language). Browse [`claude/agents/`](claude/agents/).
+- **General:** `tdd-agent`, `code-review-agent`, `pm-capture-agent`, `oss-vetting-agent`,
+  `owasp-security-agent` (any supported language). Other jobs run
+  through the skills. Browse [`claude/agents/`](claude/agents/).
 - **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`
   (no edit access), `qrspi-builder` (edits source), and the read-only `research-file-locator`,
   `research-code-analyzer`, `research-pattern-finder`.

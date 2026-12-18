@@ -4,7 +4,9 @@ agent: build
 subtask: true
 ---
 
-Use the research-agent to investigate: $ARGUMENTS
+Investigate: $ARGUMENTS
+
+Search the knowledge base and the web; cross-check each claim against at least two sources and cite them.
 
 Structure output as:
 1. Key findings (3-5 bullets)
