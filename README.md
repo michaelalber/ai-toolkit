@@ -125,7 +125,7 @@ language's reference file (`references/<lang>.md`).
 | Skill                           | Purpose                                                          |
 | ------------------------------- | ---------------------------------------------------------------- |
 | `feature-slice`                 | Scaffold a feature as a vertical slice, or one endpoint with OpenAPI, versioning and auth: .NET (CQRS, Minimal API or existing controllers), FastAPI, Laravel, React |
-| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
+| `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on GitLab or GitHub (other hosts adapted): standard stack, private feeds, protected branches, CI template |
 
 ### Data
 

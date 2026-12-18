@@ -2,14 +2,14 @@
 name: dotnet-sql-react-app-scaffold
 audience: team
 description: >
-  Scaffolds a new .NET 10 + SQL Server + React/TypeScript repo for self-hosted GitLab on a fixed
-  house stack (EF Core, FreeMediator, React Aria, RTK Query, Tailwind; xUnit + Shouldly + Moq,
-  Vitest, Playwright in pytest), with root config files, private NuGet/npm feeds, branch
-  protection and a CI template that is not yet enabled. Use when starting a new full-stack .NET
-  + MS SQL + React project on GitLab.
+  Scaffolds a new .NET 10 + SQL Server + React/TypeScript repo on a fixed house stack (EF Core,
+  FreeMediator, React Aria, RTK Query, Tailwind; xUnit + Shouldly + Moq, Vitest, Playwright in
+  pytest), with root config files, private NuGet/npm feeds, branch protection and a CI template
+  that is not yet enabled, for GitLab or GitHub (other hosts adapted). Use when starting a new
+  full-stack .NET + MS SQL + React project.
 ---
 
-# .NET + SQL + React App Scaffold (Self-Hosted GitLab)
+# .NET + SQL + React App Scaffold
 
 ## Core Philosophy
 
@@ -25,9 +25,9 @@ is local verification, and nothing in the repo or the report claims a pipeline r
 1. ROOT-OWNED RULES — compiler/style/tool versions live in repo-root files (`Directory.Build.props`, `.editorconfig`, `global.json`, `.nvmrc`/`packageManager`, `.config/dotnet-tools.json`), never only on a dev machine.
 2. WARNINGS ARE ERRORS — `TreatWarningsAsErrors` + `EnforceCodeStyleInBuild` + `NuGetAudit` in `Directory.Build.props`; `dotnet format --verify-no-changes` runs locally.
 3. SECRETS NEVER IN REPO — connection strings in User Secrets locally; registry tokens via environment variables; the repo carries only templates (`.env.example`, `nuget.config`/`.npmrc` with `%VAR%`/`${VAR}` placeholders).
-4. PRIVATE FEEDS ARE SCOPED — org packages restore only from the GitLab registry (NuGet `packageSourceMapping`, npm scope registry); everything else from the public or mirrored feed.
+4. PRIVATE FEEDS ARE SCOPED — org packages restore only from the org registry on the host (NuGet `packageSourceMapping`, npm scope registry); everything else from the public or mirrored feed.
 5. VERIFY BY RUNNING — the exit gate is commands actually executed locally with captured exit codes, never a claim.
-6. NO PHANTOM PIPELINE — the CI file ships as `.gitlab-ci.template.yml`. Never describe it as running, green, or gating merges; enabling it is a separate, approved step (`references/gitlab-ci.md` → "Enabling CI").
+6. NO PHANTOM PIPELINE — the CI file ships as `ci/<host>-ci.template.yml`, where the host does not run it. Never describe it as running, green, or gating merges; enabling it is a separate, approved step (the host file → "Enabling CI").
 
 The full principle set, discipline rules, anti-patterns, and recovery steps live in
 `references/conventions.md`.
@@ -36,15 +36,18 @@ The full principle set, discipline rules, anti-patterns, and recovery steps live
 
 ```
 DETECT      Check `dotnet --version`, `node -v`, `python3 --version`, and whether the target
-            holds code. An empty dir, or an empty GitLab project (no commits, or only
+            holds code. An empty dir, or an empty hosted project (no commits, or only
             README/LICENSE/.gitignore), proceeds. Existing source → STOP and route to
-            design grade mode. Ask for the org's
-            GitLab host, the npm scope of the design system, and the NuGet group/project id.
+            design grade mode. Ask which host (GitLab, GitHub, other) and load its file:
+            references/host-gitlab.md or references/host-github.md. Other host (Azure
+            DevOps, Forgejo/Codeberg, Bitbucket, …): adapt the closest host file and mark
+            every host-specific line `# VERIFY:`. Then ask the host file's DETECT questions
+            (org feeds, design-system scope); no private packages → skip the org feeds.
 
 SCAFFOLD    Create the repo layout and root files (references/repo-files.md):
               Directory.Build.props · .editorconfig · global.json · .nvmrc · .gitignore
               nuget.config · .config/dotnet-tools.json (dotnet-ef) · App.slnx
-              .gitlab-ci.template.yml (NOT .gitlab-ci.yml — see constraint 6)
+              ci/<host>-ci.template.yml (NOT the live CI path — see constraint 6)
               src/Api · src/web (.npmrc, .env.example) · tests/Api.UnitTests
               tests/Api.IntegrationTests · tests/e2e-python
 
@@ -65,24 +68,24 @@ DB          EF Core 10 + SqlServer provider, initial DbContext and first migrati
             All tests run on SQL Server with migrations applied, never EF Core InMemory:
             LocalDB on Windows, else TEST_SQL_CONNECTION (Developer edition or container).
 
-GITLAB      Protected branches + merge-request settings (references/gitlab-setup.md). Leave
-            "Pipelines must succeed" OFF until CI is enabled.
+HOST        Branch protection + merge/pull-request settings (host file → project or repository
+            settings). Leave required CI checks OFF until CI is enabled.
 
 VERIFY      Run locally and capture exit codes: dotnet build -c Release · dotnet test ·
             dotnet format --verify-no-changes · (src/web) npm ci, tsc --noEmit, lint,
             npm test -- --run, npm run build · (tests/e2e-python) pytest against a local SQL
             Server with migrations applied. Non-zero → fix and re-run. Then ASK before any
             push; with approval push the initial commit (main is unprotected while the
-            project is empty), afterwards only feature branches + merge requests.
+            project is empty), afterwards only feature branches + merge/pull requests.
 
 REPORT      Setup report (references/conventions.md → "Setup report"): layout, stack wired,
-            GitLab settings applied, commands run + exit codes, CI status "template, not
-            enabled" + the enable checklist as open items.
+            host settings applied, commands run + exit codes, CI status "template, not
+            enabled" + the host file's enable checklist as open items.
 ```
 
 **Exit criteria:** layout + root files created; API, web, tests and E2E scaffolded; every
-VERIFY command exits 0 with captured exit codes; GitLab branch/MR settings applied;
-`.gitlab-ci.template.yml` present and reported as not enabled; setup report emitted. A failing
+VERIFY command exits 0 with captured exit codes; host branch/merge settings applied;
+`ci/<host>-ci.template.yml` present and reported as not enabled; setup report emitted. A failing
 command, or a missing local SQL Server for E2E, sets `phase: BLOCKED` with the blocker in
 `next_action` — never `COMPLETE`.
 
@@ -90,8 +93,8 @@ command, or a missing local SQL Server for E2E, sets `phase: BLOCKED` with the b
 
 ```
 <dotnet-sql-react-scaffold-state>
-phase: DETECT | SCAFFOLD | API+WEB | TESTS | DB | GITLAB | VERIFY | REPORT | BLOCKED | COMPLETE
-project_name: [name]
+phase: DETECT | SCAFFOLD | API+WEB | TESTS | DB | HOST | VERIFY | REPORT | BLOCKED | COMPLETE
+project_name: [name] · host: gitlab | github | other
 local_checks: build=_ tests=_ web=_ e2e=_   # pass | fail | not-run, from exit codes
 push_approved: true | false
 next_action: [the next step, or the blocker when BLOCKED]
@@ -101,6 +104,5 @@ next_action: [the next step, or the blocker when BLOCKED]
 ## Output Template
 
 - **Standard stack, root files, registry config, solution/test projects, E2E suite** — `references/repo-files.md`.
-- **`.gitlab-ci.template.yml` + enable checklist + CI variables + runner notes** — `references/gitlab-ci.md`.
-- **GitLab project settings checklist (branches, merge requests, security baseline)** — `references/gitlab-setup.md`.
-- **Depth: principles, anti-patterns, discipline rules, error recovery, setup report template** — `references/conventions.md`.
+- **Per host: feed values, CI template, enable checklist, CI secrets, branch/merge settings, host error recovery** — `references/host-gitlab.md`, `references/host-github.md`.
+- **Depth: principles, anti-patterns, discipline rules, error recovery, setup report template, security baseline** — `references/conventions.md`.

@@ -1,19 +1,47 @@
-# CI Template (`.gitlab-ci.template.yml`) + Enabling CI
+# Host: GitLab (gitlab.com or self-managed)
 
 ## Contents
 
-- Template
+- DETECT answers
+- Private feeds (values for `nuget.config` and `.npmrc`)
+- CI template (`ci/gitlab-ci.template.yml`)
 - Enabling CI (a separate, approved step — not part of the scaffold)
 - CI/CD variables (Settings → CI/CD → Variables)
 - Runner images
-- E2E database
+- Test and E2E databases
+- Project settings (protected branches, merge requests)
+- Error recovery (GitLab-specific)
 
-The scaffold writes the pipeline as **`.gitlab-ci.template.yml`**. GitLab only runs
-`.gitlab-ci.yml`, so nothing executes until a human enables it (see "Enabling CI"). Until then
-the repo, README and setup report say "CI: template, not enabled" — never "pipeline green" or
-"CI enforces".
+Everything GitLab-specific for `dotnet-sql-react-app-scaffold`. The shared files
+(`repo-files.md`, `conventions.md`) use host-neutral names; this file fills them in.
 
-## Template
+## DETECT answers
+
+Ask for: the GitLab host (`gitlab.com` or the self-managed host), the NuGet group id that holds
+`<Org>.*` packages, and the npm scope + project (or group) id of the design system.
+
+## Private feeds (values for `nuget.config` and `.npmrc`)
+
+| Placeholder in `repo-files.md` | GitLab value |
+|---|---|
+| `<org-nuget-feed>` | `https://<gitlab-host>/api/v4/groups/<group-id>/-/packages/nuget/index.json` |
+| `<org-npm-registry>` | `https://<gitlab-host>/api/v4/projects/<design-system-project-id>/packages/npm/` |
+| `<org-npm-registry-host-path>` | `//<gitlab-host>/api/v4/projects/<design-system-project-id>/packages/npm/` |
+
+If several org projects in one group publish npm packages, the group-level endpoint
+(`/api/v4/groups/<group-id>/-/packages/npm/`) replaces the project-level one in both npm lines;
+GitLab documents both for installs.
+
+Locally: `ORG_PACKAGE_USER` = your GitLab username; `ORG_PACKAGE_TOKEN` and `ORG_NPM_TOKEN` = a
+personal access token with `read_api` scope, set in your shell profile. In CI the job token is
+used instead (template below).
+
+## CI template (`ci/gitlab-ci.template.yml`)
+
+The scaffold writes the pipeline as **`ci/gitlab-ci.template.yml`**. GitLab only runs
+`.gitlab-ci.yml` at the repo root, so nothing executes until a human enables it (see "Enabling
+CI"). Until then the repo, README and setup report say "CI: template, not enabled" — never
+"pipeline green" or "CI enforces".
 
 Stages: `build` → `test` → `e2e`. Each job runs in a fresh container; the published API,
 the EF Core migration bundle and the built web app are handed forward as artifacts.
@@ -41,10 +69,10 @@ variables:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
   DOTNET_SDK_IMAGE: mcr.microsoft.com/dotnet/sdk:10.0.100   # = global.json sdk.version
-  # Private GitLab feeds (nuget.config / .npmrc read these); the job token, never a stored secret.
-  GITLAB_PACKAGE_USER: gitlab-ci-token
-  GITLAB_PACKAGE_TOKEN: $CI_JOB_TOKEN
-  GITLAB_NPM_TOKEN: $CI_JOB_TOKEN   # 404 on the design system? use a deploy token — see "Enabling CI"
+  # Private feeds (nuget.config / .npmrc read these); the job token, never a stored secret.
+  ORG_PACKAGE_USER: gitlab-ci-token
+  ORG_PACKAGE_TOKEN: $CI_JOB_TOKEN
+  ORG_NPM_TOKEN: $CI_JOB_TOKEN   # 404 on the design system? use a deploy token — see "Enabling CI"
 
 dotnet_build:
   stage: build
@@ -140,19 +168,18 @@ Do these in order; the setup report lists the unchecked ones as open items.
       this project — otherwise `CI_JOB_TOKEN` gets 403/404 on restore. GitLab also documents a
       404 when the job token installs npm packages whose dependencies live in another project;
       if `npm ci` still 404s, create a deploy token with `read_package_registry` on the
-      design-system group and store it as `GITLAB_NPM_TOKEN` (table below).
+      design-system group and store it as `ORG_NPM_TOKEN` (table below).
 - [ ] CI/CD variable `SA_PASSWORD` created (table below).
-- [ ] With the user's approval, in a merge request: `git mv .gitlab-ci.template.yml .gitlab-ci.yml`.
+- [ ] With the user's approval, in a merge request: `git mv ci/gitlab-ci.template.yml .gitlab-ci.yml`.
       The MR pipeline must pass before merge.
-- [ ] Then turn on **Pipelines must succeed** (`gitlab-setup.md`).
+- [ ] Then turn on **Pipelines must succeed** (Project settings below).
 
 ## CI/CD variables (Settings → CI/CD → Variables)
 
 | Variable | Mask | Protect | Purpose |
 |----------|------|---------|---------|
 | `SA_PASSWORD` | Yes | **No** | SA password for the throwaway SQL Server containers (`dotnet_tests` and E2E). Protected variables are not passed to feature-branch or MR pipelines, so protecting it breaks every MR. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
-
-| `GITLAB_NPM_TOKEN` (only if the job token 404s) | Yes | No | Deploy token, `read_package_registry`, for the design-system npm packages. A project variable overrides the YAML default (`$CI_JOB_TOKEN`). |
+| `ORG_NPM_TOKEN` (only if the job token 404s) | Yes | No | Deploy token, `read_package_registry`, for the design-system npm packages. A project variable overrides the YAML default (`$CI_JOB_TOKEN`). |
 
 Registry access otherwise uses `CI_JOB_TOKEN`; no stored token is needed. Deployment credentials, when
 they arrive, are masked **and** protected and scoped to their environment. Never put a real
@@ -175,3 +202,27 @@ the runner policy forbids service containers, point `TEST_SQL_CONNECTION` (serve
 create and drop their own databases, so the login needs `dbcreator`) and
 `ConnectionStrings__DefaultConnection` (dedicated E2E database) at a pre-provisioned SQL Server
 instead — masked variables — and record that choice in the setup report.
+
+## Project settings (protected branches, merge requests)
+
+Configure on the project or group: **Settings → Repository → Protected branches** and
+**Settings → Merge requests**.
+
+For `main` (and `develop` if used):
+
+- [ ] **Allowed to push and merge:** No one may push; Maintainers (or Developers) may merge — changes land only through merge requests
+- [ ] **Allowed to force push:** off
+- [ ] **Pipelines must succeed:** leave OFF while CI is a template. Turn it ON as the last step of "Enabling CI", once an MR pipeline has passed — from then on a red or missing pipeline blocks the merge
+- [ ] **All threads must be resolved:** ON
+- [ ] **Squash commits when merging:** Require (or Encourage) for a linear history on `main`
+- [ ] **Approvals:** set the team minimum (e.g. 1–2). Required approval rules are a Premium feature; on Free, approvals are optional and the minimum is a team convention to record in the setup report
+- [ ] Delete source branch after merge: ON (optional but recommended)
+
+Protect `main` only after the initial commit is pushed (an empty project has nothing to protect).
+
+## Error recovery (GitLab-specific)
+
+| Scenario | Recovery |
+|----------|----------|
+| `dotnet restore` 401/404 on the org feed | `ORG_PACKAGE_USER`/`ORG_PACKAGE_TOKEN` unset or token lacks `read_api`; in CI, the source project's job-token allowlist |
+| `npm ci` 401/404 on `@<design-system-scope>/*` | `ORG_NPM_TOKEN` unset; `.npmrc` host/project id wrong; in CI, the job-token allowlist — or, for cross-project dependencies, a deploy token as `ORG_NPM_TOKEN` |

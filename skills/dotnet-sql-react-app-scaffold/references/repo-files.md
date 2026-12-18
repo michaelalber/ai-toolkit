@@ -17,8 +17,9 @@
 - E2E suite (`tests/e2e-python/`)
 
 Full contents for what the scaffold creates. Pin versions to the current stable at scaffold time;
-never leave a placeholder version in a committed file. `<org>`, `<Org>`, `<gitlab-host>` and the
-ids are placeholders — fill them in from the answers collected in DETECT.
+never leave a placeholder version in a committed file. `<org>`, `<Org>`, `<design-system-scope>`
+and the `<org-…>` feed values are placeholders: the host file (`host-<host>.md` → "Private feeds")
+gives their form, and DETECT collects the real values.
 
 ## Standard stack
 
@@ -29,7 +30,7 @@ ids are placeholders — fill them in from the answers collected in DETECT.
 | Web | React 18+ / TypeScript, Vite, React Aria, TanStack Table, RTK Query, Tailwind v4 + the org design system (`@<design-system-scope>/*`) |
 | Web tests | Vitest + React Testing Library |
 | E2E | Playwright for **Python** (`pytest` + `pytest-playwright`) in `tests/e2e-python/` |
-| Packages | GitLab Package Registry — NuGet and npm (`@<org>/<domain>-react`); this scaffold consumes them, it does not publish |
+| Packages | The host's package registry (GitLab Package Registry, GitHub Packages, …) — NuGet and npm (`@<design-system-scope>/*`); this scaffold consumes them, it does not publish |
 
 ## Repo layout
 
@@ -40,9 +41,9 @@ repo-root/
 ├── global.json
 ├── .nvmrc
 ├── .gitignore
-├── nuget.config                 # nuget.org + GitLab feed, scoped by packageSourceMapping
+├── nuget.config                 # nuget.org + org feed, scoped by packageSourceMapping
 ├── .config/dotnet-tools.json    # dotnet-ef pinned as a local tool
-├── .gitlab-ci.template.yml      # NOT enabled — see gitlab-ci.md → "Enabling CI"
+├── ci/<host>-ci.template.yml    # NOT enabled — see host-<host>.md → "Enabling CI"
 ├── App.slnx
 ├── src/
 │   ├── Api/                     # ASP.NET Core Web API (Api.csproj)
@@ -121,8 +122,8 @@ indent_size = 2
 ```
 
 `latestPatch` accepts only the pinned feature band (10.0.1xx here); a machine with only 10.0.2xx
-fails. The CI template pins its image tag to this exact version (`DOTNET_SDK_IMAGE` in
-`gitlab-ci.md`) — bump both in the same commit.
+fails. The CI template pins its SDK to this exact version (an image tag or `global-json-file`;
+see the host file) — bump both in the same commit.
 
 ## `.nvmrc` + package manager pin
 
@@ -133,7 +134,7 @@ fails. The CI template pins its image tag to this exact version (`DOTNET_SDK_IMA
 
 ## Private registries (consume only)
 
-`nuget.config` (repo root). Package source mapping sends `<Org>.*` packages only to GitLab and
+`nuget.config` (repo root). Package source mapping sends `<Org>.*` packages only to the org feed and
 everything else only to nuget.org — no dependency confusion between feeds. On an air-gapped
 network, replace the nuget.org URL with the internal mirror.
 
@@ -143,39 +144,37 @@ network, replace the nuget.org URL with the internal mirror.
   <packageSources>
     <clear />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-    <add key="gitlab" value="https://<gitlab-host>/api/v4/groups/<group-id>/-/packages/nuget/index.json" />
+    <add key="org" value="<org-nuget-feed>" />
   </packageSources>
   <packageSourceMapping>
     <packageSource key="nuget.org">
       <package pattern="*" />
     </packageSource>
-    <packageSource key="gitlab">
+    <packageSource key="org">
       <package pattern="<Org>.*" />
     </packageSource>
   </packageSourceMapping>
   <packageSourceCredentials>
-    <gitlab>
-      <add key="Username" value="%GITLAB_PACKAGE_USER%" />
-      <add key="ClearTextPassword" value="%GITLAB_PACKAGE_TOKEN%" />
-    </gitlab>
+    <org>
+      <add key="Username" value="%ORG_PACKAGE_USER%" />
+      <add key="ClearTextPassword" value="%ORG_PACKAGE_TOKEN%" />
+    </org>
   </packageSourceCredentials>
 </configuration>
 ```
 
-`src/web/.npmrc` — the design-system scope resolves from GitLab; everything else from the
-default registry:
+`src/web/.npmrc` — the design-system scope resolves from the org registry; everything else from
+the default registry:
 
 ```ini
-@<design-system-scope>:registry=https://<gitlab-host>/api/v4/projects/<design-system-project-id>/packages/npm/
-//<gitlab-host>/api/v4/projects/<design-system-project-id>/packages/npm/:_authToken=${GITLAB_NPM_TOKEN}
+@<design-system-scope>:registry=<org-npm-registry>
+<org-npm-registry-host-path>:_authToken=${ORG_NPM_TOKEN}
 ```
 
-Both files hold only `%VAR%` / `${VAR}` references. Locally, set `GITLAB_PACKAGE_USER` to your
-username and `GITLAB_PACKAGE_TOKEN` / `GITLAB_NPM_TOKEN` to a personal access token with
-`read_api` scope (in your shell profile, never in a file in the repo). In CI the job token is
-used instead (`gitlab-ci.md`). If several org projects in one group publish npm packages, the
-group-level endpoint (`/api/v4/groups/<group-id>/-/packages/npm/`) replaces the project-level
-one in both lines; GitLab documents both for installs.
+Both files hold only `%VAR%` / `${VAR}` references. Locally, set `ORG_PACKAGE_USER`,
+`ORG_PACKAGE_TOKEN` and `ORG_NPM_TOKEN` in your shell profile, never in a file in the repo; the
+host file says which token to use. In CI the host's workflow token is used instead. No private
+packages? Leave out the `org` source, its mapping and credentials, and the `.npmrc` lines.
 
 ## `.gitignore` (additions beyond the SDK defaults)
 
@@ -233,7 +232,7 @@ integration-test factory can replace the provider before any connection string i
 cd src/web
 npm install react-aria-components @tanstack/react-table @reduxjs/toolkit react-redux
 npm install -D tailwindcss @tailwindcss/vite
-npm install @<design-system-scope>/<package>      # needs .npmrc + GITLAB_NPM_TOKEN
+npm install @<design-system-scope>/<package>      # needs .npmrc + ORG_NPM_TOKEN
 ```
 
 Tailwind v4: add `tailwindcss()` from `@tailwindcss/vite` to `vite.config.ts` plugins and
