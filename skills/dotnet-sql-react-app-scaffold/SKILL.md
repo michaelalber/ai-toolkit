@@ -56,14 +56,14 @@ API+WEB     src/Api: ASP.NET Core Web API via feature-slice (FreeMediator +
             packages (repo-files.md → "Web packages"). Wire web → API via VITE_API_BASE_URL.
 
 TESTS       Solution + xUnit projects (Shouldly, Moq; integration via WebApplicationFactory on
-            EF Core InMemory) with one passing test each; Python E2E suite (pytest +
+            a per-factory SQL Server database) with one passing test each; Python E2E suite (pytest +
             pytest-playwright) whose conftest starts the API and the built web app
             (repo-files.md → "Solution and test projects", "E2E suite").
 
 DB          EF Core 10 + SqlServer provider, initial DbContext and first migration via
             migration-manager; connection string from User Secrets — never hardcoded.
-            InMemory serves unit/integration tests; E2E runs the real API on SQL Server with
-            migrations applied, so the schema is exercised once.
+            All tests run on SQL Server with migrations applied, never EF Core InMemory:
+            LocalDB on Windows, else TEST_SQL_CONNECTION (Developer edition or container).
 
 GITLAB      Protected branches + merge-request settings (references/gitlab-setup.md). Leave
             "Pipelines must succeed" OFF until CI is enabled.

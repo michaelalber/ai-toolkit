@@ -14,7 +14,8 @@ accepted ADRs -- these are the path-dependent picks Architecture locked.
 - Entrypoint: one Blazor page -> command/query handler -> EF Core -> DB, end-to-end (the walking
   slice). One slice only.
 - Health/smoke: an ASP.NET health check endpoint + an integration test hitting the slice through the
-  handler against an in-memory or TestContainers DB.
+  handler against SQL Server with the real migrations (LocalDB, or `TEST_SQL_CONNECTION` to a
+  Developer instance or container in CI) — never the EF Core InMemory provider.
 - Observability hook: structured logging + the built-in health checks middleware.
 - Secure-by-default: nullable reference types on, warnings as errors; no secrets in source (user
   secrets / env); parameterized EF queries only; auth per the ADR.

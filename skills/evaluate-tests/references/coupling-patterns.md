@@ -3,7 +3,7 @@
 ## Contents
 
 - Python (pytest)
-- C# (.NET / xUnit + NSubstitute)
+- C# (.NET / xUnit + Shouldly + Moq)
 - TypeScript (Jest / Vitest)
 - Detection Heuristics
 
@@ -74,7 +74,7 @@ def test_payment_accepted_when_valid():
 
 ---
 
-## C# (.NET / xUnit + NSubstitute)
+## C# (.NET / xUnit + Shouldly + Moq)
 
 ### Coupled: Verify internal method call
 ```csharp
@@ -82,10 +82,10 @@ def test_payment_accepted_when_valid():
 [Fact]
 public async Task Handle_SavesOrder()
 {
-    var repo = Substitute.For<IOrderRepository>();
-    var handler = new CreateOrderHandler(repo);
+    var repo = new Mock<IOrderRepository>();
+    var handler = new CreateOrderHandler(repo.Object);
     await handler.Handle(new CreateOrderCommand(...), CancellationToken.None);
-    await repo.Received(1).AddAsync(Arg.Any<Order>(), Arg.Any<CancellationToken>());
+    repo.Verify(r => r.AddAsync(It.IsAny<Order>(), It.IsAny<CancellationToken>()), Times.Once);
     // Breaks if AddAsync is renamed to SaveAsync or implementation changes
 }
 ```
@@ -99,8 +99,8 @@ public async Task Handle_WithValidCommand_ReturnsSavedOrderId()
     var handler = new CreateOrderHandler(repo);
     var result = await handler.Handle(new CreateOrderCommand(...), CancellationToken.None);
     var saved = await repo.GetByIdAsync(result.OrderId);
-    saved.Should().NotBeNull();
-    saved!.CustomerId.Should().Be(command.CustomerId);
+    saved.ShouldNotBeNull();
+    saved.CustomerId.ShouldBe(command.CustomerId);
 }
 ```
 
@@ -109,13 +109,13 @@ public async Task Handle_WithValidCommand_ReturnsSavedOrderId()
 // WRONG
 var order = new Order();
 var field = typeof(Order).GetField("_status", BindingFlags.NonPublic | BindingFlags.Instance);
-field!.GetValue(order).Should().Be(OrderStatus.Pending);
+field!.GetValue(order).ShouldBe(OrderStatus.Pending);
 ```
 
 ```csharp
 // RIGHT
 var order = new Order();
-order.Status.Should().Be(OrderStatus.Pending);
+order.Status.ShouldBe(OrderStatus.Pending);
 ```
 
 ---
@@ -171,5 +171,5 @@ it('displays formatted full name', () => {
 | `reflection` / `BindingFlags.NonPublic` | FRAGILE |
 | No `assert` / `expect` statement | THEATER |
 | `assert True` / `expect(true).toBe(true)` | THEATER |
-| `result.Should().NotThrow()` with no further assertion | THEATER |
+| `Should.NotThrow(...)` (or FluentAssertions `.Should().NotThrow()`) with no further assertion | THEATER |
 | Assertion on return value or observable state | PASS candidate |

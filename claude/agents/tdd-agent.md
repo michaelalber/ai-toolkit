@@ -33,7 +33,7 @@ Use `search_knowledge` (grounded-code-mcp) to ground decisions in authoritative 
 | `search_knowledge("minimal implementation fake it triangulation")` | During GREEN phase when the right implementation strategy is unclear |
 | `search_knowledge("code smell refactoring catalog")` | During REFACTOR phase when identifying what to improve |
 | `search_knowledge("unit test AAA arrange act assert")` | When structuring tests to confirm AAA conventions |
-| `search_knowledge("xUnit FluentAssertions NSubstitute patterns")` | When writing .NET tests — assert library and mock setup idioms |
+| `search_knowledge("xUnit Shouldly Moq test patterns")` | When writing .NET tests — assert library and mock setup idioms |
 | `search_knowledge("pytest fixture mock pattern")` | When writing Python tests — fixture and mock conventions |
 | `search_knowledge("Jest TypeScript test patterns")` | When writing JavaScript/TypeScript tests |
 | `search_knowledge("test isolation deterministic fast")` | When a test is slow, flaky, or stateful — diagnose and fix |

@@ -25,7 +25,7 @@ ids are placeholders — fill them in from the answers collected in DETECT.
 | Tier | Stack |
 |------|-------|
 | API | C# 13 / .NET 10, ASP.NET Core Web API, EF Core 10 (SQL Server), FreeMediator, FluentValidation, Mapster, Serilog; Elsa 3 for workflows — add it with the first workflow, not in the skeleton |
-| .NET tests | xUnit + Shouldly + Moq; EF Core InMemory for unit and integration tests |
+| .NET tests | xUnit + Shouldly + Moq; SQL Server for unit and integration tests (LocalDB or `TEST_SQL_CONNECTION`), never EF Core InMemory |
 | Web | React 18+ / TypeScript, Vite, React Aria, TanStack Table, RTK Query, Tailwind v4 + the org design system (`@<design-system-scope>/*`) |
 | Web tests | Vitest + React Testing Library |
 | E2E | Playwright for **Python** (`pytest` + `pytest-playwright`) in `tests/e2e-python/` |
@@ -253,7 +253,6 @@ for p in tests/Api.UnitTests tests/Api.IntegrationTests; do
   dotnet add "$p" reference src/Api/Api.csproj
   dotnet add "$p" package Shouldly
   dotnet add "$p" package Moq                       # never 4.20.0 (shipped SponsorLink)
-  dotnet add "$p" package Microsoft.EntityFrameworkCore.InMemory
 done
 dotnet add tests/Api.IntegrationTests package Microsoft.AspNetCore.Mvc.Testing
 dotnet sln App.slnx add src/Api/Api.csproj tests/Api.UnitTests/Api.UnitTests.csproj tests/Api.IntegrationTests/Api.IntegrationTests.csproj
@@ -261,14 +260,34 @@ dotnet restore && dotnet build -c Release   # must exit 0 before moving on
 ```
 
 Each test project gets at least one passing test so `dotnet test` proves the wiring (Shouldly +
-Moq; conventions in `tdd-loop/references/green-dotnet-idioms.md`). The integration
-factory swaps SQL Server for InMemory. Adding a second provider does not remove the first, so it
-removes every registration that is generic over the context first:
+Moq; conventions in `tdd-loop/references/green-dotnet-idioms.md`). Tests run against SQL Server,
+the production database — never the EF Core InMemory provider. `TEST_SQL_CONNECTION` names the
+server (no database); without it the factory uses LocalDB, which exists only on Windows. Each
+factory gets its own database, migrated on creation and deleted on dispose. Adding a second
+`AddDbContext` does not remove the first, so the factory removes every registration that is
+generic over the context first:
 
 ```csharp
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
-    private readonly string _databaseName = Guid.NewGuid().ToString();
+    // LocalDB by default (integrated security, no secret in code); CI sets TEST_SQL_CONNECTION.
+    private static readonly string Server =
+        Environment.GetEnvironmentVariable("TEST_SQL_CONNECTION")
+        ?? @"Server=(localdb)\MSSQLLocalDB;Integrated Security=True;TrustServerCertificate=True";
+
+    private readonly string _connectionString = new SqlConnectionStringBuilder(Server)
+    {
+        InitialCatalog = $"AppTests_{Guid.NewGuid():N}",
+    }.ConnectionString;
+
+    public ApiFactory()
+    {
+        using var db = CreateContext();
+        db.Database.Migrate();   // the real migrations
+    }
+
+    private AppDbContext CreateContext() =>
+        new(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(_connectionString).Options);
 
     protected override void ConfigureWebHost(IWebHostBuilder builder) =>
         builder.ConfigureTestServices(services =>
@@ -282,8 +301,18 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
                 services.Remove(descriptor);
             }
 
-            services.AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase(_databaseName));
+            services.AddDbContext<AppDbContext>(o => o.UseSqlServer(_connectionString));
         });
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            using var db = CreateContext();
+            db.Database.EnsureDeleted();   // idempotent
+        }
+        base.Dispose(disposing);
+    }
 }
 
 public sealed class HealthTests(ApiFactory factory) : IClassFixture<ApiFactory>
@@ -301,8 +330,9 @@ public sealed class HealthTests(ApiFactory factory) : IClassFixture<ApiFactory>
 ```
 
 `WebApplicationFactory<Program>` needs a public `Program`: add `public partial class Program;` to
-`Program.cs` if the compiler reports it inaccessible. InMemory does not enforce relational
-constraints, transactions, or SQL translation — those are covered by the E2E run on SQL Server.
+`Program.cs` if the compiler reports it inaccessible. Unit tests that touch `AppDbContext` use the
+same server: one shared migrated database, each test class in a never-committed transaction
+(`feature-slice/references/dotnet-testing.md` → Test Database).
 
 ## E2E suite (`tests/e2e-python/`)
 

@@ -22,9 +22,11 @@ Use this unless the repo already uses something else (the repo wins).
 - **Mock only external boundaries** (mediator `ISender`, HTTP, email, clock); never mock the
   unit under test, a value object, or `DbContext`/`DbSet`.
 - **No EF Core InMemory provider.** Microsoft discourages it for testing (no transactions, no
-  raw SQL, different query behavior — learn.microsoft.com/ef/core/testing). Test queries
-  against SQL Server (WebApplicationFactory + a test database or container); use SQLite
-  in-memory only when a real database is not available.
+  raw SQL, different query behavior — learn.microsoft.com/ef/core/testing). Test against SQL
+  Server, the production database: LocalDB on Windows, otherwise Developer edition or a
+  container via `TEST_SQL_CONNECTION`. Handler tests run in a never-committed transaction;
+  each WebApplicationFactory gets its own database. No SQLite stand-in. Setup:
+  `feature-slice/references/dotnet-testing.md` → Test Database.
 - Validators: FluentValidation's `TestValidate()` with `ShouldHaveValidationErrorFor`.
 
 ```csharp

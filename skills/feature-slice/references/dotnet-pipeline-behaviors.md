@@ -686,12 +686,12 @@ Each pipeline behavior should be testable independently of the handler and other
 ### Testing the Validation Behavior
 
 ```csharp
-using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
 using FreeMediator;
+using Moq;
 using MyApp.Common.Behaviors;
-using NSubstitute;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Common.Behaviors;
@@ -716,21 +716,22 @@ public class ValidationBehaviorTests
         await behavior.Handle(new TestRequest("test"), Next, CancellationToken.None);
 
         // Assert
-        nextCalled.Should().BeTrue();
+        nextCalled.ShouldBeTrue();
     }
 
     [Fact]
     public async Task Handle_WhenValidationFails_ThrowsValidationException()
     {
         // Arrange
-        var validator = Substitute.For<IValidator<TestRequest>>();
-        validator.ValidateAsync(Arg.Any<ValidationContext<TestRequest>>(), Arg.Any<CancellationToken>())
-            .Returns(new ValidationResult(new[]
+        var validator = new Mock<IValidator<TestRequest>>();
+        validator
+            .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<TestRequest>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult(new[]
             {
                 new ValidationFailure("Name", "Name is required")
             }));
 
-        var behavior = new ValidationBehavior<TestRequest, TestResponse>(new[] { validator });
+        var behavior = new ValidationBehavior<TestRequest, TestResponse>(new[] { validator.Object });
 
         // Act
         var act = () => behavior.Handle(
@@ -739,19 +740,20 @@ public class ValidationBehaviorTests
             CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<ValidationException>()
-            .Where(ex => ex.Errors.Any(e => e.PropertyName == "Name"));
+        var ex = await Should.ThrowAsync<ValidationException>(act);
+        ex.Errors.ShouldContain(e => e.PropertyName == "Name");
     }
 
     [Fact]
     public async Task Handle_WhenValidationPasses_CallsNext()
     {
         // Arrange
-        var validator = Substitute.For<IValidator<TestRequest>>();
-        validator.ValidateAsync(Arg.Any<ValidationContext<TestRequest>>(), Arg.Any<CancellationToken>())
-            .Returns(new ValidationResult());
+        var validator = new Mock<IValidator<TestRequest>>();
+        validator
+            .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<TestRequest>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ValidationResult());
 
-        var behavior = new ValidationBehavior<TestRequest, TestResponse>(new[] { validator });
+        var behavior = new ValidationBehavior<TestRequest, TestResponse>(new[] { validator.Object });
         var nextCalled = false;
 
         // Act
@@ -761,7 +763,7 @@ public class ValidationBehaviorTests
             CancellationToken.None);
 
         // Assert
-        nextCalled.Should().BeTrue();
+        nextCalled.ShouldBeTrue();
     }
 
     // Test types
@@ -772,27 +774,30 @@ public class ValidationBehaviorTests
 
 ### Testing the Transaction Behavior
 
+The behavior opens its own transaction, so these tests cannot wrap themselves in one (SQL Server
+has no nested transactions). They use the shared SQL Server test database from
+[dotnet-testing.md](dotnet-testing.md) → Test Database, and write no rows, so nothing needs
+cleaning up. A test that does commit rows needs its own database (see `WebAppFactory` there).
+
 ```csharp
-using FluentAssertions;
-using Microsoft.EntityFrameworkCore;
 using MyApp.Common.Behaviors;
 using MyApp.Common.Interfaces;
-using MyApp.Infrastructure.Persistence;
+using MyApp.Tests.Infrastructure;
 using FreeMediator;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Common.Behaviors;
 
-public class TransactionBehaviorTests
+public class TransactionBehaviorTests : IClassFixture<SqlServerFixture>
 {
+    public TransactionBehaviorTests(SqlServerFixture _) { }
+
     [Fact]
     public async Task Handle_WhenNotTransactional_SkipsTransaction()
     {
         // Arrange
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-        var db = new AppDbContext(options);
+        await using var db = SqlServerFixture.CreateContext();
         var behavior = new TransactionBehavior<NonTransactionalRequest, string>(db);
 
         // Act
@@ -802,21 +807,15 @@ public class TransactionBehaviorTests
             CancellationToken.None);
 
         // Assert
-        result.Should().Be("done");
-        db.Database.CurrentTransaction.Should().BeNull();
+        result.ShouldBe("done");
+        db.Database.CurrentTransaction.ShouldBeNull();
     }
 
     [Fact]
     public async Task Handle_WhenTransactional_CommitsOnSuccess()
     {
         // Arrange
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite("DataSource=:memory:")
-            .Options;
-        var db = new AppDbContext(options);
-        await db.Database.OpenConnectionAsync();
-        await db.Database.EnsureCreatedAsync();
-
+        await using var db = SqlServerFixture.CreateContext();
         var behavior = new TransactionBehavior<TransactionalRequest, string>(db);
 
         // Act
@@ -826,20 +825,15 @@ public class TransactionBehaviorTests
             CancellationToken.None);
 
         // Assert
-        result.Should().Be("committed");
+        result.ShouldBe("committed");
+        db.Database.CurrentTransaction.ShouldBeNull();
     }
 
     [Fact]
     public async Task Handle_WhenTransactionalAndException_Rollbacks()
     {
         // Arrange
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite("DataSource=:memory:")
-            .Options;
-        var db = new AppDbContext(options);
-        await db.Database.OpenConnectionAsync();
-        await db.Database.EnsureCreatedAsync();
-
+        await using var db = SqlServerFixture.CreateContext();
         var behavior = new TransactionBehavior<TransactionalRequest, string>(db);
 
         // Act
@@ -849,8 +843,8 @@ public class TransactionBehaviorTests
             CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<InvalidOperationException>();
-        db.Database.CurrentTransaction.Should().BeNull();
+        await Should.ThrowAsync<InvalidOperationException>(act);
+        db.Database.CurrentTransaction.ShouldBeNull();
     }
 
     // Test types

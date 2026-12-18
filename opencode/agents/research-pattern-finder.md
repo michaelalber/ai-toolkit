@@ -113,7 +113,7 @@ From `AGENTS.md`:
 
 - Unit tests: `tests/Unit/Features/{Feature}/`
 - Naming: `MethodName_Scenario_ExpectedBehavior`
-- Mocking: NSubstitute (`Substitute.For<IInterface>()`)
+- Mocking: Moq (`new Mock<IInterface>()`)
 
 ### Precedents for similar changes
 

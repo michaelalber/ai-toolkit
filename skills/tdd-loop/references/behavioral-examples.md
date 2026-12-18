@@ -58,7 +58,7 @@ public void Handle_CreatesOrder_SetsTotal()
     var command = new CreateOrderCommand(items: testItems);
     handler.Handle(command, CancellationToken.None);
     var order = handler._lastCreatedOrder;  // accesses private field
-    order._total.Should().Be(100m);          // reads private backing field
+    order._total.ShouldBe(100m);          // reads private backing field
 }
 ```
 
@@ -75,7 +75,7 @@ public async Task Handle_WithValidItems_ReturnsOrderWithCorrectTotal()
     var result = await handler.Handle(command, CancellationToken.None);
 
     var saved = await repo.GetByIdAsync(result.OrderId);
-    saved.Total.Should().Be(100m);  // asserts through the public API
+    saved.Total.ShouldBe(100m);  // asserts through the public API
 }
 ```
 

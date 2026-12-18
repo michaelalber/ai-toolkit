@@ -74,7 +74,7 @@ blockers: none
 
 - [Feature Folder Patterns](references/dotnet-feature-folder-patterns.md) — Folder layouts, request/response records, handler classes, validators, FreeMediator registration
 - [Pipeline Behaviors](references/dotnet-pipeline-behaviors.md) — Behavior implementations for validation, logging, transactions, caching
-- [Vertical Slice Testing](references/dotnet-testing.md) — Testing patterns for handlers, validators, endpoints using xUnit and FluentAssertions
+- [Vertical Slice Testing](references/dotnet-testing.md) — Testing patterns for handlers, validators, endpoints using xUnit, Shouldly and Moq against a SQL Server test database
 
 ## Integration with Other Skills
 

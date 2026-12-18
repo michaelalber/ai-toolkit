@@ -4,6 +4,7 @@
 
 - Overview
 - Test Project Structure
+- Test Database (SQL Server)
 - Unit Testing Handlers
 - Testing Validators
 - Integration Testing With WebApplicationFactory
@@ -43,9 +44,8 @@ tests/MyApp.Tests/
       LoggingBehaviorTests.cs
       TransactionBehaviorTests.cs
   Infrastructure/
-    TestDbContextFactory.cs
+    SqlServerFixture.cs
     WebAppFactory.cs
-    TestFixtures.cs
 ```
 
 ### Naming Conventions
@@ -57,51 +57,116 @@ tests/MyApp.Tests/
 | Endpoint integration test | `[Feature]EndpointTests` | `CreateOrderEndpointTests` |
 | Notification handler test | `[HandlerName]Tests` | `SendOrderConfirmationHandlerTests` |
 
+## Test Database (SQL Server)
+
+Test against SQL Server, the production database. Do not use the EF Core InMemory provider:
+Microsoft discourages it (no transactions, no raw SQL, no relational constraints, different query
+behavior — learn.microsoft.com/ef/core/testing). Point `TEST_SQL_CONNECTION` at SQL Server
+Developer edition or a container; without it the fixture uses LocalDB, which runs only on Windows.
+
+Isolation follows Microsoft's "testing against your production database system" guidance:
+
+- **Handler tests** share one database, migrated once per run. Each test class starts a
+  transaction and never commits it, so its writes roll back when the context is disposed.
+- **Endpoint tests** cannot share that transaction (the request runs in the app's own scope), so
+  each `WebAppFactory` gets its own database, deleted when the factory is disposed.
+
+Identity columns are database-generated: never set `Id` when seeding. Read it back after
+`SaveChangesAsync`. Foreign keys are enforced, so seed every referenced row (products too).
+
+```csharp
+// tests/MyApp.Tests/Infrastructure/SqlServerFixture.cs
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using MyApp.Infrastructure.Persistence;
+
+namespace MyApp.Tests.Infrastructure;
+
+public sealed class SqlServerFixture
+{
+    // LocalDB by default (Windows only); integrated security, so no secret lives in code.
+    public static readonly string ServerConnection =
+        Environment.GetEnvironmentVariable("TEST_SQL_CONNECTION")
+        ?? @"Server=(localdb)\MSSQLLocalDB;Integrated Security=True;TrustServerCertificate=True";
+
+    private static readonly Lock CreateLock = new();
+    private static bool _created;
+
+    public SqlServerFixture()
+    {
+        lock (CreateLock)
+        {
+            if (_created) return;
+            using var db = CreateContext();
+            db.Database.EnsureDeleted();
+            db.Database.Migrate();   // the real migrations, not EnsureCreated
+            _created = true;
+        }
+    }
+
+    public static string ConnectionFor(string database) =>
+        new SqlConnectionStringBuilder(ServerConnection) { InitialCatalog = database }.ConnectionString;
+
+    public static AppDbContext CreateContext(string database = "MyAppTests") =>
+        new(new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlServer(ConnectionFor(database))
+            .Options);
+}
+```
+
 ## Unit Testing Handlers
 
-Handler tests verify business logic in isolation. The handler is instantiated directly with its dependencies -- no FreeMediator pipeline, no HTTP layer.
+Handler tests verify business logic in isolation. The handler is instantiated directly with its dependencies -- no FreeMediator pipeline, no HTTP layer. The database is real (see Test Database above); external services are mocked with Moq.
 
 ### Basic Handler Test
 
 ```csharp
 // tests/MyApp.Tests/Features/Orders/CreateOrder/CreateOrderHandlerTests.cs
-using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using MyApp.Features.Orders.CreateOrder;
 using MyApp.Infrastructure.Persistence;
+using MyApp.Tests.Infrastructure;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Features.Orders.CreateOrder;
 
-public class CreateOrderHandlerTests : IDisposable
+public class CreateOrderHandlerTests : IClassFixture<SqlServerFixture>, IDisposable
 {
     private readonly AppDbContext _db;
     private readonly CreateOrderHandler _handler;
 
-    public CreateOrderHandlerTests()
+    public CreateOrderHandlerTests(SqlServerFixture _)
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        _db = new AppDbContext(options);
+        _db = SqlServerFixture.CreateContext();
+        _db.Database.BeginTransaction();   // never committed: rolled back on Dispose
         _handler = new CreateOrderHandler(_db);
+    }
+
+    private async Task<(Customer Customer, Product[] Products)> SeedAsync(string name, int productCount)
+    {
+        var customer = new Customer { Name = name, Email = $"{name.ToLowerInvariant()}@example.com" };
+        var products = Enumerable.Range(1, productCount)
+            .Select(i => new Product { Name = $"Product {i}" })
+            .ToArray();
+        _db.Customers.Add(customer);
+        _db.Products.AddRange(products);
+        await _db.SaveChangesAsync();
+        return (customer, products);
     }
 
     [Fact]
     public async Task Handle_WithValidCommand_CreatesOrderAndReturnsResponse()
     {
         // Arrange
-        var customer = new Customer { Id = 1, Name = "Alice", Email = "alice@example.com" };
-        _db.Customers.Add(customer);
-        await _db.SaveChangesAsync();
+        var (customer, products) = await SeedAsync("Alice", 2);
 
         var command = new CreateOrderCommand(
-            CustomerId: 1,
+            CustomerId: customer.Id,
             Items: new List<OrderItemDto>
             {
-                new(ProductId: 10, Quantity: 2, UnitPrice: 25.00m),
-                new(ProductId: 20, Quantity: 1, UnitPrice: 50.00m)
+                new(ProductId: products[0].Id, Quantity: 2, UnitPrice: 25.00m),
+                new(ProductId: products[1].Id, Quantity: 1, UnitPrice: 50.00m)
             }
         );
 
@@ -109,26 +174,25 @@ public class CreateOrderHandlerTests : IDisposable
         var response = await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        response.OrderId.Should().BeGreaterThan(0);
-        response.OrderNumber.Should().StartWith("ORD-");
-        response.TotalAmount.Should().Be(100.00m);
-        response.CreatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
+        response.OrderId.ShouldBeGreaterThan(0);
+        response.OrderNumber.ShouldStartWith("ORD-");
+        response.TotalAmount.ShouldBe(100.00m);
+        response.CreatedAt.ShouldBe(DateTime.UtcNow, TimeSpan.FromSeconds(5));
     }
 
     [Fact]
     public async Task Handle_WithMultipleItems_CalculatesTotalCorrectly()
     {
         // Arrange
-        _db.Customers.Add(new Customer { Id = 1, Name = "Bob", Email = "bob@example.com" });
-        await _db.SaveChangesAsync();
+        var (customer, products) = await SeedAsync("Bob", 3);
 
         var command = new CreateOrderCommand(
-            CustomerId: 1,
+            CustomerId: customer.Id,
             Items: new List<OrderItemDto>
             {
-                new(ProductId: 1, Quantity: 3, UnitPrice: 10.00m),
-                new(ProductId: 2, Quantity: 2, UnitPrice: 15.00m),
-                new(ProductId: 3, Quantity: 1, UnitPrice: 100.00m)
+                new(ProductId: products[0].Id, Quantity: 3, UnitPrice: 10.00m),
+                new(ProductId: products[1].Id, Quantity: 2, UnitPrice: 15.00m),
+                new(ProductId: products[2].Id, Quantity: 1, UnitPrice: 100.00m)
             }
         );
 
@@ -136,37 +200,36 @@ public class CreateOrderHandlerTests : IDisposable
         var response = await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        response.TotalAmount.Should().Be(160.00m); // (3*10) + (2*15) + (1*100)
+        response.TotalAmount.ShouldBe(160.00m); // (3*10) + (2*15) + (1*100)
     }
 
     [Fact]
     public async Task Handle_PersistsOrderToDatabase()
     {
         // Arrange
-        _db.Customers.Add(new Customer { Id = 1, Name = "Carol", Email = "carol@example.com" });
-        await _db.SaveChangesAsync();
+        var (customer, products) = await SeedAsync("Carol", 1);
 
         var command = new CreateOrderCommand(
-            CustomerId: 1,
+            CustomerId: customer.Id,
             Items: new List<OrderItemDto>
             {
-                new(ProductId: 5, Quantity: 1, UnitPrice: 42.00m)
+                new(ProductId: products[0].Id, Quantity: 1, UnitPrice: 42.00m)
             }
         );
 
         // Act
         var response = await _handler.Handle(command, CancellationToken.None);
 
-        // Assert
+        // Assert -- clear the change tracker so the read comes from SQL Server, not the context
+        _db.ChangeTracker.Clear();
         var savedOrder = await _db.Orders
             .Include(o => o.Items)
             .FirstOrDefaultAsync(o => o.Id == response.OrderId);
 
-        savedOrder.Should().NotBeNull();
-        savedOrder!.CustomerId.Should().Be(1);
-        savedOrder.Items.Should().HaveCount(1);
-        savedOrder.Items.First().Quantity.Should().Be(1);
-        savedOrder.Status.Should().Be(OrderStatus.Pending);
+        savedOrder.ShouldNotBeNull();
+        savedOrder.CustomerId.ShouldBe(customer.Id);
+        savedOrder.Items.ShouldHaveSingleItem().Quantity.ShouldBe(1);
+        savedOrder.Status.ShouldBe(OrderStatus.Pending);
     }
 
     public void Dispose()
@@ -178,50 +241,44 @@ public class CreateOrderHandlerTests : IDisposable
 
 ### Testing Handlers With External Dependencies
 
-Use NSubstitute to mock infrastructure services that the handler depends on:
+Use Moq to mock external services the handler depends on (email, HTTP, clock). Never mock the
+`DbContext`:
 
 ```csharp
 // tests/MyApp.Tests/Features/Orders/OrderPlaced/SendOrderConfirmationHandlerTests.cs
-using FluentAssertions;
-using Microsoft.EntityFrameworkCore;
+using Moq;
 using MyApp.Features.Orders.OrderPlaced;
 using MyApp.Infrastructure.Persistence;
-using NSubstitute;
+using MyApp.Tests.Infrastructure;
 using Xunit;
 
 namespace MyApp.Tests.Features.Orders.OrderPlaced;
 
-public class SendOrderConfirmationHandlerTests : IDisposable
+public class SendOrderConfirmationHandlerTests : IClassFixture<SqlServerFixture>, IDisposable
 {
     private readonly AppDbContext _db;
-    private readonly IEmailService _emailService;
+    private readonly Mock<IEmailService> _emailService = new();
     private readonly SendOrderConfirmationHandler _handler;
 
-    public SendOrderConfirmationHandlerTests()
+    public SendOrderConfirmationHandlerTests(SqlServerFixture _)
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        _db = new AppDbContext(options);
-        _emailService = Substitute.For<IEmailService>();
-        _handler = new SendOrderConfirmationHandler(_emailService, _db);
+        _db = SqlServerFixture.CreateContext();
+        _db.Database.BeginTransaction();   // never committed: rolled back on Dispose
+        _handler = new SendOrderConfirmationHandler(_emailService.Object, _db);
     }
 
     [Fact]
     public async Task Handle_SendsEmailToCustomer()
     {
         // Arrange
-        _db.Customers.Add(new Customer
-        {
-            Id: 1, Name = "Alice", Email = "alice@example.com"
-        });
+        var customer = new Customer { Name = "Alice", Email = "alice@example.com" };
+        _db.Customers.Add(customer);
         await _db.SaveChangesAsync();
 
         var notification = new OrderPlacedNotification(
             OrderId: 42,
             OrderNumber: "ORD-20250115-ABC12345",
-            CustomerId: 1,
+            CustomerId: customer.Id,
             TotalAmount: 150.00m,
             PlacedAt: DateTime.UtcNow
         );
@@ -230,12 +287,12 @@ public class SendOrderConfirmationHandlerTests : IDisposable
         await _handler.Handle(notification, CancellationToken.None);
 
         // Assert
-        await _emailService.Received(1).SendAsync(
-            to: "alice@example.com",
-            subject: Arg.Is<string>(s => s.Contains("ORD-20250115-ABC12345")),
-            body: Arg.Is<string>(b => b.Contains("$150.00")),
-            cancellationToken: Arg.Any<CancellationToken>()
-        );
+        _emailService.Verify(e => e.SendAsync(
+                "alice@example.com",
+                It.Is<string>(s => s.Contains("ORD-20250115-ABC12345")),
+                It.Is<string>(b => b.Contains("$150.00")),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
     }
 
     [Fact]
@@ -245,7 +302,7 @@ public class SendOrderConfirmationHandlerTests : IDisposable
         var notification = new OrderPlacedNotification(
             OrderId: 42,
             OrderNumber: "ORD-123",
-            CustomerId: 999, // does not exist
+            CustomerId: -1, // never a generated identity value
             TotalAmount: 50.00m,
             PlacedAt: DateTime.UtcNow
         );
@@ -254,10 +311,10 @@ public class SendOrderConfirmationHandlerTests : IDisposable
         await _handler.Handle(notification, CancellationToken.None);
 
         // Assert
-        await _emailService.DidNotReceive().SendAsync(
-            Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>(),
-            Arg.Any<CancellationToken>()
-        );
+        _emailService.Verify(e => e.SendAsync(
+                It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
     }
 
     public void Dispose()
@@ -273,26 +330,23 @@ Query handlers project data into response types. Verify the projection is correc
 
 ```csharp
 // tests/MyApp.Tests/Features/Orders/GetOrderById/GetOrderByIdHandlerTests.cs
-using FluentAssertions;
-using Microsoft.EntityFrameworkCore;
 using MyApp.Features.Orders.GetOrderById;
 using MyApp.Infrastructure.Persistence;
+using MyApp.Tests.Infrastructure;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Features.Orders.GetOrderById;
 
-public class GetOrderByIdHandlerTests : IDisposable
+public class GetOrderByIdHandlerTests : IClassFixture<SqlServerFixture>, IDisposable
 {
     private readonly AppDbContext _db;
     private readonly GetOrderByIdHandler _handler;
 
-    public GetOrderByIdHandlerTests()
+    public GetOrderByIdHandlerTests(SqlServerFixture _)
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        _db = new AppDbContext(options);
+        _db = SqlServerFixture.CreateContext();
+        _db.Database.BeginTransaction();   // never committed: rolled back on Dispose
         _handler = new GetOrderByIdHandler(_db);
     }
 
@@ -300,41 +354,38 @@ public class GetOrderByIdHandlerTests : IDisposable
     public async Task Handle_WhenOrderExists_ReturnsOrderWithItems()
     {
         // Arrange
-        var customer = new Customer { Id = 1, Name = "Alice", Email = "alice@example.com" };
-        var product = new Product { Id = 10, Name = "Widget" };
+        var customer = new Customer { Name = "Alice", Email = "alice@example.com" };
+        var product = new Product { Name = "Widget" };
         var order = new Order
         {
-            Id = 1,
             OrderNumber = "ORD-TEST-001",
-            CustomerId = 1,
             Customer = customer,
             Status = OrderStatus.Pending,
             CreatedAt = new DateTime(2025, 1, 15, 10, 0, 0, DateTimeKind.Utc),
             Items = new List<OrderItem>
             {
-                new() { ProductId = 10, Product = product, Quantity = 3, UnitPrice = 25.00m }
+                new() { Product = product, Quantity = 3, UnitPrice = 25.00m }
             }
         };
 
-        _db.Customers.Add(customer);
-        _db.Products.Add(product);
-        _db.Orders.Add(order);
+        _db.Orders.Add(order);   // adds the customer and product through navigations
         await _db.SaveChangesAsync();
+        _db.ChangeTracker.Clear();   // the handler must read from SQL Server
 
         // Act
         var response = await _handler.Handle(
-            new GetOrderByIdQuery(OrderId: 1), CancellationToken.None);
+            new GetOrderByIdQuery(OrderId: order.Id), CancellationToken.None);
 
         // Assert
-        response.Should().NotBeNull();
-        response!.OrderId.Should().Be(1);
-        response.OrderNumber.Should().Be("ORD-TEST-001");
-        response.CustomerName.Should().Be("Alice");
-        response.TotalAmount.Should().Be(75.00m);
-        response.Status.Should().Be("Pending");
-        response.Items.Should().HaveCount(1);
-        response.Items.First().ProductName.Should().Be("Widget");
-        response.Items.First().LineTotal.Should().Be(75.00m);
+        response.ShouldNotBeNull();
+        response.OrderId.ShouldBe(order.Id);
+        response.OrderNumber.ShouldBe("ORD-TEST-001");
+        response.CustomerName.ShouldBe("Alice");
+        response.TotalAmount.ShouldBe(75.00m);
+        response.Status.ShouldBe("Pending");
+        var item = response.Items.ShouldHaveSingleItem();
+        item.ProductName.ShouldBe("Widget");
+        item.LineTotal.ShouldBe(75.00m);
     }
 
     [Fact]
@@ -342,10 +393,10 @@ public class GetOrderByIdHandlerTests : IDisposable
     {
         // Act
         var response = await _handler.Handle(
-            new GetOrderByIdQuery(OrderId: 999), CancellationToken.None);
+            new GetOrderByIdQuery(OrderId: -1), CancellationToken.None);
 
         // Assert
-        response.Should().BeNull();
+        response.ShouldBeNull();
     }
 
     public void Dispose()
@@ -361,7 +412,6 @@ Validator tests verify FluentValidation rules in isolation. No handler, no datab
 
 ```csharp
 // tests/MyApp.Tests/Features/Orders/CreateOrder/CreateOrderValidatorTests.cs
-using FluentAssertions;
 using FluentValidation.TestHelper;
 using MyApp.Features.Orders.CreateOrder;
 using Xunit;
@@ -517,10 +567,14 @@ Integration tests verify the full pipeline: HTTP request -> endpoint -> mediator
 
 ### Custom WebApplicationFactory
 
+Each factory (one per test class) gets its own SQL Server database, migrated on creation and
+deleted on dispose, so test classes run in parallel without seeing each other's rows.
+
 ```csharp
 // tests/MyApp.Tests/Infrastructure/WebAppFactory.cs
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MyApp.Infrastructure.Persistence;
@@ -529,43 +583,53 @@ namespace MyApp.Tests.Infrastructure;
 
 public class WebAppFactory : WebApplicationFactory<Program>
 {
+    private readonly string _database = $"MyAppTests_{Guid.NewGuid():N}";
+
+    public WebAppFactory()
+    {
+        using var db = SqlServerFixture.CreateContext(_database);
+        db.Database.Migrate();
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.ConfigureServices(services =>
+        builder.UseEnvironment("Testing");
+        builder.ConfigureTestServices(services =>
         {
-            // Remove the existing DbContext registration
-            var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<AppDbContext>));
-
-            if (descriptor is not null)
+            // AddDbContext again does not remove the app's registration: drop every
+            // descriptor generic over the context first, then point it at this test database.
+            var existing = services
+                .Where(d => d.ServiceType == typeof(AppDbContext)
+                    || d.ServiceType.GenericTypeArguments.Contains(typeof(AppDbContext)))
+                .ToList();
+            foreach (var descriptor in existing)
             {
                 services.Remove(descriptor);
             }
 
-            // Add in-memory database for testing
-            services.AddDbContext<AppDbContext>(options =>
-            {
-                options.UseInMemoryDatabase($"TestDb-{Guid.NewGuid()}");
-            });
-
-            // Ensure the database is created
-            var sp = services.BuildServiceProvider();
-            using var scope = sp.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            db.Database.EnsureCreated();
+            services.AddDbContext<AppDbContext>(o =>
+                o.UseSqlServer(SqlServerFixture.ConnectionFor(_database)));
         });
+    }
 
-        builder.UseEnvironment("Testing");
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            using var db = SqlServerFixture.CreateContext(_database);
+            db.Database.EnsureDeleted();   // idempotent, safe if Dispose runs twice
+        }
+        base.Dispose(disposing);
     }
 
     /// <summary>
-    /// Seed data for a specific test. Each test gets its own scope.
+    /// Seed data for a specific test and return what the test needs (usually generated ids).
     /// </summary>
-    public async Task SeedDataAsync(Func<AppDbContext, Task> seedAction)
+    public async Task<T> SeedDataAsync<T>(Func<AppDbContext, Task<T>> seedAction)
     {
         using var scope = Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await seedAction(db);
+        return await seedAction(db);
     }
 }
 ```
@@ -576,10 +640,10 @@ public class WebAppFactory : WebApplicationFactory<Program>
 // tests/MyApp.Tests/Features/Orders/CreateOrder/CreateOrderEndpointTests.cs
 using System.Net;
 using System.Net.Http.Json;
-using FluentAssertions;
 using MyApp.Features.Orders.CreateOrder;
 using MyApp.Infrastructure.Persistence;
 using MyApp.Tests.Infrastructure;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Features.Orders.CreateOrder;
@@ -599,17 +663,21 @@ public class CreateOrderEndpointTests : IClassFixture<WebAppFactory>
     public async Task Post_WithValidOrder_Returns201Created()
     {
         // Arrange
-        await _factory.SeedDataAsync(async db =>
+        var (customerId, productId) = await _factory.SeedDataAsync(async db =>
         {
-            db.Customers.Add(new Customer { Id = 1, Name = "Alice", Email = "alice@example.com" });
+            var customer = new Customer { Name = "Alice", Email = "alice@example.com" };
+            var product = new Product { Name = "Widget" };
+            db.Customers.Add(customer);
+            db.Products.Add(product);
             await db.SaveChangesAsync();
+            return (customer.Id, product.Id);
         });
 
         var command = new CreateOrderCommand(
-            CustomerId: 1,
+            CustomerId: customerId,
             Items: new List<OrderItemDto>
             {
-                new(ProductId: 10, Quantity: 2, UnitPrice: 25.00m)
+                new(ProductId: productId, Quantity: 2, UnitPrice: 25.00m)
             }
         );
 
@@ -617,15 +685,15 @@ public class CreateOrderEndpointTests : IClassFixture<WebAppFactory>
         var response = await _client.PostAsJsonAsync("/api/orders", command);
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.Created);
+        response.StatusCode.ShouldBe(HttpStatusCode.Created);
 
         var body = await response.Content.ReadFromJsonAsync<CreateOrderResponse>();
-        body.Should().NotBeNull();
-        body!.OrderId.Should().BeGreaterThan(0);
-        body.TotalAmount.Should().Be(50.00m);
+        body.ShouldNotBeNull();
+        body.OrderId.ShouldBeGreaterThan(0);
+        body.TotalAmount.ShouldBe(50.00m);
 
-        response.Headers.Location.Should().NotBeNull();
-        response.Headers.Location!.ToString().Should().Contain($"/api/orders/{body.OrderId}");
+        response.Headers.Location.ShouldNotBeNull();
+        response.Headers.Location.ToString().ShouldContain($"/api/orders/{body.OrderId}");
     }
 
     [Fact]
@@ -641,10 +709,10 @@ public class CreateOrderEndpointTests : IClassFixture<WebAppFactory>
         var response = await _client.PostAsJsonAsync("/api/orders", command);
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
         var body = await response.Content.ReadAsStringAsync();
-        body.Should().Contain("At least one item is required");
+        body.ShouldContain("At least one item is required");
     }
 
     [Fact]
@@ -663,10 +731,10 @@ public class CreateOrderEndpointTests : IClassFixture<WebAppFactory>
         var response = await _client.PostAsJsonAsync("/api/orders", command);
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
 
         var body = await response.Content.ReadAsStringAsync();
-        body.Should().Contain("A valid customer is required");
+        body.ShouldContain("A valid customer is required");
     }
 }
 ```
@@ -675,10 +743,10 @@ public class CreateOrderEndpointTests : IClassFixture<WebAppFactory>
 // tests/MyApp.Tests/Features/Orders/GetOrderById/GetOrderByIdEndpointTests.cs
 using System.Net;
 using System.Net.Http.Json;
-using FluentAssertions;
 using MyApp.Features.Orders.GetOrderById;
 using MyApp.Infrastructure.Persistence;
 using MyApp.Tests.Infrastructure;
+using Shouldly;
 using Xunit;
 
 namespace MyApp.Tests.Features.Orders.GetOrderById;
@@ -698,49 +766,45 @@ public class GetOrderByIdEndpointTests : IClassFixture<WebAppFactory>
     public async Task Get_WhenOrderExists_Returns200WithOrder()
     {
         // Arrange
-        await _factory.SeedDataAsync(async db =>
+        var orderId = await _factory.SeedDataAsync(async db =>
         {
-            var customer = new Customer { Id = 1, Name = "Alice", Email = "alice@example.com" };
-            var product = new Product { Id = 10, Name = "Widget" };
-            db.Customers.Add(customer);
-            db.Products.Add(product);
-            db.Orders.Add(new Order
+            var order = new Order
             {
-                Id = 1,
                 OrderNumber = "ORD-TEST",
-                CustomerId = 1,
-                Customer = customer,
+                Customer = new Customer { Name = "Alice", Email = "alice@example.com" },
                 Status = OrderStatus.Pending,
                 CreatedAt = DateTime.UtcNow,
                 Items = new List<OrderItem>
                 {
-                    new() { ProductId = 10, Product = product, Quantity = 2, UnitPrice = 25.00m }
+                    new() { Product = new Product { Name = "Widget" }, Quantity = 2, UnitPrice = 25.00m }
                 }
-            });
+            };
+            db.Orders.Add(order);
             await db.SaveChangesAsync();
+            return order.Id;
         });
 
         // Act
-        var response = await _client.GetAsync("/api/orders/1");
+        var response = await _client.GetAsync($"/api/orders/{orderId}");
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
         var body = await response.Content.ReadFromJsonAsync<GetOrderByIdResponse>();
-        body.Should().NotBeNull();
-        body!.OrderNumber.Should().Be("ORD-TEST");
-        body.CustomerName.Should().Be("Alice");
-        body.Items.Should().HaveCount(1);
+        body.ShouldNotBeNull();
+        body.OrderNumber.ShouldBe("ORD-TEST");
+        body.CustomerName.ShouldBe("Alice");
+        body.Items.ShouldHaveSingleItem();
     }
 
     [Fact]
     public async Task Get_WhenOrderDoesNotExist_Returns404()
     {
         // Act
-        var response = await _client.GetAsync("/api/orders/999");
+        var response = await _client.GetAsync("/api/orders/-1");
 
         // Assert
-        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
     }
 }
 ```
@@ -807,97 +871,20 @@ Summary of what to test for each behavior:
 
 ## Test Helpers and Utilities
 
-### In-Memory DbContext Factory
+The two helpers are `SqlServerFixture` (Test Database, above) and `WebAppFactory` (Integration
+Testing, above). Test packages: `xunit`, `Shouldly`, `Moq` (never 4.20.0, which shipped
+SponsorLink), `Microsoft.AspNetCore.Mvc.Testing`; the SQL Server provider comes in through the app
+project. Write assertions with Shouldly directly; add no custom assertion layer.
 
-```csharp
-// tests/MyApp.Tests/Infrastructure/TestDbContextFactory.cs
-using Microsoft.EntityFrameworkCore;
-using MyApp.Infrastructure.Persistence;
+### Running the tests
 
-namespace MyApp.Tests.Infrastructure;
+```bash
+# Windows, LocalDB: no setup
+dotnet test
 
-public static class TestDbContextFactory
-{
-    public static AppDbContext Create()
-    {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseInMemoryDatabase(Guid.NewGuid().ToString())
-            .Options;
-
-        var db = new AppDbContext(options);
-        db.Database.EnsureCreated();
-        return db;
-    }
-
-    public static AppDbContext CreateWithSeed(Action<AppDbContext> seed)
-    {
-        var db = Create();
-        seed(db);
-        db.SaveChanges();
-        return db;
-    }
-}
-```
-
-### Usage in Tests
-
-```csharp
-public class GetOrderByIdHandlerTests
-{
-    [Fact]
-    public async Task Handle_ReturnsCorrectOrder()
-    {
-        // Arrange
-        using var db = TestDbContextFactory.CreateWithSeed(db =>
-        {
-            db.Customers.Add(new Customer { Id = 1, Name = "Alice", Email = "alice@example.com" });
-            db.Orders.Add(new Order
-            {
-                Id = 1,
-                OrderNumber = "ORD-001",
-                CustomerId = 1,
-                Status = OrderStatus.Pending,
-                CreatedAt = DateTime.UtcNow
-            });
-        });
-
-        var handler = new GetOrderByIdHandler(db);
-
-        // Act
-        var result = await handler.Handle(
-            new GetOrderByIdQuery(1), CancellationToken.None);
-
-        // Assert
-        result.Should().NotBeNull();
-        result!.OrderNumber.Should().Be("ORD-001");
-    }
-}
-```
-
-### Custom FluentAssertions Extensions
-
-```csharp
-// tests/MyApp.Tests/Infrastructure/AssertionExtensions.cs
-using FluentAssertions;
-using FluentAssertions.Primitives;
-
-namespace MyApp.Tests.Infrastructure;
-
-public static class AssertionExtensions
-{
-    /// <summary>
-    /// Asserts that a response indicates a newly created resource.
-    /// </summary>
-    public static void BeAValidCreationResponse<T>(
-        this ObjectAssertions assertions,
-        Action<T>? additionalChecks = null) where T : class
-    {
-        var subject = assertions.Subject as T;
-        subject.Should().NotBeNull("response should be of type {0}", typeof(T).Name);
-
-        additionalChecks?.Invoke(subject!);
-    }
-}
+# Linux/macOS or CI: SQL Server Developer edition or a container (password from a secret store)
+export TEST_SQL_CONNECTION="Server=localhost,1433;User Id=sa;Password=$SA_PASSWORD;TrustServerCertificate=True"
+dotnet test
 ```
 
 ## Test Execution Patterns
@@ -963,8 +950,10 @@ dotnet test --filter "Feature=CreateOrder"
 - Use `WebApplicationFactory` for integration tests that verify the full pipeline
 - Test validators using FluentValidation's `TestValidate` extension
 - Test each validator rule independently with a dedicated test
-- Use `IDisposable` on test classes to clean up `DbContext`
-- Use unique in-memory database names per test class (`Guid.NewGuid()`)
+- Test against SQL Server: a never-committed transaction per handler test class, a database per `WebAppFactory`
+- Use `IDisposable` on test classes to dispose the `DbContext` (which rolls back the transaction)
+- Let SQL Server generate ids; read them back after `SaveChangesAsync`
+- Assert with Shouldly; mock external services with Moq
 
 ### Do Not
 
@@ -973,5 +962,7 @@ dotnet test --filter "Feature=CreateOrder"
 - Mock the mediator in handler tests (the handler IS the unit under test)
 - Create shared test base classes for handlers (same anti-pattern as production code)
 - Test internal implementation details (test behavior: what goes in, what comes out)
-- Use a real database for unit tests (use in-memory or SQLite in-memory)
+- Use the EF Core InMemory provider or SQLite as a stand-in for SQL Server (they hide constraint, transaction and SQL-translation bugs)
+- Mock `DbContext` or `DbSet`
+- Use FluentAssertions or NSubstitute (house stack is Shouldly + Moq)
 - Skip testing validators ("the validation is simple" -- it always grows)

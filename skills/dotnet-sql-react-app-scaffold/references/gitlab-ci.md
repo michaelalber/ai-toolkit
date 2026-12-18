@@ -81,8 +81,16 @@ dotnet_tests:
   stage: test
   image: $DOTNET_SDK_IMAGE
   needs: []
+  services:
+    - name: mcr.microsoft.com/mssql/server:2022-latest
+      alias: sqlserver
+  variables:
+    ACCEPT_EULA: "Y"
+    MSSQL_SA_PASSWORD: $SA_PASSWORD   # reference to the masked CI variable, never a literal
   script:
-    - dotnet test -c Release   # unit + integration, EF Core InMemory — no database service
+    - export TEST_SQL_CONNECTION="Server=sqlserver,1433;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+    - for i in $(seq 1 30); do (echo > /dev/tcp/sqlserver/1433) 2>/dev/null && break; sleep 2; done
+    - dotnet test -c Release   # unit + integration on SQL Server; each test database is migrated, then dropped
 
 e2e_python:
   stage: e2e
@@ -142,7 +150,7 @@ Do these in order; the setup report lists the unchecked ones as open items.
 
 | Variable | Mask | Protect | Purpose |
 |----------|------|---------|---------|
-| `SA_PASSWORD` | Yes | **No** | SA password for the throwaway E2E SQL Server container. Protected variables are not passed to feature-branch or MR pipelines, so protecting it breaks every MR. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
+| `SA_PASSWORD` | Yes | **No** | SA password for the throwaway SQL Server containers (`dotnet_tests` and E2E). Protected variables are not passed to feature-branch or MR pipelines, so protecting it breaks every MR. Must meet SQL Server complexity and GitLab masking rules (≥ 8 chars, no spaces). |
 
 | `GITLAB_NPM_TOKEN` (only if the job token 404s) | Yes | No | Deploy token, `read_package_registry`, for the design-system npm packages. A project variable overrides the YAML default (`$CI_JOB_TOKEN`). |
 
@@ -155,14 +163,15 @@ connection string or password in the YAML, a committed config file, or a log lin
 - `mcr.microsoft.com/dotnet/sdk:<global.json version>`
 - `node:22-bookworm`
 - `mcr.microsoft.com/playwright/python:v<playwright pin>-noble`
-- `mcr.microsoft.com/mssql/server:2022-latest` (E2E only)
+- `mcr.microsoft.com/mssql/server:2022-latest` (`dotnet_tests` and E2E)
 
 The self-contained publish and the migration bundle also need the `linux-x64` runtime packs from
 NuGet (or the internal mirror).
 
-## E2E database
+## Test and E2E databases
 
-The template uses a GitLab `services:` SQL Server container, which needs a Docker executor. If
-the runner policy forbids service containers, point `ConnectionStrings__DefaultConnection` at a
-pre-provisioned SQL Server instead (masked variable, dedicated E2E database) and record that
-choice in the setup report. Unit and integration tests need no database — they run on InMemory.
+The template uses GitLab `services:` SQL Server containers, which need a Docker executor. If
+the runner policy forbids service containers, point `TEST_SQL_CONNECTION` (server only, tests
+create and drop their own databases, so the login needs `dbcreator`) and
+`ConnectionStrings__DefaultConnection` (dedicated E2E database) at a pre-provisioned SQL Server
+instead — masked variables — and record that choice in the setup report.
