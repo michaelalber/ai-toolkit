@@ -1,7 +1,7 @@
 # `research.md` Template
 
 The Research phase writes this to the project folder
-`thoughts/shared/qraspi/YYYY-MM-DD-{project-slug}/research.md`. It is a **factual landscape map**
+`thoughts/shared/qrspi/YYYY-MM-DD-{project-slug}/research.md`. It is a **factual landscape map**
 -- what EXISTS in the solution space, with no recommendation. Every claim carries a citation
 (external-domain: a source + credibility note; inherited-repo: `file:line`).
 
@@ -10,9 +10,9 @@ The Research phase writes this to the project folder
 date: YYYY-MM-DDTHH:MM:SS
 repository: [target repo name -- may be empty/new in external-domain mode]
 topic: "[solution-landscape area -- NOT a chosen solution]"
-tags: [qraspi, research, relevant-tag]
+tags: [qrspi, greenfield, research, relevant-tag]
 phase: Research (R)
-qraspi_project: [project-slug]
+qrspi_feature: [project-slug]
 research_mode: external-domain | inherited-repo
 status: complete
 ---

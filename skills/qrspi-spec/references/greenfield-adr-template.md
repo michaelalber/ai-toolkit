@@ -21,14 +21,14 @@ title: [Short imperative phrase -- the decision, not the topic]
 status: proposed   # proposed -> accepted (after human alignment) | superseded by NNNN
 date: YYYY-MM-DD
 deciders: [roles or names]
-qraspi_project: [project-slug]
+qrspi_feature: [project-slug]
 gated_by: [fitness-function id(s), or "none -- not a measurable quality attribute"]
 ---
 
 # NNNN. [Title]
 
 ## Status
-proposed   <!-- set to "accepted" ONLY after the human aligns (qraspi-architecture ALIGN gate) -->
+proposed   <!-- set to "accepted" ONLY after the human aligns (qrspi-spec ALIGN gate) -->
 
 ## Context
 [The forces at play -- the problem, the constraints from questions.md, the relevant facts from

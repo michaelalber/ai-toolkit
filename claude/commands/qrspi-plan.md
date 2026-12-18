@@ -1,26 +1,22 @@
 ---
-description: Start the QRSPI Plan phase -- convert an approved spec.md into a mechanically executable, vertically sliced plan.md. Use for "/qrspi-plan <feature>". Reads spec.md and writes plan.md.
+description: "Start the QRSPI Plan phase: turn the approved design (spec.md, a light-route compact design, or the skeleton backlog in greenfield) into a mechanically executable, vertically sliced plan.md. Usage: /qrspi-plan <feature>"
 allowed-tools: Bash(ls:*), Bash(date:*), Read
 ---
 
 <live_state>
 Today: !`date +%Y-%m-%d`
 QRSPI feature folders and their artifacts:
-!`find thoughts/shared/qrspi -mindepth 1 -maxdepth 2 2>/dev/null | sort || echo "(none yet)"`
+!`ls -1 thoughts/shared/qrspi/*/ 2>/dev/null || echo "(none yet)"`
 </live_state>
 
 Run the QRSPI **Plan** phase for: $ARGUMENTS
 
-Use the `qrspi-orchestrator` agent (it loads the `qrspi-plan` skill). Locate the feature folder
-above and read its `spec.md`. If no `spec.md` exists, STOP and tell me to run `/qrspi-spec` first --
-do not plan from memory. If `spec.md` exists but its status is only `ready-for-review`, STOP and
-ask me to approve the design before planning.
+Use the `qrspi-orchestrator` agent with the `qrspi-plan` skill. Read `mode` and `route` from the feature folder's `questions.md`.
+Full route: `spec.md` must be `approved` with `design_approved: true` (if it is only
+`ready-for-review`, ask me to approve it). Light route: plan from `research.md` with a compact design
+section. Greenfield: `skeleton.md` must be `complete` with `ci_green: true`; plan the next backlog
+slices. If the input is missing, STOP and route me to the prior phase.
 
-Carry the spec's vertical slices forward as the phase skeleton. **RE-SLICE GATE:** if any phase
-would complete a whole horizontal layer (all models, then all services, then all UI), STOP and
-re-slice into end-to-end increments before writing -- never write a horizontal plan.
-
-Write `plan.md` to `thoughts/shared/qrspi/<feature-folder>/plan.md` with `status: ready-for-review`.
-Each phase must have exact file paths, a failing-test step (RED) before the code step (GREEN), an
-automated verification command, and a rollback line; include a "What we're NOT doing" list and a
-rollback plan. Then tell me to review/approve before `/qrspi-implement`.
+Refuse horizontal-layer phases. Each phase gets exact file paths, a failing-test step before the
+code step, a verification command (plus the fitness gates in greenfield) and a rollback. Write
+`plan.md` (status `ready-for-review`) and tell me to review and approve it before `/qrspi-implement`.

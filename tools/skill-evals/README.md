@@ -166,7 +166,7 @@ and the top ones get cases written.
 | Stratum | n | What it measures |
 |---|---|---|
 | Canonical trigger | 11 | The skill fires on its own territory |
-| Confusion pair | 7 | Security vs architecture vs feature-slice per stack, qrspi vs qraspi |
+| Confusion pair | 7 | Security vs architecture vs feature-slice per stack, qrspi phase vs phase |
 | Negative | 10 | No skill fires on "what's the capital of Peru" |
 | Boundary | 8 | A "Do NOT use when" clause routes to the named alternative |
 | Non-invocable | 5 | Vague prompts do not drag an unrelated skill in |

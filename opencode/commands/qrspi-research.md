@@ -1,17 +1,16 @@
 ---
-description: Start the QRSPI Research phase (objective, ticket-hidden codebase mapping). Usage: /qrspi-research <feature>
+description: "Start the QRSPI Research phase: map facts, never recommendations, into research.md -- the existing codebase ticket-hidden (brownfield) or the solution landscape (greenfield). Needs an answered questions.md. Usage: /qrspi-research <feature>"
 agent: qrspi-orchestrator
 subtask: true
 ---
 
 Run the QRSPI **Research** phase for: $ARGUMENTS
 
-Load the `qrspi-research` skill. Locate the feature folder under `thoughts/shared/qrspi/` and read
-its **answered** `questions.md` to derive a NEUTRAL topic string. Keep the ticket hidden: pass
-ONLY the neutral topic to `@research-file-locator`, `@research-code-analyzer`, and
-`@research-pattern-finder`, spawned in parallel. Synthesize their findings objective-only (no
-opinions, every claim cited) into `thoughts/shared/qrspi/<feature-folder>/research.md` with status
-`complete`, then tell me to review before `/qrspi-spec` (FULL route) or `/qrspi-plan` (LIGHT route).
+Load the `qrspi-research` skill. Read the feature folder's `questions.md`; if it is missing, not
+answered, or has an unanswered `[BLOCKING]` item, STOP and route me back to `/qrspi-questions`.
 
-If no `questions.md` exists for this feature, STOP and route me to `/qrspi-questions`. If it is not
-answered, or a [BLOCKING] item has no answer, STOP and ask me to answer it first.
+Brownfield (or a greenfield component inside an existing repo): derive a NEUTRAL topic string,
+never the ticket, and pass only that string to `research-file-locator`, `research-code-analyzer`
+and `research-pattern-finder` in parallel. Greenfield: survey the solution landscape with cited
+sources and make no recommendation. Write `research.md` (status `complete`), then tell me to review
+it and start a new session for `/qrspi-spec` (full route or greenfield) or `/qrspi-plan` (light).

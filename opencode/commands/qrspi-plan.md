@@ -1,21 +1,17 @@
 ---
-description: Start the QRSPI Plan phase (convert an approved spec.md into a mechanically executable, vertically sliced plan.md). Usage: /qrspi-plan <feature>
+description: "Start the QRSPI Plan phase: turn the approved design (spec.md, a light-route compact design, or the skeleton backlog in greenfield) into a mechanically executable, vertically sliced plan.md. Usage: /qrspi-plan <feature>"
 agent: qrspi-orchestrator
 subtask: true
 ---
 
 Run the QRSPI **Plan** phase for: $ARGUMENTS
 
-Load the `qrspi-plan` skill. Locate the feature folder under `thoughts/shared/qrspi/` and read its
-`spec.md`. If no `spec.md` exists, STOP and tell me to run `/qrspi-spec` first -- do not plan from
-memory. If `spec.md` exists but its status is only `ready-for-review`, STOP and ask me to approve
-the design before planning.
+Load the `qrspi-plan` skill. Read `mode` and `route` from the feature folder's `questions.md`.
+Full route: `spec.md` must be `approved` with `design_approved: true` (if it is only
+`ready-for-review`, ask me to approve it). Light route: plan from `research.md` with a compact design
+section. Greenfield: `skeleton.md` must be `complete` with `ci_green: true`; plan the next backlog
+slices. If the input is missing, STOP and route me to the prior phase.
 
-Carry the spec's vertical slices forward as the phase skeleton. **RE-SLICE GATE:** if any phase
-would complete a whole horizontal layer (all models, then all services, then all UI), STOP and
-re-slice into end-to-end increments before writing -- never write a horizontal plan.
-
-Write `plan.md` to `thoughts/shared/qrspi/<feature-folder>/plan.md` with `status: ready-for-review`.
-Each phase must have exact file paths, a failing-test step (RED) before the code step (GREEN), an
-automated verification command, and a rollback line; include a "What we're NOT doing" list and a
-rollback plan. Then tell me to review/approve before `/qrspi-implement`.
+Refuse horizontal-layer phases. Each phase gets exact file paths, a failing-test step before the
+code step, a verification command (plus the fitness gates in greenfield) and a rollback. Write
+`plan.md` (status `ready-for-review`) and tell me to review and approve it before `/qrspi-implement`.

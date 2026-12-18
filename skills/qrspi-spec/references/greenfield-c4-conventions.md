@@ -49,7 +49,7 @@ C4Container
 ---
 date: YYYY-MM-DD
 phase: Architecture (A)
-qraspi_project: [project-slug]
+qrspi_feature: [project-slug]
 adr_dir: [target]/docs/adr/
 status: complete
 ---

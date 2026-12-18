@@ -42,7 +42,7 @@ names (cite `file:line`), but this mode writes no code.
 
 ## Output
 
-The same tables the QRASPI architecture phase (`architecture.md`) and the QRSPI spec
+The same tables the QRSPI greenfield spec phase (`architecture.md`) and the QRSPI spec
 (`spec.md`) use, so a model made here can be pasted into either:
 
 ```markdown

@@ -1,17 +1,19 @@
 # `questions.md` Template
 
 The Questions phase writes this file to the project folder
-`thoughts/shared/qraspi/YYYY-MM-DD-{project-slug}/questions.md`. The human answers each question
-**inline** (fill the `**A:**` lines) before running `/qraspi-research`.
+`thoughts/shared/qrspi/YYYY-MM-DD-{project-slug}/questions.md`. The human answers each question
+**inline** (fill the `**A:**` lines) before running `/qrspi-research`.
 
 ```markdown
 ---
 date: YYYY-MM-DDTHH:MM:SS
 repository: [target repo name -- may be empty/new at this stage]
 topic: "[new system, one line]"
-tags: [qraspi, questions, relevant-tag]
+tags: [qrspi, greenfield, questions, relevant-tag]
 phase: Questions (Q)
-qraspi_project: [project-slug]
+qrspi_feature: [project-slug]
+mode: greenfield           # read by every later phase
+route: full                # greenfield is always full
 status: awaiting-answers   # -> answered (set by human once all A: lines are filled)
 ---
 

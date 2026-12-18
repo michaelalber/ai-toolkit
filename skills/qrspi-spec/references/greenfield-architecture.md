@@ -1,14 +1,8 @@
----
-name: qraspi-architecture
-audience: team
-description: >
-  QRASPI Architecture phase for a NEW system: locks the path-dependent decisions as MADR ADRs
-  with at least two alternatives, agreed with the human, draws the C4 Context and Container in
-  Mermaid, and specifies fitness functions. Use for "/qraspi-architecture <project>", "write the
-  ADRs for new X" or "lock the stack decisions for X".
----
+# Greenfield architecture — qrspi-spec
 
-# QRASPI Architecture
+Load this when `questions.md` says `mode: greenfield`. Formerly the `qraspi-architecture` skill
+(merged into `qrspi-spec` 2026-12-16); content moved verbatim, names updated. Output:
+`architecture.md` + accepted ADRs instead of `spec.md`.
 
 ## Core Philosophy
 
@@ -39,20 +33,20 @@ containers and code will use -- sized to the domain, a few rows for a simple one
 
 ```
 PRE-FLIGHT
-    [ ] Locate the project folder thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
-    [ ] Read research.md (status: complete). If absent -> STOP; route the user to /qraspi-research
+    [ ] Locate the project folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
+    [ ] Read research.md (status: complete). If absent -> STOP; route the user to /qrspi-research
     [ ] Read the answered questions.md for quality attributes + hard constraints
     [ ] Determine adr_dir: default <target-repo>/docs/adr/ (overridable via --adr-dir / frontmatter)
 
 DRAFT  (domain first, then decisions as PROPOSED ADRs)
-    Draft the Domain language section of architecture.md (references/c4-conventions.md): terms from
+    Draft the Domain language section of architecture.md (references/greenfield-c4-conventions.md): terms from
     the answered questions.md, invariants, and bounded contexts with how they relate
 
     For each path-dependent decision behind research's "Options on the table":
-      write a MADR ADR (references/adr-template.md), NNNN-kebab-title.md, >= 2 Considered Options,
+      write a MADR ADR (references/greenfield-adr-template.md), NNNN-kebab-title.md, >= 2 Considered Options,
       status: proposed
-    Draft architecture.md: summary + C4 Context & Container in Mermaid (references/c4-conventions.md)
-      + a fitness-function spec index (references/fitness-spec.md)
+    Draft architecture.md: summary + C4 Context & Container in Mermaid (references/greenfield-c4-conventions.md)
+      + a fitness-function spec index (references/greenfield-fitness-spec.md)
 
 ALIGN & LOOP  (the "brain surgery" gate -- mirrors qrspi-spec)
     Present the domain language + proposed ADR set + C4. STOP. The human redirects -> revise -> re-present.
@@ -60,7 +54,7 @@ ALIGN & LOOP  (the "brain surgery" gate -- mirrors qrspi-spec)
 
 FITNESS SPEC  (required output)
     For every accepted ADR naming a measurable quality attribute, specify >= 1 fitness function in
-    architecture.md (references/fitness-spec.md): attribute, threshold, candidate tool, ADR id.
+    architecture.md (references/greenfield-fitness-spec.md): attribute, threshold, candidate tool, ADR id.
     SECURE-BY-DESIGN: Use `owasp-security-review` (per-change mode) to identify security risks; add a "Security Mapping"
     table to the ADRs/architecture.md: Risk ID, Threat, Mitigation, Verification.
     Authoring/wiring is the fitness-functions primitive's job in Skeleton; this writes the contract.
@@ -68,20 +62,20 @@ FITNESS SPEC  (required output)
 
 WRITE
     <target>/docs/adr/NNNN-*.md   (accepted ADRs -- live in the target repo, QRSPI reads them later)
-    thoughts/shared/qraspi/YYYY-MM-DD-{slug}/architecture.md   (status: complete; INDEXES the ADRs)
+    thoughts/shared/qrspi/YYYY-MM-DD-{slug}/architecture.md   (status: complete; INDEXES the ADRs)
 
 REPORT
     architecture.md path · accepted ADR list · C4 levels drawn · fitness functions specified ·
-    "Review, then start a NEW session and run /qraspi-skeleton"
+    "Review, then start a NEW session and run /qrspi-skeleton"
 ```
 
 **Exit criteria:** `architecture.md` carries an approved domain language table; every ADR is MADR format with >= 2 alternatives and `status: accepted`;
 `adrs_aligned: true`; C4 Context + Container drawn in Mermaid; `architecture.md` written and indexes
-the accepted ADRs; `fitness_functions_specified > 0`; user told to review before `/qraspi-skeleton`.
+the accepted ADRs; `fitness_functions_specified > 0`; user told to review before `/qrspi-skeleton`.
 
 ## Output Template
 
-See `references/adr-template.md` for the MADR ADR structure (Considered Options required),
-`references/c4-conventions.md` for the Mermaid `C4Context`/`C4Container` conventions and the
-`architecture.md` summary shape, and `references/fitness-spec.md` for the fitness-function spec table
+See `references/greenfield-adr-template.md` for the MADR ADR structure (Considered Options required),
+`references/greenfield-c4-conventions.md` for the Mermaid `C4Context`/`C4Container` conventions and the
+`architecture.md` summary shape, and `references/greenfield-fitness-spec.md` for the fitness-function spec table
 that hands off to the `fitness-functions` primitive.

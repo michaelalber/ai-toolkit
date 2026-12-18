@@ -1,14 +1,14 @@
 ---
-name: qraspi-skeleton
+name: qrspi-skeleton
 audience: team
 description: >
-  QRASPI Skeleton phase for a NEW system: scaffolds a runnable walking skeleton from the
-  accepted ADRs, walks one vertical slice through every layer, wires the fitness functions as CI
-  gates, and proves it with a real CI run that exits 0. Use for "/qraspi-skeleton <project>",
-  "scaffold the walking skeleton for X" or "stand up V0 of X with CI".
+  QRSPI Skeleton phase, greenfield mode only: scaffolds a runnable walking skeleton for a NEW
+  system from the accepted ADRs, walks one vertical slice through every layer, wires the fitness
+  functions as CI gates, and proves it with a real CI run that exits 0. Use for "/qrspi-skeleton
+  <project>", "scaffold the walking skeleton for X" or "stand up V0 of X with CI".
 ---
 
-# QRASPI Skeleton
+# QRSPI Skeleton (greenfield)
 
 ## Core Philosophy
 
@@ -20,7 +20,7 @@ scaffolds a runnable repo around the **one** vertical slice that walks end-to-en
 fitness functions as CI gates, and proves it with a real command: CI green, or the phase is not done.
 The failure this prevents is the **aspirational skeleton** -- a scaffold that "should run" but was
 never executed. `ci_green` is a captured command result, never a claim. This is why Skeleton runs on
-the builder agent (edit access), on the far side of the alignment phases' edit boundary.
+the `qrspi-builder` agent (edit access), on the far side of the alignment phases' edit boundary.
 
 **Non-Negotiable Constraints:**
 1. ARCHITECTURE-GATED -- never start without `architecture.md` (status: complete) + the accepted
@@ -32,15 +32,16 @@ the builder agent (edit access), on the far side of the alignment phases' edit b
 4. FITNESS FUNCTIONS ARE GATES -- every fitness function `architecture.md` specified is wired into CI
    as merge-blocking (delegate to `fitness-functions`); their passing is PART OF CI green
 5. RECIPE, NOT RIGID REPO -- archetype recipes are instructions you adapt to the ADRs, never
-   copy-paste templates; over-constraint re-introduces the magic-words trap QRASPI exists to avoid
+   copy-paste templates; over-constraint re-introduces the magic-words trap greenfield QRSPI exists to avoid
 
 ## Workflow
 
 ```
 PRE-FLIGHT
-    [ ] Locate the project folder thoughts/shared/qraspi/YYYY-MM-DD-{slug}/
+    [ ] Locate the project folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
+    [ ] questions.md says mode: greenfield. brownfield -> STOP; the codebase exists, run /qrspi-plan
     [ ] Read architecture.md (status: complete) + the accepted docs/adr/NNNN-*.md.
-        If absent -> STOP; route the user to /qraspi-architecture
+        If absent -> STOP; route the user to /qrspi-spec
     [ ] Read the fitness-function spec table from architecture.md
     [ ] DETECT archetype: match the ADR stack declaration to references/archetypes/<archetype>.md by
         name; no match -> the generic "declare-stack-and-generate" recipe
@@ -61,19 +62,19 @@ VERIFY  (the exit gate -- a real command, not a claim)
     If non-zero -> fix and re-run; never report COMPLETE with ci_green: false.
 
 WRITE
-    thoughts/shared/qraspi/YYYY-MM-DD-{slug}/skeleton.md (status: complete): what the skeleton
+    thoughts/shared/qrspi/YYYY-MM-DD-{slug}/skeleton.md (status: complete): what the skeleton
     instantiates, which layers it walks, CI status, the landed fitness gates, and the SLICE BACKLOG
-    for /qraspi-plan.
+    for /qrspi-plan.
 
 REPORT
     skeleton.md path · archetype used · layers walked · CI status (green) · fitness gates landed ·
-    slice backlog count · "Review, then start a NEW session and run /qraspi-plan"
+    slice backlog count · "Review, then start a NEW session and run /qrspi-plan"
 ```
 
 **Exit criteria:** a runnable repo scaffolded from the ADR stack; the one walking slice exercises
 every architectural layer; every specified fitness function wired as a merge-blocking CI gate; the
 CI/test suite RAN and exited 0 (`ci_green: true`); `skeleton.md` written with the slice backlog; user
-told to review before `/qraspi-plan`.
+told to review before `/qrspi-plan`.
 
 ## Output Template
 

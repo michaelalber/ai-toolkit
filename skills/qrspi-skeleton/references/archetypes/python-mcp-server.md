@@ -1,7 +1,7 @@
 # Archetype: Python MCP server (small, single-service, library-heavy)
 
 A new FastMCP server exposing tools to an AI assistant. Small surface -- the Architecture phase
-likely produced only 1-2 ADRs (transport, tool-surface shape). QRASPI must **scale down** here: a
+likely produced only 1-2 ADRs (transport, tool-surface shape). greenfield mode must **scale down** here: a
 six-phase ceremony on a single-service library must not out-weigh the system. Keep the skeleton thin.
 
 ## Stack it instantiates (from the ADRs)

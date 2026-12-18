@@ -13,6 +13,7 @@ tags: [qrspi, questions, relevant-tag]
 git_commit: [short hash]
 phase: Questions (Q)
 qrspi_feature: [feature-slug]
+mode: brownfield           # brownfield | greenfield -- read by every later phase
 route: full                # direct | light | full -- read by /qrspi-plan; the human may override
 status: awaiting-answers   # -> answered (set by human once all A: lines are filled)
 ---

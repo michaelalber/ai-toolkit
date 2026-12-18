@@ -42,7 +42,7 @@ uncertain; 32B can't sustain fan-out) · ⚠️ already deprecated in the toolki
 
 ---
 
-## 🟢 Green — ship as-is (7)
+## 🟢 Green — ship as-is (6)
 
 These get *more* reliable on a weak model because the skill carries the procedure.
 
@@ -51,14 +51,13 @@ These get *more* reliable on a weak model because the skill carries the procedur
 | feature-slice | 📚 | Feature-folder or single-endpoint scaffold for .NET (incl. Minimal API or conform-to-existing controllers), FastAPI, Laravel and React; procedural once the stack's file is loaded |
 | migration-manager | 📚 | Migration lifecycle with safety gates for EF Core, Alembic and Laravel; checklist-driven once the stack's file is loaded |
 | tdd-loop | | The RED-GREEN-REFACTOR discipline — exactly the guardrail a weak model needs |
-| qrspi-questions | | Surface unknowns; bounded interactive Q&A |
-| qraspi-questions | | Surface unknowns (greenfield) |
-| qraspi-skeleton | | Walking-skeleton scaffold from accepted ADRs |
+| qrspi-questions | | Surface unknowns, brownfield or greenfield; bounded interactive Q&A |
+| qrspi-skeleton | | Walking-skeleton scaffold from accepted ADRs (greenfield) |
 | dotnet-sql-react-app-scaffold | | New .NET+SQL+React repo on self-hosted GitLab; fixed file/CI template sequence |
 
 ---
 
-## 🟡 Yellow — usable, author a lite variant (10)
+## 🟡 Yellow — usable, author a lite variant (8)
 
 Single-pass but lean on judgment, synthesis, or large reference/input loads. The
 32B model produces the *structure* of a good result with shallower content. The
@@ -73,14 +72,12 @@ make steps explicit and imperative (the same treatment that produced the lean Pi
 | owasp-security-review | | Exploitability judgment; tooling is mechanical; per-change mode is a bounded checklist; federal mode is a NIST overlay with a heavy reference load |
 | oss-vetting | 📚 | Package vetting: evidence statuses, disqualifier list, license matrix; needs a web-fetch tool; structure holds, framework-mapping judgment is shallower locally |
 | requirements-capture | 📚 | **Large input** — a full transcript or thread can saturate a 32K window; consolidate mode is dedup + contradiction detection across docs (judgment) |
-| qrspi-spec | | Design brain-dump + structure outline |
-| qrspi-plan | | Spec → executable sliced plan; judgment |
-| qraspi-plan | | Slice plan (greenfield) |
-| qraspi-architecture | | Lock ADRs + C4 diagrams; design judgment |
+| qrspi-spec | | Design brain-dump + structure outline; greenfield: ADRs + C4 |
+| qrspi-plan | | Spec or skeleton backlog → executable sliced plan; judgment |
 
 ---
 
-## 🔴 Red — not for unattended local use (4)
+## 🔴 Red — not for unattended local use (2)
 
 Long autonomous loops, parallel subagent fan-out, or already-deprecated skills.
 Run these on a cloud model — or, for the implement phases, drive them **interactively
@@ -89,10 +86,8 @@ model, but the unattended loop will drift).
 
 | Skill | Flags | Why not local |
 |-------|-------|---------------|
-| qrspi-implement | | Slice-by-slice autonomous loop with checkpoints |
-| qraspi-implement | | Slice-by-slice autonomous loop (greenfield), then the graduation handoff |
-| qrspi-research | 🧩 | Parallel fan-out — but ships a SEQUENTIAL FALLBACK; usable on Pi at 🟡 quality |
-| qraspi-research | 🧩 | Same — sequential fallback in the inherited-repo branch |
+| qrspi-implement | | Slice-by-slice autonomous loop with checkpoints; greenfield ends with graduation |
+| qrspi-research | 🧩 | Parallel fan-out — but ships a SEQUENTIAL FALLBACK; usable on Pi at 🟡 quality (greenfield landscape mode is web research) |
 
 ---
 
@@ -111,7 +106,7 @@ therefore collapse to single-threaded. The two research phases now carry an expl
 SEQUENTIAL FALLBACK (three ordered passes, each written to a file before the next),
 so they remain usable on Pi at reduced objectivity; the rest of the 🧩 tier does not.
 
-**Multi-phase work is fine on Pi.** QRSPI and QRASPI phases are artifact-gated: each
+**Multi-phase work is fine on Pi.** QRSPI phases (brownfield and greenfield) are artifact-gated: each
 phase is one invocation that reads a markdown artifact and writes the next. That is
 Pi-native — `/skill:qrspi-spec` works today, and `/tree` + `/fork` let you branch at a
 gate and compare two plans in one session. What does NOT port is the *agents* that
@@ -137,5 +132,5 @@ loop. The 24–32B/128K tier removes most of this risk.
    for a cloud model when you need an autonomous loop or subagent fan-out — except the
    two research phases, which run sequentially on Pi.
 
-> Counts: 🟢 7 · 🟡 10 · 🔴 4 = 21. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
+> Counts: 🟢 6 · 🟡 8 · 🔴 2 = 16. (AI/ML skills moved to edge-ai-robotics-automation-toolkit.) Revisit when skills are added/removed or the
 > primary local model changes.

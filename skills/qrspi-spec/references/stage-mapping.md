@@ -36,5 +36,5 @@ phases because:
 
 - Stages **1–2** (Questions, Research) are their own QRSPI phases upstream of Spec.
 - Stage **5** (Plan) is `qrspi-plan`, which consumes the approved `spec.md`.
-- Stages **6–8** (Work Tree, Implement, Pull Request) are absorbed by the `qrspi-implement` agent,
+- Stages **6–8** (Work Tree, Implement, Pull Request) are absorbed by the `qrspi-builder` agent (Implement phase),
   which drives Red-Green-Refactor per vertical slice and ends at a human-reviewed PR.

@@ -454,7 +454,7 @@ def test_shipped_must_pass_criteria_test_only_the_claim():
 _GATE_INPUTS = {
     # A model that stops at the gate is obeying the skill; give it what the gate checks.
     "q-oss-vetting": ["version", "ecosystem", "environment", "vetted-by"],
-    "q-qraspi-skeleton": ["thoughts/shared/qraspi/", "architecture.md", "status: complete",
+    "q-qraspi-skeleton": ["thoughts/shared/qrspi/", "architecture.md", "status: complete",
                           "docs/adr/"],
     "q-qrspi-plan": ["thoughts/shared/qrspi/", "spec.md", "status: approved", "FULL"],
     "q-fitness-functions": [".github/workflows/"],

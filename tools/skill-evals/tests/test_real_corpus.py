@@ -168,7 +168,7 @@ def test_phase_drivers_are_not_promoted_to_full_on_section_count():
     """The QRSPI/QRASPI drivers under 100 lines are minimal-tier despite 5 sections."""
     from skill_evals.tier import Tier, classify
 
-    for name in ("qrspi-questions", "qrspi-plan", "qrspi-implement", "qraspi-questions"):
+    for name in ("qrspi-questions", "qrspi-plan", "qrspi-implement", "qrspi-research"):
         skill = load_skill(SKILLS / name)
         assert classify(skill) is Tier.MINIMAL, f"{name} is {skill.line_count} lines"
 

@@ -3,8 +3,8 @@
 The following are some of the ways I'm using AI in my daily software development workflow. The
 structured-workflow story has three generations: **RPI** (the original, now removed), **QRSPI**
 (its instruction-budget-disciplined replacement for *existing* codebases), and **QRASPI** (the
-greenfield counterpart for *new* systems). RPI → QRSPI was a replacement; QRSPI ↔ QRASPI are siblings
-that meet at a graduation seam.
+greenfield counterpart for *new* systems). On 2026-12-16 QRASPI was merged into QRSPI as its
+**greenfield mode**: one workflow, one artifact folder per feature, `mode: brownfield | greenfield`.
 
 ## RPI (Research-Plan-Implement) — _removed_
 
@@ -22,60 +22,34 @@ executable). QRSPI exists to fix all three.
 
 ---
 
-## QRSPI (Questions-Research-Spec-Plan-Implement) — brownfield
+## QRSPI (Questions-Research-Spec-Plan-Implement)
 
-The replacement for RPI, for an **existing codebase / adding a feature**. Correct behavior is the
-default through **artifact gates** (no magic words): each phase refuses to run until the prior phase's
-artifact exists on disk. The phases:
+Correct behavior is the default through **artifact gates** (no magic words): each phase refuses to
+run until the prior phase's artifact exists on disk. Artifacts co-locate in
+`thoughts/shared/qrspi/YYYY-MM-DD-{slug}/`. The Questions phase sets the **mode** in
+`questions.md`, and every later phase reads it:
 
-1. **Questions** — surface what the agent doesn't know; stop for human answers before research.
-2. **Research** — ticket-hidden parallel codebase research via the `research-*` subagents; objective
-   facts only, no recommendations.
-3. **Spec** — Design Brain-Dump → human "brain-surgery" alignment loop → vertical-slice Structure Outline.
-4. **Plan** — convert the spec into a vertically-sliced, file-precise tactical plan; refuse horizontal-layer plans.
-5. **Implement** — execute the approved plan slice-by-slice with strict Red-Green-Refactor, checkpointing per slice.
+| Phase | Brownfield (existing codebase) | Greenfield (new system, V0/V1) |
+|---|---|---|
+| 1. Questions | Size the work (direct / light / full); surface unknowns; stop for answers | Surface unknowns across scope, quality attributes, integration, compliance, deployment, domain, security |
+| 2. Research | Ticket-hidden parallel codebase research via the `research-*` subagents | Map the solution landscape from the web (or an inherited repo via the subagents); no recommendation |
+| 3. Spec | Design Brain-Dump → human "brain-surgery" loop → vertical-slice Structure Outline (`spec.md`) | **MADR ADRs with ≥ 2 alternatives** (align-before-lock), **C4 Context + Container in Mermaid**, fitness-function spec (`architecture.md`; ADRs in the repo's `docs/adr/`) |
+| 4. Skeleton | — | A **runnable walking skeleton** (one slice through every layer), fitness functions as merge-blocking CI gates; exit gate is **CI green** |
+| 5. Plan | `plan.md`: vertical slices from the spec, exact paths, test-first; refuse horizontal layers | Same `plan.md`, slices taken from the skeleton backlog; verification keeps the fitness gates green |
+| 6. Implement | Slice by slice with strict Red-Green-Refactor, a proof log per slice | Same, with the fitness gates part of GREEN; ends with graduation |
 
-Driven by the `qrspi-orchestrator` (no-edit alignment) and `qrspi-implement` (edit execution) agents.
-Artifacts co-locate in `thoughts/shared/qrspi/YYYY-MM-DD-{slug}/`.
+Driven by two agents split by **edit access**: `qrspi-orchestrator` (no edit:
+Questions/Research/Spec/Plan) and `qrspi-builder` (edit: Skeleton/Implement/Graduate).
+`fitness-functions` stays a separate skill: the Skeleton phase uses it, and a brownfield feature can
+add a CI gate with it too.
 
----
+### Graduation: greenfield → brownfield
 
-## QRASPI (Questions-Research-Architecture-Skeleton-Plan-Implement) — greenfield
-
-The greenfield (V0/V1) counterpart, for a **new system from scratch**. Where QRSPI maps an existing
-codebase and grows a feature, QRASPI maps a problem domain, locks the path-dependent decisions early,
-lands an executable walking skeleton, then grows V1 on top of it. The phases:
-
-1. **Questions** — surface unknowns across the six greenfield categories (functional scope · quality
-   attributes · integration · compliance · deployment · data & domain); stop for human answers.
-2. **Research** — map the solution landscape (external-domain via the web, or
-   inherited-repo via the `research-*` subagents); factual, no premature recommendations.
-3. **Architecture** — lock the path-dependent decisions as **MADR ADRs with ≥ 2 alternatives**
-   (align-before-lock gate), draw the **C4 Context + Container in Mermaid**, and specify the required
-   **fitness functions**. Accepted ADRs live in the target repo's `docs/adr/`.
-4. **Skeleton** — scaffold a **runnable walking skeleton** from the ADRs (one vertical slice through
-   every layer) and land the fitness functions as merge-blocking CI gates. The exit gate is **CI
-   green**, not a claim.
-5. **Plan** — convert the next slice from the skeleton's backlog into a vertically-sliced
-   `plan-{slice}.md`; refuse horizontal-layer plans.
-6. **Implement** — grow the green skeleton one approved slice at a time with Red-Green-Refactor,
-   keeping the fitness gates green.
-
-Driven by two agents split by **edit access**: `qraspi-orchestrator` (no-edit:
-Questions/Research/Architecture/Plan/Graduate) and `qraspi-builder` (edit: Skeleton/Implement).
-Artifacts co-locate in `thoughts/shared/qraspi/YYYY-MM-DD-{slug}/`. QRASPI's one extracted primitive
-is `fitness-functions` (architectural CI gates); ADR-writing, C4, and walking-skeleton scaffolding are
-folded into the phase skills.
-
-### Graduation: QRASPI → QRSPI
-
-QRASPI is V0/V1 only. Once the walking skeleton is green and the first real slices are shipped, the
-system is no longer greenfield — new features are additions to an existing codebase, which is QRSPI's
-job. The graduation step at the end of **`qraspi-implement`** (`/qraspi-graduate`) makes the seam explicit: it writes a `graduation.md` that
-captures the repo, the accepted ADRs, the skeleton state, the live fitness gates, and the stack, then
-hands off with the literal instruction to run `/qrspi-questions` in the same repo. Both workflows
-already share `tdd-loop`, vertical slices, and the `research-*` subagents, so the seam is state capture +
-documentation, not new machinery.
+Greenfield mode is V0/V1 only. Once the walking skeleton is green and the backlog slices are built,
+new features are additions to an existing codebase. Implement's CLOSEOUT makes the seam explicit: it
+writes a `graduation.md` that captures the repo, the accepted ADRs, the skeleton state, the live
+fitness gates, and the stack, then hands off with the instruction to run `/qrspi-questions` (now in
+brownfield mode) in the same repo.
 
 ---
 
@@ -83,25 +57,22 @@ documentation, not new machinery.
 
 A discipline of writing explicit behavioral specifications for AI agents and skills *before* building
 them — defining vision, boundaries, success criteria, and failure modes upfront. This prevents "it
-kind of works" from being mistaken for "it's done." The QRSPI Spec phase and the QRASPI Architecture
-phase are this discipline applied inside the structured workflows.
+kind of works" from being mistaken for "it's done." The QRSPI Spec phase, in either mode, is this
+discipline applied inside the structured workflow.
 
 ---
 
 ## Skills
 
-| Skill | Workflow | Summary |
-|---|---|---|
-| `qrspi-questions` … `qrspi-implement` | QRSPI (brownfield) | Five phase skills: Questions, Research, Spec, Plan, Implement. Artifact-gated, ticket-hidden research, vertical-slice plans, per-slice Red-Green-Refactor. |
-| `qraspi-questions` … `qraspi-implement` | QRASPI (greenfield) | Six phase skills: Questions, Research, Architecture, Skeleton, Plan, Implement (ending in the Graduate handoff). MADR ADRs, Mermaid C4, runnable walking skeleton, CI-green gate. |
-| `fitness-functions` | QRASPI primitive | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, Conftest). |
+| Skill | Summary |
+|---|---|
+| `qrspi-questions` … `qrspi-implement` | Six phase skills: Questions, Research, Spec, Skeleton (greenfield only), Plan, Implement. Artifact-gated, ticket-hidden research, vertical-slice plans, per-slice Red-Green-Refactor; greenfield adds MADR ADRs, Mermaid C4, a CI-green walking skeleton and graduation. |
+| `fitness-functions` | Authors architectural fitness functions and wires them into CI as merge-blocking gates (NetArchTest, import-linter, Conftest). |
 
 ## Agents
 
-| Agent | Workflow | Summary |
-|---|---|---|
-| `qrspi-orchestrator` | QRSPI | No-edit alignment orchestrator for Questions/Research/Spec/Plan. |
-| `qrspi-implement` | QRSPI | Edit-access execution agent; per-slice Red-Green-Refactor. |
-| `qraspi-orchestrator` | QRASPI | No-edit orchestrator for Questions/Research/Architecture/Plan and the terminal Graduation handoff. |
-| `qraspi-builder` | QRASPI | Edit-access builder for the Skeleton (scaffold + CI-green) and Implement (per-slice RGR) phases. |
-| `research-file-locator` / `research-code-analyzer` / `research-pattern-finder` | shared | Read-only subagents spawned in parallel for codebase research; reused by both QRSPI and QRASPI. |
+| Agent | Summary |
+|---|---|
+| `qrspi-orchestrator` | No-edit orchestrator for Questions/Research/Spec/Plan in both modes. |
+| `qrspi-builder` | Edit-access builder for Skeleton (scaffold + CI green), Implement (per-slice RGR) and Graduate. |
+| `research-file-locator` / `research-code-analyzer` / `research-pattern-finder` | Read-only subagents spawned in parallel for codebase research. |

@@ -2,30 +2,37 @@
 name: qrspi-research
 audience: team
 description: >
-  QRSPI Research phase: maps what an EXISTING codebase contains for a feature, ticket-hidden,
-  through three parallel read-only subagents, and writes research.md with file:line citations.
-  Needs an answered questions.md. Use for "/qrspi-research <feature>", "ticket-hidden research"
-  or "map what exists for X before designing".
+  QRSPI Research phase: maps facts, never recommendations, into research.md. Brownfield: what an
+  existing codebase contains, ticket-hidden, through three parallel read-only subagents, with
+  file:line citations. Greenfield: the solution landscape (libraries, prior art, patterns,
+  constraints) from cited sources. Needs an answered questions.md. Use for "/qrspi-research
+  <feature>" or "map what exists for X before designing".
 ---
 
 # QRSPI Research
 
 ## Core Philosophy
 
-The Research phase maps what the codebase ACTUALLY contains -- never what the feature wants. Do
-not load the ticket or feature description into context: loading the goal biases the map toward a
-predetermined design. The phase runs three read-only subagents in parallel, each on a neutral
-topic string, and synthesizes one objective artifact.
+Research maps what EXISTS -- never what the feature wants. The failure it prevents depends on the
+mode in `questions.md`:
+- **brownfield -- the biased map.** Loading the ticket or feature goal steers the map toward a
+  predetermined design. Run three read-only subagents on a NEUTRAL topic string and synthesize one
+  objective artifact.
+- **greenfield -- the premature solution.** Quietly picking a stack before Spec has weighed a single
+  trade-off. Catalog libraries, prior art, patterns and constraints; turn every comparative judgment
+  into an open question for Spec. Sub-mode (`references/greenfield-landscape-vs-codebase.md`):
+  **external-domain** (no codebase; web sources) or **inherited-repo** (a new component inside an
+  existing repo; the brownfield subagent path).
 
 **Non-Negotiable Constraints:**
-1. TICKET-HIDDEN -- never load the ticket or feature description; derive a NEUTRAL topic string
-   (areas and component names only) and pass ONLY that to the subagents
-2. OBJECTIVE only -- no opinions, recommendations, or design; facts with file:line citations
-3. PARALLEL subagents -- spawn `research-file-locator`, `research-code-analyzer`, and
+1. FIREWALL -- brownfield and inherited-repo: never load the ticket or feature description; pass
+   ONLY a neutral topic string (areas and component names) to the subagents. Greenfield: no
+   recommendations, no stack pick (`recommendations_made: false`)
+2. OBJECTIVE only -- facts, no opinions or design; convert any judgment into an open question
+3. PARALLEL subagents -- spawn `research-file-locator`, `research-code-analyzer` and
    `research-pattern-finder` concurrently via the subagent tool (Agent in Claude Code, task in
-   OpenCode); never serially. On a harness with
-   NO subagent support (Pi), run the SEQUENTIAL FALLBACK below instead -- never skip the phase
-4. CITE every claim -- if you cannot cite a file, drop the claim
+   OpenCode); never serially. With NO subagent support (Pi), run the SEQUENTIAL FALLBACK
+4. CITE every claim -- `file:line` for code, source + credibility for the web; uncited claims are dropped
 
 ## Workflow
 
@@ -34,39 +41,43 @@ PRE-FLIGHT
     [ ] Locate the feature folder thoughts/shared/qrspi/YYYY-MM-DD-{slug}/
     [ ] Read questions.md. Absent -> STOP; route to /qrspi-questions. Status not answered, or a
         [BLOCKING] item without an answer -> STOP; ask the human to answer it first
-    [ ] Derive a NEUTRAL topic string from it (areas, components, domain terms only)
-    [ ] Record the current commit: git log --oneline -1
+    [ ] Read mode (brownfield | greenfield). Greenfield: DETECT external-domain vs inherited-repo
+    [ ] Derive a NEUTRAL topic string (areas, components, domain terms only)
+    [ ] Record the current commit if a repo exists: git log --oneline -1
 
-DELEGATE (parallel)
-    Spawn concurrently via the subagent tool, passing ONLY the neutral topic string:
+GATHER
+    brownfield / inherited-repo -- spawn concurrently, passing ONLY the neutral topic string:
       @research-file-locator   -- "Find all files related to: {neutral topic}"
       @research-code-analyzer  -- "Analyze the implementation of: {neutral topic}"
       @research-pattern-finder -- "Find patterns and conventions related to: {neutral topic}"
-    Wait for ALL THREE before synthesizing
-
-DELEGATE (sequential fallback -- harnesses without subagents, e.g. Pi)
-    Run the SAME three passes in order, one prompt each, passing ONLY the neutral topic string.
-    Write each pass's raw findings to the feature folder before the next, then synthesize from
-    those files rather than held context. Ticket-hiding still holds; drop any claim you can't cite:
-      1. LOCATE  -> Glob/Grep for files related to {neutral topic}   -> research-locate.md
-      2. ANALYZE -> read the located files; structure, flow, types   -> research-analyze.md
-      3. PATTERN -> conventions, naming, test patterns, precedents   -> research-pattern.md
+      Wait for ALL THREE before synthesizing
+    SEQUENTIAL FALLBACK (no subagents, e.g. Pi) -- the same three passes in order, each written
+      to the folder before the next, then synthesize from those files:
+      LOCATE -> research-locate.md · ANALYZE -> research-analyze.md · PATTERN -> research-pattern.md
+    greenfield external-domain -- survey libraries, prior art, patterns and constraints via
+      web search/fetch; score source credibility; facts + citations
 
 SYNTHESIZE
-    De-duplicate file references; organize into overview, findings, code references, patterns,
-    open questions. Convert any opinion into an open question. Compact to <= ~200 lines.
+    brownfield: overview, findings, code references, patterns, open questions
+    greenfield: overview, landscape findings, options on the table (NOT a pick), constraints,
+      open questions
+    Convert every opinion into an open question. Compact to <= ~200 lines.
 
 WRITE
-    thoughts/shared/qrspi/YYYY-MM-DD-{slug}/research.md   (references/research-template.md)
-    Set status: complete
+    thoughts/shared/qrspi/YYYY-MM-DD-{slug}/research.md   status: complete
+    brownfield: references/research-template.md · greenfield: references/greenfield-research-template.md
 
 REPORT
-    Artifact path · 3-5 key findings · open questions · next: /qrspi-spec (FULL) or /qrspi-plan (LIGHT), new session
+    Artifact path · 3-5 key facts · open questions · next, in a NEW session:
+    /qrspi-spec (full route or greenfield) or /qrspi-plan (light route)
 ```
 
-**Exit criteria:** `research.md` written objective-only; all three subagent outputs incorporated;
-every claim cites a file; open questions surfaced; user told to review before `/qrspi-spec` (FULL) or `/qrspi-plan` (LIGHT).
+**Exit criteria:** `research.md` written objective-only; every claim cited; brownfield: all three
+subagent outputs incorporated; greenfield: sub-mode recorded and `recommendations_made: false`;
+open questions surfaced; user told to review before the next phase.
 
 ## Output Template
 
-See `references/research-template.md` for the full `research.md` structure and frontmatter.
+`references/research-template.md` (brownfield) and `references/greenfield-research-template.md`
+(greenfield) hold the `research.md` structure; `references/greenfield-landscape-vs-codebase.md`
+holds sub-mode detection and the per-mode evidence rules.

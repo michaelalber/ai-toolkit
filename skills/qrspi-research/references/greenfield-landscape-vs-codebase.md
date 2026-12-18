@@ -1,6 +1,6 @@
 # Research mode: landscape vs codebase
 
-QRASPI Research runs in one of two modes. The skill detects the mode at PRE-FLIGHT and records it
+greenfield mode Research runs in one of two modes. The skill detects the mode at PRE-FLIGHT and records it
 in `research_mode`. The mechanism (produce a factual map, recommend nothing) is identical; the
 **evidence source** differs.
 
@@ -46,6 +46,6 @@ QRSPI mechanic applied to a greenfield component.
 
 In both modes, `research.md` is the *factual ground* the Architecture phase stands on. If Research
 picks the stack, the ADRs become fait-accompli rationalizations instead of genuine
-alternatives-weighed decisions -- the exact failure QRASPI's Architecture gate (`adrs_aligned`,
+alternatives-weighed decisions -- the exact failure greenfield mode's Architecture gate (`adrs_aligned`,
 MADR-with-alternatives) exists to prevent. Keep the pick in Architecture, where the human aligns on
 it before it locks.

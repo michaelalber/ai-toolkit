@@ -2,7 +2,7 @@
 
 The Skeleton phase produces two things: a **runnable repo** (the walking skeleton itself) and a
 `skeleton.md` artifact in the project folder that records what stood up and what comes next. The repo
-is the deliverable; `skeleton.md` is the index QRASPI Plan reads to grow the next slice.
+is the deliverable; `skeleton.md` is the index greenfield mode Plan reads to grow the next slice.
 
 ## Walking skeleton -- the definition that sets the exit gate
 
@@ -16,7 +16,7 @@ is a wish. The phase carries the build/test/deploy harness, not features.
 
 The `references/archetypes/<archetype>.md` files are **instructions you adapt to the accepted ADRs**,
 never copy-paste templates. Over-constraining the scaffold (a fixed repo you must reproduce verbatim)
-re-introduces the magic-words / over-fit trap QRASPI exists to remove. Read the ADR stack declaration,
+re-introduces the magic-words / over-fit trap greenfield mode exists to remove. Read the ADR stack declaration,
 pick the matching archetype recipe, and generate a repo that honors *those* decisions. If no archetype
 matches, fall back to the generic recipe below.
 
@@ -26,7 +26,7 @@ matches, fall back to the generic recipe below.
    secure-by-default config. This is the gap the `feature-slice` skill does NOT fill -- it
    scaffolds a feature, not a full repo + CI + observability.
 2. **Slice layer (feature-slice scaffolder):** invoke `feature-slice` for the ONE vertical slice the skeleton walks
-   end-to-end. One slice only -- breadth is later QRASPI Plan increments.
+   end-to-end. One slice only -- breadth is later greenfield mode Plan increments.
 
 ## Generic recipe (no archetype match)
 
@@ -70,15 +70,15 @@ ci_green: true
 |------|--------------|---------|
 | <FF-1> | <ADR id> | <job/step> |
 
-## Slice backlog (for /qraspi-plan)
+## Slice backlog (for /qrspi-plan)
 1. <next vertical slice -- the first real feature increment>
 2. <...>
-> Each backlog item is one vertical slice. /qraspi-plan plans the next unbuilt one;
-> /qraspi-implement grows it with Red-Green-Refactor on top of this skeleton.
+> Each backlog item is one vertical slice. /qrspi-plan plans the next unbuilt one;
+> /qrspi-implement grows it with Red-Green-Refactor on top of this skeleton.
 
 ## Graduation note
-V0 walking skeleton is green. Real features now grow via QRASPI Plan/Implement on this repo;
-once V1 ships, /qraspi-graduate hands the repo to QRSPI for ongoing feature work.
+V0 walking skeleton is green. Real features now grow via greenfield mode Plan/Implement on this repo;
+once V1 ships, /qrspi-implement hands the repo to QRSPI for ongoing feature work.
 ```
 
 ## Authoring rules
@@ -86,7 +86,7 @@ once V1 ships, /qraspi-graduate hands the repo to QRSPI for ongoing feature work
 - **CI green is a command result.** Paste the exit status. "It should pass" is not an exit gate.
 - **One slice, every layer.** The walking slice must touch each layer the ADRs name -- depth over
   breadth. A slice that skips a layer is not a *walking* skeleton.
-- **Enumerate the backlog.** `/qraspi-plan` needs the slice backlog to exist; an empty backlog means
+- **Enumerate the backlog.** `/qrspi-plan` needs the slice backlog to exist; an empty backlog means
   Plan has nothing to plan. List the real feature increments the skeleton will grow into.
 - **Hand the gates off, don't re-derive them.** The `fitness-functions` skill owns the per-stack
   tooling; this phase tells it what to wire (from `architecture.md`) and confirms it gates CI.

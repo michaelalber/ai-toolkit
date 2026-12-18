@@ -4,7 +4,7 @@ audience: team
 description: >
   The canonical RED-GREEN-REFACTOR inner loop: one failing behavioral test, the minimum code to
   pass it, then refactor, with no horizontal slicing. Use when writing new code test-first,
-  managing TDD phase transitions, or as the inner loop for qrspi-implement, qraspi-implement or
+  managing TDD phase transitions, or as the inner loop for qrspi-implement, qrspi-implement or
   any implementation skill.
 ---
 

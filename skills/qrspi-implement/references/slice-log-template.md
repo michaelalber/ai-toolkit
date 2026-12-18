@@ -41,6 +41,7 @@ Implements **Phase NN** of `plan.md`. [One sentence: the end-to-end increment th
 ```
 [actual GREEN command output — the proof build + tests pass]
 ```
+**Fitness gates (greenfield):** `[fitness gate command]`  →  GREEN (the skeleton's gates still pass)
 
 ## REFACTOR — cleanup, stays green
 - [What was tidied, or "none — code already clean."]
@@ -52,8 +53,8 @@ Implements **Phase NN** of `plan.md`. [One sentence: the end-to-end increment th
 
 ## Checkpoint / resume note
 - Suggested commit: `git add [files] && git commit -m 'feat: [slice NN description]'`
-- Next slice: **Phase NN+1 — [name]** (or "feature complete").
-- Context at handoff: [under-40 | checkpoint-now]. Start a fresh session for the next slice.
+- Next slice: **Phase NN+1 — [name]**, the next backlog slices via `/qrspi-plan` (greenfield), "feature complete", or "all backlog slices built → graduate".
+- Start a fresh session for the next slice.
 ```
 
 ## Authoring rules
@@ -67,6 +68,8 @@ Implements **Phase NN** of `plan.md`. [One sentence: the end-to-end increment th
   so a resuming session knows where it stopped.
 - **No invention:** if the slice needs something the plan does not describe, STOP and re-run
   `/qrspi-plan`; do not record an improvised change as if it were planned.
+- **Gates are part of GREEN (greenfield):** a slice whose code passes the tests but trips a
+  skeleton fitness gate is RED, not done — fix it, never disable the gate.
 
 
 ---

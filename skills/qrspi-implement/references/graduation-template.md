@@ -1,9 +1,9 @@
-# `graduation.md` Template -- the QRASPI → QRSPI handoff
+# `graduation.md` Template -- the greenfield → brownfield handoff
 
 The Graduate phase writes this to the project folder
-`thoughts/shared/qraspi/YYYY-MM-DD-{slug}/graduation.md`. It is the **bootstrap artifact for the first
+`thoughts/shared/qrspi/YYYY-MM-DD-{slug}/graduation.md`. It is the **bootstrap artifact for the first
 QRSPI feature**: QRSPI's Research assumes an existing codebase, and this file hands it the context
-QRASPI produced so the very first `/qrspi-questions` run starts informed rather than cold. It captures
+greenfield mode produced so the very first `/qrspi-questions` run starts informed rather than cold. It captures
 state that already exists -- it makes no new decisions.
 
 ## Why an explicit artifact (not just "start using QRSPI")
@@ -20,12 +20,12 @@ first feature does not re-litigate settled architecture.
 ---
 date: YYYY-MM-DD
 project: <slug>
-phase: Graduation (QRASPI → QRSPI)
+phase: Graduation (greenfield → brownfield)
 status: complete
 target_repo: <path-or-url>
 ---
 
-# Graduation — <project>: QRASPI → QRSPI
+# Graduation — <project>: greenfield → brownfield
 
 V0/V1 is shipped. This system is no longer greenfield. New features now use **QRSPI**.
 
@@ -37,7 +37,7 @@ V0/V1 is shipped. This system is no longer greenfield. New features now use **QR
 
 ## 2. Skeleton state
 - Layers the walking skeleton exercises end-to-end: `<entrypoint → … → response>`
-- Built slices (V0/V1): [from implementation-log-{slice}.md] — [slice names]
+- Built slices (V0/V1): [from implementation/slice-NN-{name}.md] — [slice names]
 - Current CI status: green (`<ci command>` → exit 0)
 
 ## 3. Landed fitness functions (the live gates)
@@ -55,7 +55,7 @@ V0/V1 is shipped. This system is no longer greenfield. New features now use **QR
 > **V0/V1 is shipped. New features now use QRSPI.**
 > Run `/qrspi-questions` in this repo to start the next feature. QRSPI's Research (inherited-repo
 > mode) will map the codebase with the `research-*` subagents; point it at this file and the ADRs
-> for the "why" behind the structure. QRASPI is complete for this system.
+> for the "why" behind the structure. greenfield mode is complete for this system.
 ```
 
 ## Authoring rules
@@ -67,5 +67,5 @@ V0/V1 is shipped. This system is no longer greenfield. New features now use **QR
   find the locked decisions.
 - **End with the instruction.** The final block is the literal QRSPI bootstrap step (`/qrspi-questions`
   in this repo). `handoff_written` is not true until that block is present.
-- **Terminal.** After `graduation.md` is written, QRASPI is done for this system. Do not loop back into
-  QRASPI phases; the next work is a QRSPI feature.
+- **Terminal.** After `graduation.md` is written, greenfield mode is done for this system. Do not loop back into
+  greenfield mode phases; the next work is a QRSPI feature.

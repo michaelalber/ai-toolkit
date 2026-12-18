@@ -38,7 +38,7 @@ Pick the mode from the input, LOAD its file, then follow that file's phases.
 
 One raw input → its capture mode. Several capture documents → consolidate. A single capture
 document needs no consolidation; raw input goes through a capture mode first. The consolidated
-bundle feeds `qrspi-questions` (a feature) or `qraspi-questions` (a new system).
+bundle feeds `qrspi-questions` (a feature) or `qrspi-questions` (a new system).
 
 Deeper files, loaded when a mode file points at them:
 - Transcript: `references/transcript-capture-templates.md`, `references/transcript-signal-types.md`, `references/transcript-discipline-and-recovery.md`

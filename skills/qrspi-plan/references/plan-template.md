@@ -5,6 +5,7 @@
 - Authoring rules
 - The vertical-not-horizontal gate (worked example)
 - Light-route compact design section
+- Greenfield additions
 - QRSPI Plan Operating Guide
 
 The Plan phase writes this to the feature folder
@@ -122,6 +123,26 @@ the RIGHT block before writing `plan.md`.
 On the LIGHT route there is no `spec.md`, so `plan.md` carries a compact design section
 (≤200 lines) including: new/changed types, signatures, call-stack/interaction tree, file-tree
 diff, boundaries, and acceptance behavior.
+
+---
+
+## Greenfield additions
+
+In greenfield mode the same `plan.md` grows on the walking skeleton (merged from the former
+`plan-{slice}.md` template, 2026-12-16):
+
+- **Frontmatter:** `skeleton_artifact: thoughts/shared/qrspi/YYYY-MM-DD-{slug}/skeleton.md` in place
+  of `spec_artifact`.
+- **Source of slices:** the next unbuilt items of `skeleton.md`'s SLICE BACKLOG. A later run appends
+  the next slices as new phases; it never re-plans a built one.
+- **Replace "Current state" with "Skeleton baseline":** what the walking skeleton already exercises
+  end to end, the layers this slice touches, and the live fitness gates (with their ADR ids) every
+  phase must keep green.
+- **Success criteria include the gates:** `[build/test command]` passes AND `[fitness gate command]`
+  stays green. A plan whose verification would trip a gate is invalid, not merely risky.
+- **"What we're NOT doing"** lists the backlog slices this plan does not cover.
+- **Architecture conflict:** if planning shows a flaw in the accepted ADRs, STOP and route to
+  `/qrspi-spec` for a superseding ADR; never re-open the ADRs here.
 
 ---
 

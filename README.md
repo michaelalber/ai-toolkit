@@ -1,12 +1,12 @@
 # AI Toolkit
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-21-blue)](#skills)
-[![Agents](https://img.shields.io/badge/agents-18-blue)](#agents)
-[![Commands](https://img.shields.io/badge/commands-22-blue)](#commands)
+[![Skills](https://img.shields.io/badge/skills-16-blue)](#skills)
+[![Agents](https://img.shields.io/badge/agents-16-blue)](#agents)
+[![Commands](https://img.shields.io/badge/commands-16-blue)](#commands)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20OpenCode%20%7C%20Pi-informational)](#install)
 
-**21 skills, 18 agents, and 22 slash commands for AI-assisted software development** — TDD,
+**16 skills, 16 agents, and 16 slash commands for AI-assisted software development** — TDD,
 structured feature workflows, and architecture/security/scaffolding families for .NET, Python, PHP
 and React. Works with [Claude Code](https://claude.ai/code), [OpenCode](https://opencode.ai/), and
 [Pi](https://pi.dev).
@@ -46,7 +46,7 @@ Global config (`claude/global/`, `opencode/global/`, `pi/global/`) sets standard
 | -------- | ----------- | -------- | ----------------------------------------------------------------------------------------- |
 | Skills   | ✅          | ✅       | ✅ (`/skill:<name>`)                                                                      |
 | Commands | ✅          | ✅       | ✅ as prompt templates (no `!` shell injection)                                           |
-| Agents   | ✅          | ✅       | ❌ no subagents — QRSPI/QRASPI phases are artifact-gated, so you drive them one at a time |
+| Agents   | ✅          | ✅       | ❌ no subagents — QRSPI phases are artifact-gated, so you drive them one at a time        |
 
 ```bash
 bash scripts/install-claude.sh     # → ~/.claude (respects CLAUDE_CONFIG_DIR)
@@ -84,17 +84,12 @@ One line per skill; the `SKILL.md` frontmatter says exactly when each one trigge
 | --------------------- | ----------------------------------------------- |
 | `tdd-loop`            | The canonical RED-GREEN-REFACTOR loop           |
 | `evaluate-tests`      | Audit test quality and TDD compliance           |
-| `qrspi-questions`     | QRSPI (existing codebase) 1/5: surface unknowns |
-| `qrspi-research`      | 2/5: ticket-hidden codebase research            |
-| `qrspi-spec`          | 3/5: design brain-dump → structure outline      |
-| `qrspi-plan`          | 4/5: vertically sliced plan                     |
-| `qrspi-implement`     | 5/5: execute the plan slice by slice            |
-| `qraspi-questions`    | QRASPI (new system) 1/6: surface unknowns       |
-| `qraspi-research`     | 2/6: map the solution landscape                 |
-| `qraspi-architecture` | 3/6: MADR ADRs + Mermaid C4                     |
-| `qraspi-skeleton`     | 4/6: walking skeleton, CI green                 |
-| `qraspi-plan`         | 5/6: plan the next slice                        |
-| `qraspi-implement`    | 6/6: grow the skeleton, then graduate to QRSPI  |
+| `qrspi-questions`     | QRSPI 1/6: set the mode (existing codebase or new system), surface unknowns |
+| `qrspi-research`      | 2/6: ticket-hidden codebase research, or the solution landscape for a new system |
+| `qrspi-spec`          | 3/6: design brain-dump → structure outline; new system: MADR ADRs + Mermaid C4 |
+| `qrspi-skeleton`      | 4/6, new system only: walking skeleton, CI green |
+| `qrspi-plan`          | 5/6: vertically sliced plan                     |
+| `qrspi-implement`     | 6/6: execute the plan slice by slice; a new system then graduates |
 | `fitness-functions`   | Architecture rules as CI gates                  |
 | `dotnet-sql-react-app-scaffold` | New .NET + SQL Server + React project on self-hosted GitLab: standard stack, private feeds, protected branches, CI template |
 
@@ -119,14 +114,14 @@ reference file (`references/<lang>.md`):
 
 ## Agents
 
-18 agents, identical in Claude Code and OpenCode format.
+16 agents, identical in Claude Code and OpenCode format.
 
 - **General:** `tdd-agent`, `code-review-agent`, `research-agent`, `context-builder-agent`,
   `migration-orchestrator`, `pm-capture-agent`, `oss-vetting-agent`, `design-review-agent`,
   `owasp-security-agent`, `feature-slice-agent`, `migration-agent` (the
   last four work on any supported language). Browse [`claude/agents/`](claude/agents/).
-- **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`,
-  `qrspi-implement`, `qraspi-orchestrator`, `qraspi-builder`, and the read-only `research-file-locator`,
+- **Workflow (spawned by the commands, not called directly):** `qrspi-orchestrator`
+  (no edit access), `qrspi-builder` (edits source), and the read-only `research-file-locator`,
   `research-code-analyzer`, `research-pattern-finder`.
 
 ## Commands
@@ -143,11 +138,11 @@ reference file (`references/<lang>.md`):
 | `/migrate [Name]`                                                                      | Migration with safety checks (any stack) |
 | `/research [topic]`                                                                    | Multi-source research briefing        |
 | `/context-prime`                                                                       | Session brief from git state          |
-| `/qrspi-{questions,research,spec,plan,implement} [feature]`                            | One QRSPI phase each                  |
-| `/qraspi-{questions,research,architecture,skeleton,plan,implement,graduate} [project]` | One QRASPI phase each                 |
+| `/qrspi-{questions,research,spec,skeleton,plan,implement} [feature]`                   | One QRSPI phase each                  |
 
-QRSPI and QRASPI phase artifacts go in `thoughts/shared/qrspi/` and `thoughts/shared/qraspi/`; each
-phase refuses to run until the previous artifact exists. See
+QRSPI phase artifacts go in `thoughts/shared/qrspi/<date>-<slug>/`, for an existing codebase
+(brownfield) or a new system (greenfield, which adds the skeleton phase); each phase refuses to run
+until the previous artifact exists. See
 [`docs/structured-workflows-overview.md`](docs/structured-workflows-overview.md).
 
 ---
@@ -155,7 +150,7 @@ phase refuses to run until the previous artifact exists. See
 ## Repository layout
 
 ```
-skills/              21 skills (flat; one directory per skill)
+skills/              16 skills (flat; one directory per skill)
 claude/              agents/, commands/, global/ (→ ~/.claude)
 opencode/            agents/, commands/, global/ (→ ~/.config/opencode)
 pi/global/           Pi config (→ ~/.pi/agent)

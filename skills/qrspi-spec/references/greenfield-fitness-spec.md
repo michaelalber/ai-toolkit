@@ -3,7 +3,7 @@
 Architecture **specifies** fitness functions; it does not author or wire them. The contract is a
 table in `architecture.md`. The `fitness-functions` primitive (a separate skill) authors the actual
 checks and wires them into CI as merge-blocking gates when the walking skeleton stands up (Slice 4 /
-`qraspi-skeleton`). Keeping the spec here and the authoring there preserves the edit boundary: the
+`qrspi-skeleton`). Keeping the spec here and the authoring there preserves the edit boundary: the
 orchestrator writes the spec (markdown); the builder lands the gate (source).
 
 ## Why this is a required output
